@@ -715,12 +715,118 @@ FICHES += [
     (432, CE, 'Mosquée Cheikh Zayed', '1996', '2007', False, 1, False, "Grande mosquée blanche d'Abou Dabi aux 82 coupoles.", 'wp_ce_432'),
 ]
 
+S['wp_sp_433'] = 'https://fr.wikipedia.org/wiki/Babe_Ruth'
+S['wp_sp_434'] = 'https://fr.wikipedia.org/wiki/Paavo_Nurmi'
+S['wp_sp_435'] = 'https://fr.wikipedia.org/wiki/Suzanne_Lenglen'
+S['wp_sp_436'] = 'https://fr.wikipedia.org/wiki/Jesse_Owens'
+S['wp_sp_437'] = 'https://fr.wikipedia.org/wiki/Marcel_Cerdan'
+S['wp_sp_438'] = 'https://fr.wikipedia.org/wiki/Fanny_Blankers-Koen'
+S['wp_sp_439'] = 'https://fr.wikipedia.org/wiki/Emil_Zátopek'
+S['wp_sp_440'] = 'https://fr.wikipedia.org/wiki/Jacques_Anquetil'
+S['wp_sp_441'] = 'https://fr.wikipedia.org/wiki/Pelé'
+S['wp_sp_442'] = 'https://fr.wikipedia.org/wiki/Mohamed_Ali'
+S['wp_sp_443'] = 'https://fr.wikipedia.org/wiki/Jean-Claude_Killy'
+S['wp_sp_444'] = 'https://fr.wikipedia.org/wiki/Eddy_Merckx'
+S['wp_sp_445'] = 'https://fr.wikipedia.org/wiki/Franz_Beckenbauer'
+S['wp_sp_446'] = 'https://fr.wikipedia.org/wiki/Johan_Cruyff'
+S['wp_sp_447'] = 'https://fr.wikipedia.org/wiki/Mark_Spitz'
+S['wp_sp_448'] = 'https://fr.wikipedia.org/wiki/Bernard_Hinault'
+S['wp_sp_449'] = 'https://fr.wikipedia.org/wiki/Alain_Prost'
+S['wp_sp_450'] = 'https://fr.wikipedia.org/wiki/Michel_Platini'
+S['wp_sp_451'] = 'https://fr.wikipedia.org/wiki/Björn_Borg'
+S['wp_sp_452'] = 'https://fr.wikipedia.org/wiki/Martina_Navrátilová'
+S['wp_sp_453'] = 'https://fr.wikipedia.org/wiki/Yannick_Noah'
+S['wp_sp_454'] = 'https://fr.wikipedia.org/wiki/Ayrton_Senna'
+S['wp_sp_455'] = 'https://fr.wikipedia.org/wiki/Diego_Maradona'
+S['wp_sp_456'] = 'https://fr.wikipedia.org/wiki/Wayne_Gretzky'
+S['wp_sp_457'] = 'https://fr.wikipedia.org/wiki/Carl_Lewis'
+S['wp_sp_458'] = 'https://fr.wikipedia.org/wiki/Nadia_Comăneci'
+S['wp_sp_459'] = 'https://fr.wikipedia.org/wiki/Michael_Jordan'
+S['wp_sp_460'] = 'https://fr.wikipedia.org/wiki/Sergueï_Bubka'
+S['wp_sp_461'] = 'https://fr.wikipedia.org/wiki/Marie-José_Pérec'
+S['wp_sp_462'] = 'https://fr.wikipedia.org/wiki/Steffi_Graf'
+S['wp_sp_463'] = 'https://fr.wikipedia.org/wiki/Michael_Schumacher'
+S['wp_sp_464'] = 'https://fr.wikipedia.org/wiki/Zinédine_Zidane'
+S['wp_sp_465'] = 'https://fr.wikipedia.org/wiki/Tiger_Woods'
+S['wp_sp_466'] = 'https://fr.wikipedia.org/wiki/Roger_Federer'
+S['wp_sp_467'] = 'https://fr.wikipedia.org/wiki/Serena_Williams'
+S['wp_sp_468'] = 'https://fr.wikipedia.org/wiki/Tony_Parker'
+S['wp_sp_469'] = 'https://fr.wikipedia.org/wiki/Lewis_Hamilton'
+S['wp_sp_470'] = 'https://fr.wikipedia.org/wiki/Cristiano_Ronaldo'
+S['wp_sp_471'] = 'https://fr.wikipedia.org/wiki/Michael_Phelps'
+S['wp_sp_472'] = 'https://fr.wikipedia.org/wiki/Laure_Manaudou'
+S['wp_sp_473'] = 'https://fr.wikipedia.org/wiki/Rafael_Nadal'
+S['wp_sp_474'] = 'https://fr.wikipedia.org/wiki/Usain_Bolt'
+S['wp_sp_475'] = 'https://fr.wikipedia.org/wiki/Lionel_Messi'
+S['wp_sp_476'] = 'https://fr.wikipedia.org/wiki/Novak_Djokovic'
+S['wp_sp_477'] = 'https://fr.wikipedia.org/wiki/Martin_Fourcade'
+S['wp_sp_478'] = 'https://fr.wikipedia.org/wiki/Teddy_Riner'
+S['wp_sp_479'] = 'https://fr.wikipedia.org/wiki/Antoine_Dupont'
+S['wp_sp_480'] = 'https://fr.wikipedia.org/wiki/Simone_Biles'
+S['wp_sp_481'] = 'https://fr.wikipedia.org/wiki/Kylian_Mbappé'
+S['wp_sp_482'] = 'https://fr.wikipedia.org/wiki/Léon_Marchand'
+# Sportives et sportifs (lot 11) : sources Wikipédia en français
+SP = 'Sportives et sportifs'
+FICHES += [
+    (433, SP, 'Babe Ruth', '1895-02-06', '1948-08-16', False, 2, True, 'Légende du baseball américain aux New York Yankees.', 'wp_sp_433'),
+    (434, SP, 'Paavo Nurmi', '1897-06-13', '1973-10-02', False, 2, True, 'Le « Finlandais volant » : neuf titres olympiques en course de fond.', 'wp_sp_434'),
+    (435, SP, 'Suzanne Lenglen', '1899-05-24', '1938-07-04', False, 3, True, 'Première star du tennis féminin, six fois victorieuse à Wimbledon.', 'wp_sp_435'),
+    (436, SP, 'Jesse Owens', '1913-09-12', '1980-03-31', False, 3, True, "Quatre médailles d'or aux Jeux de Berlin en 1936.", 'wp_sp_436'),
+    (437, SP, 'Marcel Cerdan', '1916-07-22', '1949-10-28', False, 2, True, "Champion du monde de boxe des poids moyens, mort dans un accident d'avion.", 'wp_sp_437'),
+    (438, SP, 'Fanny Blankers-Koen', '1918-04-26', '2004-01-25', False, 2, True, 'Quatre titres olympiques en 1948, élue athlète du siècle.', 'wp_sp_438'),
+    (439, SP, 'Emil Zátopek', '1922-09-19', '2000-11-22', False, 2, True, "Triplé 5 000 m, 10 000 m et marathon aux Jeux d'Helsinki en 1952.", 'wp_sp_439'),
+    (440, SP, 'Jacques Anquetil', '1934-01-08', '1987-11-18', False, 2, True, 'Premier coureur à gagner cinq Tours de France.', 'wp_sp_440'),
+    (441, SP, 'Pelé', '1940-10-23', '2022-12-29', False, 3, True, 'Trois fois champion du monde de football avec le Brésil.', 'wp_sp_441'),
+    (442, SP, 'Muhammad Ali', '1942-01-17', '2016-06-03', False, 3, True, 'Champion olympique puis trois fois champion du monde des poids lourds.', 'wp_sp_442'),
+    (443, SP, 'Jean-Claude Killy', '1943-08-30', 'en cours', False, 2, True, 'Trois titres olympiques en ski alpin à Grenoble en 1968.', 'wp_sp_443'),
+    (444, SP, 'Eddy Merckx', '1945-06-17', 'en cours', False, 3, True, 'Le « Cannibale » : cinq Tours de France et 525 victoires.', 'wp_sp_444'),
+    (445, SP, 'Franz Beckenbauer', '1945-09-11', '2024-01-07', False, 2, True, 'Le « Kaiser », champion du monde comme joueur puis comme entraîneur.', 'wp_sp_445'),
+    (446, SP, 'Johan Cruyff', '1947-04-25', '2016-03-24', False, 2, True, "Trois Ballons d'or, figure du football total néerlandais.", 'wp_sp_446'),
+    (447, SP, 'Mark Spitz', '1950-02-10', 'en cours', False, 1, True, "Sept médailles d'or en natation aux Jeux de Munich en 1972.", 'wp_sp_447'),
+    (448, SP, 'Bernard Hinault', '1954-11-14', 'en cours', False, 2, True, 'Cinq Tours de France, dernier Français vainqueur en 1985.', 'wp_sp_448'),
+    (449, SP, 'Alain Prost', '1955-02-24', 'en cours', False, 2, True, 'Quatre fois champion du monde de Formule 1.', 'wp_sp_449'),
+    (450, SP, 'Michel Platini', '1955-06-21', 'en cours', False, 2, True, "Trois Ballons d'or, champion d'Europe 1984 avec la France.", 'wp_sp_450'),
+    (451, SP, 'Björn Borg', '1956-06-06', 'en cours', False, 2, True, 'Cinq Wimbledon de suite et six Roland-Garros.', 'wp_sp_451'),
+    (452, SP, 'Martina Navrátilová', '1956-10-18', 'en cours', False, 2, True, 'Neuf titres à Wimbledon, record en simple.', 'wp_sp_452'),
+    (453, SP, 'Yannick Noah', '1960-05-18', 'en cours', False, 2, True, 'Vainqueur de Roland-Garros en 1983, puis chanteur.', 'wp_sp_453'),
+    (454, SP, 'Ayrton Senna', '1960-03-21', '1994-05-01', False, 3, True, "Trois titres de Formule 1, mort au Grand Prix d'Imola.", 'wp_sp_454'),
+    (455, SP, 'Diego Maradona', '1960-10-30', '2020-11-25', False, 3, True, "Champion du monde 1986 avec l'Argentine.", 'wp_sp_455'),
+    (456, SP, 'Wayne Gretzky', '1961-01-26', 'en cours', False, 1, True, "« The Great One », plus grand marqueur de l'histoire du hockey sur glace.", 'wp_sp_456'),
+    (457, SP, 'Carl Lewis', '1961-07-01', 'en cours', False, 2, True, 'Neuf titres olympiques en sprint et en saut en longueur.', 'wp_sp_457'),
+    (458, SP, 'Nadia Comăneci', '1961-11-12', 'en cours', False, 3, True, "Premier 10 parfait de l'histoire en gymnastique, à 14 ans en 1976.", 'wp_sp_458'),
+    (459, SP, 'Michael Jordan', '1963-02-17', 'en cours', False, 3, True, 'Six titres NBA avec les Chicago Bulls.', 'wp_sp_459'),
+    (460, SP, 'Sergueï Bubka', '1963-12-04', 'en cours', False, 1, True, 'A battu 35 fois le record du monde du saut à la perche.', 'wp_sp_460'),
+    (461, SP, 'Marie-José Pérec', '1968-05-09', 'en cours', False, 2, True, 'Trois titres olympiques sur 200 et 400 mètres.', 'wp_sp_461'),
+    (462, SP, 'Steffi Graf', '1969-06-14', 'en cours', False, 2, True, "Grand Chelem doré en 1988 : les quatre tournois et l'or olympique.", 'wp_sp_462'),
+    (463, SP, 'Michael Schumacher', '1969-01-03', 'en cours', False, 2, True, 'Sept fois champion du monde de Formule 1.', 'wp_sp_463'),
+    (464, SP, 'Zinédine Zidane', '1972-06-23', 'en cours', False, 3, True, 'Champion du monde 1998, deux buts en finale.', 'wp_sp_464'),
+    (465, SP, 'Tiger Woods', '1975-12-30', 'en cours', False, 2, True, 'Quinze tournois majeurs de golf.', 'wp_sp_465'),
+    (466, SP, 'Roger Federer', '1981-08-08', 'en cours', False, 3, True, 'Vingt titres du Grand Chelem, huit fois vainqueur à Wimbledon.', 'wp_sp_466'),
+    (467, SP, 'Serena Williams', '1981-09-26', 'en cours', False, 3, True, 'Vingt-trois titres du Grand Chelem en simple.', 'wp_sp_467'),
+    (468, SP, 'Tony Parker', '1982-05-17', 'en cours', False, 2, True, 'Quatre titres NBA avec les San Antonio Spurs.', 'wp_sp_468'),
+    (469, SP, 'Lewis Hamilton', '1985-01-07', 'en cours', False, 2, True, 'Sept titres de Formule 1, record partagé avec Schumacher.', 'wp_sp_469'),
+    (470, SP, 'Cristiano Ronaldo', '1985-02-05', 'en cours', False, 3, True, "Cinq Ballons d'or, meilleur buteur de l'histoire en sélection.", 'wp_sp_470'),
+    (471, SP, 'Michael Phelps', '1985-06-30', 'en cours', False, 3, True, 'Vingt-trois titres olympiques en natation, record absolu.', 'wp_sp_471'),
+    (472, SP, 'Laure Manaudou', '1986-10-09', 'en cours', False, 1, True, 'Championne olympique du 400 m nage libre en 2004.', 'wp_sp_472'),
+    (473, SP, 'Rafael Nadal', '1986-06-03', 'en cours', False, 3, True, 'Quatorze victoires à Roland-Garros, record dans un même tournoi.', 'wp_sp_473'),
+    (474, SP, 'Usain Bolt', '1986-08-21', 'en cours', False, 3, True, 'Records du monde du 100 et du 200 mètres depuis 2009.', 'wp_sp_474'),
+    (475, SP, 'Lionel Messi', '1987-06-24', 'en cours', False, 3, True, "Huit Ballons d'or, champion du monde 2022.", 'wp_sp_475'),
+    (476, SP, 'Novak Djokovic', '1987-05-22', 'en cours', False, 3, True, 'Au moins vingt-quatre titres du Grand Chelem, record masculin.', 'wp_sp_476'),
+    (477, SP, 'Martin Fourcade', '1988-09-14', 'en cours', False, 2, True, 'Cinq titres olympiques en biathlon, retraité en 2020.', 'wp_sp_477'),
+    (478, SP, 'Teddy Riner', '1989-04-07', 'en cours', False, 3, True, "Judoka aux onze titres mondiaux et cinq médailles d'or olympiques.", 'wp_sp_478'),
+    (479, SP, 'Antoine Dupont', '1996-11-15', 'en cours', False, 2, True, 'Demi de mêlée du XV de France, champion olympique de rugby à sept en 2024.', 'wp_sp_479'),
+    (480, SP, 'Simone Biles', '1997-03-14', 'en cours', False, 2, True, "Gymnaste la plus titrée de l'histoire.", 'wp_sp_480'),
+    (481, SP, 'Kylian Mbappé', '1998-12-20', 'en cours', False, 3, True, 'Champion du monde 2018, triplé en finale 2022.', 'wp_sp_481'),
+    (482, SP, 'Léon Marchand', '2002-05-17', 'en cours', False, 3, True, 'Quatre titres olympiques en natation aux Jeux de Paris 2024.', 'wp_sp_482'),
+]
+
 # Rubrique -> famille de l'application
 FAMILLE_DE = {
     A: 'tec', BV: 'tec', 'Ingénieurs': 'tec',
     AR: 'art', PE: 'art', 'Cathédrales et édifices religieux': 'art', 'Monuments et chantiers': 'art',
     'Chanteuses et chanteurs': 'let', 'Musiciens et groupes': 'let', 'Compositeurs': 'let',
     'Physiciens': 'sci', 'Savantes et savants': 'sci',
+    'Sportives et sportifs': 'spo', 'Jeux Olympiques modernes': 'spo', "Jeux d'Olympie": 'spo',
 }
 
 # Fiches d'exemple de la première version remplacées par une fiche du catalogue
