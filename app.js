@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.14 du 4 décembre 2026';
+const VERSION_APPLI = '1.15 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -186,8 +186,11 @@ function redimensionner() {
   ECH = { petit: 0.88, grand: 1.2 }[reglages.taille] || 1;
   document.documentElement.style.setProperty('--ech', ECH);
   DPR = Math.min(window.devicePixelRatio || 1, 3);
-  W = window.innerWidth / ECH; H = window.innerHeight / ECH;
-  toile.width = Math.round(window.innerWidth * DPR); toile.height = Math.round(window.innerHeight * DPR);
+  // Taille réelle de la toile, la même que celle où sont posés les boutons
+  // (la hauteur de la fenêtre change avec la barre d'adresse et le clavier)
+  const lw = toile.clientWidth || window.innerWidth, lh = toile.clientHeight || window.innerHeight;
+  W = lw / ECH; H = lh / ECH;
+  toile.width = Math.round(lw * DPR); toile.height = Math.round(lh * DPR);
   ctx.setTransform(DPR * ECH, 0, 0, DPR * ECH, 0, 0);
   lireCouleurs();
   appliquerSens();
@@ -1280,7 +1283,18 @@ document.addEventListener('keydown', (e) => {
 
 /* ---------- Démarrage ---------- */
 
-window.addEventListener('resize', redimensionner);
+let redimPrevu = false;
+function redimensionnerBientot() {
+  if (redimPrevu) return;
+  redimPrevu = true;
+  requestAnimationFrame(() => { redimPrevu = false; redimensionner(); });
+}
+window.addEventListener('resize', redimensionnerBientot);
+window.addEventListener('orientationchange', () => setTimeout(redimensionner, 300));
+window.addEventListener('pageshow', redimensionnerBientot);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') redimensionnerBientot(); });
+if (window.visualViewport) window.visualViewport.addEventListener('resize', redimensionnerBientot);
+if (window.ResizeObserver) { const ro = new ResizeObserver(redimensionnerBientot); ro.observe(toile); ro.observe(iconesEl); }
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { appliquerTheme(); lireCouleurs(); demanderDessin(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { donnees.vue = { c: vue.c, s: vue.s, oy: vue.oy }; try { localStorage.setItem(CLE, JSON.stringify(donnees)); } catch (err) { /* rien */ } } });
 redimensionner();
