@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.16 du 4 décembre 2026';
+const VERSION_APPLI = '1.17 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -263,8 +263,9 @@ function dessiner(maintenant) {
 
   const naissance = /^-?\d{1,4}$/.test(reglages.naissance) ? +reglages.naissance : null;
   HAUT_VIE = naissance != null ? 18 : 0;
-  if (VERTICAL) { dessinerVertical(naissance); return; }
-  const hautZone = HAUT_VIE, basZone = H - BANDE - BAS;
+  if (VERTICAL) { dessinerVertical(naissance); dessinerRepereQuiz(); return; }
+  const EP = reglages.sansEpoques ? 0 : HAUT_EPOQUES;
+  const basBande = H - BANDE - BAS, hautZone = HAUT_VIE, basZone = basBande - EP;
 
   ctx.fillStyle = couleurs.fond;
   ctx.fillRect(0, 0, W, H);
@@ -309,7 +310,8 @@ function dessiner(maintenant) {
       const pol = police(f.i >= 5 ? 700 : f.i >= 4 ? 600 : 500, 12);
       const dv = datesVie(f);
       const dw = dv ? largeurTexte(dv, POLICE_DATES) + 6 : 0;
-      const tw = largeurTexte(f.n, pol);
+      const pk = pictoDe(f) ? LARGEUR_PICTO : 0;
+      const tw = largeurTexte(f.n, pol) + pk;
       // Position du nom par rapport au début de la fiche
       let tx = barre ? Math.max(0, 8 - xs) + pad : (style === 'trait' ? 0 : 9);
       let dansBarre = false;
@@ -324,7 +326,7 @@ function dessiner(maintenant) {
       if (r < 0) { lignes.push(fin); r = lignes.length - 1; } else lignes[r] = fin;
       const yy = y + r * 24;
       const dedans = !vue.couloir || !choisie || ((f.b != null ? f.b : f.a) >= corA && f.a <= corB);
-      ctx.globalAlpha = dedans ? 1 : 0.18;
+      ctx.globalAlpha = (dedans ? 1 : 0.18) * attenuation(f);
       if (yy > hautZone - 24 && yy < basZone + 4) {
         const tX = xs + tx;
         let encreNom = couleurs.encre, encreDates = couleurs.gris, base = yy + 11;
@@ -347,9 +349,10 @@ function dessiner(maintenant) {
           base = yy + 12;
           if (dansBarre) { encreNom = '#FFFFFF'; encreDates = 'rgba(255,255,255,.82)'; }
         }
+        if (pk) dessinerPicto(f, tX, base, dansBarre ? '#FFFFFF' : coul);
         ctx.fillStyle = encreNom;
         ctx.font = pol;
-        ctx.fillText(f.n, tX, base);
+        ctx.fillText(f.n, tX + pk, base);
         if (dv) { ctx.fillStyle = encreDates; ctx.font = POLICE_DATES; ctx.fillText(dv, tX + tw + 6, base); }
         if (f.id === vue.choix) { ctx.fillStyle = dansBarre ? '#FFFFFF' : coul; ctx.fillRect(tX, base + 2, tw, 2); }
       }
@@ -373,6 +376,7 @@ function dessiner(maintenant) {
     }
     ctx.globalAlpha = 1;
   }
+  dessinerLiens();
   ctx.restore();
   oyMax = Math.max(0, (y + vue.oy) - basZone + 10);
   if (vue.oy > oyMax) { vue.oy = oyMax; demanderDessin(); }
@@ -393,13 +397,15 @@ function dessiner(maintenant) {
     }
   }
 
+  if (EP) dessinerEpoques(false, basZone, EP);
+
   // Bande du temps, toujours en bas
   ctx.fillStyle = couleurs.bande;
-  ctx.fillRect(0, basZone, W, BANDE + BAS);
+  ctx.fillRect(0, basBande, W, BANDE + BAS);
   const xAnnee = X(ANNEE_EN_COURS + 0.5);
   const anneeVisible = xAnnee > 70 && xAnnee < W - 10;
   ctx.fillStyle = couleurs.encre; ctx.globalAlpha = 0.3;
-  ctx.fillRect(Math.round(X(ANNEE_EN_COURS + 1)), hautZone, 1, basZone - hautZone);
+  ctx.fillRect(Math.round(X(ANNEE_EN_COURS + 1)), hautZone, 1, basBande - hautZone);
   ctx.globalAlpha = 1;
   ctx.fillStyle = couleurs.bandeEncre;
   ctx.font = police(600, 12.5);
@@ -407,21 +413,22 @@ function dessiner(maintenant) {
   for (const g of grads) {
     if (g.x < 70 || g.x > W - RESERVE - 14) continue;
     if (anneeVisible && Math.abs(g.x - xAnnee) < 44) continue;
-    ctx.fillRect(Math.round(g.x), basZone, 1, 8);
-    ctx.fillText(g.n, g.x, basZone + 27);
+    ctx.fillRect(Math.round(g.x), basBande, 1, 8);
+    ctx.fillText(g.n, g.x, basBande + 27);
   }
   if (anneeVisible && vue.s > 2) {
     ctx.font = police(800, 12.5);
-    ctx.fillRect(Math.round(xAnnee), basZone, 1, 8);
-    ctx.fillText(String(ANNEE_EN_COURS), xAnnee, basZone + 27);
+    ctx.fillRect(Math.round(xAnnee), basBande, 1, 8);
+    ctx.fillText(String(ANNEE_EN_COURS), xAnnee, basBande + 27);
   }
   ctx.textAlign = 'left';
   if (!rechercheOuverte) {
     ctx.globalAlpha = 0.6;
     ctx.font = police(700, 10.5);
-    ctx.fillText(nomNiveau(), 10, basZone + 26);
+    ctx.fillText(nomNiveau(), 10, basBande + 26);
     ctx.globalAlpha = 1;
   }
+  dessinerRepereQuiz();
 }
 
 // Repères du temps : une bande grisée sur deux et des lignes bien visibles,
@@ -447,11 +454,84 @@ function dessinerBandesTemps(grads, vertical, a0, a1, b0, b1) {
   ctx.globalAlpha = 1;
 }
 
+// Grandes époques (repères de l'histoire de France et d'Europe), en bande le long du temps.
+// Vue large : les grandes périodes ; en zoomant : des périodes plus fines.
+const HAUT_EPOQUES = 18;
+const FIN_EPOQUES = ANNEE_EN_COURS + 1;
+const EPOQUES_LARGES = [
+  { n: 'Préhistoire', a: -100000, b: -3300 },
+  { n: 'Antiquité', a: -3300, b: 476 },
+  { n: 'Moyen Âge', a: 476, b: 1492 },
+  { n: 'Temps modernes', a: 1492, b: 1789 },
+  { n: 'Époque contemporaine', a: 1789, b: FIN_EPOQUES },
+];
+const EPOQUES_FINES = [
+  { n: 'Préhistoire', a: -100000, b: -3300 },
+  { n: 'Premières civilisations', a: -3300, b: -800 },
+  { n: 'Grèce antique', a: -800, b: -146 },
+  { n: 'Rome', a: -146, b: 476 },
+  { n: 'Haut Moyen Âge', a: 476, b: 1000 },
+  { n: 'Moyen Âge central', a: 1000, b: 1300 },
+  { n: 'Bas Moyen Âge', a: 1300, b: 1492 },
+  { n: 'Renaissance', a: 1492, b: 1610 },
+  { n: 'Grand Siècle', a: 1610, b: 1715 },
+  { n: 'Lumières', a: 1715, b: 1789 },
+  { n: 'Révolution et Empire', a: 1789, b: 1815 },
+  { n: 'Siècle industriel', a: 1815, b: 1914 },
+  { n: 'Guerres mondiales', a: 1914, b: 1945 },
+  { n: 'Trente Glorieuses', a: 1945, b: 1975 },
+  { n: 'Monde actuel', a: 1975, b: FIN_EPOQUES },
+];
+function epoqueDe(an) {
+  return (EPOQUES_FINES.find((e) => an >= e.a && an < e.b) || {}).n || '';
+}
+function dessinerEpoques(vertical, debut, ep) {
+  const liste = vue.s > 900 ? EPOQUES_LARGES : EPOQUES_FINES;
+  const fin = vertical ? H : W;
+  const pol = police(700, 10);
+  ctx.font = pol;
+  ctx.textBaseline = 'middle';
+  liste.forEach((e, k) => {
+    const p0 = Math.max(-2, X(e.a)), p1 = Math.min(fin + 2, X(e.b));
+    if (p1 <= 0 || p0 >= fin || p1 - p0 < 1) return;
+    ctx.fillStyle = couleurs.doux;
+    ctx.globalAlpha = k % 2 ? 1 : 0.55;
+    if (vertical) ctx.fillRect(debut, p0, ep, p1 - p0); else ctx.fillRect(p0, debut, p1 - p0, ep);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = couleurs.gris;
+    if (vertical) ctx.fillRect(debut, Math.round(p0), ep, 1); else ctx.fillRect(Math.round(p0), debut, 1, ep);
+    // Le nom se place au milieu de la partie visible, s'il tient
+    const nom = couper(e.n, pol, p1 - p0 - 10);
+    if (nom.length < 3) return;
+    const m = (Math.max(0, p0) + Math.min(fin, p1)) / 2;
+    const w = largeurTexte(nom, pol);
+    const c = Math.max(p0 + 5 + w / 2, Math.min(p1 - 5 - w / 2, m));
+    ctx.fillStyle = couleurs.gris;
+    ctx.textAlign = 'center';
+    if (vertical) {
+      ctx.save(); ctx.translate(debut + ep / 2, c); ctx.rotate(-Math.PI / 2); ctx.fillText(nom, 0, 1); ctx.restore();
+    } else ctx.fillText(nom, c, debut + ep / 2 + 1);
+  });
+  ctx.textAlign = 'left';
+  ctx.textBaseline = 'alphabetic';
+}
+
+// Fonctions d'apprentissage : remplacées par apprendre.js une fois chargé
+let quiz = null;
+const LARGEUR_PICTO = 15;
+function attenuation() { return 1; }
+function pictoDe() { return null; }
+function dessinerPicto() {}
+function dessinerLiens() {}
+function dessinerRepereQuiz() {}
+function blocFicheApprendre() { return ''; }
+function brancherFicheApprendre() {}
+
 // Fiches à dessiner : une liste par famille, ou une seule liste si les familles sont mêlées
 function groupesVisibles(iMin, dansVue) {
   const masquees = new Set(reglages.masquees);
   const rubMasquees = new Set(reglages.rubMasquees);
-  const garde = (f) => FAM[f.f] && !masquees.has(f.f) && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix) && dansVue(f);
+  const garde = (f) => FAM[f.f] && !masquees.has(f.f) && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix) && dansVue(f) && !(quiz && quiz.cible === f.id);
   const parDate = (p, q) => p.a - q.a;
   if (reglages.melange) return [{ fam: null, fiches: donnees.fiches.filter(garde).sort(parDate) }];
   return FAMILLES.filter((fam) => !masquees.has(fam.id))
@@ -467,7 +547,13 @@ function rectArrondi(x, y, w, h, r) {
 const POLICE_DATES = police(500, 11);
 function datesVie(f) {
   if (reglages.sansDates || !f.p || f.b == null) return '';
-  return formatAn(f.a) + '–' + formatAn(f.b);
+  // Une personne encore en vie n'a pas de date de mort : « 1946– »
+  const texte = f.ec ? formatAn(f.a) + '–' : formatAn(f.a) + '–' + formatAn(f.b);
+  return reglages.ages ? texte + ' · ' + ageDe(f) + ' ans' : texte;
+}
+// Âge à la mort, ou âge actuel pour une personne en vie
+function ageDe(f) {
+  return Math.max(0, Math.floor((f.ec ? ANNEE_EN_COURS : f.b) - f.a));
 }
 
 // Raccourcit un nom trop long pour sa colonne
@@ -488,7 +574,8 @@ function couper(txt, pol, max) {
 /* Frise verticale : le temps descend, la règle des années est à gauche,
    les familles sont des colonnes côte à côte qu'on fait défiler sur le côté. */
 function dessinerVertical(naissance) {
-  const gauche = RUBAN, droite = W - HAUT_VIE;
+  const EP = reglages.sansEpoques ? 0 : HAUT_EPOQUES;
+  const gauche = RUBAN + EP, droite = W - HAUT_VIE;
 
   ctx.fillStyle = couleurs.fond;
   ctx.fillRect(0, 0, W, H);
@@ -537,9 +624,10 @@ function dessinerVertical(naissance) {
       const dv = datesVie(f);
       const dw = dv ? largeurTexte(dv, POLICE_DATES) + 6 : 0;
       const place = VOIE - 22 - extra;
-      const dessous = dv && largeurTexte(f.n, pol) + dw > place;
-      const nom = couper(f.n, pol, dessous || !dv ? place : place - dw);
-      const tw = largeurTexte(nom, pol);
+      const pk = pictoDe(f) ? LARGEUR_PICTO : 0;
+      const dessous = dv && largeurTexte(f.n, pol) + pk + dw > place;
+      const nom = couper(f.n, pol, (dessous || !dv ? place : place - dw) - pk);
+      const tw = largeurTexte(nom, pol) + pk;
       const hautNom = dessous ? 31 : 18;
       // Le nom d'une durée reste lisible en haut de l'écran tant que la barre est visible
       const ly = barre ? Math.min(Math.max(ys, 6), Math.max(ys, ye - hautNom + 2)) : y0 - 8;
@@ -548,7 +636,7 @@ function dessinerVertical(naissance) {
       if (r < 0) { voies.push(fin); r = voies.length - 1; } else voies[r] = fin;
       const xx = x + r * VOIE;
       const dedans = !vue.couloir || !choisie || ((f.b != null ? f.b : f.a) >= corA && f.a <= corB);
-      ctx.globalAlpha = dedans ? 1 : 0.18;
+      ctx.globalAlpha = (dedans ? 1 : 0.18) * attenuation(f);
       if (xx > gauche - VOIE && xx < droite + 4) {
         const tX = xx + 10 + (extra ? 5 : 0);
         let encreNom = couleurs.encre;
@@ -567,9 +655,10 @@ function dessinerVertical(naissance) {
             rectArrondi(tX - 5, ly - 1, (dessous ? Math.max(tw, dw - 6) : tw + dw) + 10, hautNom, 5);
           }
         }
+        if (pk) dessinerPicto(f, tX, ly + 12, style === 'plein' ? '#FFFFFF' : coul);
         ctx.fillStyle = encreNom;
         ctx.font = pol;
-        ctx.fillText(nom, tX, ly + 12);
+        ctx.fillText(nom, tX + pk, ly + 12);
         if (dv) {
           ctx.fillStyle = couleurs.gris; ctx.font = POLICE_DATES;
           const decalage = style === 'plein' ? 11 : 6;
@@ -596,6 +685,7 @@ function dessinerVertical(naissance) {
     }
     ctx.globalAlpha = 1;
   }
+  dessinerLiens();
   ctx.restore();
   oyMax = Math.max(0, (x + vue.oy) - droite + 10);
   if (vue.oy > oyMax) { vue.oy = oyMax; demanderDessin(); }
@@ -621,9 +711,11 @@ function dessinerVertical(naissance) {
     }
   }
 
+  if (EP) dessinerEpoques(true, RUBAN, EP);
+
   // Règle des années, toujours à gauche ; les icônes sont posées en bas de la règle
   ctx.fillStyle = couleurs.bande;
-  ctx.fillRect(0, 0, gauche, H);
+  ctx.fillRect(0, 0, RUBAN, H);
   ctx.fillStyle = couleurs.bandeEncre;
   ctx.font = police(600, 11.5);
   ctx.textAlign = 'right';
@@ -632,18 +724,18 @@ function dessinerVertical(naissance) {
   for (const g of grads) {
     if (g.x < 38 || g.x > H - hautIcones - 10) continue;
     if (anneeVisible && Math.abs(g.x - yAnnee) < 22) continue;
-    ctx.fillRect(gauche - 7, Math.round(g.x), 7, 1);
-    ctx.fillText(g.n, gauche - 11, g.x + 4);
+    ctx.fillRect(RUBAN - 7, Math.round(g.x), 7, 1);
+    ctx.fillText(g.n, RUBAN - 11, g.x + 4);
   }
   if (anneeVisible) {
     ctx.font = police(800, 11.5);
-    ctx.fillRect(gauche - 7, Math.round(yAnnee), 7, 1);
-    ctx.fillText(String(ANNEE_EN_COURS), gauche - 11, yAnnee + 4);
+    ctx.fillRect(RUBAN - 7, Math.round(yAnnee), 7, 1);
+    ctx.fillText(String(ANNEE_EN_COURS), RUBAN - 11, yAnnee + 4);
   }
   ctx.textAlign = 'center';
   ctx.globalAlpha = 0.6;
   ctx.font = police(700, 10);
-  ctx.fillText(nomNiveau(), gauche / 2, 22);
+  ctx.fillText(nomNiveau(), RUBAN / 2, 22);
   ctx.globalAlpha = 1;
   ctx.textAlign = 'left';
 }
@@ -864,14 +956,14 @@ function ouvrirFiche(id) {
   }
   const carres = [1, 2, 3, 4, 5].map((k) => '<i style="' + (k <= f.i ? 'background:' + fam.couleur : '') + '"></i>').join('');
   const puces = contemporains.map((o) => {
-    const info = f.b != null ? formatAn(o.a) + '–' + formatAn(o.b) : Math.floor(A - o.a) + ' ans';
+    const info = f.b != null ? (o.ec ? formatAn(o.a) + '–' : formatAn(o.a) + '–' + formatAn(o.b)) : Math.floor(A - o.a) + ' ans';
     return '<button class="puce" data-va="' + o.id + '"><b>' + echapper(o.n) + '</b> <span>' + info + '</span></button>';
   }).join('');
   ouvrirFeuille('fiche',
     '<div class="fiche"><div class="gauche">' +
     '<div class="famille" style="color:' + fam.couleur + '"><span class="carre" style="background:' + fam.couleur + '"></span>' + echapper(fam.nom) + (f.r ? ' · ' + echapper(f.r) : '') + '</div>' +
     '<h2>' + echapper(f.n) + '</h2>' +
-    '<div class="ligne-date">' + echapper(texteDates(f)) + ' <span class="importance" aria-label="Importance ' + f.i + ' sur 5">' + carres + '</span></div>' +
+    '<div class="ligne-date">' + echapper(texteDates(f)) + (f.p && f.b != null ? ' <span class="age-vie">' + (f.ec ? ageDe(f) + ' ans aujourd’hui' : ageDe(f) + ' ans à sa mort') + '</span>' : '') + ' <span class="importance" aria-label="Importance ' + f.i + ' sur 5">' + carres + '</span></div>' +
     (f.t ? '<p class="texte">' + echapper(f.t) + '</p>' : '') +
     '<p class="source">' +
     (/^https:\/\//.test(f.s || '') ? '<a href="' + echapper(f.s) + '" target="_blank" rel="noopener">Source : ' + echapper(new URL(f.s).hostname.replace(/^www\./i, '')) + '</a> · ' : '') +
@@ -879,12 +971,14 @@ function ouvrirFiche(id) {
     (age ? '<div class="age">' + age + '</div>' : '') +
     '<div class="actions"><button class="bouton plein" id="voir-epoque">Voir son époque</button>' +
     '<button class="bouton discret" id="modifier">Modifier</button></div>' +
-    '</div><div class="droite">' +
+    '<div class="ligne actions-appr">' + blocFicheApprendre(f, 'boutons') + '</div>' +
+    '</div><div class="droite">' + blocFicheApprendre(f, 'suite') +
     '<p class="petit-titre">' + (contemporains.length ? (f.b != null ? 'Vivaient en même temps' : 'Vivaient à ce moment') : 'Aucune vie enregistrée à cette époque') + '</p>' +
     '<div class="puces">' + puces + '</div></div></div>');
   document.getElementById('voir-epoque').onclick = () => { vue.couloir = true; fermerFeuille(); centrerSur(f, false); };
   document.getElementById('modifier').onclick = () => ouvrirFormulaire(f);
   contenu.querySelectorAll('[data-va]').forEach((b) => { b.onclick = () => ouvrirFiche(b.dataset.va); });
+  brancherFicheApprendre(f);
 }
 
 function centrerSur(f, ajusterZoom) {
@@ -1115,7 +1209,11 @@ function ouvrirReglages() {
     choixSegments('r-densite', 'Fiches', [['moins', 'L’essentiel'], ['normal', 'Normal'], ['plus', 'Plus']], reglages.densite || 'normal') +
     '<p class="aide">« Fiches » règle combien de noms restent visibles quand on dézoome.</p>' +
     interrupteur('r-dates', 'Années de vie à côté des noms', !reglages.sansDates) +
+    interrupteur('r-ages', 'Âge à côté des noms', reglages.ages) +
     interrupteur('r-bandes', 'Une bande grisée sur deux', !reglages.sansBandes) +
+    interrupteur('r-epoques', 'Bande des grandes époques', !reglages.sansEpoques) +
+    interrupteur('r-pictos', 'Pictogrammes des rubriques', !reglages.sansPictos) +
+    interrupteur('r-attenuer', 'Atténuer les fiches que je connais', !reglages.sansAttenuer) +
     interrupteur('r-noms', 'Noms des familles toujours visibles', reglages.nomsToujours) +
     '<button class="bouton discret" id="r-familles">Choisir les familles affichées</button>' +
     '</section>' +
@@ -1153,7 +1251,11 @@ function ouvrirReglages() {
   brancherSegments('r-melange', (v) => { reglages.melange = v === '1'; vue.oy = 0; });
   brancherSegments('r-etiq', (v) => { reglages.etiquette = v; });
   brancherInterrupteur('r-dates', (on) => { reglages.sansDates = !on; });
+  brancherInterrupteur('r-ages', (on) => { reglages.ages = on; });
   brancherInterrupteur('r-bandes', (on) => { reglages.sansBandes = !on; });
+  brancherInterrupteur('r-epoques', (on) => { reglages.sansEpoques = !on; });
+  brancherInterrupteur('r-pictos', (on) => { reglages.sansPictos = !on; largeurs.clear(); });
+  brancherInterrupteur('r-attenuer', (on) => { reglages.sansAttenuer = !on; });
   brancherInterrupteur('r-noms', (on) => { reglages.nomsToujours = on; });
   brancherInterrupteur('r-elan', (on) => { reglages.sansElan = !on; });
   document.getElementById('r-familles').onclick = ouvrirFamilles;
@@ -1188,7 +1290,7 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'vertical', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, sansBandes: false, sansElan: false, nomsToujours: false, masquees: [], rubMasquees: [] });
+    Object.assign(reglages, { theme: '', sens: 'vertical', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansAttenuer: false, sansElan: false, nomsToujours: false, masquees: [], rubMasquees: [] });
     vue.oy = 0;
     appliquerTheme(); lireCouleurs(); largeurs.clear(); coupes.clear(); redimensionner(); borner();
     sauvegarder(); ouvrirReglages();
@@ -1212,8 +1314,10 @@ async function actualiser() {
   location.reload();
 }
 
-function exporter() {
-  const contenuFichier = JSON.stringify({ application: 'Frise du temps', version: 1, exporte: new Date().toISOString(), fiches: donnees.fiches, reglages }, null, 1);
+async function exporter() {
+  const images = typeof toutesLesImages === 'function' ? await toutesLesImages() : {};
+  const contenuFichier = JSON.stringify({ application: 'Frise du temps', version: 2, exporte: new Date().toISOString(), fiches: donnees.fiches, reglages,
+    apprentissage: donnees.appr || {}, liens: donnees.liens || [], images }, null, 1);
   const lien = document.createElement('a');
   lien.href = URL.createObjectURL(new Blob([contenuFichier], { type: 'application/json' }));
   lien.download = 'frise-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json';
@@ -1242,6 +1346,23 @@ function importer(fichier) {
         if (f.perso) propre.perso = true;
         if (existants.has(propre.id)) donnees.fiches[donnees.fiches.findIndex((x) => x.id === propre.id)] = propre;
         else { donnees.fiches.push(propre); ajoutees++; }
+      }
+      // Apprentissage, liens et images de la sauvegarde
+      if (d.apprentissage && typeof d.apprentissage === 'object') {
+        for (const [id, e] of Object.entries(d.apprentissage)) {
+          if (e && typeof e === 'object') donnees.appr[String(id)] = { r: !!e.r, k: !!e.k, e: Math.max(0, Math.min(9, +e.e || 0)), p: +e.p || 0 };
+        }
+      }
+      if (Array.isArray(d.liens)) {
+        for (const l of d.liens) {
+          if (l && typeof l.a === 'string' && typeof l.b === 'string' && !donnees.liens.some((x) => x.a === l.a && x.b === l.b))
+            donnees.liens.push({ a: l.a, b: l.b, t: ['influence', 'maitre', 'rival', 'lie'].includes(l.t) ? l.t : 'lie' });
+        }
+      }
+      if (d.images && typeof d.images === 'object' && typeof ecrireImage === 'function') {
+        for (const [id, src] of Object.entries(d.images)) {
+          if (typeof src === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(src)) ecrireImage(String(id), src).catch(() => {});
+        }
       }
       sauvegarder(); largeurs.clear(); demanderDessin(); ouvrirReglages();
       message(valides.length + ' fiches importées, dont ' + ajoutees + ' nouvelles');

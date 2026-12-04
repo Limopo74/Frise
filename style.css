@@ -131,7 +131,7 @@ button { cursor: pointer; }
 .fiche .gauche { flex: 1; min-width: 0; }
 .fiche .droite { width: 42%; flex: none; }
 .fiche h2 { font-size: 24px; line-height: 1.12; font-weight: 800; letter-spacing: -.01em; margin: 4px 44px 2px 0; }
-.ligne-date { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--gris); }
+.ligne-date { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; color: var(--gris); }
 .importance { display: inline-flex; gap: 2px; }
 .importance i { width: 7px; height: 7px; display: block; background: var(--doux); }
 .texte { font-size: 14px; line-height: 1.45; margin: 10px 0 0; white-space: pre-wrap; }
@@ -216,7 +216,7 @@ body.bas #icones {
   padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   justify-content: space-around; border-top: 1px solid rgba(255, 255, 255, .1);
 }
-body.bas #icones button { width: 25%; height: 50px; }
+body.bas #icones button { width: 20%; height: 50px; }
 body.bas #recherche { right: 10px; bottom: calc(56px + env(safe-area-inset-bottom)); }
 body.bas #champ-recherche { height: 32px; border-radius: 16px; font-size: 15px; }
 
@@ -236,7 +236,7 @@ body.bas #champ-recherche { height: 32px; border-radius: 16px; font-size: 15px; 
 
 /* Taille du texte : les icônes et le contenu des fenêtres suivent */
 #icones, #contenu { zoom: var(--ech, 1); }
-#recherche { right: calc(196px * var(--ech, 1)); }
+#recherche { right: calc(240px * var(--ech, 1)); }
 body.vertical #recherche { left: calc(60px * var(--ech, 1) + 10px + env(safe-area-inset-left)); }
 body.bas #recherche { bottom: calc(56px * var(--ech, 1) + env(safe-area-inset-bottom)); }
 
@@ -245,3 +245,41 @@ body.bas #recherche { bottom: calc(56px * var(--ech, 1) + env(safe-area-inset-bo
 .reglages section:last-child { border-bottom: 0; padding-bottom: 0; }
 .reglages section .petit-titre { margin: 0; text-transform: none; font-size: 13px; color: var(--encre); }
 .etiquette { font-size: 12px; font-weight: 700; color: var(--gris); width: 100%; margin-bottom: -2px; }
+
+/* Apprendre */
+#bt-apprendre { position: relative; }
+#bt-apprendre.pastille-on::after { content: ""; position: absolute; top: 9px; right: 9px; width: 8px; height: 8px; border-radius: 4px; background: #E8590C; }
+.bloc-appr { display: flex; flex-direction: column; gap: 14px; }
+.bloc-appr section { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--trait); }
+.bouton:disabled { opacity: .4; }
+.actions-appr { margin: 10px 0 4px; }
+.droite > .petit-titre:first-of-type { margin-top: 0; }
+.droite .puces + .petit-titre { margin-top: 14px; }
+.bascule { height: 32px; padding: 0 13px; border: 1.5px solid var(--trait); border-radius: 16px; background: none; font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; cursor: pointer; }
+.bascule[aria-pressed="true"] { background: var(--encre); color: var(--fond); border-color: var(--encre); }
+.photo-fiche { display: block; max-width: 100%; max-height: 220px; border-radius: 8px; margin: 6px 0 2px; }
+.lien-discret { border: 0; background: none; padding: 0; font-size: 12.5px; color: var(--gris); text-decoration: underline; margin-bottom: 8px; }
+.pastille-famille { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: 1px; }
+.puce.lien { display: inline-flex; align-items: center; padding: 0 4px 0 11px; }
+.puce.lien button { border: 0; background: none; padding: 0; font-size: 13px; height: 30px; }
+.puce.lien .retirer { width: 26px; color: var(--gris); font-size: 16px; }
+.puce.ajout { color: var(--gris); }
+.age-vie { font-size: 13px; color: var(--gris); }
+.champ-lien { width: 100%; height: 40px; border: 0; border-radius: 10px; padding: 0 12px; margin: 10px 0 6px; background: var(--doux); color: var(--encre); font-size: 15px; outline: none; }
+.liste-choix button { display: flex; align-items: center; width: 100%; min-height: 40px; border: 0; border-bottom: 1px solid var(--trait); background: none; text-align: left; font-size: 14px; font-weight: 600; gap: 2px; }
+.liste-choix .gris { color: var(--gris); font-weight: 400; margin-left: 6px; }
+.compteur { font-size: 12px; font-weight: 700; color: var(--gris); margin: 0 0 6px; }
+.titre-carte { font-size: 26px; line-height: 1.12; font-weight: 800; margin: 4px 44px 6px 0; }
+.question { font-size: 15px; color: var(--gris); margin: 8px 0; }
+.reponse { font-size: 22px; font-weight: 800; margin: 6px 0 2px; }
+
+/* Jeu « Place-la sur la frise » : petite carte en haut, la frise reste libre */
+#quiz {
+  position: fixed; top: max(10px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  width: min(440px, calc(100vw - 20px)); padding: 12px 14px; border-radius: 14px;
+  background: var(--feuille); color: var(--encre); box-shadow: 0 8px 28px rgba(0, 0, 0, .25); z-index: 5;
+}
+body.vertical #quiz { left: calc(50% + 30px * var(--ech, 1)); width: min(440px, calc(100vw - 80px * var(--ech, 1))); }
+#quiz .q { font-size: 15px; margin: 0 0 4px; }
+#quiz .aide { margin: 0 0 10px; }
+#quiz .compteur { margin: 0 0 2px; }
