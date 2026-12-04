@@ -1227,6 +1227,10 @@ FICHES += LOT_BV2
 from lot_ingenieurs import LOT_IG  # noqa: E402
 FICHES += LOT_IG
 
+# Physiciens (lot 31, numéros 4601 et suivants)
+from lot_physiciens import LOT_PH  # noqa: E402
+FICHES += LOT_PH
+
 # Rubrique -> famille de l'application
 # Guerres et grands événements de guerre (numéros 3001 et suivants)
 from lot_guerres import LOT_GU, LOT_EV, NOUVELLES_FAMILLES_GU  # noqa: E402
