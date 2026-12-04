@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.10 du 4 décembre 2026';
+const VERSION_APPLI = '1.11 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -170,20 +170,25 @@ function appliquerSens() {
   VERTICAL = reglages.sens === 'vertical';
   document.body.classList.toggle('vertical', VERTICAL);
   document.body.classList.toggle('bas', reglages.sens === 'bas');
-  RUBAN = VERTICAL ? iconesEl.offsetWidth : 0;
-  hautIcones = VERTICAL ? iconesEl.offsetHeight : 0;
-  BAS = reglages.sens === 'bas' ? iconesEl.offsetHeight : 0;
+  const boite = iconesEl.getBoundingClientRect();
+  RUBAN = VERTICAL ? boite.width / ECH : 0;
+  hautIcones = VERTICAL ? boite.height / ECH : 0;
+  BAS = reglages.sens === 'bas' ? boite.height / ECH : 0;
   // La frise se termine avant les icônes, pour que l'année en cours reste visible
-  RESERVE = VERTICAL ? hautIcones + 4 : BAS ? 20 : iconesEl.offsetWidth + 12;
+  RESERVE = VERTICAL ? hautIcones + 4 : BAS ? 20 : boite.width / ECH + 12;
   VOIE = Math.max(130, Math.min(190, (W - RUBAN - 24) / 2));
   demanderDessin();
 }
 
+// Taille du texte : toute la frise est dessinée un peu plus petite ou plus grande
+let ECH = 1;
 function redimensionner() {
+  ECH = { petit: 0.88, grand: 1.2 }[reglages.taille] || 1;
+  document.documentElement.style.setProperty('--ech', ECH);
   DPR = Math.min(window.devicePixelRatio || 1, 3);
-  W = window.innerWidth; H = window.innerHeight;
-  toile.width = Math.round(W * DPR); toile.height = Math.round(H * DPR);
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  W = window.innerWidth / ECH; H = window.innerHeight / ECH;
+  toile.width = Math.round(window.innerWidth * DPR); toile.height = Math.round(window.innerHeight * DPR);
+  ctx.setTransform(DPR * ECH, 0, 0, DPR * ECH, 0, 0);
   lireCouleurs();
   appliquerSens();
 }
@@ -202,7 +207,9 @@ function borner() {
 }
 function importanceMini() {
   const s = vue.s;
-  return s > 4000 ? 5 : s > 800 ? 4 : s > 150 ? 3 : s > 30 ? 2 : 1;
+  const base = s > 4000 ? 5 : s > 800 ? 4 : s > 150 ? 3 : s > 30 ? 2 : 1;
+  const ecart = reglages.densite === 'plus' ? -1 : reglages.densite === 'moins' ? 1 : 0;
+  return Math.max(1, Math.min(5, base + ecart));
 }
 const ECART_PAR_IMPORTANCE = [0, 30, 150, 800, 4000, 1e9];
 function nomNiveau() {
@@ -397,7 +404,7 @@ function dessiner(maintenant) {
 function dessinerBandesTemps(grads, vertical, a0, a1, b0, b1) {
   const debut = grads.length ? grads[0] : null;
   ctx.fillStyle = couleurs.encre;
-  ctx.globalAlpha = 0.035;
+  ctx.globalAlpha = reglages.sansBandes ? 0 : 0.035;
   // La bande qui précède la première graduation
   if (debut && Math.abs(debut.k) % 2 === 1) {
     const l = debut.x2 - debut.x, p0 = debut.x - l;
@@ -418,7 +425,7 @@ function dessinerBandesTemps(grads, vertical, a0, a1, b0, b1) {
 // Pour une personne : années de naissance et de mort, écrites à droite du nom
 const POLICE_DATES = police(500, 11);
 function datesVie(f) {
-  if (!f.p || f.b == null) return '';
+  if (reglages.sansDates || !f.p || f.b == null) return '';
   return formatAn(f.a) + '–' + formatAn(f.b);
 }
 
@@ -606,11 +613,11 @@ function zoomerEn(px, facteur) {
 toile.addEventListener('pointerdown', (e) => {
   cancelAnimationFrame(animElan);
   toile.setPointerCapture(e.pointerId);
-  pointeurs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  pointeurs.set(e.pointerId, { x: (e.clientX / ECH), y: (e.clientY / ECH) });
   if (pointeurs.size === 1) {
     aBouge = false;
-    geste = { mode: 'glisse', x0: e.clientX, y0: e.clientY, c0: vue.c, oy0: vue.oy };
-    trace = [{ t: performance.now(), x: e.clientX, y: e.clientY }];
+    geste = { mode: 'glisse', x0: (e.clientX / ECH), y0: (e.clientY / ECH), c0: vue.c, oy0: vue.oy };
+    trace = [{ t: performance.now(), x: (e.clientX / ECH), y: (e.clientY / ECH) }];
   } else if (pointeurs.size === 2) {
     const [a, b] = [...pointeurs.values()];
     geste = { mode: 'pince', d0: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), s0: vue.s, ym: anA(VERTICAL ? (a.y + b.y) / 2 : (a.x + b.x) / 2) };
@@ -620,12 +627,12 @@ toile.addEventListener('pointerdown', (e) => {
 
 toile.addEventListener('pointermove', (e) => {
   if (!pointeurs.has(e.pointerId) || !geste) return;
-  pointeurs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  pointeurs.set(e.pointerId, { x: (e.clientX / ECH), y: (e.clientY / ECH) });
   if (geste.mode === 'glisse' && pointeurs.size === 1) {
-    const dx = e.clientX - geste.x0, dy = e.clientY - geste.y0;
+    const dx = (e.clientX / ECH) - geste.x0, dy = (e.clientY / ECH) - geste.y0;
     if (!aBouge && Math.abs(dx) + Math.abs(dy) < 6) return;
     aBouge = true;
-    trace.push({ t: performance.now(), x: e.clientX, y: e.clientY });
+    trace.push({ t: performance.now(), x: (e.clientX / ECH), y: (e.clientY / ECH) });
     if (trace.length > 6) trace.shift();
     const dAxe = VERTICAL ? dy : dx, dTravers = VERTICAL ? dx : dy;
     if (Math.abs(dTravers) > 3) montrerNoms();
@@ -661,12 +668,12 @@ function finPointeur(e) {
     if (trace.length > 1 && maintenant - trace[trace.length - 1].t < 90) {
       const a = trace[0], b = trace[trace.length - 1], dt = Math.max(8, b.t - a.t);
       const vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt;
-      if (VERTICAL) elan(vy, vx); else elan(vx, vy);
+      if (reglages.sansElan) { /* pas d'élan */ } else if (VERTICAL) elan(vy, vx); else elan(vx, vy);
     }
     memoriserVue();
     return;
   }
-  if (!aBouge && e.type === 'pointerup') appui(e.clientX, e.clientY, e.pointerType);
+  if (!aBouge && e.type === 'pointerup') appui((e.clientX / ECH), (e.clientY / ECH), e.pointerType);
   memoriserVue();
 }
 toile.addEventListener('pointerup', finPointeur);
@@ -706,12 +713,12 @@ function appui(x, y, type) {
   if (vue.couloir) { vue.couloir = false; demanderDessin(); }
 }
 
-toile.addEventListener('dblclick', (e) => zoomerEn(VERTICAL ? e.clientY : e.clientX, 0.4));
+toile.addEventListener('dblclick', (e) => zoomerEn(VERTICAL ? (e.clientY / ECH) : (e.clientX / ECH), 0.4));
 
 toile.addEventListener('wheel', (e) => {
   e.preventDefault();
   cancelAnimationFrame(animElan);
-  if (e.ctrlKey) { zoomerEn(VERTICAL ? e.clientY : e.clientX, Math.exp(e.deltaY * 0.01)); return; }
+  if (e.ctrlKey) { zoomerEn(VERTICAL ? (e.clientY / ECH) : (e.clientX / ECH), Math.exp(e.deltaY * 0.01)); return; }
   const dAxe = VERTICAL ? e.deltaY : e.deltaX, dTravers = VERTICAL ? e.deltaX : e.deltaY;
   vue.c += dAxe / longueurUtile() * vue.s;
   vue.oy += dTravers;
@@ -1007,65 +1014,124 @@ champ.addEventListener('keydown', (e) => { if (e.key === 'Escape') basculerReche
 
 /* ---------- Réglages, sauvegarde et import ---------- */
 
+// Petits morceaux réutilisés dans les réglages
+function choixSegments(id, titre, options, actuel) {
+  return '<div class="ligne" id="' + id + '" role="group" aria-label="' + titre + '"><span class="etiquette">' + titre + '</span>' +
+    options.map(([v, n]) => '<button class="segment" data-v="' + v + '" aria-pressed="' + (actuel === v) + '">' + n + '</button>').join('') + '</div>';
+}
+function interrupteur(id, texte, actif) {
+  return '<button class="interrupteur" id="' + id + '" aria-pressed="' + !!actif + '"><b></b>' + texte + '</button>';
+}
+function brancherSegments(id, action) {
+  contenu.querySelectorAll('#' + id + ' [data-v]').forEach((b) => {
+    b.onclick = () => {
+      contenu.querySelectorAll('#' + id + ' [data-v]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      action(b.dataset.v);
+      sauvegarder(); demanderDessin();
+    };
+  });
+}
+function brancherInterrupteur(id, action) {
+  document.getElementById(id).onclick = (e) => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+    action(on);
+    sauvegarder(); demanderDessin();
+  };
+}
+
 function ouvrirReglages() {
   const nbPerso = donnees.fiches.filter((f) => !f.ex).length;
   const nbEx = donnees.fiches.filter((f) => f.ex).length;
+  let taille = 0;
+  try { taille = (localStorage.getItem(CLE) || '').length; } catch (err) { /* rien */ }
+  const ko = Math.max(1, Math.round(taille * 2 / 1024));
   ouvrirFeuille('reglages',
     '<p class="titre-feuille">Réglages</p><div class="reglages">' +
-    '<label class="coche">Ma vie : année de naissance <input class="champ-court" id="r-naissance" inputmode="numeric" maxlength="4" value="' + echapper(reglages.naissance) + '" placeholder="année"></label>' +
-    '<div class="ligne" id="r-theme" role="group" aria-label="Apparence"><span class="petit-titre" style="margin:0 6px 0 0">Apparence</span>' +
-    [['', 'Auto'], ['clair', 'Clair'], ['sombre', 'Sombre']].map(([v, n]) => '<button class="segment" data-theme="' + v + '" aria-pressed="' + ((reglages.theme || '') === v) + '">' + n + '</button>').join('') + '</div>' +
-    '<div class="ligne" id="r-sens" role="group" aria-label="Sens de la frise"><span class="petit-titre" style="margin:0 6px 0 0">Frise</span>' +
-    [['vertical', 'Verticale'], ['bas', 'Temps en bas'], ['horizontal', 'Paysage']].map(([v, n]) => '<button class="segment" data-sens="' + v + '" aria-pressed="' + (reglages.sens === v) + '">' + n + '</button>').join('') + '</div>' +
-    '<button class="interrupteur" id="r-noms" aria-pressed="' + reglages.nomsToujours + '"><b></b>Noms des familles toujours visibles</button>' +
+
+    '<section><p class="petit-titre">Affichage</p>' +
+    choixSegments('r-theme', 'Apparence', [['', 'Auto'], ['clair', 'Clair'], ['sombre', 'Sombre']], reglages.theme || '') +
+    choixSegments('r-sens', 'Frise', [['vertical', 'Verticale'], ['bas', 'Temps en bas'], ['horizontal', 'Paysage']], reglages.sens) +
+    choixSegments('r-taille', 'Texte', [['petit', 'Petit'], ['normal', 'Normal'], ['grand', 'Grand']], reglages.taille || 'normal') +
+    choixSegments('r-densite', 'Fiches', [['moins', 'L’essentiel'], ['normal', 'Normal'], ['plus', 'Plus']], reglages.densite || 'normal') +
+    '<p class="aide">« Fiches » règle combien de noms restent visibles quand on dézoome.</p>' +
+    interrupteur('r-dates', 'Années de vie à côté des noms', !reglages.sansDates) +
+    interrupteur('r-bandes', 'Une bande grisée sur deux', !reglages.sansBandes) +
+    interrupteur('r-noms', 'Noms des familles toujours visibles', reglages.nomsToujours) +
+    '<button class="bouton discret" id="r-familles">Choisir les familles affichées</button>' +
+    '</section>' +
+
+    '<section><p class="petit-titre">Ma vie</p>' +
+    '<label class="coche">Année de naissance <input class="champ-court" id="r-naissance" inputmode="numeric" maxlength="4" value="' + echapper(reglages.naissance) + '" placeholder="année"></label>' +
+    '<p class="aide">Ajoute une bande de votre vie le long de la frise, et votre âge dans les fiches.</p>' +
+    '</section>' +
+
+    '<section><p class="petit-titre">Se déplacer</p>' +
     '<div class="ligne"><button class="bouton discret" id="r-moins">Dézoomer</button><button class="bouton discret" id="r-plus">Zoomer</button><button class="bouton discret" id="r-ajd">Aujourd’hui</button></div>' +
-    '<div></div>' +
-    '<div><p class="petit-titre">Sauvegarde</p><div class="ligne"><button class="bouton" id="r-export">Exporter mes fiches</button>' +
+    interrupteur('r-elan', 'La frise continue sur son élan après un glissement', !reglages.sansElan) +
+    '<p class="aide">Glisser : voyager. Pincer ou toucher deux fois : zoomer. Toucher un nom : sa fiche.</p>' +
+    '</section>' +
+
+    '<section><p class="petit-titre">Mes fiches</p>' +
+    '<div class="ligne"><button class="bouton" id="r-export">Exporter mes fiches</button>' +
     '<label class="bouton" style="display:inline-flex;align-items:center">Importer<input type="file" id="r-import" accept=".json,application/json" hidden></label></div>' +
-    '<p class="aide">' + nbPerso + ' fiches à vous, ' + nbEx + ' fiches du catalogue. Tout reste dans ce téléphone. Exportez de temps en temps pour ne rien perdre.</p></div>' +
-    '<div><p class="petit-titre">Catalogue</p><button class="bouton danger" id="r-ex"' + (nbEx ? '' : ' disabled') + '>Retirer les fiches du catalogue</button></div>' +
-    '</div>' +
+    '<p class="aide">' + nbPerso + ' fiches à vous, ' + nbEx + ' fiches du catalogue, environ ' + ko + ' Ko dans ce téléphone. Rien n’est envoyé ailleurs : exportez de temps en temps pour ne rien perdre.</p>' +
+    (nbEx
+      ? '<button class="bouton danger" id="r-ex">Retirer les fiches du catalogue</button>'
+      : '<button class="bouton" id="r-remettre">Remettre les fiches du catalogue</button>') +
+    '</section>' +
+
+    '<section><p class="petit-titre">Application</p>' +
+    '<button class="bouton discret" id="r-defaut">Remettre l’affichage par défaut</button>' +
     '<div class="ligne pied"><button class="bouton discret" id="r-maj">Actualiser l’application</button><span class="aide" style="margin:0">Version ' + VERSION_APPLI + '</span></div>' +
-    '<p class="aide">Glisser : voyager. Pincer ou toucher deux fois : zoomer. Toucher un nom : sa fiche.</p>');
+    '</section>' +
+    '</div>');
+
+  brancherSegments('r-theme', (v) => { reglages.theme = v; appliquerTheme(); lireCouleurs(); });
+  brancherSegments('r-sens', (v) => { reglages.sens = v; vue.oy = 0; appliquerSens(); borner(); memoriserVue(); });
+  brancherSegments('r-taille', (v) => { reglages.taille = v; largeurs.clear(); coupes.clear(); redimensionner(); });
+  brancherSegments('r-densite', (v) => { reglages.densite = v; });
+  brancherInterrupteur('r-dates', (on) => { reglages.sansDates = !on; });
+  brancherInterrupteur('r-bandes', (on) => { reglages.sansBandes = !on; });
+  brancherInterrupteur('r-noms', (on) => { reglages.nomsToujours = on; });
+  brancherInterrupteur('r-elan', (on) => { reglages.sansElan = !on; });
+  document.getElementById('r-familles').onclick = ouvrirFamilles;
   document.getElementById('r-naissance').oninput = (e) => {
     const v = e.target.value.replace(/[^\d]/g, '').slice(0, 4);
     e.target.value = v;
     reglages.naissance = v.length === 4 ? v : '';
     sauvegarder(); demanderDessin();
   };
-  document.getElementById('r-noms').onclick = (e) => {
-    reglages.nomsToujours = !reglages.nomsToujours;
-    e.currentTarget.setAttribute('aria-pressed', String(reglages.nomsToujours));
-    sauvegarder(); demanderDessin();
-  };
-  contenu.querySelectorAll('#r-theme [data-theme]').forEach((b) => {
-    b.onclick = () => {
-      reglages.theme = b.dataset.theme;
-      contenu.querySelectorAll('#r-theme [data-theme]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      appliquerTheme(); lireCouleurs(); sauvegarder(); demanderDessin();
-    };
-  });
-  contenu.querySelectorAll('#r-sens [data-sens]').forEach((b) => {
-    b.onclick = () => {
-      reglages.sens = b.dataset.sens;
-      contenu.querySelectorAll('#r-sens [data-sens]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      vue.oy = 0;
-      appliquerSens(); borner(); sauvegarder(); memoriserVue();
-    };
-  });
   document.getElementById('r-moins').onclick = () => zoomerEn(centreAxe(), 2.5);
   document.getElementById('r-plus').onclick = () => zoomerEn(centreAxe(), 0.4);
   document.getElementById('r-ajd').onclick = () => { vue.c = ANNEE_EN_COURS - vue.s * 0.3; borner(); memoriserVue(); fermerFeuille(); demanderDessin(); };
   document.getElementById('r-export').onclick = exporter;
   document.getElementById('r-maj').onclick = actualiser;
   document.getElementById('r-import').onchange = (e) => importer(e.target.files[0]);
-  document.getElementById('r-ex').onclick = (e) => {
-    const b = e.currentTarget;
-    if (b.dataset.sur !== 'oui') { b.dataset.sur = 'oui'; b.textContent = 'Toucher encore pour confirmer'; return; }
+  const btEx = document.getElementById('r-ex');
+  if (btEx) btEx.onclick = () => {
+    if (btEx.dataset.sur !== 'oui') { btEx.dataset.sur = 'oui'; btEx.textContent = 'Toucher encore pour confirmer'; return; }
     donnees.fiches = donnees.fiches.filter((f) => !f.ex);
     reglages.sansCatalogue = true;
     vue.choix = null; sauvegarder(); demanderDessin(); ouvrirReglages();
     message('Fiches du catalogue retirées');
+  };
+  const btRemettre = document.getElementById('r-remettre');
+  if (btRemettre) btRemettre.onclick = () => {
+    reglages.sansCatalogue = false;
+    donnees.catalogue = null;
+    synchroniserCatalogue();
+    largeurs.clear(); sauvegarder(); demanderDessin(); ouvrirReglages();
+    message('Fiches du catalogue remises');
+  };
+  const btDefaut = document.getElementById('r-defaut');
+  btDefaut.onclick = () => {
+    if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
+    Object.assign(reglages, { theme: '', sens: 'vertical', taille: 'normal', densite: 'normal', sansDates: false, sansBandes: false, sansElan: false, nomsToujours: false, masquees: [], rubMasquees: [] });
+    vue.oy = 0;
+    appliquerTheme(); lireCouleurs(); largeurs.clear(); coupes.clear(); redimensionner(); borner();
+    sauvegarder(); ouvrirReglages();
+    message('Affichage par défaut remis');
   };
 }
 
