@@ -882,7 +882,7 @@ FICHES += [
     (536, JO, "Jeux d'été de Tokyo 2020", '2021-07-23', '2021-08-08', False, 2, False, "Reportés d'un an à cause du Covid-19, tenus sans public.", 'jo_liste'),
     (537, JO, "Jeux d'hiver de Pékin 2022", '2022-02-04', '2022-02-20', False, 1, False, "Pékin, première ville hôte des Jeux d'été et d'hiver.", 'jo_liste'),
     (538, JO, "Jeux d'été de Paris 2024", '2024-07-26', '2024-08-11', False, 3, False, "Cérémonie d'ouverture sur la Seine ; quatre titres de Léon Marchand.", 'jo_liste'),
-    (539, JO, "Jeux d'hiver de Milan-Cortina 2026", '2026-02-06', '2026-02-22', False, 2, False, "Premiers Jeux d'hiver organisés par deux villes.", 'jo_liste'),
+    (539, JO, "Jeux d'hiver de Milan-Cortina 2026", '2026-02-06', '2026-02-22', False, 2, False, "Jeux partagés entre Milan et Cortina d'Ampezzo.", 'jo_liste'),
 ]
 
 # Rubrique -> famille de l'application
