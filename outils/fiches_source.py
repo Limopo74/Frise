@@ -1235,13 +1235,17 @@ FICHES += LOT_PH
 from lot_religions import LOT_GR, NOUVELLES_FAMILLES_GR  # noqa: E402
 FICHES += LOT_GR
 
+# Montres célèbres (lot 33, numéros 4801 et suivants)
+from lot_montres import LOT_MC, NOUVELLES_FAMILLES_MC  # noqa: E402
+FICHES += LOT_MC
+
 # Rubrique -> famille de l'application
 # Guerres et grands événements de guerre (numéros 3001 et suivants)
 from lot_guerres import LOT_GU, LOT_EV, NOUVELLES_FAMILLES_GU  # noqa: E402
 FICHES += LOT_GU + LOT_EV
 
 FAMILLE_DE = {
-    **NOUVELLES_FAMILLES_GU, **NOUVELLES_FAMILLES, **NOUVELLES_FAMILLES_2, **NOUVELLES_FAMILLES_3, **NOUVELLES_FAMILLES_4, **NOUVELLES_FAMILLES_5, **NOUVELLES_FAMILLES_IN, **NOUVELLES_FAMILLES_MB, **NOUVELLES_FAMILLES_OD, **NOUVELLES_FAMILLES_IF, **NOUVELLES_FAMILLES_GR,
+    **NOUVELLES_FAMILLES_GU, **NOUVELLES_FAMILLES, **NOUVELLES_FAMILLES_2, **NOUVELLES_FAMILLES_3, **NOUVELLES_FAMILLES_4, **NOUVELLES_FAMILLES_5, **NOUVELLES_FAMILLES_IN, **NOUVELLES_FAMILLES_MB, **NOUVELLES_FAMILLES_OD, **NOUVELLES_FAMILLES_IF, **NOUVELLES_FAMILLES_GR, **NOUVELLES_FAMILLES_MC,
     A: 'tec', BV: 'tec', 'Ingénieurs': 'tec', 'Expositions universelles': 'tec',
     AR: 'art', PE: 'art', 'Cathédrales et édifices religieux': 'art', 'Monuments et chantiers': 'art',
     'Chanteuses et chanteurs': 'let', 'Dessins animés': 'let', 'Musiciens et groupes': 'let', 'Compositeurs': 'let',
