@@ -48,6 +48,8 @@ LOT_GU = [
     (3035, GU, 'Guerre civile syrienne', '2011-03-15', '2024-12-08', False, 3, False, "Née de la répression des manifestations contre Bachar el-Assad. Des centaines de milliers de morts ; fin avec la chute du régime en 2024.", wp('Guerre civile syrienne')),
     (3036, GU, "Invasion de l'Ukraine par la Russie", '2022-02-24', 'en cours', False, 4, False, "La Russie attaque l'Ukraine, après avoir annexé la Crimée en 2014. Plus grande guerre en Europe depuis 1945, toujours en cours fin 2026.", wp("Invasion de l'Ukraine par la Russie")),
     (3037, GU, 'Guerre Israël-Hamas', '2023-10-07', '2025-10-10', False, 3, False, "Après l'attaque du Hamas, Israël mène deux ans de guerre dans la bande de Gaza, ravagée. Un cessez-le-feu fragile entre en vigueur en octobre 2025.", wp('Guerre Israël-Hamas')),
+    (3038, GU, 'Guerre des douze jours', '2025-06-13', '2025-06-24', False, 2, False, "Israël bombarde les sites nucléaires et militaires de l'Iran, qui riposte par des missiles ; les États-Unis frappent aussi. Cessez-le-feu annoncé par Donald Trump.", wp('Guerre des douze jours')),
+    (3039, GU, "Guerre d'Iran de 2026", '2026-02-28', 'en cours', False, 3, False, "Les États-Unis et Israël frappent l'Iran ; le guide suprême Ali Khamenei est tué. L'Iran bloque le détroit d'Ormuz, provoquant un choc pétrolier. Toujours en cours fin 2026.", wp("Guerre d'Iran de 2026")),
 ]
 
 LOT_EV = [
@@ -109,6 +111,7 @@ LOT_EV = [
     (3110, EV, 'Attentats du 11 septembre 2001', '2001-09-11', None, False, 5, False, "Al-Qaïda détourne quatre avions : près de 3 000 morts à New York, Washington et en Pennsylvanie. Point de départ de la guerre d'Afghanistan.", wp('Attentats du 11 septembre 2001')),
     (3111, EV, 'Siège de Marioupol', '2022-02-24', '2022-05-20', False, 2, False, "La ville ukrainienne est encerclée et détruite ; ses derniers défenseurs, retranchés dans l'aciérie Azovstal, se rendent.", wp('Siège de Marioupol')),
     (3112, EV, 'Attaque du Hamas contre Israël', '2023-10-07', None, False, 3, False, "Environ 1 200 personnes tuées et plus de 250 otages enlevés. Point de départ de la guerre à Gaza.", wp("Attaque du Hamas contre Israël en 2023")),
+    (3113, EV, "Mémorandum d'entente États-Unis-Iran", '2026-06-17', None, False, 1, False, "Accord en quatorze points, négocié avec l'aide du Pakistan, pour arrêter les combats et rouvrir le détroit d'Ormuz. Il ne tient que quelques semaines.", wp("Guerre d'Iran de 2026")),
 ]
 
 NOUVELLES_FAMILLES_GU = {GU: 'con', EV: 'con'}
@@ -121,7 +124,7 @@ PAYS_GU = """
 3065 GR|3066 FR|3067 ES,GB|3068 DE|3069 AT|3070 US|3071 FR|3072 ES|3073 CZ|3074 BY|3075 BE|3076 US|3077 FR
 3079 FR|3080 FR|3081 FR|3082 FR|3083 FR|3084 ES|3085 PL|3086 FR|3087 FR,GB|3088 GB|3089 RU|3090 RU|3091 US|3092 US
 3093 RU|3094 EG|3095 FR|3096 FR|3097 PL|3098 DE|3099 JP|3100 JP|3102 VN|3104 FR,DZ|3105 VN|3106 VN
-3108 BA|3109 BA|3110 US|3111 UA|3112 IL
+3108 BA|3109 BA|3110 US|3111 UA|3112 IL|3038 IL,IR|3039 IR,US,IL|3113 IR,US
 """
 
 PAYS_NOUVEAUX = {'TN': 'Tunisie', 'IQ': 'Irak', 'KW': 'Koweït', 'KP': 'Corée du Nord', 'HR': 'Croatie', 'CU': 'Cuba'}
