@@ -51,7 +51,7 @@ def main():
         if texte:
             f['t'] = texte
         if src:
-            f['s'] = S[src]
+            f['s'] = src[2:] if src.startswith('u:') else S[src]
         sortie.append(f)
     version = hashlib.sha1(json.dumps(sortie, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:10]
     texte = ('// Fichier produit par outils/generer_catalogue.py : ne pas modifier à la main.\n'
