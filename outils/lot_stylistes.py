@@ -13,7 +13,7 @@ LOT_ST = [
     (7101, ST, 'Rose Bertin', '1747-07-02', '1813-09-22', False, 2, True, "Marchande de modes de Marie-Antoinette, surnommée sa « ministre des Modes ».", wp('Rose Bertin')),
     (7102, ST, 'Charles Frederick Worth', '1825-10-13', '1895-03-10', False, 3, True, "Anglais installé à Paris, il invente la haute couture : défilés sur mannequins, collections, griffe cousue.", wp('Charles Frederick Worth')),
     (7103, ST, 'Jeanne Lanvin', '1867-01-01', '1946-07-06', False, 2, True, "Modiste devenue couturière en habillant sa fille ; sa maison est la plus ancienne encore en activité à Paris.", wp('Jeanne Lanvin')),
-    (7104, ST, 'Jeanne Paquin', '1869-01-23', '1936-08-25', False, 1, True, "Première grande couturière à diriger une maison internationale, avec des succursales à Londres et Buenos Aires.", wp('Jeanne Paquin')),
+    (7104, ST, 'Jeanne Paquin', '1869', '1936', False, 1, True, "L'une des premières femmes à diriger une grande maison de couture, avec des succursales à Londres et Buenos Aires.", wp('Jeanne Paquin')),
     (7105, ST, 'Mariano Fortuny', '1871-05-11', '1949-05-02', False, 1, True, "Espagnol installé à Venise, créateur de la robe Delphos en soie plissée.", wp('Mariano Fortuny y Madrazo')),
     (7106, ST, 'Madeleine Vionnet', '1876-06-22', '1975-03-02', False, 2, True, "Reine de la coupe en biais, qui fait tomber le tissu sur le corps.", wp('Madeleine Vionnet')),
     (7107, ST, 'Paul Poiret', '1879-04-20', '1944-04-30', False, 2, True, "Il libère les femmes du corset et fait entrer l'Orient dans la mode.", wp('Paul Poiret')),
@@ -59,6 +59,7 @@ LOT_ST = [
     (7147, ST, 'Alexander McQueen', '1969-03-17', '2010-02-11', False, 2, True, "Styliste londonien aux défilés sombres et théâtraux.", wp('Alexander McQueen')),
     (7148, ST, 'Stella McCartney', '1971-09-13', 'en cours', False, 1, True, "Styliste britannique qui refuse le cuir et la fourrure.", wp('Stella McCartney')),
     (7149, ST, 'Virgil Abloh', '1980-09-30', '2021-11-28', False, 1, True, "Premier styliste noir à diriger la mode homme de Louis Vuitton, venu du streetwear.", wp('Virgil Abloh')),
+    (7151, ST, 'Valentino', '1932-05-11', '2026-01-19', False, 2, True, "Valentino Garavani, couturier romain des robes du soir et du « rouge Valentino », habilleur de Jackie Kennedy.", wp('Valentino Garavani')),
     (7150, ST, 'Simon Porte Jacquemus', '1990-01-24', 'en cours', False, 1, True, "Styliste provençal des mini-sacs et des défilés en plein champ.", wp('Jacquemus')),
 ]
 
@@ -68,5 +69,5 @@ PAYS_ST = """
 7101 FR|7102 GB,FR|7103 FR|7104 FR|7105 ES,IT|7106 FR|7107 FR|7108 IT,FR|7109 FR|7110 FR|7111 IT|7112 ES|7113 FR
 7114 FR|7115 US|7116 FR|7117 FR|7118 IT|7119 FR|7120 FR|7121 FR|7122 GB|7123 FR|7124 DE|7125 ES,FR|7126 IT|7127 TN
 7128 FR|7129 JP|7130 JP|7131 US|7132 GB|7133 FR|7134 JP|7135 US|7136 JP|7137 IT|7138 BE,US|7139 FR|7140 IT|7141 FR
-7142 FR|7143 BE|7144 GB|7145 US|7146 FR|7147 GB|7148 GB|7149 US|7150 FR
+7142 FR|7143 BE|7144 GB|7145 US|7146 FR|7147 GB|7148 GB|7149 US|7150 FR|7151 IT
 """
