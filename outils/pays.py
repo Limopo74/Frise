@@ -125,6 +125,8 @@ NOMS.update(PAYS_NOUVEAUX)
 T += PAYS_GU
 from lot_inventions import PAYS_IN  # noqa: E402
 T += PAYS_IN
+from lot_meubles import PAYS_MB  # noqa: E402
+T += PAYS_MB
 
 def lire():
     pays = {}

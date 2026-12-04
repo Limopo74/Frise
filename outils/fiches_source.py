@@ -1207,13 +1207,17 @@ FICHES += LOT_EP + LOT_CP
 from lot_inventions import LOT_IN, NOUVELLES_FAMILLES_IN  # noqa: E402
 FICHES += LOT_IN
 
+# Meubles iconiques (lot 26, numéros 4101 et suivants)
+from lot_meubles import LOT_MB, NOUVELLES_FAMILLES_MB  # noqa: E402
+FICHES += LOT_MB
+
 # Rubrique -> famille de l'application
 # Guerres et grands événements de guerre (numéros 3001 et suivants)
 from lot_guerres import LOT_GU, LOT_EV, NOUVELLES_FAMILLES_GU  # noqa: E402
 FICHES += LOT_GU + LOT_EV
 
 FAMILLE_DE = {
-    **NOUVELLES_FAMILLES_GU, **NOUVELLES_FAMILLES, **NOUVELLES_FAMILLES_2, **NOUVELLES_FAMILLES_3, **NOUVELLES_FAMILLES_4, **NOUVELLES_FAMILLES_5, **NOUVELLES_FAMILLES_IN,
+    **NOUVELLES_FAMILLES_GU, **NOUVELLES_FAMILLES, **NOUVELLES_FAMILLES_2, **NOUVELLES_FAMILLES_3, **NOUVELLES_FAMILLES_4, **NOUVELLES_FAMILLES_5, **NOUVELLES_FAMILLES_IN, **NOUVELLES_FAMILLES_MB,
     A: 'tec', BV: 'tec', 'Ingénieurs': 'tec', 'Expositions universelles': 'tec',
     AR: 'art', PE: 'art', 'Cathédrales et édifices religieux': 'art', 'Monuments et chantiers': 'art',
     'Chanteuses et chanteurs': 'let', 'Dessins animés': 'let', 'Musiciens et groupes': 'let', 'Compositeurs': 'let',
