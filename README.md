@@ -11,4 +11,4 @@ Les fiches que vous ajoutez restent dans votre téléphone. Elles ne sont jamais
 
 Les fiches recherchées et sourcées (automobile, architectes, peintres…) sont dans `catalogue.js`, produit par `outils/generer_catalogue.py` à partir de `outils/fiches_source.py`. À chaque mise à jour, l'application ajoute les nouvelles fiches sans toucher à celles que vous avez créées ou modifiées. Chaque fiche a une sous-catégorie, que l'on peut masquer depuis l'icône des familles.
 
-Fichiers : `index.html`, `style.css`, `app.js` (la frise), `donnees.js` (les fiches d’exemple), `sw.js` (usage hors ligne), `manifest.webmanifest` (installation sur l’écran d’accueil).
+Fichiers : `index.html`, `style.css`, `app.js` (la frise), `catalogue.js` (les fiches recherchées, produites par `outils/`), `sw.js` (usage hors ligne), `manifest.webmanifest` (installation sur l’écran d’accueil).

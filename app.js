@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.8 du 4 décembre 2026';
+const VERSION_APPLI = '1.9 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -63,14 +63,6 @@ function texteDates(f) {
 
 /* ---------- Données enregistrées dans le téléphone ---------- */
 
-function depuisExemple(e, k) {
-  return {
-    id: 'ex' + k, n: e.n, f: e.f, a: e.a, b: e.b == null ? null : e.b,
-    at: e.d || ((e.v ? 'vers ' : '') + formatAn(e.a)), bt: e.b == null ? '' : formatAn(e.b),
-    i: e.i, p: !!e.p, t: e.t || '', ex: true,
-  };
-}
-
 function charger() {
   try {
     const brut = localStorage.getItem(CLE);
@@ -78,9 +70,9 @@ function charger() {
       const d = JSON.parse(brut);
       if (Array.isArray(d.fiches)) return d;
     }
-  } catch (err) { /* stockage indisponible ou abîmé : on repart des exemples */ }
+  } catch (err) { /* stockage indisponible ou abîmé : on repart du catalogue */ }
   return {
-    fiches: FICHES_EXEMPLE.map(depuisExemple),
+    fiches: [],
     reglages: { naissance: '', nomsToujours: false, masquees: [], rubMasquees: [] },
     vue: { c: 1560, s: 300, oy: 0 },
   };
@@ -88,6 +80,8 @@ function charger() {
 
 let donnees = charger();
 if (!donnees.reglages.rubMasquees) donnees.reglages.rubMasquees = [];
+// Les fiches d'exemple de la première version sont retirées : il ne reste que le catalogue et vos fiches
+donnees.fiches = donnees.fiches.filter((f) => !(f.ex && !f.k && /^ex\d/.test(String(f.id))));
 
 // Fiches du catalogue (catalogue.js) : ajoutées ou mises à jour à chaque nouvelle version,
 // sans toucher aux fiches créées ou modifiées dans le téléphone.
@@ -1017,8 +1011,8 @@ function ouvrirReglages() {
     '<div></div>' +
     '<div><p class="petit-titre">Sauvegarde</p><div class="ligne"><button class="bouton" id="r-export">Exporter mes fiches</button>' +
     '<label class="bouton" style="display:inline-flex;align-items:center">Importer<input type="file" id="r-import" accept=".json,application/json" hidden></label></div>' +
-    '<p class="aide">' + nbPerso + ' fiches à vous, ' + nbEx + ' fiches d’exemple. Tout reste dans ce téléphone. Exportez de temps en temps pour ne rien perdre.</p></div>' +
-    '<div><p class="petit-titre">Fiches d’exemple</p><button class="bouton danger" id="r-ex"' + (nbEx ? '' : ' disabled') + '>Retirer les fiches d’exemple</button></div>' +
+    '<p class="aide">' + nbPerso + ' fiches à vous, ' + nbEx + ' fiches du catalogue. Tout reste dans ce téléphone. Exportez de temps en temps pour ne rien perdre.</p></div>' +
+    '<div><p class="petit-titre">Catalogue</p><button class="bouton danger" id="r-ex"' + (nbEx ? '' : ' disabled') + '>Retirer les fiches du catalogue</button></div>' +
     '</div>' +
     '<div class="ligne pied"><button class="bouton discret" id="r-maj">Actualiser l’application</button><span class="aide" style="margin:0">Version ' + VERSION_APPLI + '</span></div>' +
     '<p class="aide">Glisser : voyager. Pincer ou toucher deux fois : zoomer. Toucher un nom : sa fiche.</p>');
@@ -1060,7 +1054,7 @@ function ouvrirReglages() {
     donnees.fiches = donnees.fiches.filter((f) => !f.ex);
     reglages.sansCatalogue = true;
     vue.choix = null; sauvegarder(); demanderDessin(); ouvrirReglages();
-    message('Fiches d’exemple retirées');
+    message('Fiches du catalogue retirées');
   };
 }
 
