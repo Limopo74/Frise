@@ -1,5 +1,5 @@
 // Garde l'application disponible sans réseau. Changer VERSION à chaque mise à jour.
-const VERSION = 'frise-1-21';
+const VERSION = 'frise-1-22';
 const FICHIERS = ['./', 'index.html', 'style.css', 'app.js', 'apprendre.js', 'catalogue.js', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png'];
 
 self.addEventListener('install', (e) => {
