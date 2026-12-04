@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.31 du 4 décembre 2026';
+const VERSION_APPLI = '1.32 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -160,22 +160,29 @@ function lireCouleurs() {
 //  « bas »        : téléphone en portrait, bande des années en bas, boutons sous la bande (par défaut)
 //  « horizontal » : téléphone en paysage, boutons dans la bande des années
 const iconesEl = document.getElementById('icones');
-const SENS = ['vertical', 'bas', 'horizontal'];
-if (!SENS.includes(reglages.sens)) reglages.sens = reglages.horizontale ? 'horizontal' : 'bas';
+//  « auto »       : suit le téléphone, temps toujours en bas (« bas » tenu droit, « horizontal » couché) — par défaut
+const SENS = ['auto', 'vertical', 'bas', 'horizontal'];
+if (!SENS.includes(reglages.sens)) reglages.sens = reglages.horizontale ? 'horizontal' : 'auto';
 delete reglages.horizontale;
-// « Temps en bas » devient le mode de départ : bascule faite une seule fois, ensuite le choix des réglages est respecté
-if (!reglages.sensDepart2) { if (reglages.sens === 'vertical') reglages.sens = 'bas'; reglages.sensDepart2 = true; }
-let VERTICAL = reglages.sens === 'vertical';
+// « Auto » devient le mode de départ : bascule faite une seule fois, ensuite le choix des réglages est respecté
+if (!reglages.sensDepart3) { reglages.sens = 'auto'; reglages.sensDepart3 = true; }
+// Sens réellement affiché : en « auto », il dépend de la façon dont le téléphone est tenu
+function sensAffiche() {
+  if (reglages.sens !== 'auto') return reglages.sens;
+  return window.innerWidth > window.innerHeight ? 'horizontal' : 'bas';
+}
+let VERTICAL = sensAffiche() === 'vertical';
 let RUBAN = 0, hautIcones = 0, VOIE = 150, RESERVE = 0, BAS = 0;
 
 function appliquerSens() {
-  VERTICAL = reglages.sens === 'vertical';
+  const sens = sensAffiche();
+  VERTICAL = sens === 'vertical';
   document.body.classList.toggle('vertical', VERTICAL);
-  document.body.classList.toggle('bas', reglages.sens === 'bas');
+  document.body.classList.toggle('bas', sens === 'bas');
   const boite = iconesEl.getBoundingClientRect();
   RUBAN = VERTICAL ? boite.width / ECH : 0;
   hautIcones = VERTICAL ? boite.height / ECH : 0;
-  BAS = reglages.sens === 'bas' ? boite.height / ECH : 0;
+  BAS = sens === 'bas' ? boite.height / ECH : 0;
   // La frise se termine avant les icônes, pour que l'année en cours reste visible
   RESERVE = VERTICAL ? hautIcones + 4 : BAS ? 20 : boite.width / ECH + 12;
   VOIE = Math.max(130, Math.min(190, (W - RUBAN - 24) / 2));
@@ -1337,7 +1344,8 @@ function ouvrirReglages() {
 
     '<section><p class="petit-titre">Affichage</p>' +
     choixSegments('r-theme', 'Apparence', [['', 'Auto'], ['clair', 'Clair'], ['sombre', 'Sombre']], reglages.theme || '') +
-    choixSegments('r-sens', 'Frise', [['bas', 'Temps en bas'], ['vertical', 'Verticale'], ['horizontal', 'Paysage']], reglages.sens) +
+    choixSegments('r-sens', 'Frise', [['auto', 'Auto'], ['bas', 'Temps en bas'], ['vertical', 'Verticale'], ['horizontal', 'Paysage']], reglages.sens) +
+    '<p class="aide">« Auto » suit le téléphone : temps en bas quand il est tenu droit, paysage quand il est couché.</p>' +
     choixSegments('r-taille', 'Texte', [['petit', 'Petit'], ['normal', 'Normal'], ['grand', 'Grand']], reglages.taille || 'normal') +
     choixSegments('r-melange', 'Familles', [['', 'Séparées'], ['1', 'Mêlées']], reglages.melange ? '1' : '') +
     choixSegments('r-etiq', 'Étiquettes', [['trait', 'Trait'], ['teinte', 'Teintées'], ['plein', 'Pleines']], reglages.etiquette || 'trait') +
@@ -1429,7 +1437,7 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'bas', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, nomsToujours: false, masquees: [], rubMasquees: [] });
+    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, nomsToujours: false, masquees: [], rubMasquees: [] });
     vue.oy = 0;
     appliquerTheme(); lireCouleurs(); largeurs.clear(); coupes.clear(); redimensionner(); borner();
     sauvegarder(); ouvrirReglages();
