@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.5 du 4 décembre 2026';
+const VERSION_APPLI = '1.6 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -244,7 +244,8 @@ function graduations() {
       const m = ((Math.round((t - Math.floor(t + 1e-6)) * 12) % 12) + 12) % 12;
       n = m === 0 ? formatAn(Math.round(t)) : MOIS_COURT[m];
     } else n = formatAn(Math.round(t));
-    liste.push({ x: X(t), n });
+    // k sert à alterner les bandes de temps : il ne change pas quand on glisse
+    liste.push({ x: X(t), x2: X(t + p), k: Math.round(t / p), n });
   }
   return liste;
 }
@@ -265,8 +266,7 @@ function dessiner(maintenant) {
   ctx.fillRect(0, 0, W, H);
 
   const grads = graduations();
-  ctx.fillStyle = couleurs.trait;
-  for (const g of grads) ctx.fillRect(Math.round(g.x), hautZone, 1, basZone - hautZone);
+  dessinerBandesTemps(grads, false, 0, W, hautZone, basZone);
 
   const choisie = vue.choix ? donnees.fiches.find((f) => f.id === vue.choix) : null;
   let corA = 0, corB = 0;
@@ -395,6 +395,29 @@ function dessiner(maintenant) {
   }
 }
 
+// Repères du temps : une bande grisée sur deux et des lignes bien visibles,
+// sans couleur, car les couleurs sont réservées aux familles
+function dessinerBandesTemps(grads, vertical, a0, a1, b0, b1) {
+  const debut = grads.length ? grads[0] : null;
+  ctx.fillStyle = couleurs.encre;
+  ctx.globalAlpha = 0.035;
+  // La bande qui précède la première graduation
+  if (debut && Math.abs(debut.k) % 2 === 1) {
+    const l = debut.x2 - debut.x, p0 = debut.x - l;
+    if (vertical) ctx.fillRect(a0, p0, a1 - a0, l); else ctx.fillRect(p0, b0, l, b1 - b0);
+  }
+  for (const g of grads) {
+    if (Math.abs(g.k) % 2 !== 0) continue;
+    const l = g.x2 - g.x;
+    if (vertical) ctx.fillRect(a0, g.x, a1 - a0, l); else ctx.fillRect(g.x, b0, l, b1 - b0);
+  }
+  ctx.globalAlpha = 0.14;
+  for (const g of grads) {
+    if (vertical) ctx.fillRect(a0, Math.round(g.x), a1 - a0, 1); else ctx.fillRect(Math.round(g.x), b0, 1, b1 - b0);
+  }
+  ctx.globalAlpha = 1;
+}
+
 // Raccourcit un nom trop long pour sa colonne
 const coupes = new Map();
 function couper(txt, pol, max) {
@@ -419,8 +442,7 @@ function dessinerVertical(naissance) {
   ctx.fillRect(0, 0, W, H);
 
   const grads = graduations();
-  ctx.fillStyle = couleurs.trait;
-  for (const g of grads) ctx.fillRect(gauche, Math.round(g.x), droite - gauche, 1);
+  dessinerBandesTemps(grads, true, gauche, droite, 0, H);
   ctx.fillStyle = couleurs.encre; ctx.globalAlpha = 0.3;
   ctx.fillRect(gauche, Math.round(X(ANNEE_EN_COURS + 1)), droite - gauche, 1);
   ctx.globalAlpha = 1;
