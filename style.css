@@ -104,7 +104,8 @@ button { cursor: pointer; }
 /* Fenêtre au centre de l'écran (réglages) */
 #feuille.fenetre {
   left: 50%; right: auto; top: 50%; bottom: auto;
-  width: min(540px, calc(100vw - 24px)); height: auto; max-height: calc(100dvh - 32px);
+  /* La fenêtre des réglages prend toute la largeur de l'écran */
+  width: calc(100vw - 16px - env(safe-area-inset-left) - env(safe-area-inset-right)); height: auto; max-height: calc(100dvh - 32px);
   border-radius: 16px; padding-top: 18px; padding-bottom: 18px;
   box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
   opacity: 0; pointer-events: none; transform: translate(-50%, -47%) scale(.97);
@@ -283,3 +284,4 @@ body.vertical #quiz { left: calc(50% + 30px * var(--ech, 1)); width: min(440px, 
 #quiz .q { font-size: 15px; margin: 0 0 4px; }
 #quiz .aide { margin: 0 0 10px; }
 #quiz .compteur { margin: 0 0 2px; }
+@media (min-width: 700px) { #feuille.fenetre .reglages { display: block; columns: 2; column-gap: 36px; } #feuille.fenetre .reglages section { break-inside: avoid; margin-bottom: 14px; } }
