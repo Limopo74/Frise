@@ -1,0 +1,62 @@
+# Histoire de l'informatique (lot 28)
+IF = 'Informatique'
+
+LOT_IF = [
+    (4301, IF, 'La Pascaline', '1642', None, False, 3, False, "Machine à calculer de Blaise Pascal, à 19 ans, pour aider son père collecteur d'impôts.", 'u:https://fr.wikipedia.org/w/index.php?search=Pascaline'),
+    (4302, IF, 'La machine à calculer de Leibniz', '1673', None, True, 1, False, 'Première machine à faire les quatre opérations.', 'u:https://fr.wikipedia.org/w/index.php?search=Machine%20de%20Leibniz'),
+    (4303, IF, 'La machine analytique de Babbage', '1834', None, True, 2, False, "Ancêtre de l'ordinateur programmable, jamais construite de son vivant.", 'u:https://fr.wikipedia.org/w/index.php?search=Machine%20analytique'),
+    (4304, IF, 'Le premier programme, par Ada Lovelace', '1843', None, False, 3, False, 'Dans ses notes sur la machine de Babbage, elle écrit un algorithme : le premier programme publié.', 'u:https://fr.wikipedia.org/w/index.php?search=Ada%20Lovelace%20programme'),
+    (4305, IF, "L'algèbre de Boole", '1854', None, False, 2, False, 'George Boole met la logique en équations : le calcul en 0 et 1 des ordinateurs.', 'u:https://fr.wikipedia.org/w/index.php?search=Alg%C3%A8bre%20de%20Boole'),
+    (4306, IF, 'Les cartes perforées de Hollerith', '1890', None, False, 2, False, "Recensement américain dépouillé à la machine ; l'entreprise deviendra IBM.", 'u:https://fr.wikipedia.org/w/index.php?search=Herman%20Hollerith'),
+    (4307, IF, 'La machine de Turing', '1936', None, False, 3, False, "Article d'Alan Turing qui définit ce qu'une machine peut calculer.", 'u:https://fr.wikipedia.org/w/index.php?search=Machine%20de%20Turing'),
+    (4308, IF, 'Le Z3 de Konrad Zuse', '1941', None, False, 2, False, 'Première machine programmable entièrement fonctionnelle, électromécanique.', 'u:https://fr.wikipedia.org/w/index.php?search=Zuse%20Z3'),
+    (4309, IF, 'Colossus', '1944', None, True, 2, False, 'Calculateur électronique britannique qui casse les codes allemands.', 'u:https://fr.wikipedia.org/w/index.php?search=Colossus%20ordinateur'),
+    (4310, IF, "Présentation de l'ENIAC", '1946-02-14', None, False, 3, False, "Calculateur électronique géant de l'université de Pennsylvanie.", 'u:https://fr.wikipedia.org/w/index.php?search=ENIAC'),
+    (4311, IF, 'Le transistor', '1947-12-23', None, False, 3, False, 'Bardeen, Brattain et Shockley présentent le transistor aux Laboratoires Bell.', 'u:https://fr.wikipedia.org/w/index.php?search=Transistor'),
+    (4312, IF, 'UNIVAC I', '1951', None, False, 1, False, 'Premier ordinateur vendu en série aux États-Unis.', 'u:https://fr.wikipedia.org/w/index.php?search=UNIVAC%20I'),
+    (4313, IF, 'Le langage Fortran', '1957', None, False, 2, False, 'Premier grand langage de programmation, chez IBM.', 'u:https://fr.wikipedia.org/w/index.php?search=Fortran'),
+    (4314, IF, 'Le circuit intégré', '1958', None, False, 2, False, 'Jack Kilby réunit plusieurs composants sur une seule puce.', 'u:https://fr.wikipedia.org/w/index.php?search=Circuit%20int%C3%A9gr%C3%A9'),
+    (4315, IF, 'Le mot « informatique »', '1962', None, False, 2, False, "Proposé par l'ingénieur français Philippe Dreyfus.", 'u:https://fr.wikipedia.org/w/index.php?search=Informatique%20Philippe%20Dreyfus'),
+    (4316, IF, 'La démonstration de la souris', '1968-12-09', None, False, 2, False, 'Douglas Engelbart montre la souris, les fenêtres et les liens : « la mère de toutes les démos ».', 'u:https://fr.wikipedia.org/w/index.php?search=Douglas%20Engelbart%20d%C3%A9monstration'),
+    (4317, IF, 'Premier message sur ARPANET', '1969-10-29', None, False, 3, False, "Message envoyé de l'UCLA au Stanford Research Institute : l'ancêtre d'Internet.", 'u:https://fr.wikipedia.org/w/index.php?search=ARPANET'),
+    (4318, IF, "Le courriel et l'arobase", '1971', None, False, 2, False, 'Ray Tomlinson envoie le premier courriel entre deux ordinateurs, avec le signe @.', 'u:https://fr.wikipedia.org/w/index.php?search=Ray%20Tomlinson%20courriel'),
+    (4319, IF, 'Le microprocesseur Intel 4004', '1971', None, False, 3, False, 'Tout un processeur sur une seule puce.', 'u:https://fr.wikipedia.org/w/index.php?search=Intel%204004'),
+    (4320, IF, 'Le langage C', '1972', None, False, 1, False, 'Langage de Dennis Ritchie, créé pour le système Unix.', 'u:https://fr.wikipedia.org/w/index.php?search=Langage%20C'),
+    (4321, IF, 'Le Micral N', '1973-02', None, False, 2, False, 'Micro-ordinateur français de François Gernelle, souvent cité comme le premier.', 'u:https://fr.wikipedia.org/w/index.php?search=Micral%20N'),
+    (4322, IF, "L'Apple II", '1977', None, False, 2, False, 'Un des premiers micro-ordinateurs vendus en grand nombre.', 'u:https://fr.wikipedia.org/w/index.php?search=Apple%20II'),
+    (4323, IF, "L'IBM PC", '1981-08-12', None, False, 3, False, "L'ordinateur personnel d'IBM, dont les compatibles PC descendent.", 'u:https://fr.wikipedia.org/w/index.php?search=IBM%20PC'),
+    (4324, IF, 'Le Minitel', '1982', None, False, 2, False, 'Terminal de France Télécom, généralisé en France des années avant Internet.', 'u:https://fr.wikipedia.org/w/index.php?search=Minitel'),
+    (4325, IF, 'Internet adopte TCP/IP', '1983-01-01', None, False, 2, False, "ARPANET bascule sur TCP/IP : naissance technique d'Internet.", 'u:https://fr.wikipedia.org/w/index.php?search=TCP/IP'),
+    (4326, IF, 'Le Macintosh', '1984-01-24', None, False, 3, False, 'Souris et interface graphique pour le grand public.', 'u:https://fr.wikipedia.org/w/index.php?search=Macintosh'),
+    (4327, IF, 'Windows 1.0', '1985-11-20', None, False, 1, False, 'Première version de Windows de Microsoft.', 'u:https://fr.wikipedia.org/w/index.php?search=Windows%201.0'),
+    (4328, IF, 'Le World Wide Web', '1989-03-12', None, False, 3, False, 'Tim Berners-Lee propose au CERN un système de pages reliées par des liens.', 'u:https://fr.wikipedia.org/w/index.php?search=World%20Wide%20Web'),
+    (4329, IF, 'Linux', '1991-08-25', None, False, 2, False, "Linus Torvalds annonce un système libre ; Linux fait tourner aujourd'hui la plupart des serveurs.", 'u:https://fr.wikipedia.org/w/index.php?search=Linux'),
+    (4330, IF, 'Premier SMS', '1992-12-03', None, False, 1, False, "« Merry Christmas » envoyé d'un ordinateur vers un téléphone au Royaume-Uni.", 'u:https://fr.wikipedia.org/w/index.php?search=Premier%20SMS'),
+    (4331, IF, 'Deep Blue bat Kasparov', '1997-05-11', None, False, 2, False, "L'ordinateur d'IBM bat le champion du monde d'échecs.", 'u:https://fr.wikipedia.org/w/index.php?search=Deep%20Blue%20Kasparov'),
+    (4332, IF, 'Wikipédia', '2001-01-15', None, False, 2, False, 'Encyclopédie libre écrite par ses lecteurs.', 'u:https://fr.wikipedia.org/w/index.php?search=Wikip%C3%A9dia'),
+    (4333, IF, "L'iPod", '2001-10-23', None, False, 2, False, "Baladeur numérique d'Apple : « mille chansons dans votre poche ».", 'u:https://fr.wikipedia.org/w/index.php?search=iPod'),
+    (4334, IF, "L'iPhone", '2007-01-09', None, False, 3, False, 'Présenté par Steve Jobs : le téléphone devient un ordinateur tactile.', 'u:https://fr.wikipedia.org/w/index.php?search=iPhone'),
+    (4335, IF, 'AlphaGo bat Lee Sedol', '2016-03', None, False, 1, False, "Le programme de DeepMind bat l'un des meilleurs joueurs de go du monde.", 'u:https://fr.wikipedia.org/w/index.php?search=AlphaGo%20Lee%20Sedol'),
+    (4336, IF, 'ChatGPT', '2022-11-30', None, False, 3, False, "Robot conversationnel d'OpenAI qui fait entrer l'intelligence artificielle dans la vie courante.", 'u:https://fr.wikipedia.org/w/index.php?search=ChatGPT'),
+    (4337, IF, 'Blaise Pascal', '1623-06-19', '1662-08-19', False, 3, True, 'Savant et philosophe, inventeur de la Pascaline.', 'u:https://fr.wikipedia.org/w/index.php?search=Blaise%20Pascal'),
+    (4338, IF, 'Charles Babbage', '1791-12-26', '1871-10-18', False, 2, True, 'Concepteur des machines à différences et analytique.', 'u:https://fr.wikipedia.org/w/index.php?search=Charles%20Babbage'),
+    (4339, IF, 'Ada Lovelace', '1815-12-10', '1852-11-27', False, 3, True, 'Mathématicienne, autrice du premier programme publié.', 'u:https://fr.wikipedia.org/w/index.php?search=Ada%20Lovelace'),
+    (4340, IF, 'George Boole', '1815-11-02', '1864-12-08', False, 2, True, "Logicien, père de l'algèbre binaire.", 'u:https://fr.wikipedia.org/w/index.php?search=George%20Boole'),
+    (4341, IF, 'John von Neumann', '1903-12-28', '1957-02-08', False, 2, True, "Mathématicien qui décrit l'architecture des ordinateurs modernes.", 'u:https://fr.wikipedia.org/w/index.php?search=John%20von%20Neumann'),
+    (4342, IF, 'Grace Hopper', '1906-12-09', '1992-01-01', False, 2, True, 'Pionnière des langages de programmation et du compilateur.', 'u:https://fr.wikipedia.org/w/index.php?search=Grace%20Hopper'),
+    (4343, IF, 'Konrad Zuse', '1910-06-22', '1995-12-18', False, 2, True, 'Ingénieur allemand, constructeur du Z3.', 'u:https://fr.wikipedia.org/w/index.php?search=Konrad%20Zuse'),
+    (4344, IF, 'Alan Turing', '1912-06-23', '1954-06-07', False, 3, True, "Père de l'informatique théorique, décrypteur d'Enigma.", 'u:https://fr.wikipedia.org/w/index.php?search=Alan%20Turing'),
+    (4345, IF, 'Douglas Engelbart', '1925-01-30', '2013-07-02', False, 2, True, "Inventeur de la souris et pionnier de l'interface graphique.", 'u:https://fr.wikipedia.org/w/index.php?search=Douglas%20Engelbart'),
+    (4346, IF, 'Louis Pouzin', '1931', 'en cours', False, 1, True, 'Ingénieur français, inventeur du datagramme utilisé par Internet.', 'u:https://fr.wikipedia.org/w/index.php?search=Louis%20Pouzin'),
+    (4347, IF, 'Margaret Hamilton', '1936-08-17', 'en cours', False, 2, True, 'Responsable des logiciels de vol du programme Apollo.', 'u:https://fr.wikipedia.org/w/index.php?search=Margaret%20Hamilton'),
+    (4348, IF, 'Steve Jobs', '1955-02-24', '2011-10-05', False, 3, True, "Cofondateur d'Apple : Macintosh, iPod, iPhone.", 'u:https://fr.wikipedia.org/w/index.php?search=Steve%20Jobs'),
+    (4349, IF, 'Bill Gates', '1955-10-28', 'en cours', False, 3, True, 'Cofondateur de Microsoft.', 'u:https://fr.wikipedia.org/w/index.php?search=Bill%20Gates'),
+    (4350, IF, 'Tim Berners-Lee', '1955-06-08', 'en cours', False, 3, True, 'Inventeur du World Wide Web.', 'u:https://fr.wikipedia.org/w/index.php?search=Tim%20Berners-Lee'),
+    (4351, IF, 'Linus Torvalds', '1969-12-28', 'en cours', False, 2, True, 'Créateur du noyau Linux.', 'u:https://fr.wikipedia.org/w/index.php?search=Linus%20Torvalds'),
+]
+
+NOUVELLES_FAMILLES_IF = {IF: 'sci'}
+
+PAYS_IF = """
+4301 FR|4302 DE|4303 GB|4304 GB|4305 GB|4306 US|4307 GB|4308 DE|4309 GB|4310 US|4311 US|4312 US|4313 US|4314 US|4315 FR|4316 US|4317 US|4318 US|4319 US|4320 US|4321 FR|4322 US|4323 US|4324 FR|4325 US|4326 US|4327 US|4328 CH|4329 FI|4330 GB|4331 US|4332 US|4333 US|4334 US|4335 GB|4336 US|4337 FR|4338 GB|4339 GB|4340 GB|4341 HU,US|4342 US|4343 DE|4344 GB|4345 US|4346 FR|4347 US|4348 US|4349 US|4350 GB|4351 FI
+"""

@@ -129,6 +129,8 @@ from lot_meubles import PAYS_MB  # noqa: E402
 T += PAYS_MB
 from lot_objets import PAYS_OD  # noqa: E402
 T += PAYS_OD
+from lot_informatique import PAYS_IF  # noqa: E402
+T += PAYS_IF
 
 def lire():
     pays = {}
