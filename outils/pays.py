@@ -118,6 +118,12 @@ NOMS = {
  'ZA': 'Afrique du Sud', 'ZW': 'Zimbabwe',
 }
 
+import sys
+sys.path.insert(0, os.path.dirname(__file__))
+from lot_guerres import PAYS_GU, PAYS_NOUVEAUX  # noqa: E402
+NOMS.update(PAYS_NOUVEAUX)
+T += PAYS_GU
+
 def lire():
     pays = {}
     for morceau in T.replace('\n', '|').split('|'):
