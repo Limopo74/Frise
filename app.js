@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.45 du 4 décembre 2026';
+const VERSION_APPLI = '1.46 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -974,7 +974,9 @@ function appuiLong(x, y) {
   viserFiche(f);
 }
 
+function appuiJeu() { return false; }
 function appui(x, y, type) {
+  if (appuiJeu(x, y)) return;
   if (appuiSurLeTemps(x, y)) { dernierAppui.t = 0; return; }
   const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
   const zone = dansFrise && zonesTouche.find((z) => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);

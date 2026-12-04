@@ -319,6 +319,15 @@ function reussite(f, ok) {
 
 const boiteQuiz = document.getElementById('quiz');
 
+// Pendant une question, un appui sur la frise ou sur les années pose le repère à cet endroit
+function appuiJeu(x, y) {
+  if (!quiz || quiz.reponse || quiz.fini) return false;
+  const axe = VERTICAL ? y : x;
+  quiz.pos = Math.min(ANNEE_EN_COURS + 0.99, anA(axe));
+  demanderDessin();
+  return true;
+}
+
 function demarrerJeu() {
   const masquees = new Set(reglages.masquees);
   const pool = donnees.fiches.filter((f) => !masquees.has(f.f) && f.a > -5000 && f.a < ANNEE_EN_COURS);
@@ -341,11 +350,13 @@ function questionJeu() {
   vue.choix = null; vue.couloir = false;
   vue.s = Math.max(vue.s, 300);
   borner();
+  // Le repère part du milieu de l'écran ; un appui sur la frise le déplace à cet endroit
+  quiz.pos = anA(centreAxe());
   const question = f.p ? 'Quand est né(e)' : f.b != null ? 'Quand commence' : 'Quand a eu lieu';
   boiteQuiz.innerHTML =
     '<p class="compteur">' + (quiz.i + 1) + ' / ' + quiz.liste.length + '</p>' +
     '<p class="q">' + question + ' <b>' + echapper(f.n) + '</b> ?</p>' +
-    '<p class="aide">Glissez la frise pour mettre le repère sur la date.</p>' +
+    '<p class="aide">Touchez la frise à l’endroit de la date. Glissez ou pincez pour vous déplacer.</p>' +
     '<div class="ligne"><button class="bouton plein" id="q-ici">C’est ici</button><button class="bouton discret" id="q-stop">Arrêter</button></div>';
   boiteQuiz.hidden = false;
   document.getElementById('q-ici').onclick = validerJeu;
@@ -355,7 +366,7 @@ function questionJeu() {
 
 function validerJeu() {
   const f = quiz.liste[quiz.i];
-  const choisi = anA(centreAxe());
+  const choisi = quiz.pos != null ? quiz.pos : anA(centreAxe());
   const ecart = Math.round(Math.abs(choisi - f.a));
   const tol = toleranceJeu(f);
   const verdict = ecart <= tol ? 'Bien placée' : ecart <= tol * 3 ? 'Pas loin' : 'À revoir';
@@ -402,8 +413,8 @@ function arreterJeu() {
 // Repère du jeu : une ligne au milieu de l'axe du temps, avec l'année visée
 function dessinerRepereQuiz() {
   if (!quiz || quiz.fini) return;
-  const p = quiz.reponse ? X(quiz.choisi) : centreAxe();
-  const an = quiz.reponse ? quiz.choisi : anA(centreAxe());
+  const an = quiz.reponse ? quiz.choisi : (quiz.pos != null ? quiz.pos : anA(centreAxe()));
+  const p = X(an);
   const txt = formatAn(Math.round(an));
   ctx.save();
   ctx.fillStyle = couleurs.encre;
