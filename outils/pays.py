@@ -117,7 +117,7 @@ T = """
 
 NOMS = {
  'AE': 'Émirats arabes unis', 'AF': 'Afghanistan', 'AR': 'Argentine', 'AT': 'Autriche', 'AU': 'Australie', 'BA': 'Bosnie-Herzégovine',
- 'BD': 'Bangladesh', 'BE': 'Belgique', 'BF': 'Burkina Faso', 'BR': 'Brésil', 'BY': 'Biélorussie', 'CA': 'Canada', 'NP': 'Népal', 'IQ': 'Irak', 'NZ': 'Nouvelle-Zélande', 'CD': 'Congo (RDC)',
+ 'BD': 'Bangladesh', 'BE': 'Belgique', 'BF': 'Burkina Faso', 'BR': 'Brésil', 'BY': 'Biélorussie', 'CA': 'Canada', 'IS': 'Islande', 'NP': 'Népal', 'IQ': 'Irak', 'NZ': 'Nouvelle-Zélande', 'CD': 'Congo (RDC)',
  'CH': 'Suisse', 'CI': 'Côte d’Ivoire', 'CL': 'Chili', 'CN': 'Chine', 'CZ': 'Tchéquie', 'DE': 'Allemagne', 'DK': 'Danemark',
  'DZ': 'Algérie', 'EG': 'Égypte', 'ES': 'Espagne', 'FJ': 'Fidji', 'GN': 'Guinée', 'CU': 'Cuba', 'TN': 'Tunisie', 'YE': 'Yémen', 'EU': 'Europe', 'FI': 'Finlande', 'FR': 'France', 'GB': 'Royaume-Uni', 'GR': 'Grèce',
  'GW': 'Guinée-Bissau', 'GY': 'Guyana', 'HT': 'Haïti', 'HU': 'Hongrie', 'ID': 'Indonésie', 'IE': 'Irlande', 'IL': 'Israël', 'IN': 'Inde', 'IR': 'Iran',
@@ -172,6 +172,8 @@ from lot_courants_archi import PAYS_CAR  # noqa: E402
 T += PAYS_CAR
 from lot_photographes import PAYS_PHO  # noqa: E402
 T += PAYS_PHO
+from lot_explorateurs import PAYS_EXP  # noqa: E402
+T += PAYS_EXP
 
 def lire():
     pays = {}

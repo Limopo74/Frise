@@ -1,0 +1,61 @@
+# Explorateurs (lot 42)
+EXP = 'Explorateurs'
+
+NOUVELLES_FAMILLES_EXP = {EXP: 'exp'}
+
+LOT_EXP = [
+    (5701, EXP, 'Pythéas', '-380', '-310', True, 2, True, 'Navigateur grec de Marseille, il atteint les îles Britanniques et décrit la mer gelée du Nord.', 'u:https://fr.wikipedia.org/w/index.php?search=Pyth%C3%A9as'),
+    (5702, EXP, 'Zhang Qian', '-200', '-114', True, 2, True, 'Envoyé chinois en Asie centrale : ouvre la route de la soie.', 'u:https://fr.wikipedia.org/w/index.php?search=Zhang%20Qian'),
+    (5703, EXP, 'Érik le Rouge', '950', '1003', True, 2, True, "Banni d'Islande, il fonde les premières colonies vikings au Groenland.", 'u:https://fr.wikipedia.org/w/index.php?search=%C3%89rik%20le%20Rouge'),
+    (5704, EXP, 'Leif Erikson', '970', '1020', True, 2, True, "Atteint l'Amérique du Nord vers l'an 1000, cinq siècles avant Colomb.", 'u:https://fr.wikipedia.org/w/index.php?search=Leif%20Erikson'),
+    (5705, EXP, 'Marco Polo', '1254', '1324', False, 3, True, 'Marchand vénitien à la cour de Kubilai Khan ; son Devisement du monde fait connaître la Chine.', 'u:https://fr.wikipedia.org/w/index.php?search=Marco%20Polo'),
+    (5706, EXP, 'Ibn Battûta', '1304', '1369', True, 2, True, "Voyageur marocain : près de 120 000 km de l'Afrique à la Chine.", 'u:https://fr.wikipedia.org/w/index.php?search=Ibn%20Batt%C3%BBta'),
+    (5707, EXP, 'Zheng He', '1371', '1433', True, 2, True, "Amiral chinois dont les flottes géantes atteignent l'Afrique de l'Est.", 'u:https://fr.wikipedia.org/w/index.php?search=Zheng%20He'),
+    (5708, EXP, 'Bartolomeu Dias', '1450', '1500', True, 2, True, 'Premier Européen à doubler le cap de Bonne-Espérance (1488).', 'u:https://fr.wikipedia.org/w/index.php?search=Bartolomeu%20Dias'),
+    (5709, EXP, 'Christophe Colomb', '1451', '1506', False, 3, True, 'Atteint les Antilles en 1492 en cherchant la route des Indes.', 'u:https://fr.wikipedia.org/w/index.php?search=Christophe%20Colomb'),
+    (5710, EXP, 'Jean Cabot', '1450', '1500', True, 1, True, "Navigateur italien au service de l'Angleterre ; atteint Terre-Neuve en 1497.", 'u:https://fr.wikipedia.org/w/index.php?search=Jean%20Cabot'),
+    (5711, EXP, 'Amerigo Vespucci', '1454', '1512', False, 2, True, "Comprend qu'il s'agit d'un nouveau continent, qui prendra son nom : l'Amérique.", 'u:https://fr.wikipedia.org/w/index.php?search=Amerigo%20Vespucci'),
+    (5712, EXP, 'Pedro Álvares Cabral', '1467', '1520', True, 1, True, 'Atteint le Brésil en 1500.', 'u:https://fr.wikipedia.org/w/index.php?search=Pedro%20%C3%81lvares%20Cabral'),
+    (5713, EXP, 'Vasco de Gama', '1469', '1524', True, 3, True, 'Ouvre la route maritime des Indes en 1498.', 'u:https://fr.wikipedia.org/w/index.php?search=Vasco%20de%20Gama'),
+    (5714, EXP, 'Fernand de Magellan', '1480', '1521', True, 3, True, 'Lance la première expédition autour du monde ; tué aux Philippines.', 'u:https://fr.wikipedia.org/w/index.php?search=Fernand%20de%20Magellan'),
+    (5715, EXP, 'Juan Sebastián Elcano', '1486', '1526', True, 2, True, 'Achève en 1522 le premier tour du monde.', 'u:https://fr.wikipedia.org/w/index.php?search=Juan%20Sebasti%C3%A1n%20Elcano'),
+    (5716, EXP, 'Jacques Cartier', '1491', '1557', False, 2, True, 'Remonte le Saint-Laurent et nomme le Canada.', 'u:https://fr.wikipedia.org/w/index.php?search=Jacques%20Cartier'),
+    (5717, EXP, 'Francisco de Orellana', '1511', '1546', True, 1, True, "Premier Européen à descendre l'Amazone (1542).", 'u:https://fr.wikipedia.org/w/index.php?search=Francisco%20de%20Orellana'),
+    (5718, EXP, 'Henry Hudson', '1565', '1611', True, 1, True, 'Explore la baie et le fleuve qui portent son nom.', 'u:https://fr.wikipedia.org/w/index.php?search=Henry%20Hudson'),
+    (5719, EXP, 'Samuel de Champlain', '1574', '1635', True, 2, True, 'Fonde Québec en 1608 et cartographie la Nouvelle-France.', 'u:https://fr.wikipedia.org/w/index.php?search=Samuel%20de%20Champlain'),
+    (5720, EXP, 'Abel Tasman', '1603', '1659', False, 1, True, 'Découvre la Tasmanie et la Nouvelle-Zélande.', 'u:https://fr.wikipedia.org/w/index.php?search=Abel%20Tasman'),
+    (5721, EXP, 'Cavelier de La Salle', '1643', '1687', False, 1, True, 'Descend le Mississippi et nomme la Louisiane.', 'u:https://fr.wikipedia.org/w/index.php?search=Cavelier%20de%20La%20Salle'),
+    (5722, EXP, 'Vitus Béring', '1681', '1741', False, 1, True, "Explorateur danois au service de la Russie : le détroit entre l'Asie et l'Amérique.", 'u:https://fr.wikipedia.org/w/index.php?search=Vitus%20B%C3%A9ring'),
+    (5723, EXP, 'James Cook', '1728', '1779', False, 3, True, 'Trois voyages dans le Pacifique : Australie, Nouvelle-Zélande, Hawaï.', 'u:https://fr.wikipedia.org/w/index.php?search=James%20Cook'),
+    (5724, EXP, 'Louis-Antoine de Bougainville', '1729', '1811', False, 2, True, 'Premier tour du monde français (1766-1769).', 'u:https://fr.wikipedia.org/w/index.php?search=Louis-Antoine%20de%20Bougainville'),
+    (5725, EXP, 'Lapérouse', '1741', '1788', False, 2, True, 'Grande expédition dans le Pacifique, disparue à Vanikoro.', 'u:https://fr.wikipedia.org/w/index.php?search=Lap%C3%A9rouse'),
+    (5726, EXP, 'Expédition Lewis et Clark', '1804', '1806', False, 2, False, "Traversée de l'Ouest américain jusqu'au Pacifique.", 'u:https://fr.wikipedia.org/w/index.php?search=Exp%C3%A9dition%20Lewis%20et%20Clark'),
+    (5727, EXP, 'René Caillié', '1799', '1838', False, 2, True, 'Premier Européen revenu vivant de Tombouctou (1828).', 'u:https://fr.wikipedia.org/w/index.php?search=Ren%C3%A9%20Cailli%C3%A9'),
+    (5728, EXP, "Jules Dumont d'Urville", '1790', '1842', False, 1, True, 'Découvre la terre Adélie en Antarctique (1840).', 'u:https://fr.wikipedia.org/w/index.php?search=Jules%20Dumont%20d%27Urville'),
+    (5729, EXP, 'David Livingstone', '1813', '1873', False, 3, True, "Missionnaire qui traverse l'Afrique et découvre les chutes Victoria.", 'u:https://fr.wikipedia.org/w/index.php?search=David%20Livingstone'),
+    (5730, EXP, 'Richard Burton', '1821', '1890', False, 1, True, "Explore l'Afrique de l'Est à la recherche des sources du Nil.", 'u:https://fr.wikipedia.org/w/index.php?search=Richard%20Burton'),
+    (5731, EXP, 'John Hanning Speke', '1827', '1864', False, 1, True, 'Identifie le lac Victoria comme source du Nil (1858).', 'u:https://fr.wikipedia.org/w/index.php?search=John%20Hanning%20Speke'),
+    (5732, EXP, 'Henry Morton Stanley', '1841', '1904', False, 2, True, 'Retrouve Livingstone en 1871 et descend le fleuve Congo.', 'u:https://fr.wikipedia.org/w/index.php?search=Henry%20Morton%20Stanley'),
+    (5733, EXP, 'Pierre Savorgnan de Brazza', '1852', '1905', False, 2, True, "Explore le Congo et l'Ogooué.", 'u:https://fr.wikipedia.org/w/index.php?search=Pierre%20Savorgnan%20de%20Brazza'),
+    (5734, EXP, 'Robert Peary', '1856', '1920', False, 1, True, "Affirme avoir atteint le pôle Nord en 1909 ; la réalité de l'exploit est contestée.", 'u:https://fr.wikipedia.org/w/index.php?search=Robert%20Peary'),
+    (5735, EXP, 'Fridtjof Nansen', '1861', '1930', False, 2, True, 'Traverse le Groenland à ski, dérive vers le pôle sur le Fram ; prix Nobel de la paix.', 'u:https://fr.wikipedia.org/w/index.php?search=Fridtjof%20Nansen'),
+    (5736, EXP, 'Jean-Baptiste Charcot', '1867', '1936', False, 1, True, 'Expéditions en Antarctique à bord du Pourquoi-Pas ?', 'u:https://fr.wikipedia.org/w/index.php?search=Jean-Baptiste%20Charcot'),
+    (5737, EXP, 'Gertrude Bell', '1868', '1926', False, 1, True, "Exploratrice et archéologue des déserts d'Arabie.", 'u:https://fr.wikipedia.org/w/index.php?search=Gertrude%20Bell'),
+    (5738, EXP, 'Alexandra David-Néel', '1868', '1969', False, 2, True, 'Première Européenne à entrer à Lhassa, au Tibet (1924).', 'u:https://fr.wikipedia.org/w/index.php?search=Alexandra%20David-N%C3%A9el'),
+    (5739, EXP, 'Robert Falcon Scott', '1868', '1912', False, 2, True, 'Atteint le pôle Sud après Amundsen et meurt au retour.', 'u:https://fr.wikipedia.org/w/index.php?search=Robert%20Falcon%20Scott'),
+    (5740, EXP, 'Roald Amundsen', '1872', '1928', False, 3, True, 'Premier au pôle Sud (1911), premier à franchir le passage du Nord-Ouest.', 'u:https://fr.wikipedia.org/w/index.php?search=Roald%20Amundsen'),
+    (5741, EXP, 'Ernest Shackleton', '1874', '1922', False, 2, True, "Sauve tout son équipage après la perte de l'Endurance en Antarctique.", 'u:https://fr.wikipedia.org/w/index.php?search=Ernest%20Shackleton'),
+    (5742, EXP, 'Auguste Piccard', '1884', '1962', False, 1, True, 'Premier vol dans la stratosphère en ballon (1931), puis le bathyscaphe.', 'u:https://fr.wikipedia.org/w/index.php?search=Auguste%20Piccard'),
+    (5743, EXP, 'Théodore Monod', '1902', '2000', False, 1, True, 'Explorateur et naturaliste du Sahara.', 'u:https://fr.wikipedia.org/w/index.php?search=Th%C3%A9odore%20Monod'),
+    (5744, EXP, 'Paul-Émile Victor', '1907', '1995', False, 2, True, 'Fondateur des Expéditions polaires françaises.', 'u:https://fr.wikipedia.org/w/index.php?search=Paul-%C3%89mile%20Victor'),
+    (5745, EXP, 'Jacques-Yves Cousteau', '1910', '1997', False, 3, True, 'Coinventeur du scaphandre autonome, il fait découvrir le monde sous-marin.', 'u:https://fr.wikipedia.org/w/index.php?search=Jacques-Yves%20Cousteau'),
+    (5746, EXP, 'Haroun Tazieff', '1914', '1998', False, 1, True, 'Volcanologue qui descend au bord des cratères.', 'u:https://fr.wikipedia.org/w/index.php?search=Haroun%20Tazieff'),
+    (5747, EXP, 'Jacques Piccard', '1922', '2008', False, 2, True, 'Descend au fond de la fosse des Mariannes en 1960.', 'u:https://fr.wikipedia.org/w/index.php?search=Jacques%20Piccard'),
+    (5748, EXP, 'Neil Armstrong', '1930', '2012', False, 3, True, 'Premier homme à marcher sur la Lune (1969).', 'u:https://fr.wikipedia.org/w/index.php?search=Neil%20Armstrong'),
+    (5749, EXP, 'Youri Gagarine', '1934', '1968', False, 3, True, "Premier homme dans l'espace (1961).", 'u:https://fr.wikipedia.org/w/index.php?search=Youri%20Gagarine'),
+    (5750, EXP, 'Valentina Terechkova', '1937', 'en cours', False, 2, True, "Première femme dans l'espace (1963).", 'u:https://fr.wikipedia.org/w/index.php?search=Valentina%20Terechkova'),
+]
+
+PAYS_EXP = """
+5701 FR,GR|5702 CN|5703 NO,IS|5704 IS|5705 IT|5706 MA|5707 CN|5708 PT|5709 IT,ES|5710 IT,GB|5711 IT|5712 PT|5713 PT|5714 PT,ES|5715 ES|5716 FR,CA|5717 ES|5718 GB|5719 FR,CA|5720 NL|5721 FR,US|5722 DK,RU|5723 GB|5724 FR|5725 FR|5726 US|5727 FR|5728 FR|5729 GB|5730 GB|5731 GB|5732 GB,US|5733 IT,FR|5734 US|5735 NO|5736 FR|5737 GB|5738 FR|5739 GB|5740 NO|5741 GB|5742 CH|5743 FR|5744 FR|5745 FR|5746 FR|5747 CH|5748 US|5749 RU|5750 RU
+"""
