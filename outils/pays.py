@@ -159,6 +159,8 @@ from lot_films import PAYS_FI  # noqa: E402
 T += PAYS_FI
 from lot_savants2 import PAYS_SV2  # noqa: E402
 T += PAYS_SV2
+from lot_courants_mode import PAYS_CM  # noqa: E402
+T += PAYS_CM
 
 def lire():
     pays = {}
