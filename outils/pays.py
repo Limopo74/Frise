@@ -165,8 +165,10 @@ from lot_savants2 import PAYS_SV2  # noqa: E402
 T += PAYS_SV2
 from lot_courants_mode import PAYS_CM  # noqa: E402
 T += PAYS_CM
-from lot_courants_peinture import PAYS_CP  # noqa: E402
-T += PAYS_CP
+from lot_courants_peinture import PAYS_CPE  # noqa: E402
+T += PAYS_CPE
+from lot_courants_archi import PAYS_CAR  # noqa: E402
+T += PAYS_CAR
 
 def lire():
     pays = {}

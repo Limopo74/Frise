@@ -1258,8 +1258,12 @@ from lot_courants_mode2 import LOT_CM2  # noqa: E402
 FICHES += LOT_CM2
 
 # Courants de peinture (lot 39, numéros 5401 et suivants)
-from lot_courants_peinture import LOT_CP, NOUVELLES_FAMILLES_CP  # noqa: E402
-FICHES += LOT_CP
+from lot_courants_peinture import LOT_CPE, NOUVELLES_FAMILLES_CPE  # noqa: E402
+FICHES += LOT_CPE
+
+# Courants d'architecture (lot 40, numéros 5501 et suivants)
+from lot_courants_archi import LOT_CAR, NOUVELLES_FAMILLES_CAR  # noqa: E402
+FICHES += LOT_CAR
 
 # Rubrique -> famille de l'application
 # Guerres et grands événements de guerre (numéros 3001 et suivants)
@@ -1287,7 +1291,7 @@ from lot_rois import LOT_RE, NOUVELLES_FAMILLES_RE  # noqa: E402
 FICHES += LOT_RE
 
 FAMILLE_DE = {
-    **NOUVELLES_FAMILLES_RE, **NOUVELLES_FAMILLES_PO, **NOUVELLES_FAMILLES_ST, **NOUVELLES_FAMILLES_SA, **NOUVELLES_FAMILLES_PR, **NOUVELLES_FAMILLES_GU, **NOUVELLES_FAMILLES, **NOUVELLES_FAMILLES_2, **NOUVELLES_FAMILLES_3, **NOUVELLES_FAMILLES_4, **NOUVELLES_FAMILLES_5, **NOUVELLES_FAMILLES_IN, **NOUVELLES_FAMILLES_MB, **NOUVELLES_FAMILLES_OD, **NOUVELLES_FAMILLES_IF, **NOUVELLES_FAMILLES_GR, **NOUVELLES_FAMILLES_MC, **NOUVELLES_FAMILLES_JB, **NOUVELLES_FAMILLES_FI, **NOUVELLES_FAMILLES_CM, **NOUVELLES_FAMILLES_CP,
+    **NOUVELLES_FAMILLES_RE, **NOUVELLES_FAMILLES_PO, **NOUVELLES_FAMILLES_ST, **NOUVELLES_FAMILLES_SA, **NOUVELLES_FAMILLES_PR, **NOUVELLES_FAMILLES_GU, **NOUVELLES_FAMILLES, **NOUVELLES_FAMILLES_2, **NOUVELLES_FAMILLES_3, **NOUVELLES_FAMILLES_4, **NOUVELLES_FAMILLES_5, **NOUVELLES_FAMILLES_IN, **NOUVELLES_FAMILLES_MB, **NOUVELLES_FAMILLES_OD, **NOUVELLES_FAMILLES_IF, **NOUVELLES_FAMILLES_GR, **NOUVELLES_FAMILLES_MC, **NOUVELLES_FAMILLES_JB, **NOUVELLES_FAMILLES_FI, **NOUVELLES_FAMILLES_CM, **NOUVELLES_FAMILLES_CPE, **NOUVELLES_FAMILLES_CAR,
     A: 'tec', BV: 'tec', 'Ingénieurs': 'tec', 'Expositions universelles': 'tec',
     AR: 'art', PE: 'art', 'Cathédrales et édifices religieux': 'art', 'Monuments et chantiers': 'art',
     'Chanteuses et chanteurs': 'let', 'Dessins animés': 'let', 'Musiciens et groupes': 'let', 'Compositeurs': 'let',

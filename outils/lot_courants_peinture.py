@@ -1,9 +1,9 @@
 # Courants de peinture (lot 39)
 CP = 'Courants de peinture'
 
-NOUVELLES_FAMILLES_CP = {CP: 'art'}
+NOUVELLES_FAMILLES_CPE = {CP: 'art'}
 
-LOT_CP = [
+LOT_CPE = [
     (5401, CP, 'Peintures de la grotte Chauvet', '-36000', None, True, 3, False, 'Parmi les plus anciennes peintures connues : lions, chevaux, rhinocéros.', 'u:https://fr.wikipedia.org/w/index.php?search=Grotte%20Chauvet'),
     (5402, CP, 'Peintures de la grotte de Lascaux', '-17000', None, True, 3, False, 'Grands taureaux et chevaux, surnommée la « chapelle Sixtine » de la préhistoire.', 'u:https://fr.wikipedia.org/w/index.php?search=Grotte%20de%20Lascaux'),
     (5403, CP, 'La peinture romaine de Pompéi', '-100', '79', True, 2, False, 'Fresques des villas, conservées sous les cendres du Vésuve.', 'u:https://fr.wikipedia.org/w/index.php?search=Peinture%20romaine'),
@@ -46,6 +46,6 @@ LOT_CP = [
     (5440, CP, 'Le street art', '1970', 'en cours', True, 2, False, 'De la rue new-yorkaise aux musées : Basquiat, Banksy, JR.', 'u:https://fr.wikipedia.org/w/index.php?search=Art%20urbain'),
 ]
 
-PAYS_CP = """
+PAYS_CPE = """
 5401 FR|5402 FR|5403 IT|5404 TR,GR|5405 FR|5406 FR,IT|5407 BE,NL|5408 IT|5409 IT|5410 DE,BE,NL|5411 IT|5412 IT|5413 IT,BE,ES|5414 IT|5415 NL|5416 FR|5417 FR|5418 FR|5419 FR,GB,DE|5420 FR|5421 FR|5422 GB|5423 FR|5424 FR|5425 FR,BE|5426 FR|5427 FR|5428 FR|5429 DE,AT|5430 FR|5431 IT|5432 DE,FR|5433 RU|5434 CH,FR,DE|5435 NL|5436 FR,BE,ES|5437 US|5438 GB,US|5439 FR|5440 US,FR,GB
 """
