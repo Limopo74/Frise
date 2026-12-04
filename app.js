@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.1 du 4 décembre 2026';
+const VERSION_APPLI = '1.2 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -130,13 +130,15 @@ function lireCouleurs() {
 // Sens de la frise : verticale par défaut (téléphone en portrait), horizontale en option
 const iconesEl = document.getElementById('icones');
 let VERTICAL = !reglages.horizontale;
-let RUBAN = 0, hautIcones = 0, VOIE = 150;
+let RUBAN = 0, hautIcones = 0, VOIE = 150, RESERVE = 0;
 
 function appliquerSens() {
   VERTICAL = !reglages.horizontale;
   document.body.classList.toggle('vertical', VERTICAL);
   RUBAN = VERTICAL ? iconesEl.offsetWidth : 0;
   hautIcones = VERTICAL ? iconesEl.offsetHeight : 0;
+  // La frise se termine juste avant les icônes, pour que l'année en cours reste visible
+  RESERVE = VERTICAL ? hautIcones + 4 : iconesEl.offsetWidth + 12;
   VOIE = Math.max(130, Math.min(190, (W - RUBAN - 24) / 2));
   demanderDessin();
 }
@@ -151,14 +153,15 @@ function redimensionner() {
 }
 
 const MARGE = 12;
-const longueurUtile = () => (VERTICAL ? H : W) - 2 * MARGE;
-const centreAxe = () => (VERTICAL ? H : W) / 2;
+const longueurUtile = () => (VERTICAL ? H : W) - 2 * MARGE - RESERVE;
+const centreAxe = () => MARGE + longueurUtile() / 2;
 const X = (an) => MARGE + (an - (vue.c - vue.s / 2)) / vue.s * longueurUtile();
 const anA = (px) => vue.c - vue.s / 2 + (px - MARGE) / longueurUtile() * vue.s;
 
 function borner() {
   vue.s = Math.max(0.6, Math.min(130000, vue.s));
-  vue.c = Math.max(MIN_AN, Math.min(MAX_AN, vue.c));
+  // La frise s'arrête à la fin de l'année en cours : rien à montrer au-delà
+  vue.c = Math.max(MIN_AN, Math.min(ANNEE_EN_COURS + 1 - vue.s / 2, vue.c));
   vue.oy = Math.max(0, Math.min(oyMax, vue.oy));
 }
 function importanceMini() {
@@ -321,14 +324,24 @@ function dessiner(maintenant) {
   // Bande du temps, toujours en bas
   ctx.fillStyle = couleurs.bande;
   ctx.fillRect(0, basZone, W, BANDE);
-  const limiteDroite = W - 190;
+  const xAnnee = X(ANNEE_EN_COURS + 0.5);
+  const anneeVisible = xAnnee > 70 && xAnnee < W - 10;
+  ctx.fillStyle = couleurs.encre; ctx.globalAlpha = 0.3;
+  ctx.fillRect(Math.round(X(ANNEE_EN_COURS + 1)), hautZone, 1, basZone - hautZone);
+  ctx.globalAlpha = 1;
   ctx.fillStyle = couleurs.bandeEncre;
   ctx.font = police(600, 12.5);
   ctx.textAlign = 'center';
   for (const g of grads) {
-    if (g.x < 70 || g.x > limiteDroite) continue;
+    if (g.x < 70 || g.x > W - RESERVE - 14) continue;
+    if (anneeVisible && Math.abs(g.x - xAnnee) < 44) continue;
     ctx.fillRect(Math.round(g.x), basZone, 1, 8);
     ctx.fillText(g.n, g.x, basZone + 27);
+  }
+  if (anneeVisible && vue.s > 2) {
+    ctx.font = police(800, 12.5);
+    ctx.fillRect(Math.round(xAnnee), basZone, 1, 8);
+    ctx.fillText(String(ANNEE_EN_COURS), xAnnee, basZone + 27);
   }
   ctx.textAlign = 'left';
   if (!rechercheOuverte) {
@@ -365,6 +378,9 @@ function dessinerVertical(naissance) {
   const grads = graduations();
   ctx.fillStyle = couleurs.trait;
   for (const g of grads) ctx.fillRect(gauche, Math.round(g.x), droite - gauche, 1);
+  ctx.fillStyle = couleurs.encre; ctx.globalAlpha = 0.3;
+  ctx.fillRect(gauche, Math.round(X(ANNEE_EN_COURS + 1)), droite - gauche, 1);
+  ctx.globalAlpha = 1;
 
   const choisie = vue.choix ? donnees.fiches.find((f) => f.id === vue.choix) : null;
   let corA = 0, corB = 0;
@@ -469,10 +485,18 @@ function dessinerVertical(naissance) {
   ctx.fillStyle = couleurs.bandeEncre;
   ctx.font = police(600, 11.5);
   ctx.textAlign = 'right';
+  const yAnnee = X(ANNEE_EN_COURS + 0.5);
+  const anneeVisible = yAnnee > 38 && yAnnee < H - hautIcones + 2 && vue.s > 2;
   for (const g of grads) {
     if (g.x < 38 || g.x > H - hautIcones - 10) continue;
+    if (anneeVisible && Math.abs(g.x - yAnnee) < 22) continue;
     ctx.fillRect(gauche - 7, Math.round(g.x), 7, 1);
     ctx.fillText(g.n, gauche - 11, g.x + 4);
+  }
+  if (anneeVisible) {
+    ctx.font = police(800, 11.5);
+    ctx.fillRect(gauche - 7, Math.round(yAnnee), 7, 1);
+    ctx.fillText(String(ANNEE_EN_COURS), gauche - 11, yAnnee + 4);
   }
   ctx.textAlign = 'center';
   ctx.globalAlpha = 0.6;
