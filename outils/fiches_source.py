@@ -1272,6 +1272,8 @@ FICHES += LOT_PHO
 # Explorateurs (lot 42, numéros 5701 et suivants)
 from lot_explorateurs import LOT_EXP, NOUVELLES_FAMILLES_EXP  # noqa: E402
 FICHES += LOT_EXP
+from lot_explorateurs2 import LOT_EXP2  # noqa: E402
+FICHES += LOT_EXP2
 from lot_photographes2 import LOT_PG2  # noqa: E402
 FICHES += LOT_PG2
 
