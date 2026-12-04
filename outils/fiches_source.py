@@ -1254,6 +1254,8 @@ FICHES += LOT_SV2
 # Courants de mode (lot 38, numéros 5301 et suivants)
 from lot_courants_mode import LOT_CM, NOUVELLES_FAMILLES_CM  # noqa: E402
 FICHES += LOT_CM
+from lot_courants_mode2 import LOT_CM2  # noqa: E402
+FICHES += LOT_CM2
 
 # Rubrique -> famille de l'application
 # Guerres et grands événements de guerre (numéros 3001 et suivants)
