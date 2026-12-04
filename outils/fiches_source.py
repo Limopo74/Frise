@@ -1182,8 +1182,13 @@ FICHES += [
     (1250, BC, 'Disney Wish', '2022-07-14', None, False, 1, False, "Premier navire de Disney au gaz naturel.", W('Disney Wish')),
 ]
 
+# Grands journaux, assassinats politiques, dérives sectaires (lots 15 à 17)
+from lot_15_17 import LOT_GJ, LOT_AP, LOT_DS, NOUVELLES_FAMILLES  # noqa: E402
+FICHES += LOT_GJ + LOT_AP + LOT_DS
+
 # Rubrique -> famille de l'application
 FAMILLE_DE = {
+    **NOUVELLES_FAMILLES,
     A: 'tec', BV: 'tec', 'Ingénieurs': 'tec', 'Expositions universelles': 'tec',
     AR: 'art', PE: 'art', 'Cathédrales et édifices religieux': 'art', 'Monuments et chantiers': 'art',
     'Chanteuses et chanteurs': 'let', 'Dessins animés': 'let', 'Musiciens et groupes': 'let', 'Compositeurs': 'let',
