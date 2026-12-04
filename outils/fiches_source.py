@@ -1268,6 +1268,8 @@ FICHES += LOT_CAR
 # Photographes (lot 41, numéros 5601 et suivants)
 from lot_photographes import LOT_PHO, NOUVELLES_FAMILLES_PHO  # noqa: E402
 FICHES += LOT_PHO
+from lot_photographes2 import LOT_PG2  # noqa: E402
+FICHES += LOT_PG2
 
 # Rubrique -> famille de l'application
 # Guerres et grands événements de guerre (numéros 3001 et suivants)
