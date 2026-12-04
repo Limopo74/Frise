@@ -1199,9 +1199,13 @@ FICHES += LOT_GE
 from lot_22 import LOT_GC, NOUVELLES_FAMILLES_4  # noqa: E402
 FICHES += LOT_GC
 
+# Grandes épidémies et crises politiques (lots 23 et 24)
+from lot_23_24 import LOT_EP, LOT_CP, NOUVELLES_FAMILLES_5  # noqa: E402
+FICHES += LOT_EP + LOT_CP
+
 # Rubrique -> famille de l'application
 FAMILLE_DE = {
-    **NOUVELLES_FAMILLES, **NOUVELLES_FAMILLES_2, **NOUVELLES_FAMILLES_3, **NOUVELLES_FAMILLES_4,
+    **NOUVELLES_FAMILLES, **NOUVELLES_FAMILLES_2, **NOUVELLES_FAMILLES_3, **NOUVELLES_FAMILLES_4, **NOUVELLES_FAMILLES_5,
     A: 'tec', BV: 'tec', 'Ingénieurs': 'tec', 'Expositions universelles': 'tec',
     AR: 'art', PE: 'art', 'Cathédrales et édifices religieux': 'art', 'Monuments et chantiers': 'art',
     'Chanteuses et chanteurs': 'let', 'Dessins animés': 'let', 'Musiciens et groupes': 'let', 'Compositeurs': 'let',

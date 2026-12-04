@@ -96,13 +96,20 @@ T = """
 1458 EU|1459 US|1460 FR|1461 GB|1462 AT|1463 FR|1464 GB|1465 US|1466 DE|1467 US|1469 US|1470 AT|1471 HU|1472 US
 1475 MX|1476 US|1477 JP|1478 GB|1479 MX|1480 TH|1481 RU|1482 US|1483 AR|1484 ZW|1485 US|1486 GR|1487 VE|1489 CN
 1490 EU|1491 US
+1492 GR|1493 IT|1494 IT|1495 TR|1497 IT|1498 GB|1499 IT|1500 MX|1501 MX|1502 IT|1503 GB|1504 FR|1505 US|1506 GB
+1507 HT|1508 IN|1509 FR|1510 AT|1511 GB|1512 CN|1513 FJ|1514 DE|1515 FR|1517 FR|1520 RU|1521 GB|1523 US
+1526 CD|1528 US|1529 FR|1531 GB|1532 CN|1533 CN|1534 MX|1535 HT|1536 GN|1537 BR|1538 YE|1539 CN|1540 GB
+1542 FR|1543 FR|1544 FR|1545 FR|1546 FR|1547 FR|1548 FR|1549 FR|1550 FR|1551 FR|1552 FR|1553 FR|1554 FR
+1555 FR,GB|1556 FR,DE|1558 DE|1559 DE|1560 FR|1561 DE|1562 DE|1563 EG|1564 HU|1565 FR|1566 FR|1567 DE
+1568 CU,US,RU|1569 CZ|1570 FR|1571 CL|1572 PT|1573 IR,US|1574 PL|1575 CN|1576 DE|1577 RU|1578 RU|1579 RU
+1580 US|1581 US|1582 FR|1583 FR|1584 TN|1585 UA|1586 GB|1587 ES|1588 FR|1589 US|1590 FR|1591 KR
 """
 
 NOMS = {
  'AE': 'Émirats arabes unis', 'AF': 'Afghanistan', 'AR': 'Argentine', 'AT': 'Autriche', 'AU': 'Australie', 'BA': 'Bosnie-Herzégovine',
  'BD': 'Bangladesh', 'BE': 'Belgique', 'BF': 'Burkina Faso', 'BR': 'Brésil', 'BY': 'Biélorussie', 'CA': 'Canada', 'CD': 'Congo (RDC)',
  'CH': 'Suisse', 'CI': 'Côte d’Ivoire', 'CL': 'Chili', 'CN': 'Chine', 'CZ': 'Tchéquie', 'DE': 'Allemagne', 'DK': 'Danemark',
- 'DZ': 'Algérie', 'EG': 'Égypte', 'ES': 'Espagne', 'EU': 'Europe', 'FI': 'Finlande', 'FR': 'France', 'GB': 'Royaume-Uni', 'GR': 'Grèce',
+ 'DZ': 'Algérie', 'EG': 'Égypte', 'ES': 'Espagne', 'FJ': 'Fidji', 'GN': 'Guinée', 'CU': 'Cuba', 'TN': 'Tunisie', 'YE': 'Yémen', 'EU': 'Europe', 'FI': 'Finlande', 'FR': 'France', 'GB': 'Royaume-Uni', 'GR': 'Grèce',
  'GW': 'Guinée-Bissau', 'GY': 'Guyana', 'HT': 'Haïti', 'HU': 'Hongrie', 'ID': 'Indonésie', 'IE': 'Irlande', 'IL': 'Israël', 'IN': 'Inde', 'IR': 'Iran',
  'IT': 'Italie', 'JM': 'Jamaïque', 'JP': 'Japon', 'KE': 'Kenya', 'KH': 'Cambodge', 'KR': 'Corée du Sud', 'LB': 'Liban', 'MA': 'Maroc',
  'ML': 'Mali', 'MX': 'Mexique', 'MY': 'Malaisie', 'NL': 'Pays-Bas', 'NO': 'Norvège', 'PA': 'Panama', 'PE': 'Pérou', 'PK': 'Pakistan',
