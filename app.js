@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.9 du 4 décembre 2026';
+const VERSION_APPLI = '1.10 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -734,10 +734,21 @@ const contenu = document.getElementById('contenu');
 const voile = document.getElementById('voile');
 let feuilleType = null;
 
+// Les réglages s'ouvrent dans une fenêtre au centre ; le reste monte du bas
 function ouvrirFeuille(type, html) {
+  const fenetre = type === 'reglages';
+  if (feuille.classList.contains('fenetre') !== fenetre) {
+    feuille.classList.add('glisse');
+    if (feuille.classList.contains('ouvert')) feuille.classList.remove('ouvert');
+    feuille.classList.toggle('fenetre', fenetre);
+    voile.classList.toggle('fort', fenetre);
+    void feuille.offsetHeight;
+    feuille.classList.remove('glisse');
+  }
   feuilleType = type;
   contenu.innerHTML = html;
   contenu.scrollTop = 0;
+  void feuille.offsetHeight;
   feuille.classList.add('ouvert'); feuille.setAttribute('aria-hidden', 'false');
   voile.classList.add('ouvert');
 }
@@ -1070,6 +1081,7 @@ async function actualiser() {
     }
     if (window.caches) { const cles = await caches.keys(); await Promise.all(cles.map((k) => caches.delete(k))); }
   } catch (err) { /* hors ligne : on recharge quand même */ }
+  try { sessionStorage.setItem('frise-rouvrir', 'reglages'); } catch (err) { /* rien */ }
   location.reload();
 }
 
@@ -1149,6 +1161,15 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () 
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { donnees.vue = { c: vue.c, s: vue.s, oy: vue.oy }; try { localStorage.setItem(CLE, JSON.stringify(donnees)); } catch (err) { /* rien */ } } });
 redimensionner();
 if (!localStorage.getItem(CLE)) sauvegarder();
+
+// Après « Actualiser l'application », on revient sur les réglages
+try {
+  if (sessionStorage.getItem('frise-rouvrir') === 'reglages') {
+    sessionStorage.removeItem('frise-rouvrir');
+    ouvrirReglages();
+    message('Application à jour : version ' + VERSION_APPLI);
+  }
+} catch (err) { /* rien */ }
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js').catch(() => {});

@@ -89,6 +89,7 @@ button { cursor: pointer; }
 
 /* Voile et feuille qui monte du bas */
 #voile { position: fixed; inset: 0; background: rgba(0, 0, 0, .2); opacity: 0; pointer-events: none; transition: opacity .25s; }
+#voile.fort { background: rgba(0, 0, 0, .4); }
 #voile.ouvert { opacity: 1; pointer-events: auto; }
 #feuille {
   position: fixed; left: 0; right: 0; bottom: 0; height: min(62vh, 300px);
@@ -100,6 +101,20 @@ button { cursor: pointer; }
 }
 #feuille.ouvert { transform: translateY(0); }
 #feuille.glisse { transition: none; }
+/* Fenêtre au centre de l'écran (réglages) */
+#feuille.fenetre {
+  left: 50%; right: auto; top: 50%; bottom: auto;
+  width: min(540px, calc(100vw - 24px)); height: auto; max-height: calc(100dvh - 32px);
+  border-radius: 16px; padding-top: 18px; padding-bottom: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+  opacity: 0; pointer-events: none; transform: translate(-50%, -47%) scale(.97);
+  transition: transform .22s cubic-bezier(.2, .8, .2, 1), opacity .18s;
+}
+#feuille.fenetre.ouvert { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%); }
+#feuille.fenetre.glisse { transition: none; }
+#feuille.fenetre #poignee { display: none; }
+#feuille.fenetre #fermer { top: 12px; right: 12px; }
+#feuille.fenetre #contenu { min-height: 0; }
 #poignee { height: 24px; flex: none; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab; }
 #poignee span { width: 42px; height: 4px; border-radius: 2px; background: var(--gris); opacity: .5; }
 #fermer {
@@ -206,7 +221,7 @@ body.bas #recherche { right: 10px; bottom: calc(56px + env(safe-area-inset-botto
 body.bas #champ-recherche { height: 32px; border-radius: 16px; font-size: 15px; }
 
 @media (orientation: portrait) {
-  #feuille { height: auto; max-height: min(80vh, 620px); }
+  #feuille:not(.fenetre) { height: auto; max-height: min(80vh, 620px); }
   #contenu { min-height: 0; }
 }
 
@@ -217,3 +232,4 @@ body.bas #champ-recherche { height: 32px; border-radius: 16px; font-size: 15px; 
   .formulaire { grid-template-columns: 1fr 1fr; }
   .reglages { grid-template-columns: 1fr; }
 }
+#feuille.fenetre .reglages { grid-template-columns: 1fr; gap: 14px; }
