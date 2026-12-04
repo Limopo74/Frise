@@ -182,15 +182,21 @@ function appliquerSens() {
   const boite = iconesEl.getBoundingClientRect();
   RUBAN = VERTICAL ? boite.width / ECH : 0;
   hautIcones = VERTICAL ? boite.height / ECH : 0;
-  BAS = sens === 'bas' ? boite.height / ECH : 0;
+  // Temps en bas : les boutons sont en haut, la toile commence en dessous ; en bas, seule la barre de gestes
+  BAS = sens === 'bas' ? sondeBas.offsetHeight / ECH : 0;
+  if (Math.abs(toile.clientHeight / ECH - H) > 1 || Math.abs(toile.getBoundingClientRect().top - toileHaut) > 1) { redimensionner(); return; }
   // La frise se termine avant les icônes, pour que l'année en cours reste visible
-  RESERVE = VERTICAL ? hautIcones + 4 : BAS ? 20 : boite.width / ECH + 12;
+  RESERVE = VERTICAL ? hautIcones + 4 : sens === 'bas' ? 20 : boite.width / ECH + 12;
   VOIE = Math.max(130, Math.min(190, (W - RUBAN - 24) / 2));
   demanderDessin();
 }
 
 // Taille du texte : toute la frise est dessinée un peu plus petite ou plus grande
-let ECH = 1;
+let ECH = 1, toileHaut = 0;
+// Hauteur de la barre de gestes du téléphone, pour que la bande des années reste au-dessus
+const sondeBas = document.createElement('div');
+sondeBas.id = 'sonde-bas';
+document.body.appendChild(sondeBas);
 function redimensionner() {
   ECH = { petit: 0.88, grand: 1.2 }[reglages.taille] || 1;
   document.documentElement.style.setProperty('--ech', ECH);
@@ -199,6 +205,7 @@ function redimensionner() {
   // (la hauteur de la fenêtre change avec la barre d'adresse et le clavier)
   const lw = toile.clientWidth || window.innerWidth, lh = toile.clientHeight || window.innerHeight;
   W = lw / ECH; H = lh / ECH;
+  toileHaut = toile.getBoundingClientRect().top;
   toile.width = Math.round(lw * DPR); toile.height = Math.round(lh * DPR);
   ctx.setTransform(DPR * ECH, 0, 0, DPR * ECH, 0, 0);
   lireCouleurs();
@@ -422,7 +429,7 @@ function dessiner(maintenant) {
   ctx.font = police(600, 12.5);
   ctx.textAlign = 'center';
   for (const g of grads) {
-    if (g.x < 70 || g.x > W - RESERVE - 14) continue;
+    if (g.x < 84 || g.x > W - RESERVE - 14) continue;
     if (anneeVisible && Math.abs(g.x - xAnnee) < 44) continue;
     ctx.fillRect(Math.round(g.x), basBande, 1, 8);
     ctx.fillText(g.n, g.x, basBande + 27);
@@ -792,14 +799,14 @@ toile.addEventListener('pointerdown', (e) => {
   if (typeof animZoom !== 'undefined') cancelAnimationFrame(animZoom);
   if (typeof animVisee !== 'undefined') cancelAnimationFrame(animVisee);
   toile.setPointerCapture(e.pointerId);
-  pointeurs.set(e.pointerId, { x: (e.clientX / ECH), y: (e.clientY / ECH) });
+  pointeurs.set(e.pointerId, { x: (e.clientX / ECH), y: ((e.clientY - toileHaut) / ECH) });
   clearTimeout(minuterieLong);
   appuiLongFait = false;
   if (pointeurs.size === 1) {
     aBouge = false;
-    geste = { mode: 'glisse', x0: (e.clientX / ECH), y0: (e.clientY / ECH), c0: vue.c, oy0: vue.oy };
-    trace = [{ t: performance.now(), x: (e.clientX / ECH), y: (e.clientY / ECH) }];
-    const px = e.clientX / ECH, py = e.clientY / ECH;
+    geste = { mode: 'glisse', x0: (e.clientX / ECH), y0: ((e.clientY - toileHaut) / ECH), c0: vue.c, oy0: vue.oy };
+    trace = [{ t: performance.now(), x: (e.clientX / ECH), y: ((e.clientY - toileHaut) / ECH) }];
+    const px = e.clientX / ECH, py = (e.clientY - toileHaut) / ECH;
     minuterieLong = setTimeout(() => { if (!aBouge && pointeurs.size === 1) appuiLong(px, py); }, 480);
   } else if (pointeurs.size === 2) {
     const [a, b] = [...pointeurs.values()];
@@ -810,13 +817,13 @@ toile.addEventListener('pointerdown', (e) => {
 
 toile.addEventListener('pointermove', (e) => {
   if (!pointeurs.has(e.pointerId) || !geste) return;
-  pointeurs.set(e.pointerId, { x: (e.clientX / ECH), y: (e.clientY / ECH) });
+  pointeurs.set(e.pointerId, { x: (e.clientX / ECH), y: ((e.clientY - toileHaut) / ECH) });
   if (geste.mode === 'glisse' && pointeurs.size === 1) {
-    const dx = (e.clientX / ECH) - geste.x0, dy = (e.clientY / ECH) - geste.y0;
+    const dx = (e.clientX / ECH) - geste.x0, dy = ((e.clientY - toileHaut) / ECH) - geste.y0;
     if (!aBouge && Math.abs(dx) + Math.abs(dy) < 6) return;
     aBouge = true;
     clearTimeout(minuterieLong);
-    trace.push({ t: performance.now(), x: (e.clientX / ECH), y: (e.clientY / ECH) });
+    trace.push({ t: performance.now(), x: (e.clientX / ECH), y: ((e.clientY - toileHaut) / ECH) });
     if (trace.length > 6) trace.shift();
     const dAxe = VERTICAL ? dy : dx, dTravers = VERTICAL ? dx : dy;
     if (Math.abs(dTravers) > 3) montrerNoms();
@@ -858,7 +865,7 @@ function finPointeur(e) {
     memoriserVue();
     return;
   }
-  if (!aBouge && !appuiLongFait && e.type === 'pointerup') appui((e.clientX / ECH), (e.clientY / ECH), e.pointerType);
+  if (!aBouge && !appuiLongFait && e.type === 'pointerup') appui((e.clientX / ECH), ((e.clientY - toileHaut) / ECH), e.pointerType);
   appuiLongFait = false;
   memoriserVue();
 }
@@ -972,12 +979,12 @@ function appui(x, y, type) {
   else if (vue.choix && feuilleType !== 'fiche') { vue.choix = null; demanderDessin(); }
 }
 
-toile.addEventListener('dblclick', (e) => zoomerEn(VERTICAL ? (e.clientY / ECH) : (e.clientX / ECH), 0.4));
+toile.addEventListener('dblclick', (e) => zoomerEn(VERTICAL ? ((e.clientY - toileHaut) / ECH) : (e.clientX / ECH), 0.4));
 
 toile.addEventListener('wheel', (e) => {
   e.preventDefault();
   cancelAnimationFrame(animElan);
-  if (e.ctrlKey) { zoomerEn(VERTICAL ? (e.clientY / ECH) : (e.clientX / ECH), Math.exp(e.deltaY * 0.01)); return; }
+  if (e.ctrlKey) { zoomerEn(VERTICAL ? ((e.clientY - toileHaut) / ECH) : (e.clientX / ECH), Math.exp(e.deltaY * 0.01)); return; }
   const dAxe = VERTICAL ? e.deltaY : e.deltaX, dTravers = VERTICAL ? e.deltaX : e.deltaY;
   vue.c += dAxe / longueurUtile() * vue.s;
   vue.oy += dTravers;

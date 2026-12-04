@@ -189,7 +189,7 @@ button { cursor: pointer; }
 .champ-court { width: 90px; height: 36px; border: 0; border-radius: 8px; padding: 0 10px; background: var(--doux); color: var(--encre); font-size: 14px; }
 
 #message {
-  position: fixed; left: 50%; top: 14px; transform: translate(-50%, -80px);
+  position: fixed; left: 50%; top: 14px; transform: translate(-50%, -200px);
   background: var(--encre); color: var(--fond); padding: 9px 16px; border-radius: 18px;
   font-size: 13.5px; font-weight: 600; transition: transform .3s; pointer-events: none; max-width: 90vw;
 }
@@ -211,14 +211,18 @@ body.vertical #icones button { width: 60px; height: 46px; }
 body.vertical #recherche { left: calc(70px + env(safe-area-inset-left)); right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); }
 body.vertical #champ-recherche { height: 38px; border-radius: 19px; font-size: 15px; }
 body.vertical #resultats { bottom: 46px; }
-/* Temps en bas : la bande des années reste libre, les boutons sont rangés juste dessous */
+/* Temps en bas : les boutons en haut de l'écran, la bande des années tout en bas */
 body.bas #icones {
-  left: 0; right: 0; bottom: 0; height: auto;
-  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  justify-content: space-around; border-top: 1px solid rgba(255, 255, 255, .1);
+  left: 0; right: 0; top: 0; bottom: auto; height: auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  justify-content: space-around; border-bottom: 1px solid rgba(255, 255, 255, .1);
 }
-body.bas #icones button { width: 20%; height: 50px; }
-body.bas #recherche { right: 10px; bottom: calc(56px + env(safe-area-inset-bottom)); }
+body.bas #icones button { width: 20%; height: 48px; }
+body.bas #frise { top: calc(49px * var(--ech, 1) + env(safe-area-inset-top)); height: calc(100% - 49px * var(--ech, 1) - env(safe-area-inset-top)); bottom: auto; }
+body.bas #recherche { left: 10px; right: 10px; top: calc(57px * var(--ech, 1) + env(safe-area-inset-top)); bottom: auto; }
+body.bas #resultats { top: 40px; bottom: auto; }
+body.bas #quiz { top: calc(57px * var(--ech, 1) + env(safe-area-inset-top)); }
+body.bas #message { top: calc(60px * var(--ech, 1) + env(safe-area-inset-top)); }
 body.bas #champ-recherche { height: 32px; border-radius: 16px; font-size: 15px; }
 
 @media (orientation: portrait) {
@@ -239,7 +243,6 @@ body.bas #champ-recherche { height: 32px; border-radius: 16px; font-size: 15px; 
 #icones, #contenu { zoom: var(--ech, 1); }
 #recherche { right: calc(240px * var(--ech, 1)); }
 body.vertical #recherche { left: calc(60px * var(--ech, 1) + 10px + env(safe-area-inset-left)); }
-body.bas #recherche { bottom: calc(56px * var(--ech, 1) + env(safe-area-inset-bottom)); }
 
 /* Réglages rangés par sections */
 .reglages section { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--trait); }
@@ -289,3 +292,4 @@ body.vertical #quiz { left: calc(50% + 30px * var(--ech, 1)); width: min(440px, 
 /* Pays dans la fiche et le formulaire */
 .pays-fiche { color: var(--gris); font-weight: 600; margin-left: 8px; }
 .formulaire select { height: 38px; border: 0; border-radius: 8px; padding: 0 10px; background: var(--doux); color: var(--encre); font-size: 14px; font-weight: 500; }
+#sonde-bas { position: fixed; left: 0; bottom: 0; width: 1px; height: env(safe-area-inset-bottom); visibility: hidden; pointer-events: none; }
