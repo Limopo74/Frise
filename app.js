@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.23 du 4 décembre 2026';
+const VERSION_APPLI = '1.24 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -156,13 +156,15 @@ function lireCouleurs() {
 }
 
 // Sens de la frise :
-//  « vertical »   : le temps descend, règle des années à gauche (par défaut)
-//  « bas »        : téléphone en portrait, bande des années en bas, boutons sous la bande
+//  « vertical »   : le temps descend, règle des années à gauche
+//  « bas »        : téléphone en portrait, bande des années en bas, boutons sous la bande (par défaut)
 //  « horizontal » : téléphone en paysage, boutons dans la bande des années
 const iconesEl = document.getElementById('icones');
 const SENS = ['vertical', 'bas', 'horizontal'];
-if (!SENS.includes(reglages.sens)) reglages.sens = reglages.horizontale ? 'horizontal' : 'vertical';
+if (!SENS.includes(reglages.sens)) reglages.sens = reglages.horizontale ? 'horizontal' : 'bas';
 delete reglages.horizontale;
+// « Temps en bas » devient le mode de départ : bascule faite une seule fois, ensuite le choix des réglages est respecté
+if (!reglages.sensDepart2) { if (reglages.sens === 'vertical') reglages.sens = 'bas'; reglages.sensDepart2 = true; }
 let VERTICAL = reglages.sens === 'vertical';
 let RUBAN = 0, hautIcones = 0, VOIE = 150, RESERVE = 0, BAS = 0;
 
@@ -1202,7 +1204,7 @@ function ouvrirReglages() {
 
     '<section><p class="petit-titre">Affichage</p>' +
     choixSegments('r-theme', 'Apparence', [['', 'Auto'], ['clair', 'Clair'], ['sombre', 'Sombre']], reglages.theme || '') +
-    choixSegments('r-sens', 'Frise', [['vertical', 'Verticale'], ['bas', 'Temps en bas'], ['horizontal', 'Paysage']], reglages.sens) +
+    choixSegments('r-sens', 'Frise', [['bas', 'Temps en bas'], ['vertical', 'Verticale'], ['horizontal', 'Paysage']], reglages.sens) +
     choixSegments('r-taille', 'Texte', [['petit', 'Petit'], ['normal', 'Normal'], ['grand', 'Grand']], reglages.taille || 'normal') +
     choixSegments('r-melange', 'Familles', [['', 'Séparées'], ['1', 'Mêlées']], reglages.melange ? '1' : '') +
     choixSegments('r-etiq', 'Étiquettes', [['trait', 'Trait'], ['teinte', 'Teintées'], ['plein', 'Pleines']], reglages.etiquette || 'trait') +
@@ -1290,7 +1292,7 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'vertical', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansAttenuer: false, sansElan: false, nomsToujours: false, masquees: [], rubMasquees: [] });
+    Object.assign(reglages, { theme: '', sens: 'bas', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansAttenuer: false, sansElan: false, nomsToujours: false, masquees: [], rubMasquees: [] });
     vue.oy = 0;
     appliquerTheme(); lireCouleurs(); largeurs.clear(); coupes.clear(); redimensionner(); borner();
     sauvegarder(); ouvrirReglages();
