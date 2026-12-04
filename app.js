@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.7 du 4 décembre 2026';
+const VERSION_APPLI = '1.8 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -304,12 +304,14 @@ function dessiner(maintenant) {
       const xs = barre ? Math.max(-4, x0) : x0 - 3;
       const lb = barre ? Math.min(W + 4, X(f.b)) - xs : 0;
       const pol = police(f.i >= 5 ? 700 : f.i >= 4 ? 600 : 500, 12);
+      const dv = datesVie(f);
+      const dw = dv ? largeurTexte(dv, POLICE_DATES) + 6 : 0;
       const tw = largeurTexte(f.n, pol);
       let tx = barre ? Math.max(0, 8 - xs) : 0;
       // Près du bord droit, le nom d'un point passe à gauche du point
       if (!barre && xs + tw + 10 > W) tx = -tw - 6;
       const debutPris = xs + Math.min(0, tx);
-      const fin = xs + Math.max(lb, tx + tw + 10);
+      const fin = xs + Math.max(lb, tx + tw + dw + 10);
       let r = lignes.findIndex((e) => e + 4 < debutPris);
       if (r < 0) { lignes.push(fin); r = lignes.length - 1; } else lignes[r] = fin;
       const yy = y + r * 24;
@@ -322,10 +324,11 @@ function dessiner(maintenant) {
         ctx.fillStyle = couleurs.encre;
         ctx.font = pol;
         ctx.fillText(f.n, xs + tx, yy + 11);
+        if (dv) { ctx.fillStyle = couleurs.gris; ctx.font = POLICE_DATES; ctx.fillText(dv, xs + tx + tw + 6, yy + 11); }
         if (f.id === vue.choix) { ctx.fillStyle = fam.couleur; ctx.fillRect(xs + tx, yy + 13, tw, 2); }
       }
       ctx.globalAlpha = 1;
-      zonesTouche.push({ x: debutPris - 6, y: yy - 4, w: Math.max(lb, tx + tw) - Math.min(0, tx) + 12, h: 26, id: f.id });
+      zonesTouche.push({ x: debutPris - 6, y: yy - 4, w: Math.max(lb, tx + tw + dw) - Math.min(0, tx) + 12, h: 26, id: f.id });
     }
     // Une famille sans fiche à ce niveau ne prend presque pas de place
     if (lignes.length) y += lignes.length * 24 + 26; else { nomsFamilles.pop(); }
@@ -418,6 +421,13 @@ function dessinerBandesTemps(grads, vertical, a0, a1, b0, b1) {
   ctx.globalAlpha = 1;
 }
 
+// Pour une personne : années de naissance et de mort, écrites à droite du nom
+const POLICE_DATES = police(500, 11);
+function datesVie(f) {
+  if (!f.p || f.b == null) return '';
+  return formatAn(f.a) + '–' + formatAn(f.b);
+}
+
 // Raccourcit un nom trop long pour sa colonne
 const coupes = new Map();
 function couper(txt, pol, max) {
@@ -482,11 +492,17 @@ function dessinerVertical(naissance) {
       const ys = barre ? Math.max(-4, y0) : y0;
       const ye = barre ? Math.min(H + 4, X(f.b)) : y0;
       const pol = police(f.i >= 5 ? 700 : f.i >= 4 ? 600 : 500, 12);
-      const nom = couper(f.n, pol, VOIE - 22);
+      // Les dates vont à droite du nom ; si la colonne est trop étroite, juste dessous
+      const dv = datesVie(f);
+      const dw = dv ? largeurTexte(dv, POLICE_DATES) + 6 : 0;
+      const place = VOIE - 22;
+      const dessous = dv && largeurTexte(f.n, pol) + dw > place;
+      const nom = couper(f.n, pol, dessous || !dv ? place : place - dw);
       const tw = largeurTexte(nom, pol);
+      const hautNom = dessous ? 31 : 18;
       // Le nom d'une durée reste lisible en haut de l'écran tant que la barre est visible
-      const ly = barre ? Math.min(Math.max(ys, 6), Math.max(ys, ye - 16)) : y0 - 8;
-      const debutPris = Math.min(ys, ly), fin = Math.max(ye, ly + 18);
+      const ly = barre ? Math.min(Math.max(ys, 6), Math.max(ys, ye - hautNom + 2)) : y0 - 8;
+      const debutPris = Math.min(ys, ly), fin = Math.max(ye, ly + hautNom);
       let r = voies.findIndex((e) => e + 4 < debutPris);
       if (r < 0) { voies.push(fin); r = voies.length - 1; } else voies[r] = fin;
       const xx = x + r * VOIE;
@@ -499,10 +515,14 @@ function dessinerVertical(naissance) {
         ctx.fillStyle = couleurs.encre;
         ctx.font = pol;
         ctx.fillText(nom, xx + 10, ly + 12);
+        if (dv) {
+          ctx.fillStyle = couleurs.gris; ctx.font = POLICE_DATES;
+          if (dessous) ctx.fillText(dv, xx + 10, ly + 27); else ctx.fillText(dv, xx + 10 + tw + 6, ly + 12);
+        }
         if (f.id === vue.choix) { ctx.fillStyle = fam.couleur; ctx.fillRect(xx + 10, ly + 14, tw, 2); }
       }
       ctx.globalAlpha = 1;
-      zonesTouche.push({ x: xx - 8, y: debutPris - 4, w: tw + 28, h: fin - debutPris + 8, id: f.id });
+      zonesTouche.push({ x: xx - 8, y: debutPris - 4, w: tw + (dessous ? 0 : dw) + 28, h: fin - debutPris + 8, id: f.id });
     }
     if (voies.length) x += voies.length * VOIE + 10; else nomsFamilles.pop();
   }
