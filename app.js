@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.62 du 4 décembre 2026';
+const VERSION_APPLI = '1.63 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1637,6 +1637,8 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () 
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { donnees.vue = { c: vue.c, s: vue.s, oy: vue.oy }; try { localStorage.setItem(CLE, JSON.stringify(donnees)); } catch (err) { /* rien */ } } });
 redimensionner();
 if (!localStorage.getItem(CLE)) sauvegarder();
+// L'appli installée au tout début était bloquée à l'horizontale : on demande au téléphone de la libérer
+try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('any').catch(() => {}); } catch (err) { /* rien */ }
 
 // Après « Actualiser l'application », on revient sur les réglages
 try {
