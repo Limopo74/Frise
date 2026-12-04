@@ -504,6 +504,112 @@ FICHES += [
     (332, CO, 'Ennio Morricone', '1928', '2020-07-06', False, 3, True, "Musiques de film : Le Bon, la Brute et le Truand, Il était une fois dans l'Ouest.", 'cnc_morricone'),
 ]
 
+S['wp_mc_333'] = 'https://fr.wikipedia.org/wiki/Stonehenge'
+S['wp_mc_334'] = 'https://fr.wikipedia.org/wiki/Pyramide_de_Khéops'
+S['wp_mc_335'] = 'https://fr.wikipedia.org/wiki/Grande_Muraille'
+S['wp_mc_336'] = 'https://fr.wikipedia.org/wiki/Parthénon'
+S['wp_mc_337'] = 'https://fr.wikipedia.org/wiki/Pont_du_Gard'
+S['wp_mc_338'] = 'https://fr.wikipedia.org/wiki/Colisée'
+S['wp_mc_339'] = 'https://fr.wikipedia.org/wiki/Panthéon_(Rome)'
+S['wp_mc_340'] = 'https://fr.wikipedia.org/wiki/Tour_de_Londres'
+S['wp_mc_341'] = 'https://fr.wikipedia.org/wiki/Alhambra_(Grenade)'
+S['wp_mc_342'] = 'https://fr.wikipedia.org/wiki/Palais_des_papes_d%27Avignon'
+S['wp_mc_343'] = 'https://fr.wikipedia.org/wiki/Cité_interdite'
+S['wp_mc_344'] = 'https://fr.wikipedia.org/wiki/Machu_Picchu'
+S['wp_mc_345'] = 'https://fr.wikipedia.org/wiki/Château_de_Chambord'
+S['wp_mc_346'] = 'https://fr.wikipedia.org/wiki/Pont_Neuf'
+S['wp_mc_347'] = 'https://fr.wikipedia.org/wiki/Taj_Mahal'
+S['wp_mc_348'] = 'https://fr.wikipedia.org/wiki/Château_de_Versailles'
+S['wp_mc_349'] = 'https://fr.wikipedia.org/wiki/Hôtel_des_Invalides'
+S['wp_mc_350'] = 'https://fr.wikipedia.org/wiki/Saline_royale_d%27Arc-et-Senans'
+S['wp_mc_351'] = 'https://fr.wikipedia.org/wiki/Arc_de_triomphe_de_l%27Étoile'
+S['wp_mc_352'] = 'https://fr.wikipedia.org/wiki/Palais_de_Westminster'
+S['wp_mc_353'] = 'https://fr.wikipedia.org/wiki/Canal_de_Suez'
+S['wp_mc_354'] = 'https://fr.wikipedia.org/wiki/Opéra_Garnier'
+S['wp_mc_355'] = 'https://fr.wikipedia.org/wiki/Pont_de_Brooklyn'
+S['wp_mc_356'] = 'https://fr.wikipedia.org/wiki/Château_de_Neuschwanstein'
+S['wp_mc_357'] = 'https://fr.wikipedia.org/wiki/Statue_de_la_Liberté'
+S['wp_mc_358'] = 'https://fr.wikipedia.org/wiki/Tower_Bridge'
+S['wp_mc_359'] = 'https://fr.wikipedia.org/wiki/Tour_Eiffel'
+S['wp_mc_360'] = 'https://fr.wikipedia.org/wiki/Grand_Palais_(Paris)'
+S['wp_mc_361'] = 'https://fr.wikipedia.org/wiki/Canal_de_Panama'
+S['wp_mc_362'] = 'https://fr.wikipedia.org/wiki/Christ_Rédempteur_(Rio_de_Janeiro)'
+S['wp_mc_363'] = 'https://fr.wikipedia.org/wiki/Mont_Rushmore'
+S['wp_mc_364'] = 'https://fr.wikipedia.org/wiki/Chrysler_Building'
+S['wp_mc_365'] = 'https://fr.wikipedia.org/wiki/Empire_State_Building'
+S['wp_mc_366'] = 'https://fr.wikipedia.org/wiki/Barrage_Hoover'
+S['wp_mc_367'] = 'https://fr.wikipedia.org/wiki/Golden_Gate_Bridge'
+S['wp_mc_368'] = 'https://fr.wikipedia.org/wiki/Atomium'
+S['wp_mc_369'] = 'https://fr.wikipedia.org/wiki/Opéra_de_Sydney'
+S['wp_mc_370'] = 'https://fr.wikipedia.org/wiki/Centre_Pompidou'
+S['wp_mc_371'] = 'https://fr.wikipedia.org/wiki/Tour_CN'
+S['wp_mc_372'] = 'https://fr.wikipedia.org/wiki/Pyramide_du_Louvre'
+S['wp_mc_373'] = 'https://fr.wikipedia.org/wiki/Grande_Arche'
+S['wp_mc_374'] = 'https://fr.wikipedia.org/wiki/Tunnel_sous_la_Manche'
+S['wp_mc_375'] = 'https://fr.wikipedia.org/wiki/Pont_de_Normandie'
+S['wp_mc_376'] = 'https://fr.wikipedia.org/wiki/Musée_Guggenheim_de_Bilbao'
+S['wp_mc_377'] = 'https://fr.wikipedia.org/wiki/Tours_Petronas'
+S['wp_mc_378'] = 'https://fr.wikipedia.org/wiki/Barrage_des_Trois-Gorges'
+S['wp_mc_379'] = 'https://fr.wikipedia.org/wiki/Stade_de_France'
+S['wp_mc_380'] = 'https://fr.wikipedia.org/wiki/Moaï'
+S['wp_mc_381'] = 'https://fr.wikipedia.org/wiki/Viaduc_de_Millau'
+S['wp_mc_382'] = 'https://fr.wikipedia.org/wiki/Burj_Khalifa'
+
+# Monuments et chantiers (lot 9) : sources Wikipédia en français
+MC = 'Monuments et chantiers'
+FICHES += [
+    (333, MC, 'Stonehenge', '-3000', '-2000', True, 3, False, "Cercle de pierres levées dans le sud de l'Angleterre, bâti et remanié pendant un millénaire.", 'wp_mc_333'),
+    (334, MC, 'Pyramide de Khéops', '-2580', '-2560', True, 3, False, 'Tombeau du pharaon Khéops à Gizeh, seule merveille antique encore debout.', 'wp_mc_334'),
+    (335, MC, 'Grande Muraille de Chine', '-700', '1644', True, 3, False, 'Murailles successives contre les peuples du Nord ; la partie la mieux conservée date des Ming.', 'wp_mc_335'),
+    (336, MC, 'Parthénon', '-447', '-432', False, 3, False, "Temple d'Athéna sur l'Acropole d'Athènes, achevé en 438 av. J.-C., décor terminé en 432.", 'wp_mc_336'),
+    (337, MC, 'Pont du Gard', '40', '60', True, 2, False, "Pont-aqueduc romain qui portait l'eau jusqu'à Nîmes.", 'wp_mc_337'),
+    (338, MC, 'Colisée', '72', '80', True, 3, False, 'Amphithéâtre de Rome lancé par Vespasien, inauguré par Titus en 80.', 'wp_mc_338'),
+    (339, MC, 'Panthéon de Rome', '118', '125', True, 2, False, 'Temple reconstruit sous Hadrien, avec la plus grande coupole antique en béton.', 'wp_mc_339'),
+    (340, MC, 'Tour de Londres', '1078', '1100', True, 2, False, 'Forteresse lancée par Guillaume le Conquérant autour de la Tour blanche.', 'wp_mc_340'),
+    (341, MC, 'Alhambra de Grenade', '1238', '1391', True, 2, False, "Palais et forteresse des rois nasrides d'Andalousie.", 'wp_mc_341'),
+    (342, MC, "Palais des papes d'Avignon", '1335', '1352', False, 2, False, "Plus grand palais gothique d'Europe, résidence des papes au XIVe siècle.", 'wp_mc_342'),
+    (343, MC, 'Cité interdite', '1406', '1420', False, 3, False, "Palais impérial de Pékin, voulu par l'empereur Yongle.", 'wp_mc_343'),
+    (344, MC, 'Machu Picchu', '1440', '1470', True, 3, False, 'Cité inca perchée dans les Andes péruviennes, révélée au monde en 1911.', 'wp_mc_344'),
+    (345, MC, 'Château de Chambord', '1519', '1547', False, 3, False, 'Château de la Renaissance voulu par François Ier, célèbre pour son escalier à double vis.', 'wp_mc_345'),
+    (346, MC, 'Pont-Neuf', '1578', '1607', False, 2, False, 'Plus vieux pont de Paris encore debout, achevé sous Henri IV.', 'wp_mc_346'),
+    (347, MC, 'Taj Mahal', '1632', '1653', False, 3, False, 'Mausolée de marbre blanc élevé à Agra par Shah Jahan pour son épouse.', 'wp_mc_347'),
+    (348, MC, 'Château de Versailles', '1661', '1710', True, 3, False, 'Le pavillon de chasse devient sous Louis XIV le palais du pouvoir royal.', 'wp_mc_348'),
+    (349, MC, 'Hôtel des Invalides', '1671', '1706', False, 2, False, 'Hôpital des soldats voulu par Louis XIV ; le dôme est achevé en 1706.', 'wp_mc_349'),
+    (350, MC, "Saline royale d'Arc-et-Senans", '1775', '1779', False, 1, False, 'Manufacture de sel en demi-cercle dessinée par Claude-Nicolas Ledoux.', 'wp_mc_350'),
+    (351, MC, "Arc de Triomphe de l'Étoile", '1806', '1836', False, 3, False, 'Commandé par Napoléon après Austerlitz, achevé sous Louis-Philippe.', 'wp_mc_351'),
+    (352, MC, 'Palais de Westminster', '1840', '1870', True, 2, False, "Parlement britannique reconstruit en néogothique après l'incendie de 1834 ; Big Ben sonne dès 1859.", 'wp_mc_352'),
+    (353, MC, 'Canal de Suez', '1859-04-25', '1869-11-17', False, 3, False, 'Canal entre Méditerranée et mer Rouge, mené par Ferdinand de Lesseps.', 'wp_mc_353'),
+    (354, MC, 'Opéra Garnier', '1861', '1875', False, 2, False, 'Opéra de Paris dessiné par Charles Garnier, symbole du Second Empire.', 'wp_mc_354'),
+    (355, MC, 'Pont de Brooklyn', '1869', '1883', False, 2, False, 'Plus long pont suspendu du monde à son ouverture, à New York.', 'wp_mc_355'),
+    (356, MC, 'Château de Neuschwanstein', '1869', '1886', False, 2, False, 'Château de conte de fées de Louis II de Bavière, resté inachevé à sa mort.', 'wp_mc_356'),
+    (357, MC, 'Statue de la Liberté', '1875', '1886-10-28', False, 3, False, 'Œuvre de Bartholdi, charpente de Gustave Eiffel, offerte par la France aux États-Unis.', 'wp_mc_357'),
+    (358, MC, 'Tower Bridge', '1886', '1894', False, 2, False, 'Pont basculant de Londres près de la Tour, ouvert en 1894.', 'wp_mc_358'),
+    (359, MC, 'Tour Eiffel', '1887-01-28', '1889-03-31', False, 3, False, "Tour de fer de 300 mètres bâtie pour l'Exposition universelle de 1889.", 'wp_mc_359'),
+    (360, MC, 'Grand Palais', '1897', '1900', False, 2, False, "Palais à verrière bâti pour l'Exposition universelle de 1900.", 'wp_mc_360'),
+    (361, MC, 'Canal de Panama', '1880', '1914-08-15', False, 3, False, 'Commencé par les Français, abandonné, puis achevé par les États-Unis à partir de 1904.', 'wp_mc_361'),
+    (362, MC, 'Christ Rédempteur', '1922', '1931-10-12', False, 2, False, 'Statue Art déco qui domine Rio de Janeiro du haut du Corcovado.', 'wp_mc_362'),
+    (363, MC, 'Mont Rushmore', '1927', '1941', False, 2, False, 'Visages de quatre présidents américains sculptés dans la montagne du Dakota du Sud.', 'wp_mc_363'),
+    (364, MC, 'Chrysler Building', '1928', '1930', False, 2, False, 'Gratte-ciel Art déco de New York, plus haut du monde quelques mois.', 'wp_mc_364'),
+    (365, MC, 'Empire State Building', '1930-03-17', '1931-05-01', False, 3, False, "Gratte-ciel de New York construit en treize mois et demi, plus haut du monde jusqu'en 1970.", 'wp_mc_365'),
+    (366, MC, 'Barrage Hoover', '1931', '1936', False, 2, False, 'Barrage géant du Colorado qui a créé le lac Mead.', 'wp_mc_366'),
+    (367, MC, 'Golden Gate Bridge', '1933-01-05', '1937', False, 3, False, 'Pont suspendu de San Francisco, plus long du monde à son ouverture.', 'wp_mc_367'),
+    (368, MC, 'Atomium', '1956', '1958', False, 2, False, "Atome de fer agrandi, construit à Bruxelles pour l'Exposition universelle de 1958.", 'wp_mc_368'),
+    (369, MC, 'Opéra de Sydney', '1959', '1973', False, 3, False, 'Coques blanches de Jørn Utzon, quatorze ans de chantier.', 'wp_mc_369'),
+    (370, MC, 'Centre Pompidou', '1972', '1977-01-31', False, 2, False, 'Musée de Piano et Rogers aux tuyaux apparents, ouvert au public en février 1977.', 'wp_mc_370'),
+    (371, MC, 'Tour CN', '1973', '1976', False, 1, False, "Tour de télécommunication de Toronto, plus haute structure du monde jusqu'en 2007.", 'wp_mc_371'),
+    (372, MC, 'Pyramide du Louvre', '1985', '1989', True, 2, False, 'Pyramide de verre de Ieoh Ming Pei, entrée du Grand Louvre.', 'wp_mc_372'),
+    (373, MC, 'Grande Arche de la Défense', '1985', '1989-07-14', False, 2, False, 'Cube creux de Spreckelsen, inauguré pour le bicentenaire de la Révolution.', 'wp_mc_373'),
+    (374, MC, 'Tunnel sous la Manche', '1988', '1994-05-06', False, 3, False, "Tunnel ferroviaire entre la France et l'Angleterre, plus longue partie sous la mer au monde.", 'wp_mc_374'),
+    (375, MC, 'Pont de Normandie', '1988', '1995', False, 1, False, "Pont à haubans sur l'estuaire de la Seine, record mondial à son ouverture.", 'wp_mc_375'),
+    (376, MC, 'Musée Guggenheim de Bilbao', '1993', '1997', False, 2, False, 'Musée de titane de Frank Gehry qui a relancé la ville de Bilbao.', 'wp_mc_376'),
+    (377, MC, 'Tours Petronas', '1993', '1998', False, 1, False, 'Tours jumelles de Kuala Lumpur, plus hautes du monde de 1998 à 2004.', 'wp_mc_377'),
+    (378, MC, 'Barrage des Trois-Gorges', '1994', '2012', False, 2, False, 'Plus grande centrale hydroélectrique du monde, sur le Yangzi.', 'wp_mc_378'),
+    (379, MC, 'Stade de France', '1995', '1998', False, 1, False, 'Stade de Saint-Denis bâti pour la Coupe du monde 1998.', 'wp_mc_379'),
+    (380, MC, "Moaï de l'île de Pâques", '1250', '1500', True, 2, False, 'Statues géantes taillées par les Rapa Nui dans le Pacifique.', 'wp_mc_380'),
+    (381, MC, 'Viaduc de Millau', '2001-10', '2004-12-14', False, 3, False, 'Pont à haubans le plus haut du monde, plus haut que la tour Eiffel.', 'wp_mc_381'),
+    (382, MC, 'Burj Khalifa', '2004-01', '2010-01-04', False, 3, False, 'Plus haute tour du monde, 828 mètres, à Dubaï.', 'wp_mc_382'),
+]
+
 # Rubrique -> famille de l'application
 FAMILLE_DE = {
     A: 'tec', BV: 'tec', 'Ingénieurs': 'tec',

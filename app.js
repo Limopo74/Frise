@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.12 du 4 décembre 2026';
+const VERSION_APPLI = '1.13 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -818,7 +818,9 @@ function ouvrirFiche(id) {
     '<h2>' + echapper(f.n) + '</h2>' +
     '<div class="ligne-date">' + echapper(texteDates(f)) + ' <span class="importance" aria-label="Importance ' + f.i + ' sur 5">' + carres + '</span></div>' +
     (f.t ? '<p class="texte">' + echapper(f.t) + '</p>' : '') +
-    (/^https:\/\//.test(f.s || '') ? '<p class="source"><a href="' + echapper(f.s) + '" target="_blank" rel="noopener">Source : ' + echapper(new URL(f.s).hostname.replace(/^www\./i, '')) + '</a></p>' : '') +
+    '<p class="source">' +
+    (/^https:\/\//.test(f.s || '') ? '<a href="' + echapper(f.s) + '" target="_blank" rel="noopener">Source : ' + echapper(new URL(f.s).hostname.replace(/^www\./i, '')) + '</a> · ' : '') +
+    '<a href="https://fr.wikipedia.org/w/index.php?go=Go&amp;search=' + encodeURIComponent(f.n) + '" target="_blank" rel="noopener">Wikipédia</a></p>' +
     (age ? '<div class="age">' + age + '</div>' : '') +
     '<div class="actions"><button class="bouton plein" id="voir-epoque">Voir son époque</button>' +
     '<button class="bouton discret" id="modifier">Modifier</button></div>' +
