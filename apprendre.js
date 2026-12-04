@@ -39,6 +39,8 @@ const PICTOS = [
   [/architect|monument|chantier|bâtiment/i, 'M2 14.5h12M3 14.5V7h10v7.5M5.5 14.5V9.5M8 14.5V9.5M10.5 14.5V9.5M2.5 7 8 3l5.5 4'],
   [/peint/i, 'M10.5 2.5 13.5 5.5 7 12H4v-3ZM9 4l3 3M4 12l-1.5 2'],
   [/chant/i, 'M8 2a2.5 2.5 0 0 1 2.5 2.5v3a2.5 2.5 0 0 1-5 0v-3A2.5 2.5 0 0 1 8 2ZM4 7.5a4 4 0 0 0 8 0M8 11.5v3'],
+  [/avion/i, 'M8 1.5c.7 0 1.1.8 1.1 1.8v3.4l4.4 2.5v1.4L9.1 9.3v3l1.5 1.1v1.1L8 13.8l-2.6.7v-1.1l1.5-1.1v-3L2.5 10.6V9.2l4.4-2.5V3.3c0-1 .4-1.8 1.1-1.8Z'],
+  [/bateau|croisi/i, 'M2 11h12l-1.8 3H3.8ZM3.5 11V8h9v3M5.5 8V5.5h5V8M8 5.5V2.5'],
   [/musici|compos|groupe/i, 'M6 12.5V3.5l7-1.5v9M6 12.5a1.8 1.8 0 1 1-1.8-1.8A1.8 1.8 0 0 1 6 12.5ZM13 11a1.8 1.8 0 1 1-1.8-1.8A1.8 1.8 0 0 1 13 11Z'],
 ];
 const cachePictos = new Map();
