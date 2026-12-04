@@ -169,6 +169,8 @@ from lot_courants_peinture import PAYS_CPE  # noqa: E402
 T += PAYS_CPE
 from lot_courants_archi import PAYS_CAR  # noqa: E402
 T += PAYS_CAR
+from lot_photographes import PAYS_PHO  # noqa: E402
+T += PAYS_PHO
 
 def lire():
     pays = {}

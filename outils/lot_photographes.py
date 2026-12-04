@@ -1,0 +1,61 @@
+# Photographes (lot 41)
+PHO = 'Photographes'
+
+NOUVELLES_FAMILLES_PHO = {PHO: 'art'}
+
+LOT_PHO = [
+    (5601, PHO, 'Nicéphore Niépce', '1765', '1833', False, 2, True, 'Réalise vers 1827 la plus ancienne photographie conservée, vue de sa fenêtre en Bourgogne.', 'u:https://fr.wikipedia.org/w/index.php?search=Nic%C3%A9phore%20Ni%C3%A9pce'),
+    (5602, PHO, 'Louis Daguerre', '1787', '1851', False, 3, True, 'Son daguerréotype, rendu public en 1839, lance la photographie.', 'u:https://fr.wikipedia.org/w/index.php?search=Louis%20Daguerre'),
+    (5603, PHO, 'William Henry Fox Talbot', '1800', '1877', False, 2, True, 'Invente le négatif, qui permet de tirer plusieurs épreuves.', 'u:https://fr.wikipedia.org/w/index.php?search=William%20Henry%20Fox%20Talbot'),
+    (5604, PHO, 'Hippolyte Bayard', '1801', '1887', False, 1, True, 'Inventeur méconnu ; son Autoportrait en noyé (1840) est la première mise en scène photographique.', 'u:https://fr.wikipedia.org/w/index.php?search=Hippolyte%20Bayard'),
+    (5605, PHO, 'Julia Margaret Cameron', '1815', '1879', False, 1, True, "Portraits flous et expressifs de l'Angleterre victorienne.", 'u:https://fr.wikipedia.org/w/index.php?search=Julia%20Margaret%20Cameron'),
+    (5606, PHO, 'Nadar', '1820', '1910', False, 3, True, 'Portraits des célébrités de son temps, premières photos aériennes en ballon.', 'u:https://fr.wikipedia.org/w/index.php?search=Nadar'),
+    (5607, PHO, 'Mathew Brady', '1822', '1896', False, 1, True, 'Ses équipes photographient la guerre de Sécession.', 'u:https://fr.wikipedia.org/w/index.php?search=Mathew%20Brady'),
+    (5608, PHO, 'Eadweard Muybridge', '1830', '1904', False, 2, True, 'Décompose le galop du cheval en 1878 : ancêtre du cinéma.', 'u:https://fr.wikipedia.org/w/index.php?search=Eadweard%20Muybridge'),
+    (5609, PHO, 'Étienne-Jules Marey', '1830', '1904', False, 1, True, 'Chronophotographie : plusieurs phases du mouvement sur une même image.', 'u:https://fr.wikipedia.org/w/index.php?search=%C3%89tienne-Jules%20Marey'),
+    (5610, PHO, 'Jacob Riis', '1849', '1914', False, 1, True, 'Montre la misère des taudis de New York.', 'u:https://fr.wikipedia.org/w/index.php?search=Jacob%20Riis'),
+    (5611, PHO, 'Eugène Atget', '1857', '1927', False, 2, True, 'Photographie le vieux Paris avant sa disparition.', 'u:https://fr.wikipedia.org/w/index.php?search=Eug%C3%A8ne%20Atget'),
+    (5612, PHO, 'Alfred Stieglitz', '1864', '1946', False, 2, True, 'Fait reconnaître la photographie comme un art aux États-Unis.', 'u:https://fr.wikipedia.org/w/index.php?search=Alfred%20Stieglitz'),
+    (5613, PHO, 'Lewis Hine', '1874', '1940', False, 1, True, 'Ses images du travail des enfants font changer les lois américaines.', 'u:https://fr.wikipedia.org/w/index.php?search=Lewis%20Hine'),
+    (5614, PHO, 'Edward Steichen', '1879', '1973', False, 1, True, "Mode, portraits, puis l'exposition The Family of Man (1955).", 'u:https://fr.wikipedia.org/w/index.php?search=Edward%20Steichen'),
+    (5615, PHO, 'Edward Weston', '1886', '1958', False, 1, True, "Poivrons, nus et dunes d'une netteté parfaite.", 'u:https://fr.wikipedia.org/w/index.php?search=Edward%20Weston'),
+    (5616, PHO, 'Man Ray', '1890', '1976', False, 2, True, 'Photographe surréaliste à Paris, inventeur de rayogrammes.', 'u:https://fr.wikipedia.org/w/index.php?search=Man%20Ray'),
+    (5617, PHO, 'Jacques Henri Lartigue', '1894', '1986', False, 2, True, "Photographie dès l'enfance la Belle Époque en mouvement.", 'u:https://fr.wikipedia.org/w/index.php?search=Jacques%20Henri%20Lartigue'),
+    (5618, PHO, 'André Kertész', '1894', '1985', False, 1, True, 'Poésie des scènes de rue, à Paris puis à New York.', 'u:https://fr.wikipedia.org/w/index.php?search=Andr%C3%A9%20Kert%C3%A9sz'),
+    (5619, PHO, 'Dorothea Lange', '1895', '1965', False, 2, True, 'Migrant Mother (1936), image de la Grande Dépression.', 'u:https://fr.wikipedia.org/w/index.php?search=Dorothea%20Lange'),
+    (5620, PHO, 'Brassaï', '1899', '1984', False, 2, True, 'Paris la nuit dans les années 1930.', 'u:https://fr.wikipedia.org/w/index.php?search=Brassa%C3%AF'),
+    (5621, PHO, 'Ansel Adams', '1902', '1984', False, 2, True, "Grands paysages de l'Ouest américain en noir et blanc.", 'u:https://fr.wikipedia.org/w/index.php?search=Ansel%20Adams'),
+    (5622, PHO, 'Walker Evans', '1903', '1975', False, 1, True, 'Les fermiers pauvres du Sud pendant la crise.', 'u:https://fr.wikipedia.org/w/index.php?search=Walker%20Evans'),
+    (5623, PHO, 'Margaret Bourke-White', '1904', '1971', False, 1, True, 'Première femme photographe de guerre accréditée ; couverture du premier numéro de Life.', 'u:https://fr.wikipedia.org/w/index.php?search=Margaret%20Bourke-White'),
+    (5624, PHO, 'Lee Miller', '1907', '1977', False, 1, True, 'Mannequin puis photographe de guerre, à Dachau en 1945.', 'u:https://fr.wikipedia.org/w/index.php?search=Lee%20Miller'),
+    (5625, PHO, 'Henri Cartier-Bresson', '1908', '2004', False, 3, True, "L'« instant décisif » ; cofondateur de l'agence Magnum.", 'u:https://fr.wikipedia.org/w/index.php?search=Henri%20Cartier-Bresson'),
+    (5626, PHO, 'Gerda Taro', '1910', '1937', False, 1, True, "Photographe de la guerre d'Espagne, morte au front à 26 ans.", 'u:https://fr.wikipedia.org/w/index.php?search=Gerda%20Taro'),
+    (5627, PHO, 'Willy Ronis', '1910', '2009', False, 2, True, 'Scènes de la vie populaire parisienne.', 'u:https://fr.wikipedia.org/w/index.php?search=Willy%20Ronis'),
+    (5628, PHO, 'Robert Doisneau', '1912', '1994', False, 3, True, "Le Baiser de l'hôtel de ville (1950) et la banlieue parisienne.", 'u:https://fr.wikipedia.org/w/index.php?search=Robert%20Doisneau'),
+    (5629, PHO, 'Robert Capa', '1913', '1954', False, 3, True, "Le débarquement d'Omaha Beach ; tué en Indochine.", 'u:https://fr.wikipedia.org/w/index.php?search=Robert%20Capa'),
+    (5630, PHO, 'Irving Penn', '1917', '2009', False, 1, True, 'Portraits et natures mortes pour Vogue.', 'u:https://fr.wikipedia.org/w/index.php?search=Irving%20Penn'),
+    (5631, PHO, 'Helmut Newton', '1920', '2004', False, 1, True, 'Photographies de mode provocantes.', 'u:https://fr.wikipedia.org/w/index.php?search=Helmut%20Newton'),
+    (5632, PHO, 'Richard Avedon', '1923', '2004', False, 2, True, 'Mode et portraits sur fond blanc.', 'u:https://fr.wikipedia.org/w/index.php?search=Richard%20Avedon'),
+    (5633, PHO, 'Diane Arbus', '1923', '1971', False, 2, True, "Portraits de marginaux qui regardent l'objectif en face.", 'u:https://fr.wikipedia.org/w/index.php?search=Diane%20Arbus'),
+    (5634, PHO, 'Marc Riboud', '1923', '2016', False, 1, True, 'Le Peintre de la tour Eiffel (1953) et la Chine.', 'u:https://fr.wikipedia.org/w/index.php?search=Marc%20Riboud'),
+    (5635, PHO, 'Édouard Boubat', '1923', '1999', False, 1, True, 'Photographies tendres et lumineuses de la vie quotidienne.', 'u:https://fr.wikipedia.org/w/index.php?search=%C3%89douard%20Boubat'),
+    (5636, PHO, 'Robert Frank', '1924', '2019', False, 2, True, 'The Americans (1958), regard désenchanté sur les États-Unis.', 'u:https://fr.wikipedia.org/w/index.php?search=Robert%20Frank'),
+    (5637, PHO, 'Sabine Weiss', '1924', '2021', False, 1, True, "Photographe humaniste d'origine suisse, installée à Paris.", 'u:https://fr.wikipedia.org/w/index.php?search=Sabine%20Weiss'),
+    (5638, PHO, 'Vivian Maier', '1926', '2009', False, 2, True, 'Nourrice, elle laisse des dizaines de milliers de photos découvertes après sa mort.', 'u:https://fr.wikipedia.org/w/index.php?search=Vivian%20Maier'),
+    (5639, PHO, 'William Klein', '1926', '2022', False, 1, True, 'Photos de rue brutales et granuleuses à New York et à Paris.', 'u:https://fr.wikipedia.org/w/index.php?search=William%20Klein'),
+    (5640, PHO, 'Don McCullin', '1935', 'en cours', False, 2, True, 'Grand photographe de guerre britannique.', 'u:https://fr.wikipedia.org/w/index.php?search=Don%20McCullin'),
+    (5641, PHO, 'Raymond Depardon', '1942', 'en cours', False, 2, True, 'Reportages, documentaires et la France des campagnes.', 'u:https://fr.wikipedia.org/w/index.php?search=Raymond%20Depardon'),
+    (5642, PHO, 'Sebastião Salgado', '1944', '2025-05-23', False, 2, True, "Grands récits en noir et blanc : mines d'or, exodes, Amazonie.", 'u:https://fr.wikipedia.org/w/index.php?search=Sebasti%C3%A3o%20Salgado'),
+    (5643, PHO, 'Yann Arthus-Bertrand', '1946', 'en cours', False, 1, True, 'La Terre vue du ciel.', 'u:https://fr.wikipedia.org/w/index.php?search=Yann%20Arthus-Bertrand'),
+    (5644, PHO, 'Robert Mapplethorpe', '1946', '1989', False, 1, True, 'Portraits, fleurs et nus en noir et blanc, objet de vives polémiques.', 'u:https://fr.wikipedia.org/w/index.php?search=Robert%20Mapplethorpe'),
+    (5645, PHO, 'Annie Leibovitz', '1949', 'en cours', False, 2, True, 'Portraits de célébrités pour Rolling Stone et Vanity Fair.', 'u:https://fr.wikipedia.org/w/index.php?search=Annie%20Leibovitz'),
+    (5646, PHO, 'Steve McCurry', '1950', 'en cours', False, 1, True, 'Le portrait de la jeune Afghane aux yeux verts (1984).', 'u:https://fr.wikipedia.org/w/index.php?search=Steve%20McCurry'),
+    (5647, PHO, 'Nick Ut', '1951', 'en cours', False, 2, True, 'La photo de la petite fille brûlée au napalm (1972), prix Pulitzer.', 'u:https://fr.wikipedia.org/w/index.php?search=Nick%20Ut'),
+    (5648, PHO, 'Nan Goldin', '1953', 'en cours', False, 1, True, 'Journal photographique intime de ses amis.', 'u:https://fr.wikipedia.org/w/index.php?search=Nan%20Goldin'),
+    (5649, PHO, 'Cindy Sherman', '1954', 'en cours', False, 2, True, 'Se met en scène dans des rôles pour interroger les images des femmes.', 'u:https://fr.wikipedia.org/w/index.php?search=Cindy%20Sherman'),
+    (5650, PHO, 'Andreas Gursky', '1955', 'en cours', False, 1, True, 'Photographies géantes de la société mondialisée.', 'u:https://fr.wikipedia.org/w/index.php?search=Andreas%20Gursky'),
+]
+
+PAYS_PHO = """
+5601 FR|5602 FR|5603 GB|5604 FR|5605 GB|5606 FR|5607 US|5608 GB,US|5609 FR|5610 US|5611 FR|5612 US|5613 US|5614 US|5615 US|5616 US,FR|5617 FR|5618 HU,US|5619 US|5620 HU,FR|5621 US|5622 US|5623 US|5624 US|5625 FR|5626 DE|5627 FR|5628 FR|5629 HU,US|5630 US|5631 DE|5632 US|5633 US|5634 FR|5635 FR|5636 CH,US|5637 CH,FR|5638 US|5639 US,FR|5640 GB|5641 FR|5642 BR,FR|5643 FR|5644 US|5645 US|5646 US|5647 VN,US|5648 US|5649 US|5650 DE
+"""
