@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.34 du 4 décembre 2026';
+const VERSION_APPLI = '1.35 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1451,6 +1451,9 @@ async function actualiser() {
   donnees.vue = { c: vue.c, s: vue.s, oy: vue.oy };
   try { localStorage.setItem(CLE, JSON.stringify(donnees)); } catch (err) { /* rien */ }
   try {
+    // On retélécharge chaque fichier depuis le site, sans passer par le cache du navigateur
+    const fichiers = ['./', 'index.html', 'style.css', 'app.js', 'apprendre.js', 'catalogue.js', 'pays.js', 'sw.js', 'manifest.webmanifest'];
+    await Promise.all(fichiers.map((f) => fetch(f, { cache: 'reload' }).catch(() => {})));
     if ('serviceWorker' in navigator) {
       const inscrits = await navigator.serviceWorker.getRegistrations();
       await Promise.all(inscrits.map((r) => r.update().catch(() => {})));
@@ -1579,5 +1582,5 @@ try {
 } catch (err) { /* rien */ }
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
 }

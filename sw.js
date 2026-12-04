@@ -1,5 +1,5 @@
 // Garde l'application disponible sans réseau. Changer VERSION à chaque mise à jour.
-const VERSION = 'frise-1-34';
+const VERSION = 'frise-1-35';
 const FICHIERS = ['./', 'index.html', 'style.css', 'app.js', 'apprendre.js', 'catalogue.js', 'pays.js', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -14,7 +14,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request).then((rep) => {
+    // « no-cache » : le téléphone redemande toujours au site si le fichier a changé
+    fetch(e.request, { cache: 'no-cache' }).then((rep) => {
       const copie = rep.clone();
       caches.open(VERSION).then((c) => c.put(e.request, copie));
       return rep;
