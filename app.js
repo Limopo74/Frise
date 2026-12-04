@@ -15,6 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
+const VERSION_APPLI = '1.1 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -104,6 +105,15 @@ const vue = {
 };
 const reglages = donnees.reglages;
 
+// Apparence : auto (suit le téléphone), clair ou sombre
+function appliquerTheme() {
+  const t = reglages.theme === 'clair' || reglages.theme === 'sombre' ? reglages.theme : '';
+  if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue('--bande').trim() || '#16171A';
+}
+appliquerTheme();
+
 const toile = document.getElementById('frise');
 const ctx = toile.getContext('2d');
 let W = 0, H = 0, DPR = 1, BANDE = 40, HAUT_VIE = 0, oyMax = 0;
@@ -117,19 +127,34 @@ function lireCouleurs() {
   couleurs = { fond: v('--fond'), encre: v('--encre'), gris: v('--gris'), trait: v('--trait'), bande: v('--bande'), bandeEncre: v('--bande-encre'), doux: v('--doux') };
 }
 
+// Sens de la frise : verticale par défaut (téléphone en portrait), horizontale en option
+const iconesEl = document.getElementById('icones');
+let VERTICAL = !reglages.horizontale;
+let RUBAN = 0, hautIcones = 0, VOIE = 150;
+
+function appliquerSens() {
+  VERTICAL = !reglages.horizontale;
+  document.body.classList.toggle('vertical', VERTICAL);
+  RUBAN = VERTICAL ? iconesEl.offsetWidth : 0;
+  hautIcones = VERTICAL ? iconesEl.offsetHeight : 0;
+  VOIE = Math.max(130, Math.min(190, (W - RUBAN - 24) / 2));
+  demanderDessin();
+}
+
 function redimensionner() {
   DPR = Math.min(window.devicePixelRatio || 1, 3);
   W = window.innerWidth; H = window.innerHeight;
   toile.width = Math.round(W * DPR); toile.height = Math.round(H * DPR);
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   lireCouleurs();
-  demanderDessin();
+  appliquerSens();
 }
 
 const MARGE = 12;
-const largeurUtile = () => W - 2 * MARGE;
-const X = (an) => MARGE + (an - (vue.c - vue.s / 2)) / vue.s * largeurUtile();
-const anA = (px) => vue.c - vue.s / 2 + (px - MARGE) / largeurUtile() * vue.s;
+const longueurUtile = () => (VERTICAL ? H : W) - 2 * MARGE;
+const centreAxe = () => (VERTICAL ? H : W) / 2;
+const X = (an) => MARGE + (an - (vue.c - vue.s / 2)) / vue.s * longueurUtile();
+const anA = (px) => vue.c - vue.s / 2 + (px - MARGE) / longueurUtile() * vue.s;
 
 function borner() {
   vue.s = Math.max(0.6, Math.min(130000, vue.s));
@@ -165,7 +190,7 @@ function demanderDessin() {
 
 function graduations() {
   const pas = [1 / 12, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000];
-  const nbMax = Math.max(4, Math.floor(largeurUtile() / 95));
+  const nbMax = Math.max(4, Math.floor(longueurUtile() / (VERTICAL ? 58 : 95)));
   const p = pas.find((v) => vue.s / v <= (v < 1 ? nbMax * 1.6 : nbMax)) || 50000;
   const debut = vue.c - vue.s / 2, liste = [];
   for (let t = Math.ceil(debut / p) * p; t <= debut + vue.s; t += p) {
@@ -188,6 +213,7 @@ function dessiner(maintenant) {
 
   const naissance = /^-?\d{1,4}$/.test(reglages.naissance) ? +reglages.naissance : null;
   HAUT_VIE = naissance != null ? 18 : 0;
+  if (VERTICAL) { dessinerVertical(naissance); return; }
   const hautZone = HAUT_VIE, basZone = H - BANDE;
 
   ctx.fillStyle = couleurs.fond;
@@ -313,6 +339,149 @@ function dessiner(maintenant) {
   }
 }
 
+// Raccourcit un nom trop long pour sa colonne
+const coupes = new Map();
+function couper(txt, pol, max) {
+  if (largeurTexte(txt, pol) <= max) return txt;
+  const k = pol + '|' + max + '|' + txt;
+  let r = coupes.get(k);
+  if (r == null) {
+    let n = txt.length;
+    while (n > 1 && largeurTexte(txt.slice(0, n).trimEnd() + '…', pol) > max) n--;
+    r = txt.slice(0, n).trimEnd() + '…';
+    coupes.set(k, r);
+  }
+  return r;
+}
+
+/* Frise verticale : le temps descend, la règle des années est à gauche,
+   les familles sont des colonnes côte à côte qu'on fait défiler sur le côté. */
+function dessinerVertical(naissance) {
+  const gauche = RUBAN, droite = W - HAUT_VIE;
+
+  ctx.fillStyle = couleurs.fond;
+  ctx.fillRect(0, 0, W, H);
+
+  const grads = graduations();
+  ctx.fillStyle = couleurs.trait;
+  for (const g of grads) ctx.fillRect(gauche, Math.round(g.x), droite - gauche, 1);
+
+  const choisie = vue.choix ? donnees.fiches.find((f) => f.id === vue.choix) : null;
+  let corA = 0, corB = 0;
+  if (vue.couloir && choisie) {
+    corA = choisie.b != null ? choisie.a : choisie.a - 0.5;
+    corB = choisie.b != null ? choisie.b : choisie.a + 0.5;
+    const y0 = Math.max(-2, X(corA)), y1 = Math.min(H + 2, X(corB));
+    ctx.fillStyle = FAM[choisie.f].couleur + '1F';
+    ctx.fillRect(gauche, y0, droite - gauche, Math.max(3, y1 - y0));
+    ctx.fillStyle = FAM[choisie.f].couleur;
+    ctx.fillRect(gauche, y0, droite - gauche, 1);
+    ctx.fillRect(gauche, Math.max(y0 + 2, y1 - 1), droite - gauche, 1);
+  }
+
+  const iMin = importanceMini();
+  const masquees = new Set(reglages.masquees);
+  zonesTouche = [];
+  const nomsFamilles = [];
+  let x = gauche + 14 - vue.oy;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(gauche, 0, droite - gauche, H); ctx.clip();
+  ctx.textBaseline = 'alphabetic';
+  for (const fam of FAMILLES) {
+    if (masquees.has(fam.id)) continue;
+    const visibles = donnees.fiches.filter((f) => f.f === fam.id && (f.i >= iMin || f.id === vue.choix))
+      .filter((f) => X(f.b != null ? f.b : f.a) > -10 && X(f.a) < H + 10)
+      .sort((p, q) => p.a - q.a);
+    const voies = [];
+    nomsFamilles.push({ fam, x });
+    for (const f of visibles) {
+      const y0 = X(f.a);
+      const barre = f.b != null && X(f.b) - y0 > 4;
+      const ys = barre ? Math.max(-4, y0) : y0;
+      const ye = barre ? Math.min(H + 4, X(f.b)) : y0;
+      const pol = police(f.i >= 5 ? 700 : f.i >= 4 ? 600 : 500, 12);
+      const nom = couper(f.n, pol, VOIE - 22);
+      const tw = largeurTexte(nom, pol);
+      // Le nom d'une durée reste lisible en haut de l'écran tant que la barre est visible
+      const ly = barre ? Math.min(Math.max(ys, 6), Math.max(ys, ye - 16)) : y0 - 8;
+      const debutPris = Math.min(ys, ly), fin = Math.max(ye, ly + 18);
+      let r = voies.findIndex((e) => e + 4 < debutPris);
+      if (r < 0) { voies.push(fin); r = voies.length - 1; } else voies[r] = fin;
+      const xx = x + r * VOIE;
+      const dedans = !vue.couloir || !choisie || ((f.b != null ? f.b : f.a) >= corA && f.a <= corB);
+      ctx.globalAlpha = dedans ? 1 : 0.18;
+      if (xx > gauche - VOIE && xx < droite + 4) {
+        ctx.fillStyle = fam.couleur;
+        if (barre) ctx.fillRect(xx, ys, 3, ye - ys);
+        else ctx.fillRect(xx - 1.5, y0 - 3, 6, 6);
+        ctx.fillStyle = couleurs.encre;
+        ctx.font = pol;
+        ctx.fillText(nom, xx + 10, ly + 12);
+        if (f.id === vue.choix) { ctx.fillStyle = fam.couleur; ctx.fillRect(xx + 10, ly + 14, tw, 2); }
+      }
+      ctx.globalAlpha = 1;
+      zonesTouche.push({ x: xx - 8, y: debutPris - 4, w: tw + 28, h: fin - debutPris + 8, id: f.id });
+    }
+    if (voies.length) x += voies.length * VOIE + 10; else nomsFamilles.pop();
+  }
+  if (vue.alphaNoms > 0.01) {
+    ctx.globalAlpha = vue.alphaNoms;
+    const pol = police(700, 11);
+    ctx.font = pol;
+    for (const { fam, x: xn } of nomsFamilles) {
+      if (xn < gauche - 160 || xn > droite) continue;
+      const w = largeurTexte(fam.nom, pol) + 14;
+      ctx.fillStyle = couleurs.fond;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(xn - 4, 8, w, 18, 9) : ctx.rect(xn - 4, 8, w, 18); ctx.fill();
+      ctx.fillStyle = fam.couleur;
+      ctx.fillText(fam.nom, xn + 3, 21);
+    }
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+  oyMax = Math.max(0, (x + vue.oy) - droite + 10);
+  if (vue.oy > oyMax) { vue.oy = oyMax; demanderDessin(); }
+
+  // Bande de votre vie, épinglée à droite
+  if (naissance != null) {
+    ctx.fillStyle = couleurs.doux; ctx.fillRect(droite, 0, HAUT_VIE, H);
+    const y0 = Math.max(0, X(naissance)), y1 = Math.min(H, X(ANNEE_EN_COURS));
+    if (y1 > y0) { ctx.fillStyle = couleurs.encre; ctx.fillRect(droite + 7, y0, 4, y1 - y0); }
+    const pol = police(700, 10);
+    ctx.font = pol;
+    for (let a = 0; naissance + a <= ANNEE_EN_COURS; a += 10) {
+      const y = X(naissance + a);
+      if (y < 40 || y > H - 2) continue;
+      const txt = a ? a + ' ans' : 'naissance';
+      const w = largeurTexte(txt, pol);
+      ctx.save();
+      ctx.translate(droite + 13, y);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = couleurs.doux; ctx.fillRect(-1, -11, w + 8, 14);
+      ctx.fillStyle = couleurs.encre; ctx.fillText(txt, 3, 0);
+      ctx.restore();
+    }
+  }
+
+  // Règle des années, toujours à gauche ; les icônes sont posées en bas de la règle
+  ctx.fillStyle = couleurs.bande;
+  ctx.fillRect(0, 0, gauche, H);
+  ctx.fillStyle = couleurs.bandeEncre;
+  ctx.font = police(600, 11.5);
+  ctx.textAlign = 'right';
+  for (const g of grads) {
+    if (g.x < 38 || g.x > H - hautIcones - 10) continue;
+    ctx.fillRect(gauche - 7, Math.round(g.x), 7, 1);
+    ctx.fillText(g.n, gauche - 11, g.x + 4);
+  }
+  ctx.textAlign = 'center';
+  ctx.globalAlpha = 0.6;
+  ctx.font = police(700, 10);
+  ctx.fillText(nomNiveau(), gauche / 2, 22);
+  ctx.globalAlpha = 1;
+  ctx.textAlign = 'left';
+}
+
 /* ---------- Gestes : glisser, élan, pincer, toucher deux fois ---------- */
 
 const pointeurs = new Map();
@@ -324,7 +493,7 @@ function zoomerEn(px, facteur) {
   const ym = anA(px);
   vue.s *= facteur;
   borner();
-  vue.c = ym - (px - MARGE) / largeurUtile() * vue.s + vue.s / 2;
+  vue.c = ym - (px - MARGE) / longueurUtile() * vue.s + vue.s / 2;
   borner();
   memoriserVue();
   demanderDessin();
@@ -340,7 +509,7 @@ toile.addEventListener('pointerdown', (e) => {
     trace = [{ t: performance.now(), x: e.clientX, y: e.clientY }];
   } else if (pointeurs.size === 2) {
     const [a, b] = [...pointeurs.values()];
-    geste = { mode: 'pince', d0: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), s0: vue.s, ym: anA((a.x + b.x) / 2) };
+    geste = { mode: 'pince', d0: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), s0: vue.s, ym: anA(VERTICAL ? (a.y + b.y) / 2 : (a.x + b.x) / 2) };
     aBouge = true;
   }
 });
@@ -354,17 +523,18 @@ toile.addEventListener('pointermove', (e) => {
     aBouge = true;
     trace.push({ t: performance.now(), x: e.clientX, y: e.clientY });
     if (trace.length > 6) trace.shift();
-    if (Math.abs(dy) > 3) montrerNoms();
-    vue.c = geste.c0 - dx / largeurUtile() * vue.s;
-    vue.oy = geste.oy0 - dy;
+    const dAxe = VERTICAL ? dy : dx, dTravers = VERTICAL ? dx : dy;
+    if (Math.abs(dTravers) > 3) montrerNoms();
+    vue.c = geste.c0 - dAxe / longueurUtile() * vue.s;
+    vue.oy = geste.oy0 - dTravers;
     borner();
     demanderDessin();
   } else if (pointeurs.size >= 2 && geste.mode === 'pince') {
     const [a, b] = [...pointeurs.values()];
-    const mid = (a.x + b.x) / 2;
+    const mid = VERTICAL ? (a.y + b.y) / 2 : (a.x + b.x) / 2;
     vue.s = geste.s0 * geste.d0 / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y));
     borner();
-    vue.c = geste.ym - (mid - MARGE) / largeurUtile() * vue.s + vue.s / 2;
+    vue.c = geste.ym - (mid - MARGE) / longueurUtile() * vue.s + vue.s / 2;
     borner();
     demanderDessin();
   }
@@ -386,7 +556,8 @@ function finPointeur(e) {
     const maintenant = performance.now();
     if (trace.length > 1 && maintenant - trace[trace.length - 1].t < 90) {
       const a = trace[0], b = trace[trace.length - 1], dt = Math.max(8, b.t - a.t);
-      elan((b.x - a.x) / dt, (b.y - a.y) / dt);
+      const vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt;
+      if (VERTICAL) elan(vy, vx); else elan(vx, vy);
     }
     memoriserVue();
     return;
@@ -397,11 +568,12 @@ function finPointeur(e) {
 toile.addEventListener('pointerup', finPointeur);
 toile.addEventListener('pointercancel', finPointeur);
 
+// vx : vitesse le long du temps, vy : vitesse en travers (entre les familles)
 function elan(vx, vy) {
   let avant = performance.now();
   const pas = (maintenant) => {
     const dt = Math.min(40, maintenant - avant); avant = maintenant;
-    vue.c -= vx * dt / largeurUtile() * vue.s;
+    vue.c -= vx * dt / longueurUtile() * vue.s;
     const oyAvant = vue.oy;
     vue.oy -= vy * dt;
     borner();
@@ -417,28 +589,29 @@ function elan(vx, vy) {
 }
 
 function appui(x, y, type) {
-  const dansFrise = y > HAUT_VIE && y < H - BANDE;
+  const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE;
   const zone = dansFrise && zonesTouche.find((z) => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);
   if (zone) { ouvrirFiche(zone.id); dernierAppui.t = 0; return; }
   const maintenant = performance.now();
   if (type !== 'mouse' && maintenant - dernierAppui.t < 320 && Math.hypot(x - dernierAppui.x, y - dernierAppui.y) < 40) {
     dernierAppui.t = 0;
-    zoomerEn(x, 0.4);
+    zoomerEn(VERTICAL ? y : x, 0.4);
     return;
   }
   dernierAppui = { t: maintenant, x, y };
   if (vue.couloir) { vue.couloir = false; demanderDessin(); }
 }
 
-toile.addEventListener('dblclick', (e) => zoomerEn(e.clientX, 0.4));
+toile.addEventListener('dblclick', (e) => zoomerEn(VERTICAL ? e.clientY : e.clientX, 0.4));
 
 toile.addEventListener('wheel', (e) => {
   e.preventDefault();
   cancelAnimationFrame(animElan);
-  if (e.ctrlKey) { zoomerEn(e.clientX, Math.exp(e.deltaY * 0.01)); return; }
-  vue.c += e.deltaX / largeurUtile() * vue.s;
-  vue.oy += e.deltaY;
-  if (Math.abs(e.deltaY) > 1) montrerNoms();
+  if (e.ctrlKey) { zoomerEn(VERTICAL ? e.clientY : e.clientX, Math.exp(e.deltaY * 0.01)); return; }
+  const dAxe = VERTICAL ? e.deltaY : e.deltaX, dTravers = VERTICAL ? e.deltaX : e.deltaY;
+  vue.c += dAxe / longueurUtile() * vue.s;
+  vue.oy += dTravers;
+  if (Math.abs(dTravers) > 1) montrerNoms();
   borner();
   demanderDessin();
   memoriserVue();
@@ -548,7 +721,9 @@ function centrerSur(f, ajusterZoom) {
   if (masquees.has(f.f)) { reglages.masquees = reglages.masquees.filter((x) => x !== f.f); sauvegarder(); }
   dessiner(performance.now());
   const zone = zonesTouche.find((z) => z.id === f.id);
-  if (zone && (zone.y < HAUT_VIE + 10 || zone.y > H - BANDE - 40)) { vue.oy += zone.y - (H - BANDE) / 2; borner(); }
+  if (VERTICAL) {
+    if (zone && (zone.x < RUBAN + 4 || zone.x + zone.w > W - HAUT_VIE - 4)) { vue.oy += zone.x - RUBAN - 20; borner(); }
+  } else if (zone && (zone.y < HAUT_VIE + 10 || zone.y > H - BANDE - 40)) { vue.oy += zone.y - (H - BANDE) / 2; borner(); }
   memoriserVue();
   demanderDessin();
 }
@@ -692,6 +867,9 @@ function ouvrirReglages() {
   ouvrirFeuille('reglages',
     '<p class="titre-feuille">Réglages</p><div class="reglages">' +
     '<label class="coche">Ma vie : année de naissance <input class="champ-court" id="r-naissance" inputmode="numeric" maxlength="4" value="' + echapper(reglages.naissance) + '" placeholder="année"></label>' +
+    '<div class="ligne" id="r-theme" role="group" aria-label="Apparence"><span class="petit-titre" style="margin:0 6px 0 0">Apparence</span>' +
+    [['', 'Auto'], ['clair', 'Clair'], ['sombre', 'Sombre']].map(([v, n]) => '<button class="segment" data-theme="' + v + '" aria-pressed="' + ((reglages.theme || '') === v) + '">' + n + '</button>').join('') + '</div>' +
+    '<button class="interrupteur" id="r-sens" aria-pressed="' + !!reglages.horizontale + '"><b></b>Frise horizontale</button>' +
     '<button class="interrupteur" id="r-noms" aria-pressed="' + reglages.nomsToujours + '"><b></b>Noms des familles toujours visibles</button>' +
     '<div class="ligne"><button class="bouton discret" id="r-moins">Dézoomer</button><button class="bouton discret" id="r-plus">Zoomer</button><button class="bouton discret" id="r-ajd">Aujourd’hui</button></div>' +
     '<div></div>' +
@@ -700,6 +878,7 @@ function ouvrirReglages() {
     '<p class="aide">' + nbPerso + ' fiches à vous, ' + nbEx + ' fiches d’exemple. Tout reste dans ce téléphone. Exportez de temps en temps pour ne rien perdre.</p></div>' +
     '<div><p class="petit-titre">Fiches d’exemple</p><button class="bouton danger" id="r-ex"' + (nbEx ? '' : ' disabled') + '>Retirer les fiches d’exemple</button></div>' +
     '</div>' +
+    '<div class="ligne pied"><button class="bouton discret" id="r-maj">Actualiser l’application</button><span class="aide" style="margin:0">Version ' + VERSION_APPLI + '</span></div>' +
     '<p class="aide">Glisser : voyager. Pincer ou toucher deux fois : zoomer. Toucher un nom : sa fiche.</p>');
   document.getElementById('r-naissance').oninput = (e) => {
     const v = e.target.value.replace(/[^\d]/g, '').slice(0, 4);
@@ -712,10 +891,24 @@ function ouvrirReglages() {
     e.currentTarget.setAttribute('aria-pressed', String(reglages.nomsToujours));
     sauvegarder(); demanderDessin();
   };
-  document.getElementById('r-moins').onclick = () => zoomerEn(W / 2, 2.5);
-  document.getElementById('r-plus').onclick = () => zoomerEn(W / 2, 0.4);
+  contenu.querySelectorAll('#r-theme [data-theme]').forEach((b) => {
+    b.onclick = () => {
+      reglages.theme = b.dataset.theme;
+      contenu.querySelectorAll('#r-theme [data-theme]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      appliquerTheme(); lireCouleurs(); sauvegarder(); demanderDessin();
+    };
+  });
+  document.getElementById('r-sens').onclick = (e) => {
+    reglages.horizontale = !reglages.horizontale;
+    e.currentTarget.setAttribute('aria-pressed', String(reglages.horizontale));
+    vue.oy = 0;
+    appliquerSens(); sauvegarder(); memoriserVue();
+  };
+  document.getElementById('r-moins').onclick = () => zoomerEn(centreAxe(), 2.5);
+  document.getElementById('r-plus').onclick = () => zoomerEn(centreAxe(), 0.4);
   document.getElementById('r-ajd').onclick = () => { vue.c = ANNEE_EN_COURS - vue.s * 0.3; borner(); memoriserVue(); fermerFeuille(); demanderDessin(); };
   document.getElementById('r-export').onclick = exporter;
+  document.getElementById('r-maj').onclick = actualiser;
   document.getElementById('r-import').onchange = (e) => importer(e.target.files[0]);
   document.getElementById('r-ex').onclick = (e) => {
     const b = e.currentTarget;
@@ -724,6 +917,21 @@ function ouvrirReglages() {
     vue.choix = null; sauvegarder(); demanderDessin(); ouvrirReglages();
     message('Fiches d’exemple retirées');
   };
+}
+
+// Recharge la dernière version publiée ; les fiches restent dans le téléphone
+async function actualiser() {
+  message('Mise à jour…');
+  donnees.vue = { c: vue.c, s: vue.s, oy: vue.oy };
+  try { localStorage.setItem(CLE, JSON.stringify(donnees)); } catch (err) { /* rien */ }
+  try {
+    if ('serviceWorker' in navigator) {
+      const inscrits = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(inscrits.map((r) => r.update().catch(() => {})));
+    }
+    if (window.caches) { const cles = await caches.keys(); await Promise.all(cles.map((k) => caches.delete(k))); }
+  } catch (err) { /* hors ligne : on recharge quand même */ }
+  location.reload();
 }
 
 function exporter() {
@@ -782,18 +990,18 @@ document.getElementById('bt-reglages').onclick = () => { basculerRecherche(false
 document.addEventListener('keydown', (e) => {
   if (e.target.matches('input, textarea')) return;
   if (e.key === 'Escape') { fermerFeuille(); basculerRecherche(false); }
-  if (e.key === 'ArrowLeft') { vue.c -= vue.s * 0.15; borner(); demanderDessin(); memoriserVue(); }
-  if (e.key === 'ArrowRight') { vue.c += vue.s * 0.15; borner(); demanderDessin(); memoriserVue(); }
-  if (e.key === 'ArrowUp') { vue.oy -= 60; borner(); montrerNoms(); demanderDessin(); }
-  if (e.key === 'ArrowDown') { vue.oy += 60; borner(); montrerNoms(); demanderDessin(); }
-  if (e.key === '+' || e.key === '=') zoomerEn(W / 2, 0.6);
-  if (e.key === '-') zoomerEn(W / 2, 1.6);
+  const temps = VERTICAL ? { ArrowUp: -1, ArrowDown: 1 } : { ArrowLeft: -1, ArrowRight: 1 };
+  const travers = VERTICAL ? { ArrowLeft: -1, ArrowRight: 1 } : { ArrowUp: -1, ArrowDown: 1 };
+  if (temps[e.key]) { vue.c += temps[e.key] * vue.s * 0.15; borner(); demanderDessin(); memoriserVue(); }
+  if (travers[e.key]) { vue.oy += travers[e.key] * 60; borner(); montrerNoms(); demanderDessin(); }
+  if (e.key === '+' || e.key === '=') zoomerEn(centreAxe(), 0.6);
+  if (e.key === '-') zoomerEn(centreAxe(), 1.6);
 });
 
 /* ---------- Démarrage ---------- */
 
 window.addEventListener('resize', redimensionner);
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { lireCouleurs(); demanderDessin(); });
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { appliquerTheme(); lireCouleurs(); demanderDessin(); });
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { donnees.vue = { c: vue.c, s: vue.s, oy: vue.oy }; try { localStorage.setItem(CLE, JSON.stringify(donnees)); } catch (err) { /* rien */ } } });
 redimensionner();
 if (!localStorage.getItem(CLE)) sauvegarder();
