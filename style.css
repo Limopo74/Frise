@@ -195,6 +195,16 @@ body.vertical #icones button { width: 60px; height: 46px; }
 body.vertical #recherche { left: calc(70px + env(safe-area-inset-left)); right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); }
 body.vertical #champ-recherche { height: 38px; border-radius: 19px; font-size: 15px; }
 body.vertical #resultats { bottom: 46px; }
+/* Temps en bas : la bande des années reste libre, les boutons sont rangés juste dessous */
+body.bas #icones {
+  left: 0; right: 0; bottom: 0; height: auto;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  justify-content: space-around; border-top: 1px solid rgba(255, 255, 255, .1);
+}
+body.bas #icones button { width: 25%; height: 50px; }
+body.bas #recherche { right: 10px; bottom: calc(56px + env(safe-area-inset-bottom)); }
+body.bas #champ-recherche { height: 32px; border-radius: 16px; font-size: 15px; }
+
 @media (orientation: portrait) {
   #feuille { height: auto; max-height: min(80vh, 620px); }
   #contenu { min-height: 0; }

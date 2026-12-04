@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.3 du 4 décembre 2026';
+const VERSION_APPLI = '1.4 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -161,18 +161,26 @@ function lireCouleurs() {
   couleurs = { fond: v('--fond'), encre: v('--encre'), gris: v('--gris'), trait: v('--trait'), bande: v('--bande'), bandeEncre: v('--bande-encre'), doux: v('--doux') };
 }
 
-// Sens de la frise : verticale par défaut (téléphone en portrait), horizontale en option
+// Sens de la frise :
+//  « vertical »   : le temps descend, règle des années à gauche (par défaut)
+//  « bas »        : téléphone en portrait, bande des années en bas, boutons sous la bande
+//  « horizontal » : téléphone en paysage, boutons dans la bande des années
 const iconesEl = document.getElementById('icones');
-let VERTICAL = !reglages.horizontale;
-let RUBAN = 0, hautIcones = 0, VOIE = 150, RESERVE = 0;
+const SENS = ['vertical', 'bas', 'horizontal'];
+if (!SENS.includes(reglages.sens)) reglages.sens = reglages.horizontale ? 'horizontal' : 'vertical';
+delete reglages.horizontale;
+let VERTICAL = reglages.sens === 'vertical';
+let RUBAN = 0, hautIcones = 0, VOIE = 150, RESERVE = 0, BAS = 0;
 
 function appliquerSens() {
-  VERTICAL = !reglages.horizontale;
+  VERTICAL = reglages.sens === 'vertical';
   document.body.classList.toggle('vertical', VERTICAL);
+  document.body.classList.toggle('bas', reglages.sens === 'bas');
   RUBAN = VERTICAL ? iconesEl.offsetWidth : 0;
   hautIcones = VERTICAL ? iconesEl.offsetHeight : 0;
-  // La frise se termine juste avant les icônes, pour que l'année en cours reste visible
-  RESERVE = VERTICAL ? hautIcones + 4 : iconesEl.offsetWidth + 12;
+  BAS = reglages.sens === 'bas' ? iconesEl.offsetHeight : 0;
+  // La frise se termine avant les icônes, pour que l'année en cours reste visible
+  RESERVE = VERTICAL ? hautIcones + 4 : BAS ? 20 : iconesEl.offsetWidth + 12;
   VOIE = Math.max(130, Math.min(190, (W - RUBAN - 24) / 2));
   demanderDessin();
 }
@@ -251,7 +259,7 @@ function dessiner(maintenant) {
   const naissance = /^-?\d{1,4}$/.test(reglages.naissance) ? +reglages.naissance : null;
   HAUT_VIE = naissance != null ? 18 : 0;
   if (VERTICAL) { dessinerVertical(naissance); return; }
-  const hautZone = HAUT_VIE, basZone = H - BANDE;
+  const hautZone = HAUT_VIE, basZone = H - BANDE - BAS;
 
   ctx.fillStyle = couleurs.fond;
   ctx.fillRect(0, 0, W, H);
@@ -358,7 +366,7 @@ function dessiner(maintenant) {
 
   // Bande du temps, toujours en bas
   ctx.fillStyle = couleurs.bande;
-  ctx.fillRect(0, basZone, W, BANDE);
+  ctx.fillRect(0, basZone, W, BANDE + BAS);
   const xAnnee = X(ANNEE_EN_COURS + 0.5);
   const anneeVisible = xAnnee > 70 && xAnnee < W - 10;
   ctx.fillStyle = couleurs.encre; ctx.globalAlpha = 0.3;
@@ -649,7 +657,7 @@ function elan(vx, vy) {
 }
 
 function appui(x, y, type) {
-  const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE;
+  const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
   const zone = dansFrise && zonesTouche.find((z) => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);
   if (zone) { ouvrirFiche(zone.id); dernierAppui.t = 0; return; }
   const maintenant = performance.now();
@@ -784,7 +792,7 @@ function centrerSur(f, ajusterZoom) {
   const zone = zonesTouche.find((z) => z.id === f.id);
   if (VERTICAL) {
     if (zone && (zone.x < RUBAN + 4 || zone.x + zone.w > W - HAUT_VIE - 4)) { vue.oy += zone.x - RUBAN - 20; borner(); }
-  } else if (zone && (zone.y < HAUT_VIE + 10 || zone.y > H - BANDE - 40)) { vue.oy += zone.y - (H - BANDE) / 2; borner(); }
+  } else if (zone && (zone.y < HAUT_VIE + 10 || zone.y > H - BANDE - BAS - 40)) { vue.oy += zone.y - (H - BANDE - BAS) / 2; borner(); }
   memoriserVue();
   demanderDessin();
 }
@@ -960,7 +968,8 @@ function ouvrirReglages() {
     '<label class="coche">Ma vie : année de naissance <input class="champ-court" id="r-naissance" inputmode="numeric" maxlength="4" value="' + echapper(reglages.naissance) + '" placeholder="année"></label>' +
     '<div class="ligne" id="r-theme" role="group" aria-label="Apparence"><span class="petit-titre" style="margin:0 6px 0 0">Apparence</span>' +
     [['', 'Auto'], ['clair', 'Clair'], ['sombre', 'Sombre']].map(([v, n]) => '<button class="segment" data-theme="' + v + '" aria-pressed="' + ((reglages.theme || '') === v) + '">' + n + '</button>').join('') + '</div>' +
-    '<button class="interrupteur" id="r-sens" aria-pressed="' + !!reglages.horizontale + '"><b></b>Frise horizontale</button>' +
+    '<div class="ligne" id="r-sens" role="group" aria-label="Sens de la frise"><span class="petit-titre" style="margin:0 6px 0 0">Frise</span>' +
+    [['vertical', 'Verticale'], ['bas', 'Temps en bas'], ['horizontal', 'Paysage']].map(([v, n]) => '<button class="segment" data-sens="' + v + '" aria-pressed="' + (reglages.sens === v) + '">' + n + '</button>').join('') + '</div>' +
     '<button class="interrupteur" id="r-noms" aria-pressed="' + reglages.nomsToujours + '"><b></b>Noms des familles toujours visibles</button>' +
     '<div class="ligne"><button class="bouton discret" id="r-moins">Dézoomer</button><button class="bouton discret" id="r-plus">Zoomer</button><button class="bouton discret" id="r-ajd">Aujourd’hui</button></div>' +
     '<div></div>' +
@@ -989,12 +998,14 @@ function ouvrirReglages() {
       appliquerTheme(); lireCouleurs(); sauvegarder(); demanderDessin();
     };
   });
-  document.getElementById('r-sens').onclick = (e) => {
-    reglages.horizontale = !reglages.horizontale;
-    e.currentTarget.setAttribute('aria-pressed', String(reglages.horizontale));
-    vue.oy = 0;
-    appliquerSens(); sauvegarder(); memoriserVue();
-  };
+  contenu.querySelectorAll('#r-sens [data-sens]').forEach((b) => {
+    b.onclick = () => {
+      reglages.sens = b.dataset.sens;
+      contenu.querySelectorAll('#r-sens [data-sens]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      vue.oy = 0;
+      appliquerSens(); borner(); sauvegarder(); memoriserVue();
+    };
+  });
   document.getElementById('r-moins').onclick = () => zoomerEn(centreAxe(), 2.5);
   document.getElementById('r-plus').onclick = () => zoomerEn(centreAxe(), 0.4);
   document.getElementById('r-ajd').onclick = () => { vue.c = ANNEE_EN_COURS - vue.s * 0.3; borner(); memoriserVue(); fermerFeuille(); demanderDessin(); };
