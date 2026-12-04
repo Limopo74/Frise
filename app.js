@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.2 du 4 décembre 2026';
+const VERSION_APPLI = '1.3 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -81,12 +81,46 @@ function charger() {
   } catch (err) { /* stockage indisponible ou abîmé : on repart des exemples */ }
   return {
     fiches: FICHES_EXEMPLE.map(depuisExemple),
-    reglages: { naissance: '', nomsToujours: false, masquees: [] },
+    reglages: { naissance: '', nomsToujours: false, masquees: [], rubMasquees: [] },
     vue: { c: 1560, s: 300, oy: 0 },
   };
 }
 
 let donnees = charger();
+if (!donnees.reglages.rubMasquees) donnees.reglages.rubMasquees = [];
+
+// Fiches du catalogue (catalogue.js) : ajoutées ou mises à jour à chaque nouvelle version,
+// sans toucher aux fiches créées ou modifiées dans le téléphone.
+function depuisCatalogue(c) {
+  return {
+    id: 'c' + c.k, k: c.k, n: c.n, f: c.f, r: c.r, a: c.a, at: c.at,
+    b: c.ec ? ANNEE_EN_COURS : (c.b == null ? null : c.b), bt: c.ec ? 'aujourd’hui' : (c.bt || ''), ec: !!c.ec,
+    i: c.i, p: !!c.p, t: c.t || '', s: c.s || '', ex: true,
+  };
+}
+function synchroniserCatalogue() {
+  if (typeof CATALOGUE === 'undefined') return;
+  // Les fiches « en cours » s'arrêtent toujours à l'année actuelle
+  for (const f of donnees.fiches) if (f.ec) f.b = ANNEE_EN_COURS;
+  if (donnees.catalogue === CATALOGUE.version || donnees.reglages.sansCatalogue) return;
+  const remplacees = new Set(CATALOGUE.remplacees || []);
+  donnees.fiches = donnees.fiches.filter((f) => !(f.ex && !f.k && remplacees.has(f.n)));
+  const parId = new Map(donnees.fiches.map((f, i) => [f.id, i]));
+  const ids = new Set();
+  for (const c of CATALOGUE.fiches) {
+    const fiche = depuisCatalogue(c);
+    ids.add(fiche.id);
+    const i = parId.get(fiche.id);
+    if (i == null) donnees.fiches.push(fiche);
+    else if (!donnees.fiches[i].perso) donnees.fiches[i] = fiche;
+  }
+  // Une fiche retirée du catalogue disparaît, sauf si elle a été modifiée dans le téléphone
+  donnees.fiches = donnees.fiches.filter((f) => !f.k || ids.has(f.id) || f.perso);
+  donnees.catalogue = CATALOGUE.version;
+  try { localStorage.setItem(CLE, JSON.stringify(donnees)); } catch (err) { /* enregistré plus tard */ }
+}
+synchroniserCatalogue();
+
 let attenteSauvegarde = 0;
 function sauvegarder() {
   clearTimeout(attenteSauvegarde);
@@ -242,6 +276,7 @@ function dessiner(maintenant) {
   // Couloirs des familles : on range les fiches visibles en lignes sans chevauchement
   const iMin = importanceMini();
   const masquees = new Set(reglages.masquees);
+  const rubMasquees = new Set(reglages.rubMasquees);
   zonesTouche = [];
   const nomsFamilles = [];
   let y = hautZone + 24 - vue.oy;
@@ -250,7 +285,7 @@ function dessiner(maintenant) {
   ctx.textBaseline = 'alphabetic';
   for (const fam of FAMILLES) {
     if (masquees.has(fam.id)) continue;
-    const visibles = donnees.fiches.filter((f) => f.f === fam.id && (f.i >= iMin || f.id === vue.choix))
+    const visibles = donnees.fiches.filter((f) => f.f === fam.id && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix))
       .filter((f) => X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10)
       .sort((p, q) => p.a - q.a);
     const lignes = [];
@@ -397,6 +432,7 @@ function dessinerVertical(naissance) {
 
   const iMin = importanceMini();
   const masquees = new Set(reglages.masquees);
+  const rubMasquees = new Set(reglages.rubMasquees);
   zonesTouche = [];
   const nomsFamilles = [];
   let x = gauche + 14 - vue.oy;
@@ -405,7 +441,7 @@ function dessinerVertical(naissance) {
   ctx.textBaseline = 'alphabetic';
   for (const fam of FAMILLES) {
     if (masquees.has(fam.id)) continue;
-    const visibles = donnees.fiches.filter((f) => f.f === fam.id && (f.i >= iMin || f.id === vue.choix))
+    const visibles = donnees.fiches.filter((f) => f.f === fam.id && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix))
       .filter((f) => X(f.b != null ? f.b : f.a) > -10 && X(f.a) < H + 10)
       .sort((p, q) => p.a - q.a);
     const voies = [];
@@ -716,10 +752,11 @@ function ouvrirFiche(id) {
   }).join('');
   ouvrirFeuille('fiche',
     '<div class="fiche"><div class="gauche">' +
-    '<div class="famille" style="color:' + fam.couleur + '"><span class="carre" style="background:' + fam.couleur + '"></span>' + echapper(fam.nom) + '</div>' +
+    '<div class="famille" style="color:' + fam.couleur + '"><span class="carre" style="background:' + fam.couleur + '"></span>' + echapper(fam.nom) + (f.r ? ' · ' + echapper(f.r) : '') + '</div>' +
     '<h2>' + echapper(f.n) + '</h2>' +
     '<div class="ligne-date">' + echapper(texteDates(f)) + ' <span class="importance" aria-label="Importance ' + f.i + ' sur 5">' + carres + '</span></div>' +
     (f.t ? '<p class="texte">' + echapper(f.t) + '</p>' : '') +
+    (/^https:\/\//.test(f.s || '') ? '<p class="source"><a href="' + echapper(f.s) + '" target="_blank" rel="noopener">Source : ' + echapper(new URL(f.s).hostname.replace(/^www\./i, '')) + '</a></p>' : '') +
     (age ? '<div class="age">' + age + '</div>' : '') +
     '<div class="actions"><button class="bouton plein" id="voir-epoque">Voir son époque</button>' +
     '<button class="bouton discret" id="modifier">Modifier</button></div>' +
@@ -805,6 +842,8 @@ function ouvrirFormulaire(f) {
       b: db ? db.a : null, bt: db ? db.texte : '', i: etat.i,
       p: document.getElementById('f-p').checked && !!db, t: document.getElementById('f-t').value.trim(), ex: f ? !!f.ex : false,
     };
+    // Une fiche du catalogue modifiée ici n'est plus remplacée par les mises à jour
+    if (f && f.k) Object.assign(fiche, { k: f.k, r: f.r, s: f.s || '', perso: true });
     if (f) donnees.fiches[donnees.fiches.findIndex((x) => x.id === f.id)] = fiche;
     else donnees.fiches.push(fiche);
     sauvegarder();
@@ -834,7 +873,16 @@ function ouvrirFamilles() {
       const on = !masquees.has(x.id);
       return '<button class="choix-famille" data-fam="' + x.id + '" aria-pressed="' + on + '"><span class="case" style="border-color:' + x.couleur + ';background:' + (on ? x.couleur : 'transparent') + '"></span>' + echapper(x.nom) + ' <span style="color:var(--gris)">' + nb + '</span></button>';
     }).join('') + '</div>' +
+    sousCategories() +
     '<div class="actions"><button class="bouton discret" id="tout">Tout afficher</button></div>');
+  contenu.querySelectorAll('[data-rub]').forEach((b) => {
+    b.onclick = () => {
+      const r = b.dataset.rub, on = b.getAttribute('aria-pressed') === 'true';
+      reglages.rubMasquees = on ? reglages.rubMasquees.concat(r) : reglages.rubMasquees.filter((x) => x !== r);
+      b.setAttribute('aria-pressed', String(!on));
+      sauvegarder(); demanderDessin();
+    };
+  });
   contenu.querySelectorAll('[data-fam]').forEach((b) => {
     b.onclick = () => {
       const id = b.dataset.fam, on = b.getAttribute('aria-pressed') === 'true';
@@ -844,7 +892,26 @@ function ouvrirFamilles() {
       sauvegarder(); demanderDessin();
     };
   });
-  document.getElementById('tout').onclick = () => { reglages.masquees = []; sauvegarder(); demanderDessin(); ouvrirFamilles(); };
+  document.getElementById('tout').onclick = () => { reglages.masquees = []; reglages.rubMasquees = []; sauvegarder(); demanderDessin(); ouvrirFamilles(); };
+}
+
+// Sous-catégories : les rubriques des fiches, rangées sous leur famille
+function sousCategories() {
+  const parFamille = new Map();
+  for (const f of donnees.fiches) {
+    if (!f.r) continue;
+    if (!parFamille.has(f.f)) parFamille.set(f.f, new Map());
+    const m = parFamille.get(f.f);
+    m.set(f.r, (m.get(f.r) || 0) + 1);
+  }
+  if (!parFamille.size) return '';
+  const masquees = new Set(reglages.rubMasquees);
+  return '<p class="petit-titre" style="margin-top:14px">Sous-catégories</p><div class="sous-categories">' +
+    FAMILLES.filter((x) => parFamille.has(x.id)).map((x) =>
+      '<div class="groupe-rub"><span class="nom-fam" style="color:' + x.couleur + '">' + echapper(x.nom) + '</span>' +
+      [...parFamille.get(x.id)].sort((p, q) => p[0].localeCompare(q[0], 'fr')).map(([r, nb]) =>
+        '<button class="choix-rub" data-rub="' + echapper(r) + '" aria-pressed="' + !masquees.has(r) + '" style="--c:' + x.couleur + '">' + echapper(r) + ' <span>' + nb + '</span></button>').join('') +
+      '</div>').join('') + '</div>';
 }
 
 /* ---------- Recherche ---------- */
@@ -938,6 +1005,7 @@ function ouvrirReglages() {
     const b = e.currentTarget;
     if (b.dataset.sur !== 'oui') { b.dataset.sur = 'oui'; b.textContent = 'Toucher encore pour confirmer'; return; }
     donnees.fiches = donnees.fiches.filter((f) => !f.ex);
+    reglages.sansCatalogue = true;
     vue.choix = null; sauvegarder(); demanderDessin(); ouvrirReglages();
     message('Fiches d’exemple retirées');
   };
@@ -981,6 +1049,11 @@ function importer(fichier) {
       for (const f of valides) {
         const propre = { id: String(f.id || 'u' + Math.random().toString(36).slice(2)), n: f.n.slice(0, 60), f: f.f, a: f.a, at: String(f.at || formatAn(f.a)),
           b: typeof f.b === 'number' ? f.b : null, bt: String(f.bt || ''), i: Math.round(f.i), p: !!f.p, t: String(f.t || '').slice(0, 600), ex: !!f.ex };
+        if (typeof f.r === 'string') propre.r = f.r.slice(0, 60);
+        if (typeof f.s === 'string' && /^https:\/\//.test(f.s)) propre.s = f.s;
+        if (typeof f.k === 'number') propre.k = f.k;
+        if (f.ec) propre.ec = true;
+        if (f.perso) propre.perso = true;
         if (existants.has(propre.id)) donnees.fiches[donnees.fiches.findIndex((x) => x.id === propre.id)] = propre;
         else { donnees.fiches.push(propre); ajoutees++; }
       }

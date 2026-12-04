@@ -1,0 +1,68 @@
+# Produit catalogue.js à partir de fiches_source.py.
+# Usage : python3 outils/generer_catalogue.py
+import hashlib
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(__file__))
+from fiches_source import FICHES, FAMILLE_DE, REMPLACEES, S  # noqa: E402
+
+MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
+        'septembre', 'octobre', 'novembre', 'décembre']
+
+
+def an_texte(y):
+    return ('−' + str(-y)) if y < 0 else str(y)
+
+
+def lire(d, vers=False):
+    """Renvoie (valeur numérique, texte affiché)."""
+    neg = d.startswith('-')
+    parties = d.lstrip('-').split('-')
+    y = int(parties[0]) * (-1 if neg else 1)
+    if len(parties) == 1:
+        return float(y), ('vers ' if vers else '') + an_texte(y)
+    mo = int(parties[1])
+    if len(parties) == 2:
+        return round(y + (mo - 1) / 12 + 0.01, 4), MOIS[mo - 1] + ' ' + an_texte(y)
+    j = int(parties[2])
+    return round(y + (mo - 1) / 12 + (j - 1) / 365, 4), ('1er' if j == 1 else str(j)) + ' ' + MOIS[mo - 1] + ' ' + an_texte(y)
+
+
+def main():
+    vus = set()
+    sortie = []
+    for (num, rub, titre, debut, fin, vers, imp, pers, texte, src) in FICHES:
+        assert num not in vus, num
+        vus.add(num)
+        assert rub in FAMILLE_DE, rub
+        assert 1 <= imp <= 5
+        a, at = lire(debut, vers)
+        f = {'k': num, 'r': rub, 'f': FAMILLE_DE[rub], 'n': titre, 'a': a, 'at': at, 'i': imp}
+        if fin == 'en cours':
+            f['ec'] = 1
+        elif fin:
+            b, bt = lire(fin)
+            assert b >= a, titre
+            f['b'], f['bt'] = b, bt
+        if pers:
+            f['p'] = 1
+        if texte:
+            f['t'] = texte
+        if src:
+            f['s'] = S[src]
+        sortie.append(f)
+    version = hashlib.sha1(json.dumps(sortie, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:10]
+    texte = ('// Fichier produit par outils/generer_catalogue.py : ne pas modifier à la main.\n'
+             '// Fiches recherchées et sourcées, ajoutées à la frise à chaque mise à jour.\n'
+             'const CATALOGUE = ' + json.dumps({'version': version, 'remplacees': REMPLACEES, 'fiches': sortie},
+                                               ensure_ascii=False, separators=(',', ':')) + ';\n')
+    chemin = os.path.join(os.path.dirname(__file__), '..', 'catalogue.js')
+    with open(chemin, 'w', encoding='utf-8') as fh:
+        fh.write(texte)
+    print(len(sortie), 'fiches, version', version)
+
+
+if __name__ == '__main__':
+    main()
