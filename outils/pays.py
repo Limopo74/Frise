@@ -123,6 +123,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from lot_guerres import PAYS_GU, PAYS_NOUVEAUX  # noqa: E402
 NOMS.update(PAYS_NOUVEAUX)
 T += PAYS_GU
+from lot_presidents import PAYS_PR  # noqa: E402
+T += '\n' + PAYS_PR + '\n'
 from lot_inventions import PAYS_IN  # noqa: E402
 T += PAYS_IN
 from lot_meubles import PAYS_MB  # noqa: E402

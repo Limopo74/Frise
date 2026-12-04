@@ -132,6 +132,7 @@ button { cursor: pointer; }
 .fiche .gauche { flex: 1; min-width: 0; }
 .fiche .droite { width: 42%; flex: none; }
 .fiche h2 { font-size: 24px; line-height: 1.12; font-weight: 800; letter-spacing: -.01em; margin: 4px 44px 2px 0; }
+.ligne-periode { margin-top: 6px; font-size: 14px; }
 .ligne-date { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 14px; color: var(--gris); }
 .importance { display: inline-flex; gap: 2px; }
 .importance i { width: 7px; height: 7px; display: block; background: var(--doux); }

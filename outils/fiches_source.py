@@ -1248,8 +1248,12 @@ FICHES += LOT_JB
 from lot_guerres import LOT_GU, LOT_EV, NOUVELLES_FAMILLES_GU  # noqa: E402
 FICHES += LOT_GU + LOT_EV
 
+# Présidents français et américains (numéros 6001 et suivants)
+from lot_presidents import LOT_PR, NOUVELLES_FAMILLES_PR  # noqa: E402
+FICHES += LOT_PR
+
 FAMILLE_DE = {
-    **NOUVELLES_FAMILLES_GU, **NOUVELLES_FAMILLES, **NOUVELLES_FAMILLES_2, **NOUVELLES_FAMILLES_3, **NOUVELLES_FAMILLES_4, **NOUVELLES_FAMILLES_5, **NOUVELLES_FAMILLES_IN, **NOUVELLES_FAMILLES_MB, **NOUVELLES_FAMILLES_OD, **NOUVELLES_FAMILLES_IF, **NOUVELLES_FAMILLES_GR, **NOUVELLES_FAMILLES_MC, **NOUVELLES_FAMILLES_JB,
+    **NOUVELLES_FAMILLES_PR, **NOUVELLES_FAMILLES_GU, **NOUVELLES_FAMILLES, **NOUVELLES_FAMILLES_2, **NOUVELLES_FAMILLES_3, **NOUVELLES_FAMILLES_4, **NOUVELLES_FAMILLES_5, **NOUVELLES_FAMILLES_IN, **NOUVELLES_FAMILLES_MB, **NOUVELLES_FAMILLES_OD, **NOUVELLES_FAMILLES_IF, **NOUVELLES_FAMILLES_GR, **NOUVELLES_FAMILLES_MC, **NOUVELLES_FAMILLES_JB,
     A: 'tec', BV: 'tec', 'Ingénieurs': 'tec', 'Expositions universelles': 'tec',
     AR: 'art', PE: 'art', 'Cathédrales et édifices religieux': 'art', 'Monuments et chantiers': 'art',
     'Chanteuses et chanteurs': 'let', 'Dessins animés': 'let', 'Musiciens et groupes': 'let', 'Compositeurs': 'let',

@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
 from fiches_source import FICHES, FAMILLE_DE, REMPLACEES, S  # noqa: E402
+from periodes import PERIODES  # noqa: E402
 
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
         'septembre', 'octobre', 'novembre', 'décembre']
@@ -52,6 +53,15 @@ def main():
             f['t'] = texte
         if src:
             f['s'] = src[2:] if src.startswith('u:') else S[src]
+        if num in PERIODES:
+            lib, d1, d2 = PERIODES[num]
+            f['pl'] = lib
+            f['pa'], f['pat'] = lire(d1)
+            if d2 == 'en cours':
+                f['pec'] = 1
+            else:
+                f['pb'], f['pbt'] = lire(d2)
+            assert f.get('pec') or f['pb'] >= f['pa'], titre
         sortie.append(f)
     version = hashlib.sha1(json.dumps(sortie, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:10]
     texte = ('// Fichier produit par outils/generer_catalogue.py : ne pas modifier à la main.\n'
@@ -61,6 +71,7 @@ def main():
     chemin = os.path.join(os.path.dirname(__file__), '..', 'catalogue.js')
     with open(chemin, 'w', encoding='utf-8') as fh:
         fh.write(texte)
+    assert set(PERIODES) <= vus, set(PERIODES) - vus
     print(len(sortie), 'fiches, version', version)
 
 

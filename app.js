@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.44 du 4 décembre 2026';
+const VERSION_APPLI = '1.45 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -54,6 +54,28 @@ function lireDate(texte) {
   return null;
 }
 
+// Durée lisible entre deux valeurs d'années ; « precis » : les deux dates sont au jour près
+function dateDuTexte(txt) {
+  const m = /^(1er|\d{1,2}) (\S+) (−?\d+)$/.exec(txt || '');
+  if (!m || MOIS.indexOf(m[2]) < 0) return null;
+  const d = new Date(0);
+  d.setUTCFullYear(+m[3].replace('−', '-'), MOIS.indexOf(m[2]), m[1] === '1er' ? 1 : +m[1]);
+  return d.getTime();
+}
+function texteDuree(a, b, precis, ta, tb) {
+  const d = b - a;
+  if (precis) {
+    const da = dateDuTexte(ta), db = dateDuTexte(tb);
+    const n = da != null && db != null ? Math.round((db - da) / 86400000) + 1 : Math.round(d * 365) + 1;
+    if (n < 60) return n + (n > 1 ? ' jours' : ' jour');
+  }
+  const m = Math.round(d * 12);
+  if (d < 1.95 && m >= 1) return m + ' mois';
+  const y = Math.round(d);
+  return y <= 1 ? '1 an' : y + ' ans';
+}
+const auJour = (txt) => /^(1er|\d{1,2}) /.test(txt || '');
+
 function texteDates(f) {
   const d = f.at || formatAn(f.a);
   if (f.b == null) return d;
@@ -89,13 +111,14 @@ function depuisCatalogue(c) {
   return {
     id: 'c' + c.k, k: c.k, n: c.n, f: c.f, r: c.r, a: c.a, at: c.at,
     b: c.ec ? ANNEE_EN_COURS : (c.b == null ? null : c.b), bt: c.ec ? 'aujourd’hui' : (c.bt || ''), ec: !!c.ec,
+    pl: c.pl || '', pa: c.pa, pat: c.pat || '', pb: c.pec ? ANNEE_EN_COURS : c.pb, pbt: c.pec ? 'aujourd’hui' : (c.pbt || ''), pec: !!c.pec,
     i: c.i, p: !!c.p, t: c.t || '', s: c.s || '', ex: true,
   };
 }
 function synchroniserCatalogue() {
   if (typeof CATALOGUE === 'undefined') return;
   // Les fiches « en cours » s'arrêtent toujours à l'année actuelle
-  for (const f of donnees.fiches) if (f.ec) f.b = ANNEE_EN_COURS;
+  for (const f of donnees.fiches) { if (f.ec) f.b = ANNEE_EN_COURS; if (f.pec) f.pb = ANNEE_EN_COURS; }
   if (donnees.catalogue === CATALOGUE.version || donnees.reglages.sansCatalogue) return;
   const remplacees = new Set(CATALOGUE.remplacees || []);
   donnees.fiches = donnees.fiches.filter((f) => !(f.ex && !f.k && remplacees.has(f.n)));
@@ -1085,7 +1108,10 @@ function ouvrirFiche(id) {
     '<div class="fiche"><div class="gauche">' +
     '<div class="famille" style="color:' + fam.couleur + '"><span class="carre" style="background:' + fam.couleur + '"></span>' + echapper(fam.nom) + (f.r ? ' · ' + echapper(f.r) : '') + (nomsPays(f) ? '<span class="pays-fiche">' + echapper(nomsPays(f)) + '</span>' : '') + '</div>' +
     '<h2>' + echapper(f.n) + '</h2>' +
-    '<div class="ligne-date">' + echapper(texteDates(f)) + (f.p && f.b != null ? ' <span class="age-vie">' + (f.ec ? ageDe(f) + ' ans aujourd’hui' : ageDe(f) + ' ans à sa mort') + '</span>' : '') + ' <span class="importance" aria-label="Importance ' + f.i + ' sur 5">' + carres + '</span></div>' +
+    '<div class="ligne-date">' + echapper(texteDates(f)) + (f.p && f.b != null ? ' <span class="age-vie">' + (f.ec ? ageDe(f) + ' ans aujourd’hui' : ageDe(f) + ' ans à sa mort') + '</span>' : '') +
+    (!f.p && f.b != null && f.b > f.a ? ' <span class="age-vie">' + (f.ec ? 'depuis ' : '') + texteDuree(f.a, f.b, auJour(f.at) && auJour(f.bt), f.at, f.bt) + '</span>' : '') + ' <span class="importance" aria-label="Importance ' + f.i + ' sur 5">' + carres + '</span></div>' +
+    (f.pl && f.pa != null && f.pb != null ? '<div class="ligne-periode">' + echapper(f.pl) + ' : ' + echapper(f.pat) + ' – ' + echapper(f.pbt) +
+      ' <span class="age-vie">' + (f.pec ? 'depuis ' : '') + texteDuree(f.pa, f.pb, auJour(f.pat) && auJour(f.pbt), f.pat, f.pbt) + '</span></div>' : '') +
     (f.t ? '<p class="texte">' + echapper(f.t) + '</p>' : '') +
     '<p class="source">' +
     (/^https:\/\//.test(f.s || '') ? '<a href="' + echapper(f.s) + '" target="_blank" rel="noopener">Source : ' + echapper(new URL(f.s).hostname.replace(/^www\./i, '')) + '</a> · ' : '') +
