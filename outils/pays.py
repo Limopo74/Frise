@@ -131,6 +131,8 @@ from lot_objets import PAYS_OD  # noqa: E402
 T += PAYS_OD
 from lot_informatique import PAYS_IF  # noqa: E402
 T += PAYS_IF
+from lot_voitures2 import PAYS_BV2  # noqa: E402
+T += PAYS_BV2
 
 def lire():
     pays = {}

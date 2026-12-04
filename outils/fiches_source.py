@@ -1219,6 +1219,10 @@ FICHES += LOT_OD
 from lot_informatique import LOT_IF, NOUVELLES_FAMILLES_IF  # noqa: E402
 FICHES += LOT_IF
 
+# Belles voitures, deuxième lot (lot 29, numéros 4401 et suivants)
+from lot_voitures2 import LOT_BV2  # noqa: E402
+FICHES += LOT_BV2
+
 # Rubrique -> famille de l'application
 # Guerres et grands événements de guerre (numéros 3001 et suivants)
 from lot_guerres import LOT_GU, LOT_EV, NOUVELLES_FAMILLES_GU  # noqa: E402
