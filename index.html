@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#16171A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Frise du temps</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="frise" aria-label="Frise chronologique. Glissez pour vous déplacer, pincez ou touchez deux fois pour zoomer."></canvas>
+
+<div id="icones">
+  <button id="bt-familles" aria-label="Familles affichées">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 18 6.5 10 10.5 2 6.5Z"/><path d="M2 10.2 10 14.2 18 10.2"/><path d="M2 13.8 10 17.8 18 13.8"/></svg>
+  </button>
+  <button id="bt-recherche" aria-label="Rechercher">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M12.6 12.6 17.5 17.5"/></svg>
+  </button>
+  <button id="bt-ajouter" aria-label="Ajouter une fiche">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.5V16.5M3.5 10H16.5"/></svg>
+  </button>
+  <button id="bt-reglages" aria-label="Réglages">
+    <svg viewBox="0 0 20 20" aria-hidden="true" class="plein"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg>
+  </button>
+</div>
+
+<div id="recherche" hidden>
+  <label for="champ-recherche" class="cache">Rechercher</label>
+  <input id="champ-recherche" type="search" placeholder="Une personne, un fait, une année" autocomplete="off">
+  <div id="resultats"></div>
+</div>
+
+<div id="voile"></div>
+<section id="feuille" aria-hidden="true">
+  <div id="poignee"><span></span></div>
+  <button id="fermer" aria-label="Fermer">×</button>
+  <div id="contenu"></div>
+</section>
+
+<div id="message" role="status" aria-live="polite"></div>
+
+<script src="donnees.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

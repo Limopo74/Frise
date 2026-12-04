@@ -1,0 +1,803 @@
+'use strict';
+
+/* ---------- Familles et réglages de base ---------- */
+
+const FAMILLES = [
+  { id: 'rep', nom: 'Repères', couleur: '#6B7280' },
+  { id: 'pol', nom: 'Pouvoir', couleur: '#2563EB' },
+  { id: 'sci', nom: 'Sciences', couleur: '#0D9488' },
+  { id: 'tec', nom: 'Techniques', couleur: '#7C6BD6' },
+  { id: 'art', nom: 'Arts', couleur: '#DB2777' },
+  { id: 'let', nom: 'Lettres et musique', couleur: '#CA8A04' },
+  { id: 'exp', nom: 'Explorations', couleur: '#16A34A' },
+  { id: 'con', nom: 'Conflits', couleur: '#DC2626' },
+  { id: 'spo', nom: 'Sport', couleur: '#EA580C' },
+];
+const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
+const CLE = 'frise-du-temps-v1';
+const MIN_AN = -100000, MAX_AN = 2100;
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+const ANNEE_EN_COURS = new Date().getFullYear();
+
+/* ---------- Dates ---------- */
+
+function formatAn(y) {
+  const r = Math.floor(y + 1e-9);
+  return r < 0 ? '−' + (-r).toLocaleString('fr-FR') : String(r);
+}
+
+// Lit « 1815 », « -3300 », « 6/1815 », « 18/06/1815 », « vers 1450 ».
+function lireDate(texte) {
+  if (texte == null) return null;
+  let s = String(texte).trim().toLowerCase().replace(/[−–]/g, '-').replace(/\s+/g, ' ');
+  if (!s) return null;
+  let vers = false;
+  if (/^(vers|v\.|~|env\.?|environ)\s*/.test(s)) { vers = true; s = s.replace(/^(vers|v\.|~|env\.?|environ)\s*/, ''); }
+  s = s.replace(/\s/g, '');
+  let m;
+  if ((m = s.match(/^(-?\d{1,6})$/))) {
+    const y = +m[1];
+    return { a: y, texte: (vers ? 'vers ' : '') + formatAn(y), vers };
+  }
+  if ((m = s.match(/^(\d{1,2})[/.](-?\d{1,6})$/))) {
+    const mo = +m[1], y = +m[2];
+    if (mo < 1 || mo > 12) return null;
+    return { a: y + (mo - 1) / 12 + 0.01, texte: (vers ? 'vers ' : '') + MOIS[mo - 1] + ' ' + formatAn(y), vers };
+  }
+  if ((m = s.match(/^(\d{1,2})[/.](\d{1,2})[/.](-?\d{1,6})$/))) {
+    const d = +m[1], mo = +m[2], y = +m[3];
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    return { a: y + (mo - 1) / 12 + (d - 1) / 365, texte: (d === 1 ? '1er' : d) + ' ' + MOIS[mo - 1] + ' ' + formatAn(y), vers };
+  }
+  return null;
+}
+
+function texteDates(f) {
+  const d = f.at || formatAn(f.a);
+  if (f.b == null) return d;
+  const fin = f.bt || formatAn(f.b);
+  return /\s/.test(d) || /\s/.test(fin) ? d + ' – ' + fin : d + '–' + fin;
+}
+
+/* ---------- Données enregistrées dans le téléphone ---------- */
+
+function depuisExemple(e, k) {
+  return {
+    id: 'ex' + k, n: e.n, f: e.f, a: e.a, b: e.b == null ? null : e.b,
+    at: e.d || ((e.v ? 'vers ' : '') + formatAn(e.a)), bt: e.b == null ? '' : formatAn(e.b),
+    i: e.i, p: !!e.p, t: e.t || '', ex: true,
+  };
+}
+
+function charger() {
+  try {
+    const brut = localStorage.getItem(CLE);
+    if (brut) {
+      const d = JSON.parse(brut);
+      if (Array.isArray(d.fiches)) return d;
+    }
+  } catch (err) { /* stockage indisponible ou abîmé : on repart des exemples */ }
+  return {
+    fiches: FICHES_EXEMPLE.map(depuisExemple),
+    reglages: { naissance: '', nomsToujours: false, masquees: [] },
+    vue: { c: 1560, s: 300, oy: 0 },
+  };
+}
+
+let donnees = charger();
+let attenteSauvegarde = 0;
+function sauvegarder() {
+  clearTimeout(attenteSauvegarde);
+  attenteSauvegarde = setTimeout(() => {
+    try { localStorage.setItem(CLE, JSON.stringify(donnees)); }
+    catch (err) { message('Enregistrement impossible : la mémoire du navigateur est pleine.'); }
+  }, 250);
+}
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+/* ---------- État de la vue ---------- */
+
+const vue = {
+  c: donnees.vue.c, s: donnees.vue.s, oy: donnees.vue.oy || 0,
+  choix: null, couloir: false, alphaNoms: 0, nomsJusqua: 0,
+};
+const reglages = donnees.reglages;
+
+const toile = document.getElementById('frise');
+const ctx = toile.getContext('2d');
+let W = 0, H = 0, DPR = 1, BANDE = 40, HAUT_VIE = 0, oyMax = 0;
+let couleurs = {};
+let zonesTouche = [];
+let dessinPrevu = false;
+
+function lireCouleurs() {
+  const st = getComputedStyle(document.documentElement);
+  const v = (n) => st.getPropertyValue(n).trim();
+  couleurs = { fond: v('--fond'), encre: v('--encre'), gris: v('--gris'), trait: v('--trait'), bande: v('--bande'), bandeEncre: v('--bande-encre'), doux: v('--doux') };
+}
+
+function redimensionner() {
+  DPR = Math.min(window.devicePixelRatio || 1, 3);
+  W = window.innerWidth; H = window.innerHeight;
+  toile.width = Math.round(W * DPR); toile.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  lireCouleurs();
+  demanderDessin();
+}
+
+const MARGE = 12;
+const largeurUtile = () => W - 2 * MARGE;
+const X = (an) => MARGE + (an - (vue.c - vue.s / 2)) / vue.s * largeurUtile();
+const anA = (px) => vue.c - vue.s / 2 + (px - MARGE) / largeurUtile() * vue.s;
+
+function borner() {
+  vue.s = Math.max(0.6, Math.min(130000, vue.s));
+  vue.c = Math.max(MIN_AN, Math.min(MAX_AN, vue.c));
+  vue.oy = Math.max(0, Math.min(oyMax, vue.oy));
+}
+function importanceMini() {
+  const s = vue.s;
+  return s > 4000 ? 5 : s > 800 ? 4 : s > 150 ? 3 : s > 30 ? 2 : 1;
+}
+const ECART_PAR_IMPORTANCE = [0, 30, 150, 800, 4000, 1e9];
+function nomNiveau() {
+  const s = vue.s;
+  return s <= 2 ? 'Mois' : s <= 20 ? 'Année' : s <= 200 ? 'Décennie' : s <= 2000 ? 'Siècle' : s <= 20000 ? 'Millénaire' : 'Préhistoire';
+}
+
+/* ---------- Dessin ---------- */
+
+const largeurs = new Map();
+function largeurTexte(txt, police) {
+  const k = police + '|' + txt;
+  let w = largeurs.get(k);
+  if (w == null) { ctx.font = police; w = ctx.measureText(txt).width; largeurs.set(k, w); }
+  return w;
+}
+function police(poids, taille) { return poids + ' ' + taille + 'px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'; }
+
+function demanderDessin() {
+  if (dessinPrevu) return;
+  dessinPrevu = true;
+  requestAnimationFrame(dessiner);
+}
+
+function graduations() {
+  const pas = [1 / 12, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000];
+  const nbMax = Math.max(4, Math.floor(largeurUtile() / 95));
+  const p = pas.find((v) => vue.s / v <= (v < 1 ? nbMax * 1.6 : nbMax)) || 50000;
+  const debut = vue.c - vue.s / 2, liste = [];
+  for (let t = Math.ceil(debut / p) * p; t <= debut + vue.s; t += p) {
+    let n;
+    if (p < 1) {
+      const m = ((Math.round((t - Math.floor(t + 1e-6)) * 12) % 12) + 12) % 12;
+      n = m === 0 ? formatAn(Math.round(t)) : MOIS_COURT[m];
+    } else n = formatAn(Math.round(t));
+    liste.push({ x: X(t), n });
+  }
+  return liste;
+}
+
+function dessiner(maintenant) {
+  dessinPrevu = false;
+  const t = maintenant || performance.now();
+  const viseAlpha = reglages.nomsToujours || t < vue.nomsJusqua ? 1 : 0;
+  vue.alphaNoms += (viseAlpha - vue.alphaNoms) * 0.18;
+  if (Math.abs(viseAlpha - vue.alphaNoms) > 0.01) demanderDessin(); else vue.alphaNoms = viseAlpha;
+
+  const naissance = /^-?\d{1,4}$/.test(reglages.naissance) ? +reglages.naissance : null;
+  HAUT_VIE = naissance != null ? 18 : 0;
+  const hautZone = HAUT_VIE, basZone = H - BANDE;
+
+  ctx.fillStyle = couleurs.fond;
+  ctx.fillRect(0, 0, W, H);
+
+  const grads = graduations();
+  ctx.fillStyle = couleurs.trait;
+  for (const g of grads) ctx.fillRect(Math.round(g.x), hautZone, 1, basZone - hautZone);
+
+  const choisie = vue.choix ? donnees.fiches.find((f) => f.id === vue.choix) : null;
+  let corA = 0, corB = 0;
+  if (vue.couloir && choisie) {
+    corA = choisie.b != null ? choisie.a : choisie.a - 0.5;
+    corB = choisie.b != null ? choisie.b : choisie.a + 0.5;
+    const x0 = Math.max(-2, X(corA)), x1 = Math.min(W + 2, X(corB));
+    ctx.fillStyle = FAM[choisie.f].couleur + '1F';
+    ctx.fillRect(x0, hautZone, Math.max(3, x1 - x0), basZone - hautZone);
+    ctx.fillStyle = FAM[choisie.f].couleur;
+    ctx.fillRect(x0, hautZone, 1, basZone - hautZone);
+    ctx.fillRect(Math.max(x0 + 2, x1 - 1), hautZone, 1, basZone - hautZone);
+  }
+
+  // Couloirs des familles : on range les fiches visibles en lignes sans chevauchement
+  const iMin = importanceMini();
+  const masquees = new Set(reglages.masquees);
+  zonesTouche = [];
+  const nomsFamilles = [];
+  let y = hautZone + 24 - vue.oy;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, hautZone, W, basZone - hautZone); ctx.clip();
+  ctx.textBaseline = 'alphabetic';
+  for (const fam of FAMILLES) {
+    if (masquees.has(fam.id)) continue;
+    const visibles = donnees.fiches.filter((f) => f.f === fam.id && (f.i >= iMin || f.id === vue.choix))
+      .filter((f) => X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10)
+      .sort((p, q) => p.a - q.a);
+    const lignes = [];
+    nomsFamilles.push({ fam, y: y - 18 });
+    for (const f of visibles) {
+      const x0 = X(f.a);
+      const barre = f.b != null && X(f.b) - x0 > 4;
+      const xs = barre ? Math.max(-4, x0) : x0 - 3;
+      const lb = barre ? Math.min(W + 4, X(f.b)) - xs : 0;
+      const pol = police(f.i >= 5 ? 700 : f.i >= 4 ? 600 : 500, 12);
+      const tw = largeurTexte(f.n, pol);
+      let tx = barre ? Math.max(0, 8 - xs) : 0;
+      // Près du bord droit, le nom d'un point passe à gauche du point
+      if (!barre && xs + tw + 10 > W) tx = -tw - 6;
+      const debutPris = xs + Math.min(0, tx);
+      const fin = xs + Math.max(lb, tx + tw + 10);
+      let r = lignes.findIndex((e) => e + 4 < debutPris);
+      if (r < 0) { lignes.push(fin); r = lignes.length - 1; } else lignes[r] = fin;
+      const yy = y + r * 24;
+      const dedans = !vue.couloir || !choisie || ((f.b != null ? f.b : f.a) >= corA && f.a <= corB);
+      ctx.globalAlpha = dedans ? 1 : 0.18;
+      if (yy > hautZone - 24 && yy < basZone + 4) {
+        ctx.fillStyle = fam.couleur;
+        if (barre) ctx.fillRect(xs, yy + 15, lb, 3);
+        else ctx.fillRect(x0 - 3, yy + 13, 6, 6);
+        ctx.fillStyle = couleurs.encre;
+        ctx.font = pol;
+        ctx.fillText(f.n, xs + tx, yy + 11);
+        if (f.id === vue.choix) { ctx.fillStyle = fam.couleur; ctx.fillRect(xs + tx, yy + 13, tw, 2); }
+      }
+      ctx.globalAlpha = 1;
+      zonesTouche.push({ x: debutPris - 6, y: yy - 4, w: Math.max(lb, tx + tw) - Math.min(0, tx) + 12, h: 26, id: f.id });
+    }
+    // Une famille sans fiche à ce niveau ne prend presque pas de place
+    if (lignes.length) y += lignes.length * 24 + 26; else { nomsFamilles.pop(); }
+  }
+  // Noms des familles : visibles en défilant, ou toujours si l'option est choisie
+  if (vue.alphaNoms > 0.01) {
+    ctx.globalAlpha = vue.alphaNoms;
+    ctx.font = police(700, 11);
+    for (const { fam, y: yn } of nomsFamilles) {
+      if (yn < hautZone - 16 || yn > basZone) continue;
+      const w = largeurTexte(fam.nom, police(700, 11)) + 14;
+      ctx.fillStyle = couleurs.fond;
+      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(8, yn, w, 16, 8) : ctx.rect(8, yn, w, 16); ctx.fill();
+      ctx.fillStyle = fam.couleur;
+      ctx.fillText(fam.nom, 15, yn + 12);
+    }
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+  oyMax = Math.max(0, (y + vue.oy) - basZone + 10);
+  if (vue.oy > oyMax) { vue.oy = oyMax; demanderDessin(); }
+
+  // Bande de votre vie, épinglée en haut
+  if (naissance != null) {
+    ctx.fillStyle = couleurs.doux; ctx.fillRect(0, 0, W, HAUT_VIE);
+    const x0 = Math.max(0, X(naissance)), x1 = Math.min(W, X(ANNEE_EN_COURS));
+    if (x1 > x0) { ctx.fillStyle = couleurs.encre; ctx.fillRect(x0, 7, x1 - x0, 4); }
+    ctx.font = police(700, 10);
+    for (let a = 0; naissance + a <= ANNEE_EN_COURS; a += 10) {
+      const x = X(naissance + a);
+      if (x < 2 || x > W - 40) continue;
+      const txt = a ? a + ' ans' : 'naissance';
+      const w = largeurTexte(txt, police(700, 10));
+      ctx.fillStyle = couleurs.doux; ctx.fillRect(x - 1, 2, w + 8, 14);
+      ctx.fillStyle = couleurs.encre; ctx.fillText(txt, x + 3, 13);
+    }
+  }
+
+  // Bande du temps, toujours en bas
+  ctx.fillStyle = couleurs.bande;
+  ctx.fillRect(0, basZone, W, BANDE);
+  const limiteDroite = W - 190;
+  ctx.fillStyle = couleurs.bandeEncre;
+  ctx.font = police(600, 12.5);
+  ctx.textAlign = 'center';
+  for (const g of grads) {
+    if (g.x < 70 || g.x > limiteDroite) continue;
+    ctx.fillRect(Math.round(g.x), basZone, 1, 8);
+    ctx.fillText(g.n, g.x, basZone + 27);
+  }
+  ctx.textAlign = 'left';
+  if (!rechercheOuverte) {
+    ctx.globalAlpha = 0.6;
+    ctx.font = police(700, 10.5);
+    ctx.fillText(nomNiveau(), 10, basZone + 26);
+    ctx.globalAlpha = 1;
+  }
+}
+
+/* ---------- Gestes : glisser, élan, pincer, toucher deux fois ---------- */
+
+const pointeurs = new Map();
+let geste = null, aBouge = false, trace = [], animElan = 0, dernierAppui = { t: 0, x: 0, y: 0 };
+
+function montrerNoms() { vue.nomsJusqua = performance.now() + 1300; demanderDessin(); setTimeout(demanderDessin, 1350); }
+
+function zoomerEn(px, facteur) {
+  const ym = anA(px);
+  vue.s *= facteur;
+  borner();
+  vue.c = ym - (px - MARGE) / largeurUtile() * vue.s + vue.s / 2;
+  borner();
+  memoriserVue();
+  demanderDessin();
+}
+
+toile.addEventListener('pointerdown', (e) => {
+  cancelAnimationFrame(animElan);
+  toile.setPointerCapture(e.pointerId);
+  pointeurs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pointeurs.size === 1) {
+    aBouge = false;
+    geste = { mode: 'glisse', x0: e.clientX, y0: e.clientY, c0: vue.c, oy0: vue.oy };
+    trace = [{ t: performance.now(), x: e.clientX, y: e.clientY }];
+  } else if (pointeurs.size === 2) {
+    const [a, b] = [...pointeurs.values()];
+    geste = { mode: 'pince', d0: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), s0: vue.s, ym: anA((a.x + b.x) / 2) };
+    aBouge = true;
+  }
+});
+
+toile.addEventListener('pointermove', (e) => {
+  if (!pointeurs.has(e.pointerId) || !geste) return;
+  pointeurs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (geste.mode === 'glisse' && pointeurs.size === 1) {
+    const dx = e.clientX - geste.x0, dy = e.clientY - geste.y0;
+    if (!aBouge && Math.abs(dx) + Math.abs(dy) < 6) return;
+    aBouge = true;
+    trace.push({ t: performance.now(), x: e.clientX, y: e.clientY });
+    if (trace.length > 6) trace.shift();
+    if (Math.abs(dy) > 3) montrerNoms();
+    vue.c = geste.c0 - dx / largeurUtile() * vue.s;
+    vue.oy = geste.oy0 - dy;
+    borner();
+    demanderDessin();
+  } else if (pointeurs.size >= 2 && geste.mode === 'pince') {
+    const [a, b] = [...pointeurs.values()];
+    const mid = (a.x + b.x) / 2;
+    vue.s = geste.s0 * geste.d0 / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y));
+    borner();
+    vue.c = geste.ym - (mid - MARGE) / largeurUtile() * vue.s + vue.s / 2;
+    borner();
+    demanderDessin();
+  }
+});
+
+function finPointeur(e) {
+  if (!pointeurs.has(e.pointerId)) return;
+  const etaitGlisse = geste && geste.mode === 'glisse' && pointeurs.size === 1;
+  pointeurs.delete(e.pointerId);
+  if (pointeurs.size === 1 && geste && geste.mode === 'pince') {
+    const [p] = [...pointeurs.values()];
+    geste = { mode: 'glisse', x0: p.x, y0: p.y, c0: vue.c, oy0: vue.oy };
+    trace = [];
+    return;
+  }
+  if (pointeurs.size > 0) return;
+  geste = null;
+  if (etaitGlisse && aBouge) {
+    const maintenant = performance.now();
+    if (trace.length > 1 && maintenant - trace[trace.length - 1].t < 90) {
+      const a = trace[0], b = trace[trace.length - 1], dt = Math.max(8, b.t - a.t);
+      elan((b.x - a.x) / dt, (b.y - a.y) / dt);
+    }
+    memoriserVue();
+    return;
+  }
+  if (!aBouge && e.type === 'pointerup') appui(e.clientX, e.clientY, e.pointerType);
+  memoriserVue();
+}
+toile.addEventListener('pointerup', finPointeur);
+toile.addEventListener('pointercancel', finPointeur);
+
+function elan(vx, vy) {
+  let avant = performance.now();
+  const pas = (maintenant) => {
+    const dt = Math.min(40, maintenant - avant); avant = maintenant;
+    vue.c -= vx * dt / largeurUtile() * vue.s;
+    const oyAvant = vue.oy;
+    vue.oy -= vy * dt;
+    borner();
+    if (vue.oy === oyAvant) vy = 0;
+    if (Math.abs(vy) > 0.05) montrerNoms();
+    const freinage = Math.pow(0.94, dt / 16);
+    vx *= freinage; vy *= freinage;
+    dessiner(maintenant);
+    if (Math.abs(vx) > 0.02 || Math.abs(vy) > 0.02) animElan = requestAnimationFrame(pas);
+    else memoriserVue();
+  };
+  animElan = requestAnimationFrame(pas);
+}
+
+function appui(x, y, type) {
+  const dansFrise = y > HAUT_VIE && y < H - BANDE;
+  const zone = dansFrise && zonesTouche.find((z) => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);
+  if (zone) { ouvrirFiche(zone.id); dernierAppui.t = 0; return; }
+  const maintenant = performance.now();
+  if (type !== 'mouse' && maintenant - dernierAppui.t < 320 && Math.hypot(x - dernierAppui.x, y - dernierAppui.y) < 40) {
+    dernierAppui.t = 0;
+    zoomerEn(x, 0.4);
+    return;
+  }
+  dernierAppui = { t: maintenant, x, y };
+  if (vue.couloir) { vue.couloir = false; demanderDessin(); }
+}
+
+toile.addEventListener('dblclick', (e) => zoomerEn(e.clientX, 0.4));
+
+toile.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  cancelAnimationFrame(animElan);
+  if (e.ctrlKey) { zoomerEn(e.clientX, Math.exp(e.deltaY * 0.01)); return; }
+  vue.c += e.deltaX / largeurUtile() * vue.s;
+  vue.oy += e.deltaY;
+  if (Math.abs(e.deltaY) > 1) montrerNoms();
+  borner();
+  demanderDessin();
+  memoriserVue();
+}, { passive: false });
+
+let attenteVue = 0;
+function memoriserVue() {
+  clearTimeout(attenteVue);
+  attenteVue = setTimeout(() => { donnees.vue = { c: vue.c, s: vue.s, oy: vue.oy }; sauvegarder(); }, 400);
+}
+
+/* ---------- Feuille qui monte du bas ---------- */
+
+const feuille = document.getElementById('feuille');
+const contenu = document.getElementById('contenu');
+const voile = document.getElementById('voile');
+let feuilleType = null;
+
+function ouvrirFeuille(type, html) {
+  feuilleType = type;
+  contenu.innerHTML = html;
+  contenu.scrollTop = 0;
+  feuille.classList.add('ouvert'); feuille.setAttribute('aria-hidden', 'false');
+  voile.classList.add('ouvert');
+}
+function fermerFeuille() {
+  feuilleType = null;
+  feuille.classList.remove('ouvert'); feuille.setAttribute('aria-hidden', 'true');
+  voile.classList.remove('ouvert');
+  feuille.style.transform = '';
+}
+voile.addEventListener('click', fermerFeuille);
+document.getElementById('fermer').addEventListener('click', fermerFeuille);
+
+// Faire glisser la poignée vers le bas ferme la feuille
+const poignee = document.getElementById('poignee');
+let yPoignee = null;
+poignee.addEventListener('pointerdown', (e) => { yPoignee = e.clientY; poignee.setPointerCapture(e.pointerId); feuille.classList.add('glisse'); });
+poignee.addEventListener('pointermove', (e) => {
+  if (yPoignee == null) return;
+  feuille.style.transform = 'translateY(' + Math.max(0, e.clientY - yPoignee) + 'px)';
+});
+function finPoignee(e) {
+  if (yPoignee == null) return;
+  const dy = e.clientY - yPoignee;
+  yPoignee = null;
+  feuille.classList.remove('glisse');
+  feuille.style.transform = '';
+  if (dy > 60) fermerFeuille();
+}
+poignee.addEventListener('pointerup', finPoignee);
+poignee.addEventListener('pointercancel', finPoignee);
+
+const echapper = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- Fiche ---------- */
+
+function ouvrirFiche(id) {
+  const f = donnees.fiches.find((x) => x.id === id);
+  if (!f) return;
+  vue.choix = id;
+  vue.couloir = false;
+  demanderDessin();
+  const fam = FAM[f.f];
+  const A = f.a, B = f.b != null ? f.b : f.a;
+  const contemporains = donnees.fiches.filter((o) => o.p && o.b != null && o.id !== f.id && o.a <= B && o.b >= A)
+    .sort((p, q) => q.i - p.i || p.a - q.a).slice(0, 14);
+  const naissance = /^-?\d{1,4}$/.test(reglages.naissance) ? +reglages.naissance : null;
+  let age = '';
+  if (naissance != null && f.b == null) {
+    const d = Math.floor(A) - naissance;
+    age = d < 0 ? 'Avant votre naissance' : 'Vous aviez ' + d + ' ans';
+  }
+  const carres = [1, 2, 3, 4, 5].map((k) => '<i style="' + (k <= f.i ? 'background:' + fam.couleur : '') + '"></i>').join('');
+  const puces = contemporains.map((o) => {
+    const info = f.b != null ? formatAn(o.a) + '–' + formatAn(o.b) : Math.floor(A - o.a) + ' ans';
+    return '<button class="puce" data-va="' + o.id + '"><b>' + echapper(o.n) + '</b> <span>' + info + '</span></button>';
+  }).join('');
+  ouvrirFeuille('fiche',
+    '<div class="fiche"><div class="gauche">' +
+    '<div class="famille" style="color:' + fam.couleur + '"><span class="carre" style="background:' + fam.couleur + '"></span>' + echapper(fam.nom) + '</div>' +
+    '<h2>' + echapper(f.n) + '</h2>' +
+    '<div class="ligne-date">' + echapper(texteDates(f)) + ' <span class="importance" aria-label="Importance ' + f.i + ' sur 5">' + carres + '</span></div>' +
+    (f.t ? '<p class="texte">' + echapper(f.t) + '</p>' : '') +
+    (age ? '<div class="age">' + age + '</div>' : '') +
+    '<div class="actions"><button class="bouton plein" id="voir-epoque">Voir son époque</button>' +
+    '<button class="bouton discret" id="modifier">Modifier</button></div>' +
+    '</div><div class="droite">' +
+    '<p class="petit-titre">' + (contemporains.length ? (f.b != null ? 'Vivaient en même temps' : 'Vivaient à ce moment') : 'Aucune vie enregistrée à cette époque') + '</p>' +
+    '<div class="puces">' + puces + '</div></div></div>');
+  document.getElementById('voir-epoque').onclick = () => { vue.couloir = true; fermerFeuille(); centrerSur(f, false); };
+  document.getElementById('modifier').onclick = () => ouvrirFormulaire(f);
+  contenu.querySelectorAll('[data-va]').forEach((b) => { b.onclick = () => ouvrirFiche(b.dataset.va); });
+}
+
+function centrerSur(f, ajusterZoom) {
+  const debut = f.a, fin = f.b != null ? f.b : f.a;
+  if (ajusterZoom) {
+    const maxS = ECART_PAR_IMPORTANCE[f.i];
+    vue.s = Math.min(vue.s, maxS);
+    if (f.b != null) vue.s = Math.min(Math.max(vue.s, (fin - debut) * 1.6), Math.max(maxS, (fin - debut) * 1.6));
+  }
+  vue.c = (debut + fin) / 2;
+  borner();
+  // Fait défiler jusqu'au couloir de la famille
+  const masquees = new Set(reglages.masquees);
+  if (masquees.has(f.f)) { reglages.masquees = reglages.masquees.filter((x) => x !== f.f); sauvegarder(); }
+  dessiner(performance.now());
+  const zone = zonesTouche.find((z) => z.id === f.id);
+  if (zone && (zone.y < HAUT_VIE + 10 || zone.y > H - BANDE - 40)) { vue.oy += zone.y - (H - BANDE) / 2; borner(); }
+  memoriserVue();
+  demanderDessin();
+}
+
+/* ---------- Ajouter ou modifier une fiche ---------- */
+
+function ouvrirFormulaire(f) {
+  const nouvelle = !f;
+  const etat = f ? { ...f } : { n: '', f: 'rep', at: '', bt: '', i: 3, p: false, t: '' };
+  const champsDate = (v) => echapper(v || '');
+  ouvrirFeuille('formulaire',
+    '<p class="titre-feuille">' + (nouvelle ? 'Nouvelle fiche' : 'Modifier la fiche') + '</p>' +
+    '<div class="formulaire">' +
+    '<label>Titre court<input id="f-n" maxlength="60" value="' + echapper(etat.n) + '" placeholder="Ex. : Naissance de Proust"></label>' +
+    '<label>Début<input id="f-a" inputmode="text" value="' + champsDate(etat.at) + '" placeholder="1871 ou 10/07/1871"></label>' +
+    '<label>Fin, si durée<input id="f-b" inputmode="text" value="' + champsDate(etat.bt) + '" placeholder="1922"></label>' +
+    '<div class="large ligne" id="f-familles">' +
+    FAMILLES.map((x) => '<button class="rond" data-fam="' + x.id + '" aria-label="' + echapper(x.nom) + '" aria-pressed="' + (x.id === etat.f) + '"><i style="background:' + x.couleur + '"></i></button>').join('') +
+    '<b id="f-nom-famille" style="margin-left:4px;font-size:13px">' + echapper(FAM[etat.f].nom) + '</b></div>' +
+    '<div class="large ligne"><span class="petit-titre" style="margin:0 6px 0 0">Importance</span><span id="f-imp" class="ligne">' +
+    [1, 2, 3, 4, 5].map((k) => '<button class="niveau' + (k <= etat.i ? ' oui' : '') + '" data-imp="' + k + '" aria-label="Importance ' + k + '"><i></i></button>').join('') +
+    '</span><label class="coche" style="margin-left:16px"><input type="checkbox" id="f-p"' + (etat.p ? ' checked' : '') + '> C’est une vie (une personne)</label></div>' +
+    '<textarea id="f-t" maxlength="600" placeholder="Quelques lignes pour la fiche (facultatif)">' + echapper(etat.t || '') + '</textarea>' +
+    '</div>' +
+    '<p class="aide">Dates : 1815, 6/1815, 18/06/1815, −3300 ou « vers 1450 ». Plus l’importance est haute, plus la fiche reste visible quand on dézoome.</p>' +
+    '<div class="actions"><button class="bouton plein" id="f-ok">' + (nouvelle ? 'Ajouter à la frise' : 'Enregistrer') + '</button>' +
+    (nouvelle ? '' : '<button class="bouton danger" id="f-suppr">Supprimer</button>') +
+    '<span class="erreur" id="f-erreur"></span></div>');
+
+  contenu.querySelectorAll('[data-fam]').forEach((b) => {
+    b.onclick = () => {
+      etat.f = b.dataset.fam;
+      contenu.querySelectorAll('[data-fam]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      document.getElementById('f-nom-famille').textContent = FAM[etat.f].nom;
+    };
+  });
+  contenu.querySelectorAll('[data-imp]').forEach((b) => {
+    b.onclick = () => {
+      etat.i = +b.dataset.imp;
+      contenu.querySelectorAll('[data-imp]').forEach((x) => x.classList.toggle('oui', +x.dataset.imp <= etat.i));
+    };
+  });
+  document.getElementById('f-ok').onclick = () => {
+    const erreur = document.getElementById('f-erreur');
+    const n = document.getElementById('f-n').value.trim();
+    const da = lireDate(document.getElementById('f-a').value);
+    const brutB = document.getElementById('f-b').value.trim();
+    const db = brutB ? lireDate(brutB) : null;
+    if (!n) { erreur.textContent = 'Il manque le titre.'; return; }
+    if (!da) { erreur.textContent = 'La date de début n’est pas lisible.'; return; }
+    if (brutB && !db) { erreur.textContent = 'La date de fin n’est pas lisible.'; return; }
+    if (db && db.a < da.a) { erreur.textContent = 'La fin doit venir après le début.'; return; }
+    const fiche = {
+      id: f ? f.id : 'u' + Date.now().toString(36), n, f: etat.f, a: da.a, at: da.texte,
+      b: db ? db.a : null, bt: db ? db.texte : '', i: etat.i,
+      p: document.getElementById('f-p').checked && !!db, t: document.getElementById('f-t').value.trim(), ex: f ? !!f.ex : false,
+    };
+    if (f) donnees.fiches[donnees.fiches.findIndex((x) => x.id === f.id)] = fiche;
+    else donnees.fiches.push(fiche);
+    sauvegarder();
+    largeurs.clear();
+    centrerSur(fiche, true);
+    ouvrirFiche(fiche.id);
+    message(nouvelle ? 'Fiche ajoutée et enregistrée' : 'Modifications enregistrées');
+  };
+  const suppr = document.getElementById('f-suppr');
+  if (suppr) suppr.onclick = () => {
+    if (suppr.dataset.sur !== 'oui') { suppr.dataset.sur = 'oui'; suppr.textContent = 'Toucher encore pour supprimer définitivement'; return; }
+    donnees.fiches = donnees.fiches.filter((x) => x.id !== f.id);
+    vue.choix = null; vue.couloir = false;
+    sauvegarder(); fermerFeuille(); demanderDessin();
+    message('Fiche supprimée');
+  };
+}
+
+/* ---------- Familles affichées ---------- */
+
+function ouvrirFamilles() {
+  const masquees = new Set(reglages.masquees);
+  ouvrirFeuille('familles',
+    '<p class="titre-feuille">Familles affichées</p><div class="grille-familles">' +
+    FAMILLES.map((x) => {
+      const nb = donnees.fiches.filter((f) => f.f === x.id).length;
+      const on = !masquees.has(x.id);
+      return '<button class="choix-famille" data-fam="' + x.id + '" aria-pressed="' + on + '"><span class="case" style="border-color:' + x.couleur + ';background:' + (on ? x.couleur : 'transparent') + '"></span>' + echapper(x.nom) + ' <span style="color:var(--gris)">' + nb + '</span></button>';
+    }).join('') + '</div>' +
+    '<div class="actions"><button class="bouton discret" id="tout">Tout afficher</button></div>');
+  contenu.querySelectorAll('[data-fam]').forEach((b) => {
+    b.onclick = () => {
+      const id = b.dataset.fam, on = b.getAttribute('aria-pressed') === 'true';
+      reglages.masquees = on ? reglages.masquees.concat(id) : reglages.masquees.filter((x) => x !== id);
+      b.setAttribute('aria-pressed', String(!on));
+      b.querySelector('.case').style.background = on ? 'transparent' : FAM[id].couleur;
+      sauvegarder(); demanderDessin();
+    };
+  });
+  document.getElementById('tout').onclick = () => { reglages.masquees = []; sauvegarder(); demanderDessin(); ouvrirFamilles(); };
+}
+
+/* ---------- Recherche ---------- */
+
+const zoneRecherche = document.getElementById('recherche');
+const champ = document.getElementById('champ-recherche');
+const resultats = document.getElementById('resultats');
+const btRecherche = document.getElementById('bt-recherche');
+let rechercheOuverte = false;
+const normaliser = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+function basculerRecherche(ouvrir) {
+  rechercheOuverte = ouvrir;
+  zoneRecherche.hidden = !ouvrir;
+  btRecherche.setAttribute('aria-pressed', String(ouvrir));
+  champ.value = ''; resultats.innerHTML = '';
+  if (ouvrir) { fermerFeuille(); setTimeout(() => champ.focus(), 30); }
+  demanderDessin();
+}
+champ.addEventListener('input', () => {
+  const q = normaliser(champ.value.trim());
+  if (!q) { resultats.innerHTML = ''; return; }
+  const trouves = donnees.fiches.filter((f) => normaliser(f.n).includes(q) || normaliser(texteDates(f)).includes(q) || normaliser(f.t || '').includes(q))
+    .sort((p, r) => r.i - p.i).slice(0, 6);
+  resultats.innerHTML = trouves.length
+    ? trouves.map((f) => '<button data-va="' + f.id + '"><span class="pastille" style="background:' + FAM[f.f].couleur + '"></span><span class="nom">' + echapper(f.n) + '</span><span class="date">' + echapper(texteDates(f)) + '</span></button>').join('')
+    : '<button disabled><span class="nom" style="font-weight:500">Rien trouvé</span></button>';
+  resultats.querySelectorAll('[data-va]').forEach((b) => {
+    b.onclick = () => {
+      const f = donnees.fiches.find((x) => x.id === b.dataset.va);
+      basculerRecherche(false);
+      centrerSur(f, true);
+      ouvrirFiche(f.id);
+    };
+  });
+});
+champ.addEventListener('keydown', (e) => { if (e.key === 'Escape') basculerRecherche(false); });
+
+/* ---------- Réglages, sauvegarde et import ---------- */
+
+function ouvrirReglages() {
+  const nbPerso = donnees.fiches.filter((f) => !f.ex).length;
+  const nbEx = donnees.fiches.filter((f) => f.ex).length;
+  ouvrirFeuille('reglages',
+    '<p class="titre-feuille">Réglages</p><div class="reglages">' +
+    '<label class="coche">Ma vie : année de naissance <input class="champ-court" id="r-naissance" inputmode="numeric" maxlength="4" value="' + echapper(reglages.naissance) + '" placeholder="année"></label>' +
+    '<button class="interrupteur" id="r-noms" aria-pressed="' + reglages.nomsToujours + '"><b></b>Noms des familles toujours visibles</button>' +
+    '<div class="ligne"><button class="bouton discret" id="r-moins">Dézoomer</button><button class="bouton discret" id="r-plus">Zoomer</button><button class="bouton discret" id="r-ajd">Aujourd’hui</button></div>' +
+    '<div></div>' +
+    '<div><p class="petit-titre">Sauvegarde</p><div class="ligne"><button class="bouton" id="r-export">Exporter mes fiches</button>' +
+    '<label class="bouton" style="display:inline-flex;align-items:center">Importer<input type="file" id="r-import" accept=".json,application/json" hidden></label></div>' +
+    '<p class="aide">' + nbPerso + ' fiches à vous, ' + nbEx + ' fiches d’exemple. Tout reste dans ce téléphone. Exportez de temps en temps pour ne rien perdre.</p></div>' +
+    '<div><p class="petit-titre">Fiches d’exemple</p><button class="bouton danger" id="r-ex"' + (nbEx ? '' : ' disabled') + '>Retirer les fiches d’exemple</button></div>' +
+    '</div>' +
+    '<p class="aide">Glisser : voyager. Pincer ou toucher deux fois : zoomer. Toucher un nom : sa fiche.</p>');
+  document.getElementById('r-naissance').oninput = (e) => {
+    const v = e.target.value.replace(/[^\d]/g, '').slice(0, 4);
+    e.target.value = v;
+    reglages.naissance = v.length === 4 ? v : '';
+    sauvegarder(); demanderDessin();
+  };
+  document.getElementById('r-noms').onclick = (e) => {
+    reglages.nomsToujours = !reglages.nomsToujours;
+    e.currentTarget.setAttribute('aria-pressed', String(reglages.nomsToujours));
+    sauvegarder(); demanderDessin();
+  };
+  document.getElementById('r-moins').onclick = () => zoomerEn(W / 2, 2.5);
+  document.getElementById('r-plus').onclick = () => zoomerEn(W / 2, 0.4);
+  document.getElementById('r-ajd').onclick = () => { vue.c = ANNEE_EN_COURS - vue.s * 0.3; borner(); memoriserVue(); fermerFeuille(); demanderDessin(); };
+  document.getElementById('r-export').onclick = exporter;
+  document.getElementById('r-import').onchange = (e) => importer(e.target.files[0]);
+  document.getElementById('r-ex').onclick = (e) => {
+    const b = e.currentTarget;
+    if (b.dataset.sur !== 'oui') { b.dataset.sur = 'oui'; b.textContent = 'Toucher encore pour confirmer'; return; }
+    donnees.fiches = donnees.fiches.filter((f) => !f.ex);
+    vue.choix = null; sauvegarder(); demanderDessin(); ouvrirReglages();
+    message('Fiches d’exemple retirées');
+  };
+}
+
+function exporter() {
+  const contenuFichier = JSON.stringify({ application: 'Frise du temps', version: 1, exporte: new Date().toISOString(), fiches: donnees.fiches, reglages }, null, 1);
+  const lien = document.createElement('a');
+  lien.href = URL.createObjectURL(new Blob([contenuFichier], { type: 'application/json' }));
+  lien.download = 'frise-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(lien); lien.click(); lien.remove();
+  setTimeout(() => URL.revokeObjectURL(lien.href), 2000);
+  message('Fichier de sauvegarde créé');
+}
+
+function importer(fichier) {
+  if (!fichier) return;
+  const lecteur = new FileReader();
+  lecteur.onload = () => {
+    try {
+      const d = JSON.parse(lecteur.result);
+      if (!Array.isArray(d.fiches)) throw new Error('format');
+      const valides = d.fiches.filter((f) => f && typeof f.n === 'string' && typeof f.a === 'number' && FAM[f.f] && f.i >= 1 && f.i <= 5);
+      const existants = new Set(donnees.fiches.map((f) => f.id));
+      let ajoutees = 0;
+      for (const f of valides) {
+        const propre = { id: String(f.id || 'u' + Math.random().toString(36).slice(2)), n: f.n.slice(0, 60), f: f.f, a: f.a, at: String(f.at || formatAn(f.a)),
+          b: typeof f.b === 'number' ? f.b : null, bt: String(f.bt || ''), i: Math.round(f.i), p: !!f.p, t: String(f.t || '').slice(0, 600), ex: !!f.ex };
+        if (existants.has(propre.id)) donnees.fiches[donnees.fiches.findIndex((x) => x.id === propre.id)] = propre;
+        else { donnees.fiches.push(propre); ajoutees++; }
+      }
+      sauvegarder(); largeurs.clear(); demanderDessin(); ouvrirReglages();
+      message(valides.length + ' fiches importées, dont ' + ajoutees + ' nouvelles');
+    } catch (err) {
+      message('Ce fichier n’est pas une sauvegarde de la frise.');
+    }
+  };
+  lecteur.readAsText(fichier);
+}
+
+/* ---------- Message bref ---------- */
+
+const boiteMessage = document.getElementById('message');
+let attenteMessage = 0;
+function message(txt) {
+  boiteMessage.textContent = txt;
+  boiteMessage.classList.add('visible');
+  clearTimeout(attenteMessage);
+  attenteMessage = setTimeout(() => boiteMessage.classList.remove('visible'), 2200);
+}
+
+/* ---------- Icônes ---------- */
+
+document.getElementById('bt-familles').onclick = () => { basculerRecherche(false); feuilleType === 'familles' ? fermerFeuille() : ouvrirFamilles(); };
+btRecherche.onclick = () => basculerRecherche(!rechercheOuverte);
+document.getElementById('bt-ajouter').onclick = () => { basculerRecherche(false); feuilleType === 'formulaire' ? fermerFeuille() : ouvrirFormulaire(null); };
+document.getElementById('bt-reglages').onclick = () => { basculerRecherche(false); feuilleType === 'reglages' ? fermerFeuille() : ouvrirReglages(); };
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea')) return;
+  if (e.key === 'Escape') { fermerFeuille(); basculerRecherche(false); }
+  if (e.key === 'ArrowLeft') { vue.c -= vue.s * 0.15; borner(); demanderDessin(); memoriserVue(); }
+  if (e.key === 'ArrowRight') { vue.c += vue.s * 0.15; borner(); demanderDessin(); memoriserVue(); }
+  if (e.key === 'ArrowUp') { vue.oy -= 60; borner(); montrerNoms(); demanderDessin(); }
+  if (e.key === 'ArrowDown') { vue.oy += 60; borner(); montrerNoms(); demanderDessin(); }
+  if (e.key === '+' || e.key === '=') zoomerEn(W / 2, 0.6);
+  if (e.key === '-') zoomerEn(W / 2, 1.6);
+});
+
+/* ---------- Démarrage ---------- */
+
+window.addEventListener('resize', redimensionner);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { lireCouleurs(); demanderDessin(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { donnees.vue = { c: vue.c, s: vue.s, oy: vue.oy }; try { localStorage.setItem(CLE, JSON.stringify(donnees)); } catch (err) { /* rien */ } } });
+redimensionner();
+if (!localStorage.getItem(CLE)) sauvegarder();
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
