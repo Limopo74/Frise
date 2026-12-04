@@ -1410,8 +1410,8 @@ function ouvrirReglages() {
 
     '<section><p class="petit-titre">Affichage</p>' +
     choixSegments('r-theme', 'Apparence', [['', 'Auto'], ['clair', 'Clair'], ['sombre', 'Sombre']], reglages.theme || '') +
-    choixSegments('r-sens', 'Frise', [['auto', 'Auto'], ['bas', 'Temps en bas'], ['vertical', 'Verticale'], ['horizontal', 'Paysage']], reglages.sens) +
-    '<p class="aide">« Auto » suit le téléphone : temps en bas quand il est tenu droit, paysage quand il est couché.</p>' +
+    choixSegments('r-sens', 'Frise', [['auto', 'Auto'], ['bas', 'Temps en bas'], ['vertical', 'Temps qui descend'], ['horizontal', 'Téléphone couché']], reglages.sens) +
+    '<p class="aide">« Auto » suit le téléphone : le temps est toujours en bas, que le téléphone soit tenu droit ou couché. « Temps qui descend » range les années de haut en bas, sur le côté gauche.</p>' +
     choixSegments('r-taille', 'Texte', [['petit', 'Petit'], ['normal', 'Normal'], ['grand', 'Grand']], reglages.taille || 'normal') +
     choixSegments('r-melange', 'Familles', [['', 'Séparées'], ['1', 'Mêlées']], reglages.melange ? '1' : '') +
     choixSegments('r-etiq', 'Étiquettes', [['trait', 'Trait'], ['teinte', 'Teintées'], ['plein', 'Pleines']], reglages.etiquette || 'trait') +
