@@ -1191,9 +1191,13 @@ FICHES += LOT_GJ + LOT_AP + LOT_DS
 from lot_18_20 import LOT_DJ, LOT_DE, LOT_BD, NOUVELLES_FAMILLES_2  # noqa: E402
 FICHES += LOT_DJ + LOT_DE + LOT_BD
 
+# Grandes entreprises (lot 21)
+from lot_21 import LOT_GE, NOUVELLES_FAMILLES_3  # noqa: E402
+FICHES += LOT_GE
+
 # Rubrique -> famille de l'application
 FAMILLE_DE = {
-    **NOUVELLES_FAMILLES, **NOUVELLES_FAMILLES_2,
+    **NOUVELLES_FAMILLES, **NOUVELLES_FAMILLES_2, **NOUVELLES_FAMILLES_3,
     A: 'tec', BV: 'tec', 'Ingénieurs': 'tec', 'Expositions universelles': 'tec',
     AR: 'art', PE: 'art', 'Cathédrales et édifices religieux': 'art', 'Monuments et chantiers': 'art',
     'Chanteuses et chanteurs': 'let', 'Dessins animés': 'let', 'Musiciens et groupes': 'let', 'Compositeurs': 'let',
