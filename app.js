@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.36 du 4 décembre 2026';
+const VERSION_APPLI = '1.37 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -793,10 +793,14 @@ toile.addEventListener('pointerdown', (e) => {
   if (typeof animVisee !== 'undefined') cancelAnimationFrame(animVisee);
   toile.setPointerCapture(e.pointerId);
   pointeurs.set(e.pointerId, { x: (e.clientX / ECH), y: (e.clientY / ECH) });
+  clearTimeout(minuterieLong);
+  appuiLongFait = false;
   if (pointeurs.size === 1) {
     aBouge = false;
     geste = { mode: 'glisse', x0: (e.clientX / ECH), y0: (e.clientY / ECH), c0: vue.c, oy0: vue.oy };
     trace = [{ t: performance.now(), x: (e.clientX / ECH), y: (e.clientY / ECH) }];
+    const px = e.clientX / ECH, py = e.clientY / ECH;
+    minuterieLong = setTimeout(() => { if (!aBouge && pointeurs.size === 1) appuiLong(px, py); }, 480);
   } else if (pointeurs.size === 2) {
     const [a, b] = [...pointeurs.values()];
     geste = { mode: 'pince', d0: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), s0: vue.s, ym: anA(VERTICAL ? (a.y + b.y) / 2 : (a.x + b.x) / 2) };
@@ -811,6 +815,7 @@ toile.addEventListener('pointermove', (e) => {
     const dx = (e.clientX / ECH) - geste.x0, dy = (e.clientY / ECH) - geste.y0;
     if (!aBouge && Math.abs(dx) + Math.abs(dy) < 6) return;
     aBouge = true;
+    clearTimeout(minuterieLong);
     trace.push({ t: performance.now(), x: (e.clientX / ECH), y: (e.clientY / ECH) });
     if (trace.length > 6) trace.shift();
     const dAxe = VERTICAL ? dy : dx, dTravers = VERTICAL ? dx : dy;
@@ -832,6 +837,7 @@ toile.addEventListener('pointermove', (e) => {
 
 function finPointeur(e) {
   if (!pointeurs.has(e.pointerId)) return;
+  clearTimeout(minuterieLong);
   const etaitGlisse = geste && geste.mode === 'glisse' && pointeurs.size === 1;
   pointeurs.delete(e.pointerId);
   if (pointeurs.size === 1 && geste && geste.mode === 'pince') {
@@ -852,7 +858,8 @@ function finPointeur(e) {
     memoriserVue();
     return;
   }
-  if (!aBouge && e.type === 'pointerup') appui((e.clientX / ECH), (e.clientY / ECH), e.pointerType);
+  if (!aBouge && !appuiLongFait && e.type === 'pointerup') appui((e.clientX / ECH), (e.clientY / ECH), e.pointerType);
+  appuiLongFait = false;
   memoriserVue();
 }
 toile.addEventListener('pointerup', finPointeur);
@@ -923,25 +930,46 @@ function appuiSurLeTemps(x, y) {
   return false;
 }
 
+// Appui long sur un nom : la frise zoome sur sa période
+let minuterieLong = 0, appuiLongFait = false;
+function appuiLong(x, y) {
+  const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
+  const zone = dansFrise && zonesTouche.find((z) => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);
+  if (!zone || reglages.sansZoomAppui) return;
+  const f = donnees.fiches.find((o) => o.id === zone.id);
+  if (!f) return;
+  appuiLongFait = true;
+  if (navigator.vibrate) navigator.vibrate(12);
+  vue.choix = f.id; vue.couloir = false;
+  viserFiche(f);
+}
+
 function appui(x, y, type) {
   if (appuiSurLeTemps(x, y)) { dernierAppui.t = 0; return; }
   const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
   const zone = dansFrise && zonesTouche.find((z) => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);
+  const maintenant = performance.now();
   if (zone) {
-    ouvrirFiche(zone.id);
-    const f = donnees.fiches.find((o) => o.id === zone.id);
-    if (f && !reglages.sansZoomAppui) viserFiche(f);
-    dernierAppui.t = 0;
+    // Deux appuis sur le même nom, ou une fiche déjà ouverte : on ouvre sa fiche.
+    // Un seul appui : le nom est choisi (souligné, avec ses liens).
+    const deuxieme = dernierAppui.id === zone.id && maintenant - dernierAppui.t < 360;
+    if (deuxieme || feuilleType === 'fiche') {
+      ouvrirFiche(zone.id);
+      dernierAppui = { t: 0, x, y, id: null };
+    } else {
+      vue.choix = zone.id; vue.couloir = false; demanderDessin();
+      dernierAppui = { t: maintenant, x, y, id: zone.id };
+    }
     return;
   }
-  const maintenant = performance.now();
   if (type !== 'mouse' && maintenant - dernierAppui.t < 320 && Math.hypot(x - dernierAppui.x, y - dernierAppui.y) < 40) {
     dernierAppui.t = 0;
     zoomerAnime(VERTICAL ? y : x, 0.4);
     return;
   }
-  dernierAppui = { t: maintenant, x, y };
+  dernierAppui = { t: maintenant, x, y, id: null };
   if (vue.couloir) { vue.couloir = false; demanderDessin(); }
+  else if (vue.choix && feuilleType !== 'fiche') { vue.choix = null; demanderDessin(); }
 }
 
 toile.addEventListener('dblclick', (e) => zoomerEn(VERTICAL ? (e.clientY / ECH) : (e.clientX / ECH), 0.4));
@@ -973,7 +1001,9 @@ const voile = document.getElementById('voile');
 let feuilleType = null;
 
 // Les réglages s'ouvrent dans une fenêtre au centre ; le reste monte du bas
+let feuilleOuverteA = 0;
 function ouvrirFeuille(type, html) {
+  feuilleOuverteA = performance.now();
   const fenetre = type === 'reglages';
   if (feuille.classList.contains('fenetre') !== fenetre) {
     feuille.classList.add('glisse');
@@ -996,7 +1026,8 @@ function fermerFeuille() {
   voile.classList.remove('ouvert');
   feuille.style.transform = '';
 }
-voile.addEventListener('click', fermerFeuille);
+// Le clic qui suit un appui sur la frise ne doit pas refermer la fiche qu'il vient d'ouvrir
+voile.addEventListener('click', () => { if (performance.now() - feuilleOuverteA > 450) fermerFeuille(); });
 document.getElementById('fermer').addEventListener('click', fermerFeuille);
 
 // Faire glisser la poignée vers le bas ferme la feuille
@@ -1370,8 +1401,8 @@ function ouvrirReglages() {
     '<section><p class="petit-titre">Se déplacer</p>' +
     '<div class="ligne"><button class="bouton discret" id="r-moins">Dézoomer</button><button class="bouton discret" id="r-plus">Zoomer</button><button class="bouton discret" id="r-ajd">Aujourd’hui</button></div>' +
     interrupteur('r-elan', 'La frise continue sur son élan après un glissement', !reglages.sansElan) +
-    interrupteur('r-zoom-appui', 'Zoomer sur la période d’un nom touché', !reglages.sansZoomAppui) +
-    '<p class="aide">Glisser : voyager. Pincer, toucher deux fois ou toucher une date : zoomer. Toucher une époque : la voir en entier. Toucher un nom : sa fiche.</p>' +
+    interrupteur('r-zoom-appui', 'Appui long sur un nom : zoomer sur sa période', !reglages.sansZoomAppui) +
+    '<p class="aide">Glisser : voyager. Pincer, toucher deux fois ou toucher une date : zoomer. Toucher une époque : la voir en entier. Un nom : un appui le choisit, deux appuis ouvrent sa fiche, un appui long zoome sur sa période.</p>' +
     '</section>' +
 
     '<section><p class="petit-titre">Mes fiches</p>' +
