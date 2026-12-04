@@ -292,14 +292,13 @@ function dessiner(maintenant) {
   ctx.save();
   ctx.beginPath(); ctx.rect(0, hautZone, W, basZone - hautZone); ctx.clip();
   ctx.textBaseline = 'alphabetic';
-  for (const fam of FAMILLES) {
-    if (masquees.has(fam.id)) continue;
-    const visibles = donnees.fiches.filter((f) => f.f === fam.id && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix))
-      .filter((f) => X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10)
-      .sort((p, q) => p.a - q.a);
+  const style = reglages.etiquette || 'trait';
+  const pad = style === 'trait' ? 0 : 6;
+  for (const { fam, fiches: visibles } of groupesVisibles(iMin, (f) => X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10)) {
     const lignes = [];
-    nomsFamilles.push({ fam, y: y - 18 });
+    if (fam) nomsFamilles.push({ fam, y: y - 18 });
     for (const f of visibles) {
+      const coul = FAM[f.f].couleur;
       const x0 = X(f.a);
       const barre = f.b != null && X(f.b) - x0 > 4;
       const xs = barre ? Math.max(-4, x0) : x0 - 3;
@@ -308,31 +307,54 @@ function dessiner(maintenant) {
       const dv = datesVie(f);
       const dw = dv ? largeurTexte(dv, POLICE_DATES) + 6 : 0;
       const tw = largeurTexte(f.n, pol);
-      let tx = barre ? Math.max(0, 8 - xs) : 0;
+      // Position du nom par rapport au début de la fiche
+      let tx = barre ? Math.max(0, 8 - xs) + pad : (style === 'trait' ? 0 : 9);
+      let dansBarre = false;
+      if (style === 'plein' && barre) {
+        if (tx + tw + dw + 6 <= lb) dansBarre = true; else tx = lb + 6;
+      }
       // Près du bord droit, le nom d'un point passe à gauche du point
-      if (!barre && xs + tw + 10 > W) tx = -tw - 6;
-      const debutPris = xs + Math.min(0, tx);
-      const fin = xs + Math.max(lb, tx + tw + dw + 10);
+      if (!barre && xs + tx + tw + dw + 10 > W) tx = -tw - dw - 6 - pad;
+      const debutPris = xs + Math.min(0, tx - pad);
+      const fin = xs + Math.max(lb, tx + tw + dw + 10 + pad);
       let r = lignes.findIndex((e) => e + 4 < debutPris);
       if (r < 0) { lignes.push(fin); r = lignes.length - 1; } else lignes[r] = fin;
       const yy = y + r * 24;
       const dedans = !vue.couloir || !choisie || ((f.b != null ? f.b : f.a) >= corA && f.a <= corB);
       ctx.globalAlpha = dedans ? 1 : 0.18;
       if (yy > hautZone - 24 && yy < basZone + 4) {
-        ctx.fillStyle = fam.couleur;
-        if (barre) ctx.fillRect(xs, yy + 15, lb, 3);
-        else ctx.fillRect(x0 - 3, yy + 13, 6, 6);
-        ctx.fillStyle = couleurs.encre;
+        const tX = xs + tx;
+        let encreNom = couleurs.encre, encreDates = couleurs.gris, base = yy + 11;
+        if (style === 'trait') {
+          ctx.fillStyle = coul;
+          if (barre) ctx.fillRect(xs, yy + 15, lb, 3);
+          else ctx.fillRect(x0 - 3, yy + 13, 6, 6);
+        } else if (style === 'teinte') {
+          const g = Math.min(barre ? xs : x0 - 4, tX - pad), d = Math.max(barre ? xs + lb : x0 + 4, tX + tw + dw + pad);
+          ctx.fillStyle = coul + '26';
+          rectArrondi(g, yy - 3, d - g, 22, 5);
+          ctx.fillStyle = coul;
+          if (barre) ctx.fillRect(xs, yy + 16, lb, 3);
+          else ctx.fillRect(x0 - 3, yy + 5, 6, 6);
+          base = yy + 12;
+        } else {
+          ctx.fillStyle = coul;
+          if (barre) rectArrondi(xs, yy - 1, Math.max(4, lb), 19, 4);
+          else { ctx.beginPath(); ctx.arc(x0, yy + 8, 4.5, 0, Math.PI * 2); ctx.fill(); }
+          base = yy + 12;
+          if (dansBarre) { encreNom = '#FFFFFF'; encreDates = 'rgba(255,255,255,.82)'; }
+        }
+        ctx.fillStyle = encreNom;
         ctx.font = pol;
-        ctx.fillText(f.n, xs + tx, yy + 11);
-        if (dv) { ctx.fillStyle = couleurs.gris; ctx.font = POLICE_DATES; ctx.fillText(dv, xs + tx + tw + 6, yy + 11); }
-        if (f.id === vue.choix) { ctx.fillStyle = fam.couleur; ctx.fillRect(xs + tx, yy + 13, tw, 2); }
+        ctx.fillText(f.n, tX, base);
+        if (dv) { ctx.fillStyle = encreDates; ctx.font = POLICE_DATES; ctx.fillText(dv, tX + tw + 6, base); }
+        if (f.id === vue.choix) { ctx.fillStyle = dansBarre ? '#FFFFFF' : coul; ctx.fillRect(tX, base + 2, tw, 2); }
       }
       ctx.globalAlpha = 1;
-      zonesTouche.push({ x: debutPris - 6, y: yy - 4, w: Math.max(lb, tx + tw + dw) - Math.min(0, tx) + 12, h: 26, id: f.id });
+      zonesTouche.push({ x: debutPris - 6, y: yy - 4, w: fin - debutPris + 4, h: 26, id: f.id });
     }
     // Une famille sans fiche à ce niveau ne prend presque pas de place
-    if (lignes.length) y += lignes.length * 24 + 26; else { nomsFamilles.pop(); }
+    if (lignes.length) y += lignes.length * 24 + 26; else if (fam) nomsFamilles.pop();
   }
   // Noms des familles : visibles en défilant, ou toujours si l'option est choisie
   if (vue.alphaNoms > 0.01) {
@@ -422,6 +444,22 @@ function dessinerBandesTemps(grads, vertical, a0, a1, b0, b1) {
   ctx.globalAlpha = 1;
 }
 
+// Fiches à dessiner : une liste par famille, ou une seule liste si les familles sont mêlées
+function groupesVisibles(iMin, dansVue) {
+  const masquees = new Set(reglages.masquees);
+  const rubMasquees = new Set(reglages.rubMasquees);
+  const garde = (f) => FAM[f.f] && !masquees.has(f.f) && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix) && dansVue(f);
+  const parDate = (p, q) => p.a - q.a;
+  if (reglages.melange) return [{ fam: null, fiches: donnees.fiches.filter(garde).sort(parDate) }];
+  return FAMILLES.filter((fam) => !masquees.has(fam.id))
+    .map((fam) => ({ fam, fiches: donnees.fiches.filter((f) => f.f === fam.id && garde(f)).sort(parDate) }));
+}
+function rectArrondi(x, y, w, h, r) {
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
+  ctx.fill();
+}
+
 // Pour une personne : années de naissance et de mort, écrites à droite du nom
 const POLICE_DATES = police(500, 11);
 function datesVie(f) {
@@ -480,14 +518,13 @@ function dessinerVertical(naissance) {
   ctx.save();
   ctx.beginPath(); ctx.rect(gauche, 0, droite - gauche, H); ctx.clip();
   ctx.textBaseline = 'alphabetic';
-  for (const fam of FAMILLES) {
-    if (masquees.has(fam.id)) continue;
-    const visibles = donnees.fiches.filter((f) => f.f === fam.id && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix))
-      .filter((f) => X(f.b != null ? f.b : f.a) > -10 && X(f.a) < H + 10)
-      .sort((p, q) => p.a - q.a);
+  const style = reglages.etiquette || 'trait';
+  const extra = style === 'trait' ? 0 : 10;
+  for (const { fam, fiches: visibles } of groupesVisibles(iMin, (f) => X(f.b != null ? f.b : f.a) > -10 && X(f.a) < H + 10)) {
     const voies = [];
-    nomsFamilles.push({ fam, x });
+    if (fam) nomsFamilles.push({ fam, x });
     for (const f of visibles) {
+      const coul = FAM[f.f].couleur;
       const y0 = X(f.a);
       const barre = f.b != null && X(f.b) - y0 > 4;
       const ys = barre ? Math.max(-4, y0) : y0;
@@ -496,7 +533,7 @@ function dessinerVertical(naissance) {
       // Les dates vont à droite du nom ; si la colonne est trop étroite, juste dessous
       const dv = datesVie(f);
       const dw = dv ? largeurTexte(dv, POLICE_DATES) + 6 : 0;
-      const place = VOIE - 22;
+      const place = VOIE - 22 - extra;
       const dessous = dv && largeurTexte(f.n, pol) + dw > place;
       const nom = couper(f.n, pol, dessous || !dv ? place : place - dw);
       const tw = largeurTexte(nom, pol);
@@ -510,22 +547,37 @@ function dessinerVertical(naissance) {
       const dedans = !vue.couloir || !choisie || ((f.b != null ? f.b : f.a) >= corA && f.a <= corB);
       ctx.globalAlpha = dedans ? 1 : 0.18;
       if (xx > gauche - VOIE && xx < droite + 4) {
-        ctx.fillStyle = fam.couleur;
-        if (barre) ctx.fillRect(xx, ys, 3, ye - ys);
-        else ctx.fillRect(xx - 1.5, y0 - 3, 6, 6);
-        ctx.fillStyle = couleurs.encre;
+        const tX = xx + 10 + (extra ? 5 : 0);
+        let encreNom = couleurs.encre;
+        ctx.fillStyle = coul;
+        if (style === 'plein') {
+          if (barre) rectArrondi(xx - 1.5, ys, 6, ye - ys, 3);
+          else { ctx.beginPath(); ctx.arc(xx + 1.5, y0, 4.5, 0, Math.PI * 2); ctx.fill(); }
+          ctx.fillStyle = coul;
+          rectArrondi(tX - 5, ly - 1, tw + 10, 18, 4);
+          encreNom = '#FFFFFF';
+        } else {
+          if (barre) ctx.fillRect(xx, ys, 3, ye - ys);
+          else ctx.fillRect(xx - 1.5, y0 - 3, 6, 6);
+          if (style === 'teinte') {
+            ctx.fillStyle = coul + '26';
+            rectArrondi(tX - 5, ly - 1, (dessous ? Math.max(tw, dw - 6) : tw + dw) + 10, hautNom, 5);
+          }
+        }
+        ctx.fillStyle = encreNom;
         ctx.font = pol;
-        ctx.fillText(nom, xx + 10, ly + 12);
+        ctx.fillText(nom, tX, ly + 12);
         if (dv) {
           ctx.fillStyle = couleurs.gris; ctx.font = POLICE_DATES;
-          if (dessous) ctx.fillText(dv, xx + 10, ly + 27); else ctx.fillText(dv, xx + 10 + tw + 6, ly + 12);
+          const decalage = style === 'plein' ? 11 : 6;
+          if (dessous) ctx.fillText(dv, tX, ly + 27); else ctx.fillText(dv, tX + tw + decalage, ly + 12);
         }
-        if (f.id === vue.choix) { ctx.fillStyle = fam.couleur; ctx.fillRect(xx + 10, ly + 14, tw, 2); }
+        if (f.id === vue.choix) { ctx.fillStyle = style === 'plein' ? '#FFFFFF' : coul; ctx.fillRect(tX, ly + 14, tw, 2); }
       }
       ctx.globalAlpha = 1;
-      zonesTouche.push({ x: xx - 8, y: debutPris - 4, w: tw + (dessous ? 0 : dw) + 28, h: fin - debutPris + 8, id: f.id });
+      zonesTouche.push({ x: xx - 8, y: debutPris - 4, w: tw + (dessous ? 0 : dw) + 28 + extra, h: fin - debutPris + 8, id: f.id });
     }
-    if (voies.length) x += voies.length * VOIE + 10; else nomsFamilles.pop();
+    if (voies.length) x += voies.length * VOIE + 10; else if (fam) nomsFamilles.pop();
   }
   if (vue.alphaNoms > 0.01) {
     ctx.globalAlpha = vue.alphaNoms;
@@ -1055,6 +1107,8 @@ function ouvrirReglages() {
     choixSegments('r-theme', 'Apparence', [['', 'Auto'], ['clair', 'Clair'], ['sombre', 'Sombre']], reglages.theme || '') +
     choixSegments('r-sens', 'Frise', [['vertical', 'Verticale'], ['bas', 'Temps en bas'], ['horizontal', 'Paysage']], reglages.sens) +
     choixSegments('r-taille', 'Texte', [['petit', 'Petit'], ['normal', 'Normal'], ['grand', 'Grand']], reglages.taille || 'normal') +
+    choixSegments('r-melange', 'Familles', [['', 'Séparées'], ['1', 'Mêlées']], reglages.melange ? '1' : '') +
+    choixSegments('r-etiq', 'Étiquettes', [['trait', 'Trait'], ['teinte', 'Teintées'], ['plein', 'Pleines']], reglages.etiquette || 'trait') +
     choixSegments('r-densite', 'Fiches', [['moins', 'L’essentiel'], ['normal', 'Normal'], ['plus', 'Plus']], reglages.densite || 'normal') +
     '<p class="aide">« Fiches » règle combien de noms restent visibles quand on dézoome.</p>' +
     interrupteur('r-dates', 'Années de vie à côté des noms', !reglages.sansDates) +
@@ -1093,6 +1147,8 @@ function ouvrirReglages() {
   brancherSegments('r-sens', (v) => { reglages.sens = v; vue.oy = 0; appliquerSens(); borner(); memoriserVue(); });
   brancherSegments('r-taille', (v) => { reglages.taille = v; largeurs.clear(); coupes.clear(); redimensionner(); });
   brancherSegments('r-densite', (v) => { reglages.densite = v; });
+  brancherSegments('r-melange', (v) => { reglages.melange = v === '1'; vue.oy = 0; });
+  brancherSegments('r-etiq', (v) => { reglages.etiquette = v; });
   brancherInterrupteur('r-dates', (on) => { reglages.sansDates = !on; });
   brancherInterrupteur('r-bandes', (on) => { reglages.sansBandes = !on; });
   brancherInterrupteur('r-noms', (on) => { reglages.nomsToujours = on; });
@@ -1129,7 +1185,7 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'vertical', taille: 'normal', densite: 'normal', sansDates: false, sansBandes: false, sansElan: false, nomsToujours: false, masquees: [], rubMasquees: [] });
+    Object.assign(reglages, { theme: '', sens: 'vertical', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, sansBandes: false, sansElan: false, nomsToujours: false, masquees: [], rubMasquees: [] });
     vue.oy = 0;
     appliquerTheme(); lireCouleurs(); largeurs.clear(); coupes.clear(); redimensionner(); borner();
     sauvegarder(); ouvrirReglages();
