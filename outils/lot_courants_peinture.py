@@ -4,8 +4,8 @@ CP = 'Courants de peinture'
 NOUVELLES_FAMILLES_CPE = {CP: 'art'}
 
 LOT_CPE = [
-    (5401, CP, 'Peintures de la grotte Chauvet', '-36000', None, True, 3, False, 'Parmi les plus anciennes peintures connues : lions, chevaux, rhinocéros.', 'u:https://fr.wikipedia.org/w/index.php?search=Grotte%20Chauvet'),
-    (5402, CP, 'Peintures de la grotte de Lascaux', '-17000', None, True, 3, False, 'Grands taureaux et chevaux, surnommée la « chapelle Sixtine » de la préhistoire.', 'u:https://fr.wikipedia.org/w/index.php?search=Grotte%20de%20Lascaux'),
+    (5401, CP, 'Peintures de la grotte Chauvet', '-34000', None, True, 3, False, 'Parmi les plus anciennes peintures connues : lions, chevaux, rhinocéros.', 'u:https://fr.wikipedia.org/w/index.php?search=Grotte%20Chauvet'),
+    (5402, CP, 'Peintures de la grotte de Lascaux', '-15000', None, True, 3, False, 'Grands taureaux et chevaux, surnommée la « chapelle Sixtine » de la préhistoire.', 'u:https://fr.wikipedia.org/w/index.php?search=Grotte%20de%20Lascaux'),
     (5403, CP, 'La peinture romaine de Pompéi', '-100', '79', True, 2, False, 'Fresques des villas, conservées sous les cendres du Vésuve.', 'u:https://fr.wikipedia.org/w/index.php?search=Peinture%20romaine'),
     (5404, CP, "L'icône byzantine", '500', '1453', True, 2, False, 'Images saintes peintes sur bois, selon des règles fixes.', 'u:https://fr.wikipedia.org/w/index.php?search=Ic%C3%B4ne'),
     (5405, CP, "L'enluminure romane", '1000', '1200', True, 1, False, 'Manuscrits peints dans les monastères.', 'u:https://fr.wikipedia.org/w/index.php?search=Enluminure'),

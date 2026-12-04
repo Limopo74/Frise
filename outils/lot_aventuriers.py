@@ -31,7 +31,7 @@ LOT_AVE = [
     (5825, AVE, 'Florence Arthaud', '1957', '2015', False, 2, True, 'Première femme à gagner la Route du Rhum (1990).', 'u:https://fr.wikipedia.org/w/index.php?search=Florence%20Arthaud'),
     (5826, AVE, 'Bertrand Piccard', '1958', 'en cours', False, 2, True, 'Tour du monde en ballon sans escale (1999), puis en avion solaire (2016).', 'u:https://fr.wikipedia.org/w/index.php?search=Bertrand%20Piccard'),
     (5827, AVE, 'Mike Horn', '1966', 'en cours', False, 1, True, "Tour du monde par l'équateur sans moteur, traversées polaires.", 'u:https://fr.wikipedia.org/w/index.php?search=Mike%20Horn'),
-    (5828, AVE, 'Felix Baumgartner', '1969', 'en cours', False, 1, True, "Saute depuis 39 km d'altitude et franchit le mur du son en chute libre (2012).", 'u:https://fr.wikipedia.org/w/index.php?search=Felix%20Baumgartner'),
+    (5828, AVE, 'Felix Baumgartner', '1969', '2025-07-17', False, 1, True, "Saute depuis 39 km d'altitude et franchit le mur du son en chute libre (2012). Mort en 2025 dans un accident de parapente à moteur en Italie.", 'u:https://fr.wikipedia.org/w/index.php?search=Felix%20Baumgartner'),
     (5829, AVE, 'Sylvain Tesson', '1972', 'en cours', False, 1, True, 'Écrivain voyageur : six mois dans une cabane au bord du lac Baïkal.', 'u:https://fr.wikipedia.org/w/index.php?search=Sylvain%20Tesson'),
     (5830, AVE, 'Ellen MacArthur', '1976', 'en cours', False, 2, True, 'Record du tour du monde à la voile en solitaire (2005).', 'u:https://fr.wikipedia.org/w/index.php?search=Ellen%20MacArthur'),
 ]
