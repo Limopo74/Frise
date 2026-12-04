@@ -444,6 +444,66 @@ FICHES += [
     (282, MU, 'Coldplay', '1996', 'en cours', False, 2, False, "Groupe anglais de Chris Martin : Yellow, Viva la Vida.", 'coldplay'),
 ]
 
+S.update({
+    'wp_baroque': 'https://en.wikipedia.org/wiki/List_of_Baroque_composers',
+    'goodwins': 'https://www.goodwinshighend.com/__static/6bb2f432ee27702e1b88b4231ce742fb/goodwins-high-end-classical-composer-dates.pdf?dl=1',
+    'wp_boulez': 'https://Www.Wikipedia.org/wiki/Boulez',
+    'cnc_morricone': 'https://www.cnc.fr/cinema/actualites/le-celebre-compositeur-italien-ennio-morricone-est-decede_1239834',
+})
+CO = 'Compositeurs'
+FICHES += [
+    (283, CO, 'Hildegarde de Bingen', '1098', '1179', False, 2, True, "Abbesse allemande, l'une des premières compositrices dont on connaît le nom et l'œuvre.", 'goodwins'),
+    (284, CO, 'Josquin des Prés', '1450', '1521', True, 2, True, "Maître franco-flamand de la polyphonie de la Renaissance.", 'goodwins'),
+    (285, CO, 'Giovanni Pierluigi da Palestrina', '1525', '1594', True, 2, True, "Musique sacrée de la Renaissance romaine : Messe du pape Marcel.", 'goodwins'),
+    (286, CO, 'Claudio Monteverdi', '1567', '1643', False, 3, True, "L'Orfeo (1607), l'un des premiers opéras.", 'wp_baroque'),
+    (287, CO, 'Jean-Baptiste Lully', '1632', '1687', False, 3, True, "Musicien de Louis XIV, crée l'opéra français.", 'wp_baroque'),
+    (288, CO, 'Marc-Antoine Charpentier', '1643', '1704', False, 2, True, "Te Deum, dont le prélude est l'indicatif de l'Eurovision.", 'wp_baroque'),
+    (289, CO, 'Henry Purcell', '1659', '1695', False, 2, True, "Compositeur anglais : Didon et Énée.", 'wp_baroque'),
+    (290, CO, 'François Couperin', '1668', '1733', False, 2, True, "« Couperin le Grand », pièces de clavecin.", 'wp_baroque'),
+    (291, CO, 'Antonio Vivaldi', '1678', '1741', False, 4, True, "Prêtre vénitien : Les Quatre Saisons.", 'wp_baroque'),
+    (292, CO, 'Jean-Philippe Rameau', '1683', '1764', False, 3, True, "Les Indes galantes, théoricien de l'harmonie.", 'wp_baroque'),
+    (293, CO, 'Jean-Sébastien Bach', '1685', '1750', False, 5, True, "Passions, cantates, Concertos brandebourgeois, Clavier bien tempéré.", 'wp_baroque'),
+    (294, CO, 'Georg Friedrich Haendel', '1685', '1759', False, 4, True, "Le Messie (Alléluia), Water Music. Allemand installé à Londres.", 'wp_baroque'),
+    (295, CO, 'Domenico Scarlatti', '1685', '1757', False, 2, True, "Plus de 500 sonates pour clavecin.", 'wp_baroque'),
+    (296, CO, 'Christoph Willibald Gluck', '1714', '1787', False, 2, True, "Réformateur de l'opéra : Orphée et Eurydice.", 'goodwins'),
+    (297, CO, 'Joseph Haydn', '1732', '1809', False, 3, True, "Père de la symphonie et du quatuor à cordes.", 'goodwins'),
+    (298, CO, 'Wolfgang Amadeus Mozart', '1756', '1791', False, 5, True, "Enfant prodige : La Flûte enchantée, Don Giovanni, Requiem. Mort à 35 ans.", 'goodwins'),
+    (299, CO, 'Ludwig van Beethoven', '1770', '1827', False, 5, True, "Neuf symphonies dont la 9e et son Hymne à la joie, composées en devenant sourd.", 'goodwins'),
+    (300, CO, 'Franz Schubert', '1797', '1828', False, 3, True, "Plus de 600 lieder, La Truite. Mort à 31 ans.", 'goodwins'),
+    (301, CO, 'Hector Berlioz', '1803', '1869', False, 3, True, "La Symphonie fantastique, Les Troyens.", 'goodwins'),
+    (302, CO, 'Felix Mendelssohn', '1809', '1847', False, 2, True, "Le Songe d'une nuit d'été et sa Marche nuptiale.", 'goodwins'),
+    (303, CO, 'Frédéric Chopin', '1810', '1849', False, 4, True, "Pianiste polonais installé à Paris : nocturnes, valses, polonaises.", 'goodwins'),
+    (304, CO, 'Robert Schumann', '1810', '1856', False, 2, True, "Romantique allemand : Scènes d'enfants.", 'goodwins'),
+    (305, CO, 'Franz Liszt', '1811', '1886', False, 3, True, "Pianiste virtuose, première « star » des concerts : Rhapsodies hongroises.", 'goodwins'),
+    (306, CO, 'Richard Wagner', '1813', '1883', False, 4, True, "La Tétralogie (L'Anneau du Nibelung), Tristan et Isolde. Théâtre de Bayreuth.", 'goodwins'),
+    (307, CO, 'Giuseppe Verdi', '1813', '1901', False, 4, True, "La Traviata, Aida, Nabucco : le grand opéra italien.", 'goodwins'),
+    (308, CO, 'Charles Gounod', '1818', '1893', False, 2, True, "Faust, Roméo et Juliette, Ave Maria.", 'goodwins'),
+    (309, CO, 'Jacques Offenbach', '1819', '1880', False, 3, True, "Opérettes parisiennes : Orphée aux Enfers et son French cancan.", 'goodwins'),
+    (310, CO, 'Johann Strauss II (fils)', '1825', '1899', False, 3, True, "« Roi de la valse » : Le Beau Danube bleu.", 'goodwins'),
+    (311, CO, 'Johannes Brahms', '1833', '1897', False, 3, True, "Danses hongroises, Requiem allemand, berceuse.", 'goodwins'),
+    (312, CO, 'Camille Saint-Saëns', '1835', '1921', False, 3, True, "Le Carnaval des animaux, Danse macabre.", 'goodwins'),
+    (313, CO, 'Georges Bizet', '1838', '1875', False, 3, True, "Carmen, mort trois mois après sa création.", 'goodwins'),
+    (314, CO, 'Piotr Ilitch Tchaïkovski', '1840', '1893', False, 4, True, "Le Lac des cygnes, Casse-Noisette, La Belle au bois dormant.", 'goodwins'),
+    (315, CO, 'Antonín Dvořák', '1841', '1904', False, 2, True, "Symphonie du Nouveau Monde.", 'goodwins'),
+    (316, CO, 'Edvard Grieg', '1843', '1907', False, 2, True, "Peer Gynt et Dans l'antre du roi de la montagne.", 'goodwins'),
+    (317, CO, 'Gabriel Fauré', '1845', '1924', False, 2, True, "Requiem, Pavane.", 'goodwins'),
+    (318, CO, 'Giacomo Puccini', '1858', '1924', False, 3, True, "La Bohème, Tosca, Madame Butterfly, Turandot.", 'goodwins'),
+    (319, CO, 'Gustav Mahler', '1860', '1911', False, 3, True, "Symphonies immenses, directeur de l'Opéra de Vienne.", 'goodwins'),
+    (320, CO, 'Claude Debussy', '1862', '1918', False, 4, True, "Clair de lune, La Mer, Prélude à l'après-midi d'un faune.", 'goodwins'),
+    (321, CO, 'Erik Satie', '1866', '1925', False, 2, True, "Gymnopédies, humour et simplicité.", 'goodwins'),
+    (322, CO, 'Sergueï Rachmaninov', '1873', '1943', False, 3, True, "Concertos pour piano, pianiste virtuose russe.", 'goodwins'),
+    (323, CO, 'Maurice Ravel', '1875', '1937', False, 4, True, "Le Boléro, Pavane pour une infante défunte.", 'goodwins'),
+    (324, CO, 'Igor Stravinsky', '1882', '1971', False, 3, True, "Le Sacre du printemps, scandale de 1913 au théâtre des Champs-Élysées.", 'goodwins'),
+    (325, CO, 'Sergueï Prokofiev', '1891', '1953', False, 3, True, "Pierre et le Loup, Roméo et Juliette.", 'goodwins'),
+    (326, CO, 'George Gershwin', '1898', '1937', False, 3, True, "Rhapsody in Blue, Porgy and Bess : jazz et classique mêlés.", 'goodwins'),
+    (327, CO, 'Francis Poulenc', '1899', '1963', False, 2, True, "Membre du Groupe des Six : Dialogues des carmélites.", 'goodwins'),
+    (328, CO, 'Dmitri Chostakovitch', '1906', '1975', False, 3, True, "Symphonies sous Staline, Valse n° 2.", 'goodwins'),
+    (329, CO, 'Olivier Messiaen', '1908', '1992', False, 2, True, "Organiste, Quatuor pour la fin du Temps, chants d'oiseaux.", 'goodwins'),
+    (330, CO, 'Leonard Bernstein', '1918', '1990', False, 3, True, "West Side Story, chef d'orchestre de New York.", 'goodwins'),
+    (331, CO, 'Pierre Boulez', '1925-03-26', '2016-01-05', False, 2, True, "Compositeur et chef d'orchestre, fondateur de l'Ircam.", 'wp_boulez'),
+    (332, CO, 'Ennio Morricone', '1928', '2020-07-06', False, 3, True, "Musiques de film : Le Bon, la Brute et le Truand, Il était une fois dans l'Ouest.", 'cnc_morricone'),
+]
+
 # Rubrique -> famille de l'application
 FAMILLE_DE = {
     A: 'tec', BV: 'tec', 'Ingénieurs': 'tec',
@@ -453,4 +513,4 @@ FAMILLE_DE = {
 }
 
 # Fiches d'exemple de la première version remplacées par une fiche du catalogue
-REMPLACEES = ['Léonard de Vinci', 'Michel-Ange', 'Raphaël', 'Monet', 'Picasso']
+REMPLACEES = ['Léonard de Vinci', 'Michel-Ange', 'Raphaël', 'Monet', 'Picasso', 'Beethoven']
