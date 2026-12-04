@@ -175,6 +175,8 @@ from lot_photographes import PAYS_PHO  # noqa: E402
 T += PAYS_PHO
 from lot_explorateurs import PAYS_EXP  # noqa: E402
 T += PAYS_EXP
+from lot_aventuriers import PAYS_AVE  # noqa: E402
+T += PAYS_AVE
 
 def lire():
     pays = {}
