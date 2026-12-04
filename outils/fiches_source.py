@@ -885,9 +885,84 @@ FICHES += [
     (539, JO, "Jeux d'hiver de Milan-Cortina 2026", '2026-02-06', '2026-02-22', False, 2, False, "Jeux partagés entre Milan et Cortina d'Ampezzo.", 'jo_liste'),
 ]
 
+S['wp_ex_540'] = 'https://fr.wikipedia.org/w/index.php?search=Great%20Exhibition'
+S['wp_ex_541'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%201855'
+S['wp_ex_542'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20internationale%20de%201862'
+S['wp_ex_543'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%201867'
+S['wp_ex_544'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%201873'
+S['wp_ex_545'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%201876'
+S['wp_ex_546'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%201878'
+S['wp_ex_547'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%201888'
+S['wp_ex_548'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%201889'
+S['wp_ex_549'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%201893'
+S['wp_ex_550'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20internationale%20de%20Bruxelles%20de%201897'
+S['wp_ex_551'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%201900'
+S['wp_ex_552'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%201904'
+S['wp_ex_553'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%20Li%C3%A8ge%20de%201905'
+S['wp_ex_554'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20internationale%20de%20Milan%20de%201906'
+S['wp_ex_555'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20internationale%20de%20Panama-Pacifique'
+S['wp_ex_556'] = 'https://fr.wikipedia.org/w/index.php?search=Century%20of%20Progress'
+S['wp_ex_557'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20internationale%20de%201937'
+S['wp_ex_558'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%201939'
+S['wp_ex_559'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%201958'
+S['wp_ex_560'] = 'https://fr.wikipedia.org/w/index.php?search=Century%2021%20Exposition'
+S['wp_ex_561'] = 'https://fr.wikipedia.org/w/index.php?search=Foire%20internationale%20de%20New%20York%201964-1965'
+S['wp_ex_562'] = 'https://fr.wikipedia.org/w/index.php?search=Expo%2067'
+S['wp_ex_563'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%201970'
+S['wp_ex_564'] = 'https://fr.wikipedia.org/w/index.php?search=Expo%2074'
+S['wp_ex_565'] = 'https://fr.wikipedia.org/w/index.php?search=Expo%2086'
+S['wp_ex_566'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%201992'
+S['wp_ex_567'] = 'https://fr.wikipedia.org/w/index.php?search=Expo%2098'
+S['wp_ex_568'] = 'https://fr.wikipedia.org/w/index.php?search=Expo%202000'
+S['wp_ex_569'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%202005'
+S['wp_ex_570'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20internationale%20de%202008'
+S['wp_ex_571'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%202010'
+S['wp_ex_572'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%202015'
+S['wp_ex_573'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%202020'
+S['wp_ex_574'] = 'https://fr.wikipedia.org/w/index.php?search=Exposition%20universelle%20de%202025'
+# Expositions universelles (lot 13)
+EX = 'Expositions universelles'
+FICHES += [
+    (540, EX, 'Great Exhibition de Londres 1851', '1851-05-01', '1851-10-15', False, 3, False, 'Première exposition universelle, dans le Crystal Palace de verre et de fer.', 'wp_ex_540'),
+    (541, EX, 'Exposition universelle de Paris 1855', '1855-05-15', '1855-11-15', False, 2, False, 'Première exposition parisienne, sur les Champs-Élysées ; classement des vins de Bordeaux.', 'wp_ex_541'),
+    (542, EX, 'Exposition internationale de Londres 1862', '1862-05-01', '1862-11', False, 1, False, 'Seconde exposition londonienne, à South Kensington.', 'wp_ex_542'),
+    (543, EX, 'Exposition universelle de Paris 1867', '1867-04-01', '1867-11-03', False, 2, False, 'Sur le Champ-de-Mars, sous Napoléon III ; premier pavillon du Japon.', 'wp_ex_543'),
+    (544, EX, 'Exposition universelle de Vienne 1873', '1873-05-01', '1873-10-31', False, 1, False, 'Dans le parc du Prater ; perturbée par un krach boursier et le choléra.', 'wp_ex_544'),
+    (545, EX, 'Exposition du Centenaire de Philadelphie 1876', '1876-05-10', '1876-11-10', False, 2, False, "Centenaire de l'indépendance américaine ; le téléphone de Bell y est présenté.", 'wp_ex_545'),
+    (546, EX, 'Exposition universelle de Paris 1878', '1878-05-01', '1878-11-10', False, 2, False, 'Palais du Trocadéro ; la tête de la statue de la Liberté y est exposée.', 'wp_ex_546'),
+    (547, EX, 'Exposition universelle de Barcelone 1888', '1888-05-20', '1888-12-09', False, 1, False, 'Première exposition universelle en Espagne ; Arc de triomphe de Barcelone.', 'wp_ex_547'),
+    (548, EX, 'Exposition universelle de Paris 1889', '1889-05-06', '1889-10-31', False, 3, False, 'Centenaire de la Révolution : la tour Eiffel et la galerie des Machines.', 'wp_ex_548'),
+    (549, EX, 'Exposition colombienne de Chicago 1893', '1893-05-01', '1893-10-30', False, 2, False, "Quatre cents ans de l'arrivée de Colomb ; première grande roue.", 'wp_ex_549'),
+    (550, EX, 'Exposition internationale de Bruxelles 1897', '1897-05-10', '1897-11-08', False, 1, False, 'Exposition partagée entre Bruxelles et Tervuren.', 'wp_ex_550'),
+    (551, EX, 'Exposition universelle de Paris 1900', '1900-04-14', '1900-11-12', False, 3, False, 'Grand et Petit Palais, pont Alexandre-III, première ligne de métro ; 50 millions de visiteurs.', 'wp_ex_551'),
+    (552, EX, 'Exposition de Saint-Louis 1904', '1904-04-30', '1904-12-01', False, 2, False, "Centenaire de l'achat de la Louisiane, avec les Jeux olympiques la même année.", 'wp_ex_552'),
+    (553, EX, 'Exposition universelle de Liège 1905', '1905-04', '1905-11', False, 1, False, "Soixante-quinze ans de l'indépendance belge.", 'wp_ex_553'),
+    (554, EX, 'Exposition internationale de Milan 1906', '1906-04', '1906-11', False, 1, False, "Consacrée aux transports, pour l'ouverture du tunnel du Simplon.", 'wp_ex_554'),
+    (555, EX, 'Exposition Panama-Pacifique de San Francisco 1915', '1915-02-20', '1915-12-04', False, 1, False, 'Ouverture du canal de Panama et renaissance de la ville après le séisme de 1906.', 'wp_ex_555'),
+    (556, EX, 'Century of Progress de Chicago', '1933-05-27', '1934-10-31', False, 1, False, 'Centenaire de Chicago, deux saisons en 1933 et 1934.', 'wp_ex_556'),
+    (557, EX, 'Exposition internationale de Paris 1937', '1937-05-25', '1937-11-25', False, 2, False, 'Palais de Chaillot ; pavillons allemand et soviétique face à face, Guernica de Picasso.', 'wp_ex_557'),
+    (558, EX, 'Exposition universelle de New York 1939', '1939-04-30', '1940-10-27', False, 2, False, '« Le monde de demain » : premières démonstrations publiques de la télévision.', 'wp_ex_558'),
+    (559, EX, 'Expo 58 de Bruxelles', '1958-04-17', '1958-10-19', False, 3, False, "Première grande exposition après la guerre ; l'Atomium.", 'wp_ex_559'),
+    (560, EX, 'Century 21 de Seattle', '1962-04-21', '1962-10-21', False, 1, False, "L'homme à l'ère spatiale ; la Space Needle.", 'wp_ex_560'),
+    (561, EX, 'Foire internationale de New York 1964', '1964-04-22', '1965-10-17', False, 1, False, "L'Unisphère ; exposition non reconnue par le Bureau international des expositions.", 'wp_ex_561'),
+    (562, EX, 'Expo 67 de Montréal', '1967-04-28', '1967-10-27', False, 3, False, 'Centenaire du Canada, « Terre des Hommes » ; Habitat 67.', 'wp_ex_562'),
+    (563, EX, "Expo 70 d'Osaka", '1970-03-15', '1970-09-13', False, 2, False, 'Première exposition universelle en Asie, 64 millions de visiteurs.', 'wp_ex_563'),
+    (564, EX, 'Expo 74 de Spokane', '1974-05-04', '1974-11-03', False, 1, False, "Première exposition consacrée à l'environnement.", 'wp_ex_564'),
+    (565, EX, 'Expo 86 de Vancouver', '1986-05', '1986-10', False, 1, False, 'Exposition sur les transports et les communications.', 'wp_ex_565'),
+    (566, EX, 'Expo 92 de Séville', '1992-04-20', '1992-10-12', False, 2, False, "Cinq cents ans des voyages de Colomb, sur l'île de la Cartuja.", 'wp_ex_566'),
+    (567, EX, 'Expo 98 de Lisbonne', '1998-05-22', '1998-09-30', False, 2, False, "Les océans ; l'Oceanário de Lisbonne.", 'wp_ex_567'),
+    (568, EX, 'Expo 2000 de Hanovre', '2000-06-01', '2000-10-31', False, 1, False, "L'homme, la nature et la technique ; 180 pays présents.", 'wp_ex_568'),
+    (569, EX, "Expo 2005 d'Aichi", '2005-03-25', '2005-09-25', False, 1, False, '« La sagesse de la nature », près de Nagoya.', 'wp_ex_569'),
+    (570, EX, 'Expo 2008 de Saragosse', '2008-06', '2008-09', False, 1, False, "Exposition consacrée à l'eau.", 'wp_ex_570'),
+    (571, EX, 'Expo 2010 de Shanghai', '2010-05-01', '2010-10-31', False, 2, False, "Plus grande exposition de l'histoire, plus de 70 millions de visiteurs.", 'wp_ex_571'),
+    (572, EX, 'Expo 2015 de Milan', '2015-05-01', '2015-10-31', False, 1, False, '« Nourrir la planète, énergie pour la vie ».', 'wp_ex_572'),
+    (573, EX, 'Expo 2020 de Dubaï', '2021-10-01', '2022-03-31', False, 2, False, "Repoussée d'un an à cause du Covid-19 ; première au Moyen-Orient.", 'wp_ex_573'),
+    (574, EX, "Expo 2025 d'Osaka", '2025-04-13', '2025-10-13', False, 2, False, "« Concevoir la société future pour nos vies », sur l'île de Yumeshima.", 'wp_ex_574'),
+]
+
 # Rubrique -> famille de l'application
 FAMILLE_DE = {
-    A: 'tec', BV: 'tec', 'Ingénieurs': 'tec',
+    A: 'tec', BV: 'tec', 'Ingénieurs': 'tec', 'Expositions universelles': 'tec',
     AR: 'art', PE: 'art', 'Cathédrales et édifices religieux': 'art', 'Monuments et chantiers': 'art',
     'Chanteuses et chanteurs': 'let', 'Musiciens et groupes': 'let', 'Compositeurs': 'let',
     'Physiciens': 'sci', 'Savantes et savants': 'sci',
