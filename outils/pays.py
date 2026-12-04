@@ -92,6 +92,10 @@ T = """
 1406 US|1407 US|1408 FR|1409 JP|1410 US|1411 GB,NL|1412 FR|1413 US|1414 US|1415 FR|1416 FR|1417 GB,NL|1418 SA
 1419 DE|1420 JP|1421 KR|1422 SE|1423 JP|1424 US|1425 US|1426 FR|1427 US|1428 US|1429 EU|1430 US|1431 US|1432 US
 1433 FR|1434 TW|1435 US|1436 US|1437 US|1438 CN|1439 CN|1440 US|1441 US
+1443 IT|1444 EU|1445 IT|1447 ES|1448 NL|1449 FR|1450 FR|1451 FR|1452 GB|1453 FR|1454 FR|1455 GB|1456 US|1457 IE
+1458 EU|1459 US|1460 FR|1461 GB|1462 AT|1463 FR|1464 GB|1465 US|1466 DE|1467 US|1469 US|1470 AT|1471 HU|1472 US
+1475 MX|1476 US|1477 JP|1478 GB|1479 MX|1480 TH|1481 RU|1482 US|1483 AR|1484 ZW|1485 US|1486 GR|1487 VE|1489 CN
+1490 EU|1491 US
 """
 
 NOMS = {
@@ -103,8 +107,8 @@ NOMS = {
  'IT': 'Italie', 'JM': 'Jamaïque', 'JP': 'Japon', 'KE': 'Kenya', 'KH': 'Cambodge', 'KR': 'Corée du Sud', 'LB': 'Liban', 'MA': 'Maroc',
  'ML': 'Mali', 'MX': 'Mexique', 'MY': 'Malaisie', 'NL': 'Pays-Bas', 'NO': 'Norvège', 'PA': 'Panama', 'PE': 'Pérou', 'PK': 'Pakistan',
  'PL': 'Pologne', 'PT': 'Portugal', 'RO': 'Roumanie', 'RS': 'Serbie', 'RU': 'Russie', 'RW': 'Rwanda', 'SA': 'Arabie saoudite',
- 'SE': 'Suède', 'SY': 'Syrie', 'TR': 'Turquie', 'TW': 'Taïwan', 'UA': 'Ukraine', 'UG': 'Ouganda', 'US': 'États-Unis', 'VA': 'Vatican', 'VN': 'Viêt Nam',
- 'ZA': 'Afrique du Sud',
+ 'SE': 'Suède', 'SY': 'Syrie', 'TR': 'Turquie', 'TH': 'Thaïlande', 'TW': 'Taïwan', 'UA': 'Ukraine', 'UG': 'Ouganda', 'US': 'États-Unis', 'VA': 'Vatican', 'VE': 'Venezuela', 'VN': 'Viêt Nam',
+ 'ZA': 'Afrique du Sud', 'ZW': 'Zimbabwe',
 }
 
 def lire():
