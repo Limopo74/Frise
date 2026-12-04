@@ -141,6 +141,8 @@ from lot_religions import PAYS_GR  # noqa: E402
 T += PAYS_GR
 from lot_montres import PAYS_MC  # noqa: E402
 T += PAYS_MC
+from lot_bond import PAYS_JB  # noqa: E402
+T += PAYS_JB
 
 def lire():
     pays = {}
