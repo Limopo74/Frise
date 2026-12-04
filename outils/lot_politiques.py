@@ -48,7 +48,6 @@ _GF = [
     (6304, 'Cardinal de Richelieu', '1585-09-09', '1642-12-04', False, 4, "Principal ministre de Louis XIII : il renforce le pouvoir du roi et fonde l'Académie française.", 'Armand Jean du Plessis de Richelieu', 'FR'),
     (6305, 'Cardinal Mazarin', '1602-07-14', '1661-03-09', False, 3, "Successeur de Richelieu, il gouverne pendant l'enfance de Louis XIV et affronte la Fronde.", 'Jules Mazarin', 'FR'),
     (6306, 'Jean-Baptiste Colbert', '1619-08-29', '1683-09-06', False, 3, "Ministre de Louis XIV : manufactures royales, marine, compagnies de commerce.", 'Jean-Baptiste Colbert', 'FR'),
-    (6307, 'Benjamin Franklin', '1706-01-17', '1790-04-17', False, 4, "Imprimeur, savant inventeur du paratonnerre, signataire de la Déclaration d'indépendance, ambassadeur en France.", 'Benjamin Franklin', 'US'),
     (6308, 'Olympe de Gouges', '1748-05-07', '1793-11-03', False, 3, "Autrice de la Déclaration des droits de la femme et de la citoyenne ; guillotinée sous la Terreur.", 'Olympe de Gouges', 'FR'),
     (6309, 'Talleyrand', '1754-02-02', '1838-05-17', False, 3, "Diplomate qui sert la Révolution, Napoléon, Louis XVIII et Louis-Philippe ; acteur du congrès de Vienne.", 'Charles-Maurice de Talleyrand-Périgord', 'FR'),
     (6310, 'Maximilien de Robespierre', '1758-05-06', '1794-07-28', False, 4, "Figure de la Révolution, dirigeant pendant la Terreur ; guillotiné le 10 thermidor.", 'Maximilien de Robespierre', 'FR'),

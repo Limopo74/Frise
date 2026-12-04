@@ -16,7 +16,7 @@ _FR = [
     (6002, 'Adolphe Thiers', '1797-04-15', '1877-09-03', 3, "Premier président de la IIIe République ; il fait écraser la Commune de Paris.", 'Adolphe Thiers', '1871-08-31', '1873-05-24'),
     (6003, 'Patrice de Mac Mahon', '1808-06-13', '1893-10-17', 2, "Maréchal monarchiste ; il démissionne après la victoire des républicains.", 'Patrice de Mac Mahon', '1873-05-24', '1879-01-30'),
     (6004, 'Jules Grévy', '1807-08-15', '1891-09-09', 2, "Premier président vraiment républicain ; il démissionne à cause du scandale des décorations vendues par son gendre.", 'Jules Grévy', '1879-01-30', '1887-12-02'),
-    (6005, 'Sadi Carnot', '1837-08-11', '1894-06-25', 2, "Président pendant l'affaire Boulanger et le scandale de Panama, assassiné à Lyon par un anarchiste.", 'Sadi Carnot (homme d\'État)', '1887-12-03', '1894-06-25'),
+    (6005, 'Sadi Carnot (président)', '1837-08-11', '1894-06-25', 2, "Président pendant l'affaire Boulanger et le scandale de Panama, assassiné à Lyon par un anarchiste.", 'Sadi Carnot (homme d\'État)', '1887-12-03', '1894-06-25'),
     (6006, 'Jean Casimir-Perier', '1847-11-08', '1907-03-11', 1, "Plus court mandat de la IIIe République : il démissionne au bout de six mois.", 'Jean Casimir-Perier', '1894-06-27', '1895-01-16'),
     (6007, 'Félix Faure', '1841-01-30', '1899-02-16', 2, "Président pendant l'affaire Dreyfus et l'alliance franco-russe ; mort à l'Élysée.", 'Félix Faure', '1895-01-17', '1899-02-16'),
     (6008, 'Émile Loubet', '1838-12-30', '1929-12-20', 2, "Il gracie Dreyfus ; sous son mandat, l'Entente cordiale et la séparation des Églises et de l'État.", 'Émile Loubet', '1899-02-18', '1906-02-18'),
