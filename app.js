@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.26 du 4 décembre 2026';
+const VERSION_APPLI = '1.27 du 4 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -313,7 +313,9 @@ function dessiner(maintenant) {
       const dv = datesVie(f);
       const dw = dv ? largeurTexte(dv, POLICE_DATES) + 6 : 0;
       const pk = pictoDe(f) ? LARGEUR_PICTO : 0;
-      const tw = largeurTexte(f.n, pol) + pk;
+      const dr = drapeauxDe(f);
+      const nomAff = dr ? f.n + ' ' + dr : f.n;
+      const tw = largeurTexte(nomAff, pol) + pk;
       // Position du nom par rapport au début de la fiche
       let tx = barre ? Math.max(0, 8 - xs) + pad : (style === 'trait' ? 0 : 9);
       let dansBarre = false;
@@ -354,7 +356,7 @@ function dessiner(maintenant) {
         if (pk) dessinerPicto(f, tX, base, dansBarre ? '#FFFFFF' : coul);
         ctx.fillStyle = encreNom;
         ctx.font = pol;
-        ctx.fillText(f.n, tX + pk, base);
+        ctx.fillText(nomAff, tX + pk, base);
         if (dv) { ctx.fillStyle = encreDates; ctx.font = POLICE_DATES; ctx.fillText(dv, tX + tw + 6, base); }
         if (f.id === vue.choix) { ctx.fillStyle = dansBarre ? '#FFFFFF' : coul; ctx.fillRect(tX, base + 2, tw, 2); }
       }
@@ -545,6 +547,23 @@ function rectArrondi(x, y, w, h, r) {
   ctx.fill();
 }
 
+// Pays : choisi dans la fiche, sinon celui du catalogue (pays.js). Drapeaux en émoji.
+function paysDe(f) {
+  if (typeof f.pays === 'string') return f.pays;
+  return (typeof PAYS_CATALOGUE !== 'undefined' && f.k && PAYS_CATALOGUE[f.k]) || '';
+}
+const drapeau = (code) => String.fromCodePoint(...code.split('').map((c) => 0x1F1E6 + c.charCodeAt(0) - 65));
+function drapeauxDe(f) {
+  if (reglages.sansDrapeaux) return '';
+  const p = paysDe(f);
+  return p ? p.split(',').map(drapeau).join('') : '';
+}
+function nomsPays(f) {
+  const p = paysDe(f);
+  if (!p || typeof PAYS_NOMS === 'undefined') return '';
+  return p.split(',').map((c) => drapeau(c) + ' ' + (PAYS_NOMS[c] || c)).join(', ');
+}
+
 // Pour une personne : années de naissance et de mort, écrites à droite du nom
 const POLICE_DATES = police(500, 11);
 function datesVie(f) {
@@ -627,8 +646,10 @@ function dessinerVertical(naissance) {
       const dw = dv ? largeurTexte(dv, POLICE_DATES) + 6 : 0;
       const place = VOIE - 22 - extra;
       const pk = pictoDe(f) ? LARGEUR_PICTO : 0;
-      const dessous = dv && largeurTexte(f.n, pol) + pk + dw > place;
-      const nom = couper(f.n, pol, (dessous || !dv ? place : place - dw) - pk);
+      const dr = drapeauxDe(f);
+      const dw2 = dr ? largeurTexte(' ' + dr, pol) : 0;
+      const dessous = dv && largeurTexte(f.n, pol) + pk + dw2 + dw > place;
+      const nom = couper(f.n, pol, (dessous || !dv ? place : place - dw) - pk - dw2) + (dr ? ' ' + dr : '');
       const tw = largeurTexte(nom, pol) + pk;
       const hautNom = dessous ? 31 : 18;
       // Le nom d'une durée reste lisible en haut de l'écran tant que la barre est visible
@@ -963,7 +984,7 @@ function ouvrirFiche(id) {
   }).join('');
   ouvrirFeuille('fiche',
     '<div class="fiche"><div class="gauche">' +
-    '<div class="famille" style="color:' + fam.couleur + '"><span class="carre" style="background:' + fam.couleur + '"></span>' + echapper(fam.nom) + (f.r ? ' · ' + echapper(f.r) : '') + '</div>' +
+    '<div class="famille" style="color:' + fam.couleur + '"><span class="carre" style="background:' + fam.couleur + '"></span>' + echapper(fam.nom) + (f.r ? ' · ' + echapper(f.r) : '') + (nomsPays(f) ? '<span class="pays-fiche">' + echapper(nomsPays(f)) + '</span>' : '') + '</div>' +
     '<h2>' + echapper(f.n) + '</h2>' +
     '<div class="ligne-date">' + echapper(texteDates(f)) + (f.p && f.b != null ? ' <span class="age-vie">' + (f.ec ? ageDe(f) + ' ans aujourd’hui' : ageDe(f) + ' ans à sa mort') + '</span>' : '') + ' <span class="importance" aria-label="Importance ' + f.i + ' sur 5">' + carres + '</span></div>' +
     (f.t ? '<p class="texte">' + echapper(f.t) + '</p>' : '') +
@@ -1022,6 +1043,10 @@ function ouvrirFormulaire(f) {
     '<div class="large ligne"><span class="petit-titre" style="margin:0 6px 0 0">Importance</span><span id="f-imp" class="ligne">' +
     [1, 2, 3, 4, 5].map((k) => '<button class="niveau' + (k <= etat.i ? ' oui' : '') + '" data-imp="' + k + '" aria-label="Importance ' + k + '"><i></i></button>').join('') +
     '</span><label class="coche" style="margin-left:16px"><input type="checkbox" id="f-p"' + (etat.p ? ' checked' : '') + '> C’est une vie (une personne)</label></div>' +
+    '<label class="large">Pays<select id="f-pays"><option value="">Aucun</option>' +
+    (typeof PAYS_NOMS !== 'undefined' ? Object.entries(PAYS_NOMS).sort((p, q) => p[1].localeCompare(q[1], 'fr')).map(([c, n]) =>
+      '<option value="' + c + '"' + (paysDe(etat).split(',')[0] === c ? ' selected' : '') + '>' + drapeau(c) + ' ' + echapper(n) + '</option>').join('') : '') +
+    '</select></label>' +
     '<textarea id="f-t" maxlength="600" placeholder="Quelques lignes pour la fiche (facultatif)">' + echapper(etat.t || '') + '</textarea>' +
     '</div>' +
     '<p class="aide">Dates : 1815, 6/1815, 18/06/1815, −3300 ou « vers 1450 ». Plus l’importance est haute, plus la fiche reste visible quand on dézoome.</p>' +
@@ -1059,6 +1084,10 @@ function ouvrirFormulaire(f) {
     };
     // Une fiche du catalogue modifiée ici n'est plus remplacée par les mises à jour
     if (f && f.k) Object.assign(fiche, { k: f.k, r: f.r, s: f.s || '', perso: true });
+    // Pays : on garde les pays secondaires du catalogue si le premier n'a pas changé
+    const choixPays = document.getElementById('f-pays').value;
+    const avant = f ? paysDe(f) : '';
+    fiche.pays = choixPays && avant.split(',')[0] === choixPays ? avant : choixPays;
     if (f) donnees.fiches[donnees.fiches.findIndex((x) => x.id === f.id)] = fiche;
     else donnees.fiches.push(fiche);
     sauvegarder();
@@ -1215,6 +1244,7 @@ function ouvrirReglages() {
     interrupteur('r-bandes', 'Une bande grisée sur deux', !reglages.sansBandes) +
     interrupteur('r-epoques', 'Bande des grandes époques', !reglages.sansEpoques) +
     interrupteur('r-pictos', 'Pictogrammes des rubriques', !reglages.sansPictos) +
+    interrupteur('r-drapeaux', 'Drapeaux des pays', !reglages.sansDrapeaux) +
     interrupteur('r-attenuer', 'Atténuer les fiches que je connais', !reglages.sansAttenuer) +
     interrupteur('r-noms', 'Noms des familles toujours visibles', reglages.nomsToujours) +
     '<button class="bouton discret" id="r-familles">Choisir les familles affichées</button>' +
@@ -1257,6 +1287,7 @@ function ouvrirReglages() {
   brancherInterrupteur('r-bandes', (on) => { reglages.sansBandes = !on; });
   brancherInterrupteur('r-epoques', (on) => { reglages.sansEpoques = !on; });
   brancherInterrupteur('r-pictos', (on) => { reglages.sansPictos = !on; largeurs.clear(); });
+  brancherInterrupteur('r-drapeaux', (on) => { reglages.sansDrapeaux = !on; coupes.clear(); });
   brancherInterrupteur('r-attenuer', (on) => { reglages.sansAttenuer = !on; });
   brancherInterrupteur('r-noms', (on) => { reglages.nomsToujours = on; });
   brancherInterrupteur('r-elan', (on) => { reglages.sansElan = !on; });
@@ -1292,7 +1323,7 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'bas', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansAttenuer: false, sansElan: false, nomsToujours: false, masquees: [], rubMasquees: [] });
+    Object.assign(reglages, { theme: '', sens: 'bas', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, nomsToujours: false, masquees: [], rubMasquees: [] });
     vue.oy = 0;
     appliquerTheme(); lireCouleurs(); largeurs.clear(); coupes.clear(); redimensionner(); borner();
     sauvegarder(); ouvrirReglages();
@@ -1342,6 +1373,7 @@ function importer(fichier) {
         const propre = { id: String(f.id || 'u' + Math.random().toString(36).slice(2)), n: f.n.slice(0, 60), f: f.f, a: f.a, at: String(f.at || formatAn(f.a)),
           b: typeof f.b === 'number' ? f.b : null, bt: String(f.bt || ''), i: Math.round(f.i), p: !!f.p, t: String(f.t || '').slice(0, 600), ex: !!f.ex };
         if (typeof f.r === 'string') propre.r = f.r.slice(0, 60);
+        if (typeof f.pays === 'string' && /^([A-Z]{2})(,[A-Z]{2})*$|^$/.test(f.pays)) propre.pays = f.pays;
         if (typeof f.s === 'string' && /^https:\/\//.test(f.s)) propre.s = f.s;
         if (typeof f.k === 'number') propre.k = f.k;
         if (f.ec) propre.ec = true;

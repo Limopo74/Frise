@@ -126,7 +126,7 @@ button { cursor: pointer; }
 
 /* Contenu des feuilles */
 .titre-feuille { font-size: 17px; font-weight: 800; margin: 0 44px 10px 0; }
-.famille { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+.famille { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
 .carre { width: 10px; height: 10px; display: inline-block; flex: none; }
 .fiche { display: flex; gap: 28px; }
 .fiche .gauche { flex: 1; min-width: 0; }
@@ -285,3 +285,7 @@ body.vertical #quiz { left: calc(50% + 30px * var(--ech, 1)); width: min(440px, 
 #quiz .aide { margin: 0 0 10px; }
 #quiz .compteur { margin: 0 0 2px; }
 @media (min-width: 700px) { #feuille.fenetre .reglages { display: block; columns: 2; column-gap: 36px; } #feuille.fenetre .reglages section { break-inside: avoid; margin-bottom: 14px; } }
+
+/* Pays dans la fiche et le formulaire */
+.pays-fiche { color: var(--gris); font-weight: 600; margin-left: 8px; }
+.formulaire select { height: 38px; border: 0; border-radius: 8px; padding: 0 10px; background: var(--doux); color: var(--encre); font-size: 14px; font-weight: 500; }
