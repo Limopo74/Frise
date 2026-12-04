@@ -157,6 +157,8 @@ from lot_bond import PAYS_JB  # noqa: E402
 T += PAYS_JB
 from lot_films import PAYS_FI  # noqa: E402
 T += PAYS_FI
+from lot_savants2 import PAYS_SV2  # noqa: E402
+T += PAYS_SV2
 
 def lire():
     pays = {}

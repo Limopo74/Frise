@@ -1247,6 +1247,10 @@ FICHES += LOT_JB
 from lot_films import LOT_FF, LOT_FA, NOUVELLES_FAMILLES_FI  # noqa: E402
 FICHES += LOT_FF + LOT_FA
 
+# Savantes et savants, complément (lot 37, numéros 5201 et suivants)
+from lot_savants2 import LOT_SV2  # noqa: E402
+FICHES += LOT_SV2
+
 # Rubrique -> famille de l'application
 # Guerres et grands événements de guerre (numéros 3001 et suivants)
 from lot_guerres import LOT_GU, LOT_EV, NOUVELLES_FAMILLES_GU  # noqa: E402
