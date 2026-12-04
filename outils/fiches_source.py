@@ -610,6 +610,111 @@ FICHES += [
     (382, MC, 'Burj Khalifa', '2004-01', '2010-01-04', False, 3, False, 'Plus haute tour du monde, 828 mètres, à Dubaï.', 'wp_mc_382'),
 ]
 
+S['wp_ce_383'] = 'https://fr.wikipedia.org/wiki/Basilique_Saint-Denis'
+S['wp_ce_384'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Saint-Étienne_de_Sens'
+S['wp_ce_385'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame_de_Laon'
+S['wp_ce_386'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame_de_Paris'
+S['wp_ce_387'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame_de_Chartres'
+S['wp_ce_388'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Saint-Étienne_de_Bourges'
+S['wp_ce_389'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame_de_Reims'
+S['wp_ce_390'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame_d%27Amiens'
+S['wp_ce_391'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame_de_Rouen'
+S['wp_ce_392'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame_de_Strasbourg'
+S['wp_ce_393'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Saint-Étienne_de_Metz'
+S['wp_ce_394'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Saint-Julien_du_Mans'
+S['wp_ce_395'] = 'https://fr.wikipedia.org/wiki/Sainte-Chapelle'
+S['wp_ce_396'] = 'https://fr.wikipedia.org/wiki/Abbaye_du_Mont-Saint-Michel'
+S['wp_ce_397'] = 'https://fr.wikipedia.org/wiki/Abbaye_de_Cluny'
+S['wp_ce_398'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Sainte-Cécile_d%27Albi'
+S['wp_ce_399'] = 'https://fr.wikipedia.org/wiki/Église_Saint-Étienne-du-Mont'
+S['wp_ce_400'] = 'https://fr.wikipedia.org/wiki/Église_Saint-Eustache_de_Paris'
+S['wp_ce_401'] = 'https://fr.wikipedia.org/wiki/Basilique_du_Sacré-Cœur_de_Montmartre'
+S['wp_ce_402'] = 'https://fr.wikipedia.org/wiki/Chapelle_Notre-Dame-du-Haut_de_Ronchamp'
+S['wp_ce_403'] = 'https://fr.wikipedia.org/wiki/Sainte-Sophie_(Istanbul)'
+S['wp_ce_404'] = 'https://fr.wikipedia.org/wiki/Dôme_du_Rocher'
+S['wp_ce_405'] = 'https://fr.wikipedia.org/wiki/Grande_Mosquée_des_Omeyyades'
+S['wp_ce_406'] = 'https://fr.wikipedia.org/wiki/Mosquée-cathédrale_de_Cordoue'
+S['wp_ce_407'] = 'https://fr.wikipedia.org/wiki/Borobudur'
+S['wp_ce_408'] = 'https://fr.wikipedia.org/wiki/Basilique_Saint-Marc_de_Venise'
+S['wp_ce_409'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame-de-l%27Assomption_de_Pise'
+S['wp_ce_410'] = 'https://fr.wikipedia.org/wiki/Tour_de_Pise'
+S['wp_ce_411'] = 'https://fr.wikipedia.org/wiki/Angkor_Vat'
+S['wp_ce_412'] = 'https://fr.wikipedia.org/wiki/Cathédrale_de_Salisbury'
+S['wp_ce_413'] = 'https://fr.wikipedia.org/wiki/Abbaye_de_Westminster'
+S['wp_ce_414'] = 'https://fr.wikipedia.org/wiki/Cathédrale_de_Cologne'
+S['wp_ce_415'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Santa_Maria_del_Fiore_de_Florence'
+S['wp_ce_416'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Saint-Guy_de_Prague'
+S['wp_ce_417'] = 'https://fr.wikipedia.org/wiki/Cathédrale_d%27Ulm'
+S['wp_ce_418'] = 'https://fr.wikipedia.org/wiki/Cathédrale_de_Milan'
+S['wp_ce_419'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Notre-Dame-du-Siège_de_Séville'
+S['wp_ce_420'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Sainte-Marie_de_Burgos'
+S['wp_ce_421'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Sainte-Marie_de_Tolède'
+S['wp_ce_422'] = 'https://fr.wikipedia.org/wiki/Basilique_Saint-Pierre'
+S['wp_ce_423'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Saint-Basile-le-Bienheureux'
+S['wp_ce_424'] = 'https://fr.wikipedia.org/wiki/Harmandir_Sahib'
+S['wp_ce_425'] = 'https://fr.wikipedia.org/wiki/Mosquée_Sultan_Ahmet'
+S['wp_ce_426'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Saint-Paul_de_Londres'
+S['wp_ce_427'] = 'https://fr.wikipedia.org/wiki/Cathédrale_Saint-Isaac_de_Saint-Pétersbourg'
+S['wp_ce_428'] = 'https://fr.wikipedia.org/wiki/Sagrada_Família'
+S['wp_ce_429'] = 'https://fr.wikipedia.org/wiki/Grande_mosquée_de_Djenné'
+S['wp_ce_430'] = 'https://fr.wikipedia.org/wiki/Basilique_Notre-Dame-de-la-Paix_de_Yamoussoukro'
+S['wp_ce_431'] = 'https://fr.wikipedia.org/wiki/Mosquée_Hassan-II'
+S['wp_ce_432'] = 'https://fr.wikipedia.org/wiki/Mosquée_Cheikh_Zayed'
+# Cathédrales et édifices religieux (lot 10) : sources Wikipédia en français
+CE = 'Cathédrales et édifices religieux'
+FICHES += [
+    (383, CE, 'Basilique Saint-Denis', '1135', '1281', False, 2, False, "Berceau du gothique avec l'abbé Suger, nécropole des rois de France.", 'wp_ce_383'),
+    (384, CE, 'Cathédrale de Sens', '1135', '1517', False, 1, False, 'Une des toutes premières cathédrales gothiques.', 'wp_ce_384'),
+    (385, CE, 'Cathédrale Notre-Dame de Laon', '1155', '1235', False, 1, False, 'Gothique primitif, tours ornées de bœufs sculptés.', 'wp_ce_385'),
+    (386, CE, 'Notre-Dame de Paris', '1163', '1345', False, 3, False, "Lancée par l'évêque Maurice de Sully ; incendiée en 2019, rouverte en décembre 2024.", 'wp_ce_386'),
+    (387, CE, 'Cathédrale Notre-Dame de Chartres', '1194', '1220', False, 3, False, "Rebâtie très vite après l'incendie de 1194, célèbre pour ses vitraux bleus.", 'wp_ce_387'),
+    (388, CE, 'Cathédrale Saint-Étienne de Bourges', '1195', '1230', True, 2, False, 'Nef sans transept et cinq portails en façade.', 'wp_ce_388'),
+    (389, CE, 'Cathédrale Notre-Dame de Reims', '1211', '1275', False, 3, False, "Cathédrale du sacre des rois de France, célèbre pour l'Ange au sourire.", 'wp_ce_389'),
+    (390, CE, "Cathédrale Notre-Dame d'Amiens", '1220', '1269', False, 2, False, 'Plus vaste cathédrale gothique de France.', 'wp_ce_390'),
+    (391, CE, 'Cathédrale Notre-Dame de Rouen', '1145', '1506', False, 2, False, 'Peinte en série par Claude Monet ; flèche de fonte la plus haute de France.', 'wp_ce_391'),
+    (392, CE, 'Cathédrale Notre-Dame de Strasbourg', '1176', '1439', False, 3, False, "Sa flèche de 142 mètres en fit le plus haut édifice du monde jusqu'au XIXe siècle.", 'wp_ce_392'),
+    (393, CE, 'Cathédrale Saint-Étienne de Metz', '1220', '1552', False, 1, False, 'La « lanterne du Bon Dieu », aux immenses surfaces de vitraux.', 'wp_ce_393'),
+    (394, CE, 'Cathédrale Saint-Julien du Mans', '1138', '1430', False, 1, False, 'Nef romane et chœur gothique géant.', 'wp_ce_394'),
+    (395, CE, 'Sainte-Chapelle', '1242', '1248-04-26', False, 3, False, "Écrin de vitraux bâti par Saint Louis pour la Couronne d'épines.", 'wp_ce_395'),
+    (396, CE, 'Abbaye du Mont-Saint-Michel', '1023', '1523', True, 3, False, 'Abbaye bâtie sur un rocher en mer pendant cinq siècles ; abbaye fondée en 966.', 'wp_ce_396'),
+    (397, CE, 'Abbaye de Cluny (Cluny III)', '1088', '1130', True, 2, False, "Plus grande église de la chrétienté jusqu'à Saint-Pierre de Rome, détruite après la Révolution.", 'wp_ce_397'),
+    (398, CE, "Cathédrale Sainte-Cécile d'Albi", '1282', '1480', True, 2, False, 'Cathédrale-forteresse de briques bâtie après la croisade contre les cathares.', 'wp_ce_398'),
+    (399, CE, 'Église Saint-Étienne-du-Mont', '1494', '1624', False, 1, False, 'Église de Paris au seul jubé encore en place dans la capitale.', 'wp_ce_399'),
+    (400, CE, 'Église Saint-Eustache', '1532', '1632', False, 1, False, 'Grande église des Halles, gothique de plan et Renaissance de décor.', 'wp_ce_400'),
+    (401, CE, 'Basilique du Sacré-Cœur', '1875', '1914', False, 2, False, 'Basilique blanche au sommet de Montmartre.', 'wp_ce_401'),
+    (402, CE, 'Chapelle Notre-Dame-du-Haut de Ronchamp', '1954', '1955', False, 1, False, 'Chapelle aux formes courbes de Le Corbusier.', 'wp_ce_402'),
+    (403, CE, 'Sainte-Sophie de Constantinople', '532-02-23', '537-12-27', False, 3, False, 'Basilique de Justinien, coupole record pendant près de mille ans ; mosquée après 1453.', 'wp_ce_403'),
+    (404, CE, 'Dôme du Rocher', '685', '691', True, 2, False, "Sanctuaire de Jérusalem, plus ancien grand édifice de l'islam encore debout.", 'wp_ce_404'),
+    (405, CE, 'Grande Mosquée des Omeyyades de Damas', '705', '715', False, 2, False, 'Mosquée bâtie par le calife al-Walid Ier sur une ancienne église.', 'wp_ce_405'),
+    (406, CE, 'Mosquée-cathédrale de Cordoue', '785', '987', False, 2, False, 'Forêt de colonnes agrandie pendant deux siècles, devenue cathédrale en 1236.', 'wp_ce_406'),
+    (407, CE, 'Borobudur', '780', '830', True, 2, False, "Plus grand monument bouddhiste du monde, sur l'île de Java.", 'wp_ce_407'),
+    (408, CE, 'Basilique Saint-Marc de Venise', '1063', '1094', False, 2, False, "Basilique byzantine aux coupoles et mosaïques d'or.", 'wp_ce_408'),
+    (409, CE, 'Cathédrale de Pise', '1063', '1118', False, 1, False, "Chef-d'œuvre roman de Pise, consacrée en 1118.", 'wp_ce_409'),
+    (410, CE, 'Tour de Pise', '1173', '1372', False, 3, False, 'Campanile de la cathédrale, penché dès le début du chantier.', 'wp_ce_410'),
+    (411, CE, 'Angkor Vat', '1113', '1150', True, 3, False, 'Temple khmer dédié à Vishnou, plus grand monument religieux du monde.', 'wp_ce_411'),
+    (412, CE, 'Cathédrale de Salisbury', '1220', '1258', False, 1, False, "Cathédrale anglaise bâtie d'un seul jet, plus haute flèche du pays.", 'wp_ce_412'),
+    (413, CE, 'Abbaye de Westminster', '1245', '1269', False, 2, False, "Église gothique d'Henri III, lieu des couronnements anglais.", 'wp_ce_413'),
+    (414, CE, 'Cathédrale de Cologne', '1248', '1880', False, 3, False, 'Chantier arrêté au XVIe siècle et repris au XIXe ; flèches de 157 mètres.', 'wp_ce_414'),
+    (415, CE, 'Cathédrale de Florence', '1296-09', '1436-03-25', False, 3, False, 'Santa Maria del Fiore et sa coupole de Brunelleschi.', 'wp_ce_415'),
+    (416, CE, 'Cathédrale Saint-Guy de Prague', '1344', '1929', False, 2, False, 'Près de six siècles de chantier au château de Prague.', 'wp_ce_416'),
+    (417, CE, "Cathédrale d'Ulm", '1377', '1890', False, 1, False, "Plus haut clocher d'église du monde, 161 mètres.", 'wp_ce_417'),
+    (418, CE, 'Cathédrale de Milan', '1386', '1965', False, 3, False, 'Plus de 3 400 statues ; derniers détails achevés en 1965.', 'wp_ce_418'),
+    (419, CE, 'Cathédrale de Séville', '1402', '1507', False, 2, False, 'Plus grande cathédrale gothique du monde, bâtie sur une ancienne mosquée.', 'wp_ce_419'),
+    (420, CE, 'Cathédrale de Burgos', '1221', '1567', False, 1, False, 'Gothique espagnol aux flèches ajourées.', 'wp_ce_420'),
+    (421, CE, 'Cathédrale de Tolède', '1227', '1493', True, 1, False, "Siège du primat d'Espagne, gothique et baroque.", 'wp_ce_421'),
+    (422, CE, 'Basilique Saint-Pierre de Rome', '1506-04-18', '1626-11-18', False, 3, False, 'Seize papes, Bramante, Michel-Ange et Bernin : cent vingt ans de chantier.', 'wp_ce_422'),
+    (423, CE, 'Cathédrale Saint-Basile de Moscou', '1555', '1561', False, 2, False, 'Bulbes colorés sur la place Rouge, voulue par Ivan le Terrible.', 'wp_ce_423'),
+    (424, CE, "Temple d'or d'Amritsar", '1581', '1604', True, 2, False, "Lieu saint des sikhs, au milieu d'un bassin.", 'wp_ce_424'),
+    (425, CE, 'Mosquée bleue', '1609', '1616', False, 2, False, 'Mosquée du sultan Ahmet Ier à Istanbul, face à Sainte-Sophie.', 'wp_ce_425'),
+    (426, CE, 'Cathédrale Saint-Paul de Londres', '1675', '1710', False, 2, False, 'Rebâtie par Christopher Wren après le grand incendie de 1666.', 'wp_ce_426'),
+    (427, CE, 'Cathédrale Saint-Isaac de Saint-Pétersbourg', '1818', '1858', False, 1, False, 'Coupole dorée et quarante ans de chantier.', 'wp_ce_427'),
+    (428, CE, 'Sagrada Família', '1882-03-19', 'en cours', False, 3, False, 'Basilique de Gaudí à Barcelone, encore en chantier ; sa tour centrale a atteint sa hauteur en 2026.', 'wp_ce_428'),
+    (429, CE, 'Grande Mosquée de Djenné', '1906', '1907', True, 1, False, 'Plus grand édifice en terre crue du monde, au Mali.', 'wp_ce_429'),
+    (430, CE, 'Basilique Notre-Dame de la Paix de Yamoussoukro', '1985', '1989', False, 1, False, "Basilique géante de Côte d'Ivoire inspirée de Saint-Pierre de Rome.", 'wp_ce_430'),
+    (431, CE, 'Mosquée Hassan II', '1986', '1993', False, 2, False, 'Mosquée de Casablanca bâtie en partie sur la mer, minaret de 210 mètres.', 'wp_ce_431'),
+    (432, CE, 'Mosquée Cheikh Zayed', '1996', '2007', False, 1, False, "Grande mosquée blanche d'Abou Dabi aux 82 coupoles.", 'wp_ce_432'),
+]
+
 # Rubrique -> famille de l'application
 FAMILLE_DE = {
     A: 'tec', BV: 'tec', 'Ingénieurs': 'tec',
