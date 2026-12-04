@@ -1,0 +1,53 @@
+# Ingénieurs (lot 30)
+IG = 'Ingénieurs'
+
+LOT_IG = [
+    (4501, IG, 'Pierre-Paul Riquet', '1609', '1680', False, 2, True, "Bâtisseur du canal du Midi, qui relie l'Atlantique à la Méditerranée.", 'u:https://fr.wikipedia.org/w/index.php?search=Pierre-Paul%20Riquet'),
+    (4502, IG, 'Vauban', '1633-05-01', '1707-03-30', False, 3, True, "Ingénieur militaire de Louis XIV : plus de cent places fortes, douze classées à l'UNESCO.", 'u:https://fr.wikipedia.org/w/index.php?search=Vauban'),
+    (4503, IG, 'Jean-Rodolphe Perronet', '1708', '1794', False, 1, True, "Fondateur de l'École des ponts et chaussées, bâtisseur du pont de la Concorde.", 'u:https://fr.wikipedia.org/w/index.php?search=Jean-Rodolphe%20Perronet'),
+    (4504, IG, 'John Smeaton', '1724', '1792', False, 1, True, "Premier à se dire « ingénieur civil » ; phare d'Eddystone.", 'u:https://fr.wikipedia.org/w/index.php?search=John%20Smeaton'),
+    (4505, IG, 'Nicolas-Joseph Cugnot', '1725-02-26', '1804-10-02', False, 2, True, 'Ingénieur militaire, créateur du fardier à vapeur.', 'u:https://fr.wikipedia.org/w/index.php?search=Nicolas-Joseph%20Cugnot'),
+    (4506, IG, 'Thomas Telford', '1757', '1834', False, 1, True, "Routes, canaux et ponts suspendus d'Écosse et du pays de Galles.", 'u:https://fr.wikipedia.org/w/index.php?search=Thomas%20Telford'),
+    (4507, IG, 'Claude Chappe', '1763', '1805', False, 2, True, 'Inventeur du télégraphe optique qui relie Paris à Lille en 1794.', 'u:https://fr.wikipedia.org/w/index.php?search=Claude%20Chappe'),
+    (4508, IG, 'Marc Isambard Brunel', '1769', '1849', False, 1, True, 'Ingénieur français exilé à Londres, constructeur du premier tunnel sous la Tamise.', 'u:https://fr.wikipedia.org/w/index.php?search=Marc%20Isambard%20Brunel'),
+    (4509, IG, 'George Stephenson', '1781-06-09', '1848-08-12', False, 3, True, 'Père des chemins de fer : la Locomotion et la ligne Stockton-Darlington.', 'u:https://fr.wikipedia.org/w/index.php?search=George%20Stephenson'),
+    (4510, IG, 'Marc Seguin', '1786', '1875', False, 2, True, "Inventeur de la chaudière tubulaire et du pont suspendu à câbles d'acier.", 'u:https://fr.wikipedia.org/w/index.php?search=Marc%20Seguin'),
+    (4511, IG, 'Ferdinand de Lesseps', '1805-11-19', '1894-12-07', False, 2, True, 'Promoteur du canal de Suez, puis de la première tentative à Panama.', 'u:https://fr.wikipedia.org/w/index.php?search=Ferdinand%20de%20Lesseps'),
+    (4512, IG, 'Isambard Kingdom Brunel', '1806-04-09', '1859-09-15', False, 3, True, "Lignes de chemin de fer, ponts et paquebots géants de l'Angleterre victorienne.", 'u:https://fr.wikipedia.org/w/index.php?search=Isambard%20Kingdom%20Brunel'),
+    (4513, IG, 'John Augustus Roebling', '1806', '1869', False, 2, True, 'Concepteur du pont de Brooklyn, mort au début du chantier.', 'u:https://fr.wikipedia.org/w/index.php?search=John%20Augustus%20Roebling'),
+    (4514, IG, 'Werner von Siemens', '1816-12-13', '1892-12-06', False, 2, True, "Pionnier de l'électrotechnique et fondateur de Siemens.", 'u:https://fr.wikipedia.org/w/index.php?search=Werner%20von%20Siemens'),
+    (4515, IG, 'Zénobe Gramme', '1826', '1901', False, 2, True, 'Inventeur de la dynamo qui produit un courant continu utilisable.', 'u:https://fr.wikipedia.org/w/index.php?search=Z%C3%A9nobe%20Gramme'),
+    (4516, IG, 'Gustave Eiffel', '1832-12-15', '1923-12-27', False, 3, True, 'Ponts et viaducs de fer, charpente de la statue de la Liberté, tour de 300 mètres.', 'u:https://fr.wikipedia.org/w/index.php?search=Gustave%20Eiffel'),
+    (4517, IG, 'Nikolaus Otto', '1832', '1891', False, 2, True, 'Inventeur du moteur à quatre temps.', 'u:https://fr.wikipedia.org/w/index.php?search=Nikolaus%20Otto'),
+    (4518, IG, 'Gottlieb Daimler', '1834-03-17', '1900-03-06', False, 2, True, 'Moteur à essence rapide et première moto.', 'u:https://fr.wikipedia.org/w/index.php?search=Gottlieb%20Daimler'),
+    (4519, IG, 'Emily Roebling', '1843', '1903', False, 2, True, 'Elle dirige en pratique la fin du chantier du pont de Brooklyn.', 'u:https://fr.wikipedia.org/w/index.php?search=Emily%20Roebling'),
+    (4520, IG, 'Carl Benz', '1844-11-25', '1929-04-04', False, 3, True, 'Constructeur de la première automobile brevetée.', 'u:https://fr.wikipedia.org/w/index.php?search=Carl%20Benz'),
+    (4521, IG, 'Fulgence Bienvenüe', '1852', '1936', False, 2, True, 'Le « père du métro » de Paris.', 'u:https://fr.wikipedia.org/w/index.php?search=Fulgence%20Bienven%C3%BCe'),
+    (4522, IG, 'Charles Parsons', '1854', '1931', False, 1, True, 'Inventeur de la turbine à vapeur moderne.', 'u:https://fr.wikipedia.org/w/index.php?search=Charles%20Parsons'),
+    (4523, IG, 'Henry Ford', '1863-07-30', '1947-04-07', False, 3, True, 'La Ford T et la chaîne de montage.', 'u:https://fr.wikipedia.org/w/index.php?search=Henry%20Ford'),
+    (4524, IG, 'Ferdinand Porsche', '1875-09-03', '1951-01-30', False, 3, True, 'Concepteur de la Coccinelle et fondateur de Porsche.', 'u:https://fr.wikipedia.org/w/index.php?search=Ferdinand%20Porsche'),
+    (4525, IG, 'Louis Renault', '1877-02-12', '1944-10-24', False, 2, True, 'Fondateur de Renault, inventeur de la prise directe.', 'u:https://fr.wikipedia.org/w/index.php?search=Louis%20Renault'),
+    (4526, IG, 'André Citroën', '1878-02-05', '1935-07-03', False, 2, True, 'Engrenages à chevrons, production en grande série, Traction Avant.', 'u:https://fr.wikipedia.org/w/index.php?search=Andr%C3%A9%20Citro%C3%ABn'),
+    (4527, IG, 'Eugène Freyssinet', '1879', '1962', False, 2, True, 'Inventeur du béton précontraint.', 'u:https://fr.wikipedia.org/w/index.php?search=Eug%C3%A8ne%20Freyssinet'),
+    (4528, IG, 'Ettore Bugatti', '1881', '1947', False, 2, True, "Constructeur d'automobiles d'exception à Molsheim.", 'u:https://fr.wikipedia.org/w/index.php?search=Ettore%20Bugatti'),
+    (4529, IG, 'Albert Caquot', '1881', '1976', False, 1, True, 'Ingénieur des ponts, il calcule la structure du Christ Rédempteur de Rio.', 'u:https://fr.wikipedia.org/w/index.php?search=Albert%20Caquot'),
+    (4530, IG, 'Robert Goddard', '1882', '1945', False, 2, True, 'Lance en 1926 la première fusée à carburant liquide.', 'u:https://fr.wikipedia.org/w/index.php?search=Robert%20Goddard'),
+    (4531, IG, 'Henri Coandă', '1886', '1972', False, 1, True, "Pionnier roumain de l'aviation, il donne son nom à l'effet Coandă.", 'u:https://fr.wikipedia.org/w/index.php?search=Henri%20Coand%C4%83'),
+    (4532, IG, 'Igor Sikorsky', '1889', '1972', False, 2, True, 'Premiers gros avions puis premier hélicoptère de série.', 'u:https://fr.wikipedia.org/w/index.php?search=Igor%20Sikorsky'),
+    (4533, IG, 'Marcel Dassault', '1892-01-22', '1986-04-17', False, 2, True, "Constructeur d'avions : Mystère, Mirage, Falcon.", 'u:https://fr.wikipedia.org/w/index.php?search=Marcel%20Dassault'),
+    (4534, IG, 'Dante Giacosa', '1905', '1996', False, 1, True, 'Concepteur de la Fiat 500.', 'u:https://fr.wikipedia.org/w/index.php?search=Dante%20Giacosa'),
+    (4535, IG, 'Alec Issigonis', '1906', '1988', False, 2, True, 'Concepteur de la Mini à moteur transversal.', 'u:https://fr.wikipedia.org/w/index.php?search=Alec%20Issigonis'),
+    (4536, IG, 'Sergueï Korolev', '1907-01-12', '1966-01-14', False, 3, True, 'Père du programme spatial soviétique : Spoutnik et Gagarine.', 'u:https://fr.wikipedia.org/w/index.php?search=Sergue%C3%AF%20Korolev'),
+    (4537, IG, 'Frank Whittle', '1907', '1996', False, 2, True, 'Inventeur britannique du moteur à réaction.', 'u:https://fr.wikipedia.org/w/index.php?search=Frank%20Whittle'),
+    (4538, IG, 'Pierre Bézier', '1910', '1999', False, 1, True, 'Ingénieur de Renault, inventeur des courbes utilisées par tous les logiciels de dessin.', 'u:https://fr.wikipedia.org/w/index.php?search=Pierre%20B%C3%A9zier'),
+    (4539, IG, 'Kelly Johnson', '1910', '1990', False, 1, True, 'Concepteur des avions espions de Lockheed, dont le SR-71.', 'u:https://fr.wikipedia.org/w/index.php?search=Kelly%20Johnson'),
+    (4540, IG, 'Hans von Ohain', '1911', '1998', False, 1, True, 'Concepteur allemand du premier avion à réaction qui a volé.', 'u:https://fr.wikipedia.org/w/index.php?search=Hans%20von%20Ohain'),
+    (4541, IG, 'Wernher von Braun', '1912-03-23', '1977-06-16', False, 3, True, "Des V2 nazis à la fusée Saturn V qui emmène l'homme sur la Lune.", 'u:https://fr.wikipedia.org/w/index.php?search=Wernher%20von%20Braun'),
+    (4542, IG, 'Jean Bertin', '1917', '1975', False, 1, True, "Inventeur de l'aérotrain et des aéroglisseurs français.", 'u:https://fr.wikipedia.org/w/index.php?search=Jean%20Bertin'),
+    (4543, IG, 'Fazlur Rahman Khan', '1929', '1982', False, 1, True, 'Concepteur des structures en tube des gratte-ciel, comme la Willis Tower.', 'u:https://fr.wikipedia.org/w/index.php?search=Fazlur%20Rahman%20Khan'),
+    (4544, IG, 'Michel Virlogeux', '1946', 'en cours', False, 2, True, 'Concepteur des ponts de Normandie et du viaduc de Millau.', 'u:https://fr.wikipedia.org/w/index.php?search=Michel%20Virlogeux'),
+]
+
+PAYS_IG = """
+4501 FR|4502 FR|4503 FR|4504 GB|4505 FR|4506 GB|4507 FR|4508 GB|4509 GB|4510 FR|4511 FR|4512 GB|4513 US|4514 DE|4515 BE|4516 FR|4517 DE|4518 DE|4519 US|4520 DE|4521 FR|4522 GB|4523 US|4524 AT,DE|4525 FR|4526 FR|4527 FR|4528 IT,FR|4529 FR|4530 US|4531 RO|4532 US|4533 FR|4534 IT|4535 GB|4536 RU|4537 GB|4538 FR|4539 US|4540 DE|4541 DE,US|4542 FR|4543 BD,US|4544 FR
+"""

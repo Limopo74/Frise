@@ -1223,6 +1223,10 @@ FICHES += LOT_IF
 from lot_voitures2 import LOT_BV2  # noqa: E402
 FICHES += LOT_BV2
 
+# Ingénieurs (lot 30, numéros 4501 et suivants)
+from lot_ingenieurs import LOT_IG  # noqa: E402
+FICHES += LOT_IG
+
 # Rubrique -> famille de l'application
 # Guerres et grands événements de guerre (numéros 3001 et suivants)
 from lot_guerres import LOT_GU, LOT_EV, NOUVELLES_FAMILLES_GU  # noqa: E402
