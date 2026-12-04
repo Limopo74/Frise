@@ -962,6 +962,7 @@ FICHES += [
 
 # Dessins animés (lot 14)
 DA = 'Dessins animés'
+DJ = 'Dessins animés japonais'
 FICHES += [
     (575, DA, 'Émile Reynaud', '1844', '1918', False, 3, True, 'Inventeur du praxinoscope et du théâtre optique, père du dessin animé projeté.', 'u:https://fr.wikipedia.org/w/index.php?search=%C3%89mile%20Reynaud'),
     (576, DA, 'Émile Cohl', '1857', '1938', False, 3, True, 'Auteur de Fantasmagorie, premier dessin animé sur pellicule.', 'u:https://fr.wikipedia.org/w/index.php?search=%C3%89mile%20Cohl'),
@@ -971,9 +972,9 @@ FICHES += [
     (580, DA, 'Paul Grimault', '1905', '1994', False, 2, True, "Grand nom de l'animation française, auteur du Roi et l'Oiseau avec Jacques Prévert.", 'u:https://fr.wikipedia.org/w/index.php?search=Paul%20Grimault'),
     (581, DA, 'Tex Avery', '1908-02-26', '1980-08-26', False, 2, True, 'Maître du burlesque chez Warner puis MGM, créateur de Droopy.', 'u:https://fr.wikipedia.org/w/index.php?search=Tex%20Avery'),
     (582, DA, 'Chuck Jones', '1912-09-21', '2002-02-22', False, 2, True, 'Réalisateur des Looney Tunes : Bip Bip et Coyote, Bugs Bunny.', 'u:https://fr.wikipedia.org/w/index.php?search=Chuck%20Jones'),
-    (583, DA, 'Osamu Tezuka', '1928-11-03', '1989', False, 2, True, "Le « dieu du manga », créateur d'Astro le petit robot.", 'u:https://fr.wikipedia.org/w/index.php?search=Osamu%20Tezuka'),
-    (584, DA, 'Isao Takahata', '1935-10-29', '2018-04-05', False, 2, True, 'Cofondateur du studio Ghibli, auteur du Tombeau des lucioles.', 'u:https://fr.wikipedia.org/w/index.php?search=Isao%20Takahata'),
-    (585, DA, 'Hayao Miyazaki', '1941-01-05', 'en cours', False, 3, True, 'Cofondateur du studio Ghibli : Totoro, Princesse Mononoké, Le Voyage de Chihiro.', 'u:https://fr.wikipedia.org/w/index.php?search=Hayao%20Miyazaki'),
+    (583, DJ, 'Osamu Tezuka', '1928-11-03', '1989', False, 2, True, "Le « dieu du manga », créateur d'Astro le petit robot.", 'u:https://fr.wikipedia.org/w/index.php?search=Osamu%20Tezuka'),
+    (584, DJ, 'Isao Takahata', '1935-10-29', '2018-04-05', False, 2, True, 'Cofondateur du studio Ghibli, auteur du Tombeau des lucioles.', 'u:https://fr.wikipedia.org/w/index.php?search=Isao%20Takahata'),
+    (585, DJ, 'Hayao Miyazaki', '1941-01-05', 'en cours', False, 3, True, 'Cofondateur du studio Ghibli : Totoro, Princesse Mononoké, Le Voyage de Chihiro.', 'u:https://fr.wikipedia.org/w/index.php?search=Hayao%20Miyazaki'),
     (586, DA, 'Michel Ocelot', '1943', 'en cours', False, 2, True, 'Créateur de Kirikou et des contes en silhouettes.', 'u:https://fr.wikipedia.org/w/index.php?search=Michel%20Ocelot'),
     (587, DA, 'Sylvain Chomet', '1963-11-10', 'en cours', False, 1, True, "Auteur des Triplettes de Belleville et de L'Illusionniste.", 'u:https://fr.wikipedia.org/w/index.php?search=Sylvain%20Chomet'),
     (588, DA, "Pantomimes lumineuses d'Émile Reynaud", '1892-10-28', None, False, 3, False, "Premières projections publiques de dessins animés, au musée Grévin ; date de la Journée mondiale de l'animation.", 'u:https://fr.wikipedia.org/w/index.php?search=Pantomimes%20lumineuses'),
@@ -993,11 +994,11 @@ FICHES += [
     (602, DA, 'Le Livre de la jungle (Disney)', '1967-10-18', None, False, 2, False, 'Dernier film supervisé par Walt Disney, sorti après sa mort.', 'u:https://en.wikipedia.org/wiki/List_of_Walt_Disney_Animation_Studios_films'),
     (603, DA, 'Astérix le Gaulois (dessin animé)', '1967-12-20', None, False, 2, False, "Premier film d'animation d'Astérix.", 'u:https://fr.wikipedia.org/w/index.php?search=Ast%C3%A9rix%20le%20Gaulois%20film%201967'),
     (604, DA, 'Les Aristochats', '1970-12-24', None, False, 2, False, "Premier long métrage de Disney après la mort de Walt Disney ; l'histoire se passe à Paris.", 'u:https://en.wikipedia.org/wiki/List_of_Walt_Disney_Animation_Studios_films'),
-    (605, DA, 'Goldorak à la télévision française', '1978-07-03', None, False, 2, False, 'Première diffusion dans Récré A2 ; début de la vague des dessins animés japonais en France.', 'u:https://fr.wikipedia.org/w/index.php?search=Goldorak'),
+    (605, DJ, 'Goldorak à la télévision française', '1978-07-03', None, False, 2, False, 'Première diffusion dans Récré A2 ; début de la vague des dessins animés japonais en France.', 'u:https://fr.wikipedia.org/w/index.php?search=Goldorak'),
     (606, DA, "Le Roi et l'Oiseau", '1980-03-19', None, False, 2, False, 'Film de Paul Grimault et Jacques Prévert, commencé en 1948.', 'u:https://fr.wikipedia.org/w/index.php?search=Le%20Roi%20et%20l%27Oiseau'),
-    (607, DA, 'Création du studio Ghibli', '1985', None, False, 3, False, 'Studio japonais fondé par Hayao Miyazaki et Isao Takahata.', 'u:https://fr.wikipedia.org/w/index.php?search=Studio%20Ghibli'),
-    (608, DA, 'Mon voisin Totoro', '1988', None, False, 2, False, "Film de Hayao Miyazaki, devenu l'emblème du studio Ghibli.", 'u:https://fr.wikipedia.org/w/index.php?search=Mon%20voisin%20Totoro'),
-    (609, DA, 'Akira', '1988', None, False, 2, False, "Film de Katsuhiro Ōtomo qui fait connaître l'animation japonaise adulte en Occident.", 'u:https://fr.wikipedia.org/w/index.php?search=Akira%20film'),
+    (607, DJ, 'Création du studio Ghibli', '1985', None, False, 3, False, 'Studio japonais fondé par Hayao Miyazaki et Isao Takahata.', 'u:https://fr.wikipedia.org/w/index.php?search=Studio%20Ghibli'),
+    (608, DJ, 'Mon voisin Totoro', '1988-04-16', None, False, 2, False, "Film de Hayao Miyazaki, devenu l'emblème du studio Ghibli.", 'u:https://fr.wikipedia.org/w/index.php?search=Mon%20voisin%20Totoro'),
+    (609, DJ, 'Akira', '1988-07-16', None, False, 2, False, "Film de Katsuhiro Ōtomo qui fait connaître l'animation japonaise adulte en Occident.", 'u:https://fr.wikipedia.org/w/index.php?search=Akira%20film'),
     (610, DA, 'La Petite Sirène (Disney)', '1989-11-17', None, False, 2, False, 'Début de la « renaissance » de Disney.', 'u:https://en.wikipedia.org/wiki/List_of_Walt_Disney_Animation_Studios_films'),
     (611, DA, 'Les Simpson', '1989-12-17', None, False, 2, False, 'Série de Matt Groening, plus longue série animée américaine.', 'u:https://fr.wikipedia.org/w/index.php?search=Les%20Simpson'),
     (612, DA, 'La Belle et la Bête (Disney)', '1991-11-22', None, False, 2, False, "Premier film d'animation nommé à l'Oscar du meilleur film.", 'u:https://en.wikipedia.org/wiki/List_of_Walt_Disney_Animation_Studios_films'),
@@ -1005,9 +1006,9 @@ FICHES += [
     (614, DA, 'Aladdin (Disney)', '1992-11-25', None, False, 2, False, 'Le génie doublé par Robin Williams en version originale.', 'u:https://en.wikipedia.org/wiki/List_of_Walt_Disney_Animation_Studios_films'),
     (615, DA, 'Le Roi lion', '1994-06-24', None, False, 3, False, "Un des plus grands succès de l'animation dessinée à la main.", 'u:https://en.wikipedia.org/wiki/List_of_Walt_Disney_Animation_Studios_films'),
     (616, DA, 'Toy Story', '1995-11-22', None, False, 3, False, 'Premier long métrage entièrement en images de synthèse, par Pixar.', 'u:https://fr.wikipedia.org/w/index.php?search=Toy%20Story'),
-    (617, DA, 'Princesse Mononoké', '1997', None, False, 2, False, 'Film de Miyazaki, plus gros succès du cinéma japonais à sa sortie.', 'u:https://fr.wikipedia.org/w/index.php?search=Princesse%20Mononok%C3%A9'),
+    (617, DJ, 'Princesse Mononoké', '1997', None, False, 2, False, 'Film de Miyazaki, plus gros succès du cinéma japonais à sa sortie.', 'u:https://fr.wikipedia.org/w/index.php?search=Princesse%20Mononok%C3%A9'),
     (618, DA, 'Kirikou et la Sorcière', '1998-12-09', None, False, 3, False, "Film de Michel Ocelot d'après un conte africain.", 'u:https://fr.wikipedia.org/w/index.php?search=Kirikou%20et%20la%20Sorci%C3%A8re'),
-    (619, DA, 'Le Voyage de Chihiro', '2001', None, False, 3, False, "Film de Miyazaki, Ours d'or à Berlin et Oscar du meilleur film d'animation.", 'u:https://fr.wikipedia.org/w/index.php?search=Le%20Voyage%20de%20Chihiro'),
+    (619, DJ, 'Le Voyage de Chihiro', '2001', None, False, 3, False, "Film de Miyazaki, Ours d'or à Berlin et Oscar du meilleur film d'animation.", 'u:https://fr.wikipedia.org/w/index.php?search=Le%20Voyage%20de%20Chihiro'),
     (620, DA, 'Shrek', '2001', None, False, 2, False, "Film de DreamWorks, premier Oscar du meilleur film d'animation.", 'u:https://fr.wikipedia.org/w/index.php?search=Shrek%20film'),
     (621, DA, 'Les Triplettes de Belleville', '2003-06-11', None, False, 2, False, 'Film presque sans dialogue de Sylvain Chomet, deux fois nommé aux Oscars.', 'u:https://fr.wikipedia.org/w/index.php?search=Les%20Triplettes%20de%20Belleville'),
     (622, DA, 'Le Monde de Nemo', '2003', None, False, 2, False, 'Film de Pixar dans les fonds marins.', 'u:https://fr.wikipedia.org/w/index.php?search=Le%20Monde%20de%20Nemo'),
@@ -1186,9 +1187,13 @@ FICHES += [
 from lot_15_17 import LOT_GJ, LOT_AP, LOT_DS, NOUVELLES_FAMILLES  # noqa: E402
 FICHES += LOT_GJ + LOT_AP + LOT_DS
 
+# Dessins animés japonais, dessinateurs, bandes dessinées (lots 18 à 20)
+from lot_18_20 import LOT_DJ, LOT_DE, LOT_BD, NOUVELLES_FAMILLES_2  # noqa: E402
+FICHES += LOT_DJ + LOT_DE + LOT_BD
+
 # Rubrique -> famille de l'application
 FAMILLE_DE = {
-    **NOUVELLES_FAMILLES,
+    **NOUVELLES_FAMILLES, **NOUVELLES_FAMILLES_2,
     A: 'tec', BV: 'tec', 'Ingénieurs': 'tec', 'Expositions universelles': 'tec',
     AR: 'art', PE: 'art', 'Cathédrales et édifices religieux': 'art', 'Monuments et chantiers': 'art',
     'Chanteuses et chanteurs': 'let', 'Dessins animés': 'let', 'Musiciens et groupes': 'let', 'Compositeurs': 'let',
