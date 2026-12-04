@@ -6,7 +6,6 @@ LOT_PH = [
     (4602, PH, 'Evangelista Torricelli', '1608', '1647', False, 1, True, 'Inventeur du baromètre à mercure.', 'u:https://fr.wikipedia.org/w/index.php?search=Evangelista%20Torricelli'),
     (4603, PH, 'Christian Huygens', '1629', '1695', False, 2, True, 'Horloge à pendule et théorie ondulatoire de la lumière.', 'u:https://fr.wikipedia.org/w/index.php?search=Christian%20Huygens'),
     (4604, PH, 'Isaac Newton', '1643-01-04', '1727-03-31', False, 3, True, 'Gravitation universelle, lois du mouvement, décomposition de la lumière.', 'u:https://fr.wikipedia.org/w/index.php?search=Isaac%20Newton'),
-    (4605, PH, 'Benjamin Franklin', '1706-01-17', '1790-04-17', False, 2, True, 'Démontre la nature électrique de la foudre et invente le paratonnerre.', 'u:https://fr.wikipedia.org/w/index.php?search=Benjamin%20Franklin'),
     (4606, PH, 'Charles-Augustin Coulomb', '1736', '1806', False, 2, True, 'Loi de la force entre charges électriques.', 'u:https://fr.wikipedia.org/w/index.php?search=Charles-Augustin%20Coulomb'),
     (4607, PH, 'Alessandro Volta', '1745', '1827', False, 2, True, 'Inventeur de la pile électrique en 1800.', 'u:https://fr.wikipedia.org/w/index.php?search=Alessandro%20Volta'),
     (4608, PH, 'André-Marie Ampère', '1775-01-20', '1836-06-10', False, 2, True, "Fondateur de l'électrodynamique ; l'unité du courant porte son nom.", 'u:https://fr.wikipedia.org/w/index.php?search=Andr%C3%A9-Marie%20Amp%C3%A8re'),
@@ -55,5 +54,5 @@ LOT_PH = [
 ]
 
 PAYS_PH = """
-4601 IT|4602 IT|4603 NL|4604 GB|4605 US|4606 FR|4607 IT|4608 FR|4609 FR|4610 GB|4611 FR|4612 GB|4613 FR|4614 GB|4615 GB|4616 AT|4617 DE|4618 FR|4619 NL|4620 DE|4621 DE|4622 FR|4623 PL,FR|4624 NZ,GB|4625 FR|4626 AT|4627 DE,US|4628 DE|4629 DK|4630 AT|4631 FR|4632 IN|4633 FR|4634 FR|4635 AT|4636 IT,US|4637 DE|4638 GB|4639 US|4640 RU|4641 CN,US|4642 US|4643 RU|4644 FR|4645 GB|4646 FR|4647 GB|4648 FR|4649 CA|4650 FR
+4601 IT|4602 IT|4603 NL|4604 GB|4606 FR|4607 IT|4608 FR|4609 FR|4610 GB|4611 FR|4612 GB|4613 FR|4614 GB|4615 GB|4616 AT|4617 DE|4618 FR|4619 NL|4620 DE|4621 DE|4622 FR|4623 PL,FR|4624 NZ,GB|4625 FR|4626 AT|4627 DE,US|4628 DE|4629 DK|4630 AT|4631 FR|4632 IN|4633 FR|4634 FR|4635 AT|4636 IT,US|4637 DE|4638 GB|4639 US|4640 RU|4641 CN,US|4642 US|4643 RU|4644 FR|4645 GB|4646 FR|4647 GB|4648 FR|4649 CA|4650 FR
 """

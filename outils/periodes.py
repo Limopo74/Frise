@@ -2,6 +2,7 @@
 # n° de fiche -> (libellé, début, fin). Fin : une date ou "en cours".
 from lot_presidents import PERIODES_PRESIDENTS
 from lot_politiques import PERIODES_PM
+from lot_rois import PERIODES_ROIS
 
 C, CO = 'Construction', 'Conception'
 PERIODES = {
@@ -34,3 +35,4 @@ PERIODES = {
 }
 PERIODES.update(PERIODES_PRESIDENTS)
 PERIODES.update(PERIODES_PM)
+PERIODES.update(PERIODES_ROIS)

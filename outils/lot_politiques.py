@@ -43,6 +43,7 @@ _PM = [
 # (n°, nom, naissance, mort, vers, importance, texte, article, pays)
 _GF = [
     (6301, 'Périclès', '-495', '-429', True, 4, "Grand dirigeant d'Athènes à son âge d'or : démocratie, Parthénon. Mort de la peste pendant la guerre du Péloponnèse.", 'Périclès', 'GR'),
+    (6349, 'Jules César', '-100-07-12', '-44-03-15', False, 5, "Général et homme politique romain : conquête de la Gaule, dictateur à vie, assassiné aux ides de mars.", 'Jules César', 'IT'),
     (6302, 'Cicéron', '-106-01-03', '-43-12-07', False, 3, "Avocat et orateur de Rome, défenseur de la République ; tué sur ordre de Marc Antoine.", 'Cicéron', 'IT'),
     (6303, 'Nicolas Machiavel', '1469-05-03', '1527-06-21', False, 3, "Diplomate de Florence, auteur du Prince, livre fondateur de la pensée politique moderne.", 'Nicolas Machiavel', 'IT'),
     (6304, 'Cardinal de Richelieu', '1585-09-09', '1642-12-04', False, 4, "Principal ministre de Louis XIII : il renforce le pouvoir du roi et fonde l'Académie française.", 'Armand Jean du Plessis de Richelieu', 'FR'),
