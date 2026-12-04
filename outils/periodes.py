@@ -1,6 +1,7 @@
 # Périodes affichées dans la fiche en plus des dates : temps de construction, de conception, présidence…
 # n° de fiche -> (libellé, début, fin). Fin : une date ou "en cours".
 from lot_presidents import PERIODES_PRESIDENTS
+from lot_politiques import PERIODES_PM
 
 C, CO = 'Construction', 'Conception'
 PERIODES = {
@@ -32,3 +33,4 @@ PERIODES = {
     1150: (CO, '2015-10-27', '2023-11-10'),    # B-21
 }
 PERIODES.update(PERIODES_PRESIDENTS)
+PERIODES.update(PERIODES_PM)
