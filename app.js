@@ -782,6 +782,8 @@ function zoomerEn(px, facteur) {
 
 toile.addEventListener('pointerdown', (e) => {
   cancelAnimationFrame(animElan);
+  if (typeof animZoom !== 'undefined') cancelAnimationFrame(animZoom);
+  if (typeof animVisee !== 'undefined') cancelAnimationFrame(animVisee);
   toile.setPointerCapture(e.pointerId);
   pointeurs.set(e.pointerId, { x: (e.clientX / ECH), y: (e.clientY / ECH) });
   if (pointeurs.size === 1) {
@@ -869,14 +871,66 @@ function elan(vx, vy) {
   animElan = requestAnimationFrame(pas);
 }
 
+// Zoom en douceur : px est la position sur l'axe du temps qui reste sous le doigt
+let animZoom = 0;
+function zoomerAnime(px, facteur, versS, versC) {
+  cancelAnimationFrame(animZoom);
+  const ym = anA(px), s0 = vue.s, c0 = vue.c, t0 = performance.now();
+  const s1 = Math.max(0.6, versS || vue.s * facteur);
+  const pas = (m) => {
+    const k = Math.min(1, (m - t0) / 260), e = 1 - Math.pow(1 - k, 3);
+    vue.s = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * e);
+    vue.c = versC != null ? c0 + (versC - c0) * e : ym - (px - MARGE) / longueurUtile() * vue.s + vue.s / 2;
+    borner();
+    dessiner(m);
+    if (k < 1) animZoom = requestAnimationFrame(pas); else memoriserVue();
+  };
+  animZoom = requestAnimationFrame(pas);
+}
+
+// Toucher une date : on zoome autour de ce moment. Toucher une époque : on la montre en entier.
+function appuiSurLeTemps(x, y) {
+  const EP = reglages.sansEpoques ? 0 : HAUT_EPOQUES;
+  const axe = VERTICAL ? y : x;
+  let dansEpoques, dansAnnees;
+  if (VERTICAL) {
+    dansAnnees = x < RUBAN;
+    dansEpoques = x >= RUBAN && x < RUBAN + EP;
+  } else {
+    const basBande = H - BANDE - BAS;
+    dansAnnees = y >= basBande && y < basBande + BANDE;
+    dansEpoques = y >= basBande - EP && y < basBande;
+  }
+  if (dansEpoques) {
+    const an = anA(axe);
+    const liste = vue.s > 900 ? EPOQUES_LARGES : EPOQUES_FINES;
+    const e = liste.find((p) => an >= p.a && an < p.b);
+    if (e) {
+      const debut = Math.max(e.a, MIN_AN), fin = Math.min(e.b, ANNEE_EN_COURS + 1);
+      zoomerAnime(axe, 1, (fin - debut) * 1.12, (debut + fin) / 2);
+      message(e.n + ' : ' + formatAn(e.a < -50000 ? -100000 : e.a) + ' – ' + (e.b > ANNEE_EN_COURS ? 'aujourd’hui' : formatAn(e.b)));
+      return true;
+    }
+  }
+  if (dansAnnees) { zoomerAnime(axe, 0.4); return true; }
+  return false;
+}
+
 function appui(x, y, type) {
+  if (appuiSurLeTemps(x, y)) { dernierAppui.t = 0; return; }
   const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
   const zone = dansFrise && zonesTouche.find((z) => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);
-  if (zone) { ouvrirFiche(zone.id); dernierAppui.t = 0; return; }
+  if (zone) {
+    ouvrirFiche(zone.id);
+    const f = donnees.fiches.find((o) => o.id === zone.id);
+    if (f && !reglages.sansZoomAppui) viserFiche(f);
+    dernierAppui.t = 0;
+    return;
+  }
   const maintenant = performance.now();
   if (type !== 'mouse' && maintenant - dernierAppui.t < 320 && Math.hypot(x - dernierAppui.x, y - dernierAppui.y) < 40) {
     dernierAppui.t = 0;
-    zoomerEn(VERTICAL ? y : x, 0.4);
+    zoomerAnime(VERTICAL ? y : x, 0.4);
     return;
   }
   dernierAppui = { t: maintenant, x, y };
@@ -1023,6 +1077,56 @@ function centrerSur(f, ajusterZoom) {
   } else if (zone && (zone.y < HAUT_VIE + 10 || zone.y > H - BANDE - BAS - 40)) { vue.oy += zone.y - (H - BANDE - BAS) / 2; borner(); }
   memoriserVue();
   demanderDessin();
+}
+
+// Appui sur un nom : la frise zoome en douceur sur la période de la fiche,
+// et la garde visible au-dessus de la fiche ouverte en bas de l'écran
+let animVisee = 0;
+function viserFiche(f) {
+  cancelAnimationFrame(animElan);
+  cancelAnimationFrame(animVisee);
+  const A = f.a, B = f.b != null ? f.b : f.a;
+  const duree = B - A;
+  // Une durée remplit environ les deux tiers de l'écran ; un événement : une trentaine d'années autour
+  let s1 = Math.max(1.5, duree > 0.5 ? duree * 1.5 : Math.min(vue.s, 30));
+  // Partie de l'écran encore visible au-dessus de la fiche
+  const hautFeuille = feuille.classList.contains('ouvert') ? feuille.offsetHeight / ECH : 0;
+  const basVisible = Math.max(H * 0.35, H - hautFeuille);
+  // En vertical, le temps descend : la période doit tenir dans la partie visible au-dessus de la fiche
+  if (VERTICAL && duree > 0.5) s1 = Math.max(s1, duree * longueurUtile() / Math.max(80, basVisible - 50));
+  const c0 = vue.c, s0 = vue.s, t0 = performance.now(), T = 380;
+  const cible = (s) => {
+    if (!VERTICAL) return (A + B) / 2;
+    // Frise verticale : le milieu de la période au milieu de la partie visible
+    const p = (basVisible - 10) / 2;
+    return (A + B) / 2 + s / 2 - (p - MARGE) / longueurUtile() * s;
+  };
+  const pas = (maintenant) => {
+    const k = Math.min(1, (maintenant - t0) / T);
+    const e = 1 - Math.pow(1 - k, 3);
+    vue.s = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * e);
+    vue.c = c0 + (cible(vue.s) - c0) * e;
+    borner();
+    dessiner(maintenant);
+    if (k < 1) { animVisee = requestAnimationFrame(pas); return; }
+    // Puis on fait défiler jusqu'à la ligne ou la colonne de la fiche
+    const zone = zonesTouche.find((z) => z.id === f.id);
+    if (!zone) { memoriserVue(); return; }
+    const oy0 = vue.oy;
+    const oy1 = VERTICAL
+      ? (zone.x < RUBAN + 4 || zone.x + zone.w > W - HAUT_VIE - 4 ? oy0 + zone.x - RUBAN - 30 : oy0)
+      : oy0 + zone.y - (HAUT_VIE + Math.min(basVisible, H - BANDE - BAS)) / 2 + 12;
+    const t1 = performance.now();
+    const defile = (m) => {
+      const q = Math.min(1, (m - t1) / 220);
+      vue.oy = oy0 + (oy1 - oy0) * (1 - Math.pow(1 - q, 3));
+      borner();
+      dessiner(m);
+      if (q < 1) animVisee = requestAnimationFrame(defile); else memoriserVue();
+    };
+    animVisee = requestAnimationFrame(defile);
+  };
+  animVisee = requestAnimationFrame(pas);
 }
 
 /* ---------- Ajouter ou modifier une fiche ---------- */
@@ -1258,7 +1362,8 @@ function ouvrirReglages() {
     '<section><p class="petit-titre">Se déplacer</p>' +
     '<div class="ligne"><button class="bouton discret" id="r-moins">Dézoomer</button><button class="bouton discret" id="r-plus">Zoomer</button><button class="bouton discret" id="r-ajd">Aujourd’hui</button></div>' +
     interrupteur('r-elan', 'La frise continue sur son élan après un glissement', !reglages.sansElan) +
-    '<p class="aide">Glisser : voyager. Pincer ou toucher deux fois : zoomer. Toucher un nom : sa fiche.</p>' +
+    interrupteur('r-zoom-appui', 'Zoomer sur la période d’un nom touché', !reglages.sansZoomAppui) +
+    '<p class="aide">Glisser : voyager. Pincer, toucher deux fois ou toucher une date : zoomer. Toucher une époque : la voir en entier. Toucher un nom : sa fiche.</p>' +
     '</section>' +
 
     '<section><p class="petit-titre">Mes fiches</p>' +
@@ -1291,6 +1396,7 @@ function ouvrirReglages() {
   brancherInterrupteur('r-attenuer', (on) => { reglages.sansAttenuer = !on; });
   brancherInterrupteur('r-noms', (on) => { reglages.nomsToujours = on; });
   brancherInterrupteur('r-elan', (on) => { reglages.sansElan = !on; });
+  brancherInterrupteur('r-zoom-appui', (on) => { reglages.sansZoomAppui = !on; });
   document.getElementById('r-familles').onclick = ouvrirFamilles;
   document.getElementById('r-naissance').oninput = (e) => {
     const v = e.target.value.replace(/[^\d]/g, '').slice(0, 4);
@@ -1323,7 +1429,7 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'bas', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, nomsToujours: false, masquees: [], rubMasquees: [] });
+    Object.assign(reglages, { theme: '', sens: 'bas', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, nomsToujours: false, masquees: [], rubMasquees: [] });
     vue.oy = 0;
     appliquerTheme(); lireCouleurs(); largeurs.clear(); coupes.clear(); redimensionner(); borner();
     sauvegarder(); ouvrirReglages();
