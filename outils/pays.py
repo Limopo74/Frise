@@ -190,6 +190,8 @@ from lot_philosophes import PAYS_PHI  # noqa: E402
 T += PAYS_PHI
 from lot_espace import PAYS_ESP  # noqa: E402
 T += PAYS_ESP
+from lot_droits import PAYS_DRL  # noqa: E402
+T += PAYS_DRL
 
 def lire():
     pays = {}
