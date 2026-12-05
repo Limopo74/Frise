@@ -57,7 +57,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.68 du 5 décembre 2026';
+const VERSION_APPLI = '3.69 du 5 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1992,7 +1992,7 @@ let feuilleMuetteJusqua = 0;
   if (performance.now() < feuilleMuetteJusqua && (feuille.contains(e.target) || voile.contains(e.target))) { e.preventDefault(); e.stopPropagation(); }
 }, true));
 // Règle des appuis, la même partout, au doigt comme à la souris :
-//  - un appui sur un nom ouvre sa fiche (le nom reste souligné avec ses liens quand on la ferme) ;
+//  - un appui sur un nom ouvre sa fiche ; la fermer rend la frise entière (plus de nom choisi) ;
 //  - deux appuis ailleurs zooment une fois à cet endroit ;
 //  - le deuxième appui d'un double appui ne refait jamais l'action d'un appui simple.
 // Avant, le premier appui choisissait le nom : les noms se réorganisaient autour de lui et le
@@ -2105,6 +2105,9 @@ function fermerSiPossible() {
 function fermerFeuille() {
   finTrajet(false);
   const quitteFamilles = feuilleType === 'familles';
+  // Fiche fermée : plus de nom choisi, la frise redevient entière (ni grisé, ni fils, ni pastille des liens).
+  // « Voir l'époque » garde le nom : son couloir en a besoin.
+  if (feuilleType === 'fiche' && !vue.couloir && !modeLiens) { vue.choix = null; demanderDessin(); }
   feuilleType = null;
   if (quitteFamilles) apresPanneauFamilles();
   pileFiches.length = 0;

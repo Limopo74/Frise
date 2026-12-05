@@ -192,7 +192,8 @@ function liensDe(id) {
 const AUCUN_LIE = new Set();
 let liesCache = { cle: '', lies: AUCUN_LIE };
 function liesAuChoix() {
-  if (!vue.choix || vue.couloir) return AUCUN_LIE;
+  // Le reste ne s'efface que pendant qu'on lit la fiche ou en mode Liens, jamais après
+  if (!vue.choix || vue.couloir || (feuilleType !== 'fiche' && !modeLiens)) return AUCUN_LIE;
   const dernier = donnees.liens[donnees.liens.length - 1];
   const cle = vue.choix + '|' + donnees.liens.length + '|' + (dernier ? dernier.a + dernier.b : '');
   if (liesCache.cle !== cle) {
@@ -249,7 +250,7 @@ function liensOrdonnes(id) {
 }
 const MAX_FILS = 8, MAX_FILS_MODE = 24;
 function dessinerLiens(haut, bas) {
-  if (!vue.choix) return;
+  if (!vue.choix || (feuilleType !== 'fiche' && !modeLiens)) return;
   const liens = liensDe(vue.choix);
   if (!liens.length) return;
   const zone = (id) => zonesTouche.find((z) => z.id === id);
