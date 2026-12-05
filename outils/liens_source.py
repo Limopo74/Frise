@@ -3176,4 +3176,135 @@ LIENS = [
     (21925, 1401, 'lie'),  # Otto Bayer → Bayer : chimiste du groupe, sans lien de famille
     (21867, 21868, 'lie'),  # Nakache → Toledano : ils réalisent ensemble
     (21888, 21887, 'lie'),  # Fleuret → Jack Lang : il imagine la fête avec lui
+    # Lot 19 (5 décembre 2026) : 105 œuvres des personnes restées seules, et liens directs entre fiches existantes
+    (21965, 8504, 'cree'),  # Le Dit du Genji → Murasaki Shikibu
+    (21966, 8508, 'cree'),  # Le Testament de Villon → François Villon
+    (21967, 8516, 'cree'),  # La Princesse de Clèves → Madame de La Fayette
+    (21968, 9122, 'cree'),  # Jane Eyre → Charlotte Brontë
+    (21969, 8533, 'cree'),  # Les Aventures de Tom Sawyer → Mark Twain
+    (21970, 8533, 'cree'),  # Les Aventures de Huckleberry Finn → Mark Twain
+    (21971, 14903, 'cree'),  # Le Temps de l'innocence → Edith Wharton
+    (21972, 14905, 'cree'),  # Les Faux-Monnayeurs → André Gide
+    (21973, 14908, 'cree'),  # Siddhartha → Hermann Hesse
+    (21974, 14908, 'cree'),  # Le Loup des steppes → Hermann Hesse
+    (21975, 8541, 'cree'),  # Mrs Dalloway → Virginia Woolf
+    (21976, 14911, 'cree'),  # Le Maître et Marguerite → Mikhaïl Boulgakov
+    (21977, 14919, 'cree'),  # Lolita → Vladimir Nabokov
+    (21978, 14917, 'cree'),  # Pays de neige → Yasunari Kawabata
+    (21979, 14918, 'cree'),  # Fictions → Jorge Luis Borges
+    (21980, 14922, 'cree'),  # Les Raisins de la colère → John Steinbeck
+    (21980, 1468, 'lie'),  # Les Raisins de la colère → Grande Dépression
+    (21981, 8547, 'cree'),  # Mémoires d'Hadrien → Marguerite Yourcenar
+    (21981, 16004, 'lie'),  # Mémoires d'Hadrien → Hadrien
+    (21982, 14923, 'cree'),  # L'Archipel du Goulag → Alexandre Soljenitsyne
+    (21983, 14930, 'cree'),  # Le Nom de la rose → Umberto Eco
+    (21984, 14929, 'cree'),  # L'Insoutenable Légèreté de l'être → Milan Kundera
+    (21984, 1569, 'lie'),  # L'Insoutenable Légèreté de l'être → Printemps de Prague
+    (21985, 8551, 'cree'),  # Le monde s'effondre → Chinua Achebe
+    (21986, 8552, 'cree'),  # Beloved → Toni Morrison
+    (21987, 14932, 'cree'),  # Bonjour tristesse → Françoise Sagan
+    (21988, 14934, 'cree'),  # La Disparition → Georges Perec
+    (21989, 8554, 'cree'),  # Kafka sur le rivage → Haruki Murakami
+    (21990, 14928, 'cree'),  # Nedjma → Kateb Yacine
+    (21991, 14914, 'cree'),  # Le Hussard sur le toit → Jean Giono
+    (21991, 21865, 'influence'),  # Le Hussard sur le toit → Jean-Paul Rappeneau
+    (21992, 14927, 'cree'),  # Le Pavillon d'or → Yukio Mishima
+    (21993, 14925, 'cree'),  # L'Aveuglement → José Saramago
+    (21994, 14926, 'cree'),  # Le Baron perché → Italo Calvino
+    (21995, 8539, 'cree'),  # Claudine à l'école → Colette
+    (21996, 14910, 'cree'),  # Le Livre de l'intranquillité → Fernando Pessoa
+    (21997, 8546, 'cree'),  # Pietr-le-Letton → Georges Simenon
+    (21998, 8540, 'cree'),  # Le Journal d'un fou → Lu Xun
+    (21999, 9142, 'cree'),  # Impasse des deux palais → Naguib Mahfouz
+    (22000, 8636, 'cree'),  # Tristes Tropiques → Claude Lévi-Strauss
+    (22001, 8638, 'cree'),  # Surveiller et punir → Michel Foucault
+    (22002, 9247, 'cree'),  # L'Anti-Œdipe → Gilles Deleuze
+    (22002, 7041, 'lie'),  # L'Anti-Œdipe → Sigmund Freud
+    (22003, 9227, 'cree'),  # Défense des droits de la femme → Mary Wollstonecraft
+    (22004, 8610, 'cree'),  # La Muqaddima → Ibn Khaldoun
+    (22005, 12611, 'cree'),  # Feuilles d'herbe → Walt Whitman
+    (22006, 12615, 'cree'),  # Gitanjali → Rabindranath Tagore
+    (22007, 12616, 'cree'),  # Élégies de Duino → Rainer Maria Rilke
+    (22008, 12618, 'cree'),  # Requiem d'Akhmatova → Anna Akhmatova
+    (22009, 12619, 'cree'),  # Liberté, poème d'Éluard → Paul Éluard
+    (22010, 12623, 'cree'),  # Chant général → Pablo Neruda
+    (22011, 12605, 'cree'),  # Les Regrets → Joachim du Bellay
+    (22012, 12606, 'cree'),  # Les Amours de Ronsard → Pierre de Ronsard
+    (22013, 12607, 'cree'),  # La Sente étroite du bout du monde → Matsuo Bashō
+    (22014, 12609, 'cree'),  # Méditations poétiques → Alphonse de Lamartine
+    (22015, 12608, 'cree'),  # Le Pèlerinage de Childe Harold → Lord Byron
+    (22016, 8505, 'cree'),  # Le Masnavi → Rûmî
+    (22017, 8507, 'cree'),  # La Cité des dames → Christine de Pizan
+    (22018, 12610, 'cree'),  # Ode à un rossignol → John Keats
+    (22019, 8637, 'cree'),  # La Pesanteur et la Grâce → Simone Weil
+    (22020, 8630, 'cree'),  # L'Évolution créatrice → Henri Bergson
+    (22021, 8627, 'cree'),  # Ou bien… ou bien → Søren Kierkegaard
+    (22022, 8621, 'cree'),  # Esquisse d'un tableau historique des progrès de l'esprit humain → Condorcet
+    (22023, 9246, 'cree'),  # La Méthode → Edgar Morin
+    (22024, 8639, 'cree'),  # De la grammatologie → Jacques Derrida
+    (22025, 15102, 'cree'),  # La Maestà de Duccio → Duccio
+    (22026, 135, 'cree'),  # L'Annonciation de Fra Angelico → Fra Angelico
+    (22027, 15103, 'cree'),  # La Flagellation du Christ → Piero della Francesca
+    (22028, 15104, 'cree'),  # Le Christ mort → Andrea Mantegna
+    (22029, 15105, 'cree'),  # Les Ambassadeurs → Hans Holbein le Jeune
+    (22030, 144, 'cree'),  # L'Enterrement du comte d'Orgaz → Le Greco
+    (22031, 15107, 'cree'),  # La Carrière d'un roué → William Hogarth
+    (22032, 15108, 'cree'),  # Le Bénédicité → Jean Siméon Chardin
+    (22033, 15115, 'cree'),  # L'Inondation à Port-Marly → Alfred Sisley
+    (22034, 15121, 'cree'),  # Les Constructeurs → Fernand Léger
+    (22035, 15128, 'cree'),  # Le Carnaval d'Arlequin → Joan Miró
+    (22036, 15129, 'cree'),  # Autoportrait dans la Bugatti verte → Tamara de Lempicka
+    (22037, 15131, 'cree'),  # Le Concert → Nicolas de Staël
+    (22038, 15125, 'cree'),  # Prismes électriques → Sonia Delaunay
+    (22039, 181, 'lie'),  # Musée Soulages → Pierre Soulages
+    (22040, 289, 'cree'),  # Didon et Énée → Henry Purcell
+    (22041, 296, 'cree'),  # Orphée et Eurydice → Christoph Willibald Gluck
+    (22042, 15203, 'cree'),  # La Serva padrona → Pergolèse
+    (22043, 15206, 'cree'),  # Norma → Vincenzo Bellini
+    (22044, 15205, 'cree'),  # Lucia di Lammermoor → Gaetano Donizetti
+    (22045, 15213, 'cree'),  # Jenůfa → Leoš Janáček
+    (22046, 15224, 'cree'),  # Peter Grimes → Benjamin Britten
+    (22047, 316, 'cree'),  # Peer Gynt, musique de scène → Edvard Grieg
+    (22048, 5619, 'cree'),  # Migrant Mother → Dorothea Lange
+    (22048, 1468, 'lie'),  # Migrant Mother → Grande Dépression
+    (22049, 5647, 'cree'),  # La Petite Fille au napalm → Nick Ut
+    (22049, 3026, 'lie'),  # La Petite Fille au napalm → Guerre du Viêt Nam
+    (22050, 5646, 'cree'),  # La Jeune Afghane aux yeux verts → Steve McCurry
+    (22051, 5634, 'cree'),  # Le Peintre de la tour Eiffel → Marc Riboud
+    (22051, 359, 'lie'),  # Le Peintre de la tour Eiffel → Tour Eiffel
+    (22052, 5636, 'cree'),  # The Americans → Robert Frank
+    (22053, 5643, 'cree'),  # La Terre vue du ciel → Yann Arthus-Bertrand
+    (22054, 184, 'lie'),  # Valentine → Maurice Chevalier
+    (22055, 15302, 'lie'),  # La Java bleue → Fréhel
+    (22056, 15305, 'lie'),  # Petit Papa Noël → Tino Rossi
+    (22057, 15320, 'cree'),  # Milord → Georges Moustaki
+    (22057, 186, 'lie'),  # Milord → Édith Piaf
+    (22058, 15314, 'cree'),  # Nuit et Brouillard → Jean Ferrat
+    (22058, 16334, 'lie'),  # Nuit et Brouillard → La Shoah
+    (22059, 15311, 'lie'),  # Nathalie → Gilbert Bécaud
+    (22060, 15314, 'cree'),  # La Montagne → Jean Ferrat
+    (22061, 15329, 'cree'),  # Aline → Christophe
+    (22062, 15313, 'cree'),  # Toulouse → Claude Nougaro
+    (22063, 15320, 'cree'),  # Le Métèque → Georges Moustaki
+    (22064, 15306, 'cree'),  # Avec le temps → Léo Ferré
+    (22065, 15331, 'lie'),  # Laisse-moi t'aimer → Mike Brant
+    (22066, 222, 'cree'),  # Je l'aime à mourir → Francis Cabrel
+    (22067, 218, 'lie'),  # Osez Joséphine → Alain Bashung
+    (22068, 226, 'lie'),  # Désenchantée → Mylène Farmer
+    (22069, 12028, 'cree'),  # Fontaine Stravinsky → Jean Tinguely
+    (22069, 12029, 'cree'),  # Fontaine Stravinsky → Niki de Saint Phalle
+    (22069, 370, 'lie'),  # Fontaine Stravinsky → Centre Pompidou
+    (9130, 11226, 'cree'),  # Arthur Conan Doyle → Une étude en rouge
+    (12011, 351, 'lie'),  # François Rude → Arc de Triomphe : Le Départ des volontaires
+    (12008, 348, 'lie'),  # Antoine Coysevox → Château de Versailles : statues et décors
+    (12009, 8616, 'lie'),  # Houdon → Voltaire : son Voltaire assis
+    (12009, 6101, 'lie'),  # Houdon → George Washington : sa statue en pied
+    (12027, 13314, 'cree'),  # César → Première cérémonie des César : il dessine le trophé
+    (12028, 12029, 'lie'),  # Tinguely → Niki de Saint Phalle : époux et coauteurs
+    (15334, 13010, 'lie'),  # Daniel Balavoine → Starmania : il y chante SOS d'un terrien en détresse
+    (5623, 21691, 'lie'),  # Margaret Bourke-White → Henry Luce : la couverture du premier Life
+    (5622, 1468, 'lie'),  # Walker Evans → Grande Dépression
+    (5607, 3016, 'lie'),  # Mathew Brady → Guerre de Sécession
+    (15227, 5119, 'lie'),  # Ligeti → 2001, l'Odyssée de l'espace : sa musique dans le film
+    (293, 15219, 'influence'),  # Bach → Villa-Lobos : les Bachianas brasileiras
 ]
