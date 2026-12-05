@@ -12,7 +12,7 @@ def wp(recherche):
 
 
 LOT_AD = [
-    (20801, AD, 'Le chien de Bonn-Oberkassel', '-14000', None, True, 3, False, "Un chiot est enterré avec deux humains : l'une des plus anciennes preuves de chien domestique.", wp('Sépulture de Bonn-Oberkassel')),
+    (20801, AD, 'Le chien de Bonn-Oberkassel', '-12000', None, True, 3, False, "Il y a 14 000 ans, un chiot malade, soigné des semaines, est enterré avec deux humains : la plus ancienne tombe connue de chien domestique.", wp('Sépulture de Bonn-Oberkassel')),
     (20802, AD, 'Les bovins domestiqués', '-8500', None, True, 2, False, "Au Proche-Orient, l'aurochs sauvage devient la vache : lait, viande et force de travail.", wp('Domestication des bovins')),
     (20803, AD, 'Le porc domestiqué', '-8500', None, True, 2, False, "En Anatolie, le sanglier devient cochon ; la Chine le domestique de son côté.", wp('Cochon domestique')),
     (20804, AD, 'Le chat de Shillourokambos', '-7500', None, True, 2, False, "À Chypre, un chat est enterré près d'un humain : il vit déjà avec les premiers paysans.", wp('Domestication du chat')),
@@ -30,7 +30,7 @@ LOT_AD = [
     (20816, AD, 'La première école vétérinaire', '1761', None, False, 2, False, "Claude Bourgelat l'ouvre à Lyon, la première au monde ; Alfort suit en 1765.", wp('École nationale vétérinaire de Lyon')),
     (20817, AD, 'Barry, le chien du Grand-Saint-Bernard', '1800', '1814', False, 1, False, "Ce chien de l'hospice aurait sauvé une quarantaine de personnes dans la neige.", wp('Barry (chien)')),
     (20818, AD, 'La première société protectrice des animaux', '1824-06-16', None, False, 2, False, "À Londres, la future RSPCA défend les chevaux de trait et le bétail maltraités.", wp('Royal Society for the Prevention of Cruelty to Animals')),
-    (20819, AD, 'La SPA', '1845', None, False, 2, False, "La Société protectrice des animaux est fondée à Paris.", wp('Société protectrice des animaux')),
+    (20819, AD, 'La SPA', '1845-12-02', None, False, 2, False, "La Société protectrice des animaux est fondée à Paris.", wp('Société protectrice des animaux')),
     (20820, AD, 'La loi Grammont', '1850-07-02', None, False, 2, False, "Première loi française punissant les mauvais traitements infligés en public aux animaux.", wp('Loi Grammont')),
     (20821, AD, 'La perruche ondulée en Europe', '1840', None, False, 1, False, "Le naturaliste John Gould rapporte d'Australie des perruches vivantes.", wp('Perruche ondulée')),
     (20822, AD, 'Greyfriars Bobby', '1858', '1872', False, 1, False, "À Édimbourg, un terrier veille quatorze ans sur la tombe de son maître.", wp('Greyfriars Bobby')),
@@ -43,7 +43,7 @@ LOT_AD = [
     (20829, AD, 'Les chiens de police de Gand', '1899', None, False, 1, False, "La police belge dresse des chiens pour les patrouilles de nuit ; l'idée se répand.", wp('Chien policier')),
     (20830, AD, "La première école de chiens guides", '1916-08', None, False, 2, False, "À Oldenbourg, on dresse des chiens pour guider les soldats rendus aveugles par la guerre.", wp("Chien guide d'aveugle")),
     (20831, AD, 'Stubby, chien de guerre', '1918', None, False, 1, False, "Ce chien des tranchées prévient les soldats américains des attaques au gaz.", wp('Sergeant Stubby')),
-    (20832, AD, 'Le pigeon Cher Ami', '1918-10-04', None, False, 1, False, "Blessé, il porte le message qui sauve le « bataillon perdu » en Argonne.", wp('Cher Ami')),
+    (20832, AD, 'Le pigeon Cher Ami', '1918-10-04', None, False, 1, False, "Blessé, il aurait porté le message qui sauve le « bataillon perdu » en Argonne ; les archives laissent un doute.", wp('Cher Ami')),
     (20833, AD, 'Rintintin', '1918-09-15', None, False, 2, False, "Un soldat américain recueille un chiot en Lorraine ; il deviendra une star d'Hollywood.", wp('Rintintin')),
     (20834, AD, 'Balto et la course du sérum', '1925-02-02', None, False, 2, False, "Des attelages de chiens apportent à Nome, en Alaska, le sérum contre la diphtérie.", wp('Course au sérum vers Nome de 1925')),
     (20835, AD, 'Le hamster doré', '1930', None, False, 1, False, "Le zoologiste Israel Aharoni capture une famille en Syrie ; presque tous les hamsters en descendent.", wp('Hamster doré')),
