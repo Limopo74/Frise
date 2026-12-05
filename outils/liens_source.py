@@ -2626,4 +2626,27 @@ LIENS = [
     (21614, 10926, 'lie'),  # Netflix → La Casa de papel : succès mondial sur la plateforme
     (21614, 10927, 'lie'),  # Netflix → Lupin
     (21614, 10928, 'lie'),  # Netflix → Squid Game
+    # Lot 14 (5 décembre 2026) : fiches partenaires, deuxième série, et liens des rubriques les plus vides
+    (8901, 21615, 'lie'),  # Éruption de Santorin → Palais de Cnossos : elle a pu affaiblir la civilisation minoenne
+    (21616, 9538, 'cree'),  # DuPont → Le nylon
+    (21616, 9539, 'cree'),  # DuPont → Le Téflon
+    (21616, 19745, 'cree'),  # DuPont → Le Kevlar
+    (21617, 4215, 'cree'),  # Groupe SEB → Cocotte-Minute SEB
+    (21617, 20742, 'lie'),  # Groupe SEB → La poêle Tefal : Tefal rachetée en 1968
+    (21617, 20735, 'lie'),  # Groupe SEB → Moulinex : rachetée en 2001
+    (21618, 20244, 'cree'),  # Procter & Gamble → Les couches Pampers
+    (21618, 20231, 'lie'),  # Procter & Gamble → Le rasoir Gillette : Gillette rachetée en 2005
+    (21618, 20240, 'lie'),  # Procter & Gamble → Le tampon Tampax : Tampax rachetée en 1997
+    (21619, 20734, 'cree'),  # 3M → Le ruban adhésif transparent
+    (21619, 4025, 'cree'),  # 3M → Le Post-it
+    (21620, 20029, 'cree'),  # Auguste Escoffier → Le Guide culinaire
+    (21621, 20041, 'courant'),  # Paul Bocuse → La nouvelle cuisine
+    (21621, 20043, 'cree'),  # Paul Bocuse → Le Bocuse d'or
+    (21620, 21621, 'influence'),  # Escoffier → Bocuse : la cuisine française codifiée qu'il réinvente
+    (21622, 20533, 'cree'),  # Rudolf Steiner → La première école Steiner-Waldorf
+    (21622, 19630, 'cree'),  # Rudolf Steiner → Naissance de la biodynamie
+    (21623, 9920, 'cree'),  # Henry Dunant → Fondation de la Croix-Rouge
+    (20845, 9745, 'lie'),  # Snuppy, premier chien cloné → La brebis Dolly : même technique
+    (20834, 9922, 'lie'),  # Balto et la course du sérum → Sérum contre la diphtérie
+    (8913, 11416, 'lie'),  # Cyclone de Bhola → Indépendance du Bangladesh : la colère contre l'aide tardive pèse dans la crise
 ]

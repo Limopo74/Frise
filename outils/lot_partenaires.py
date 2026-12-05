@@ -30,9 +30,20 @@ LOT_PAR = [
     (21612, GE, 'HBO', '1972-11-08', None, False, 2, False, "Chaîne payante américaine ; à partir de la fin des années 1990, ses séries changent la télévision.", wp('Home Box Office')),
     (21613, GE, 'Pixar', '1986-02-03', None, False, 3, False, "Steve Jobs rachète l'atelier d'images de synthèse de Lucasfilm ; Pixar signe le premier long métrage entièrement en images de synthèse.", wp('Pixar Animation Studios')),
     (21614, GE, 'Netflix', '1997-08-29', None, False, 3, False, "D'abord location de DVD par la poste en Californie, puis plateforme de séries en ligne dans le monde entier.", wp('Netflix')),
+    # Deuxième série : Catastrophes, Objets du quotidien, Alimentation, Hygiène, Médecine
+    (21615, 'Monuments et chantiers', 'Palais de Cnossos', '-1900', None, True, 2, False, "Grand palais minoen de Crète, aux salles peintes et aux réserves immenses ; les Grecs y placeront le labyrinthe du Minotaure. Date approximative.", wp('Palais de Cnossos')),
+    (21616, GE, 'DuPont', '1802-07-19', None, False, 2, False, "Née comme poudrerie près de Wilmington, aux États-Unis ; ses chimistes inventent le nylon, le Téflon et le Kevlar.", wp('DuPont (entreprise)')),
+    (21617, GE, 'Groupe SEB', '1857', None, False, 1, False, "Atelier de ferblanterie d'Antoine Lescure à Selongey, en Bourgogne ; il rachète Tefal en 1968 et Moulinex en 2001.", wp('Groupe SEB')),
+    (21618, GE, 'Procter & Gamble', '1837-10-31', None, False, 2, False, "Un fabricant de bougies et un fabricant de savon s'associent à Cincinnati ; le groupe vend aujourd'hui Pampers, Gillette ou Tampax.", wp('Procter & Gamble')),
+    (21619, GE, '3M', '1902', None, False, 1, False, "Minnesota Mining and Manufacturing, d'abord une petite mine ; elle invente le Scotch et le Post-it.", wp('3M')),
+    (21620, 'Alimentation', 'Auguste Escoffier', '1846-10-28', '1935-02-12', False, 2, True, "Chef des hôtels Ritz et Savoy, surnommé « le roi des cuisiniers » ; il organise la brigade de cuisine.", wp('Auguste Escoffier')),
+    (21621, 'Alimentation', 'Paul Bocuse', '1926-02-11', '2018-01-20', False, 2, True, "Chef lyonnais, trois étoiles pendant plus de cinquante ans, figure de la nouvelle cuisine.", wp('Paul Bocuse')),
+    (21622, 'Philosophes', 'Rudolf Steiner', '1861-02-27', '1925-03-30', False, 2, True, "Penseur autrichien de l'anthroposophie, à l'origine des écoles Steiner-Waldorf et de la biodynamie.", wp('Rudolf Steiner')),
+    (21623, 'Droits et libertés', 'Henry Dunant', '1828-05-08', '1910-10-30', False, 3, True, "Homme d'affaires genevois bouleversé par la bataille de Solférino ; fondateur de la Croix-Rouge, premier prix Nobel de la paix en 1901.", wp('Henry Dunant')),
 ]
 
 
 PAYS_PAR = """
 21601 GR|21602 FR|21603 GB|21604 FR|21605 IE|21606 FR|21607 US|21608 US|21609 IT|21610 US|21611 GB|21612 US|21613 US|21614 US
+21615 GR|21616 US|21617 FR|21618 US|21619 US|21620 FR|21621 FR|21622 AT|21623 CH
 """

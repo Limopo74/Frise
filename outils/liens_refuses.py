@@ -162,4 +162,6 @@ REFUSES = [
     (19721, 19736, "Même ville, Sheffield, sans autre lien"),  # Acier de Huntsman → Acier inoxydable
     (14508, 7447, "Photo prise par Shipton et Ward, pas par Hillary"),  # Empreintes du yéti → Edmund Hillary
     (16117, 3023, "Fiche carrefour déjà chargée"),  # Roswell → Guerre froide
+    (20830, 3018, "Fiche carrefour déjà chargée"),  # Chiens guides → Première Guerre mondiale
+    (8904, 9806, "Hypothèse discutée : le Laki et la Révolution française"),  # Laki → Révolution française
 ]
