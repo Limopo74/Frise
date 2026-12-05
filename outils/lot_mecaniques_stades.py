@@ -7,7 +7,7 @@ LOT_SME = [
     (8303, SME, "Premier Grand Prix de l'ACF", '1906-06-26', '1906-06-27', False, 2, False, "Premier « Grand Prix » de l'histoire, près du Mans.", 'u:https://fr.wikipedia.org/w/index.php?search=Grand%20Prix%20automobile%20de%20France%201906'),
     (8304, SME, "Premier Tourist Trophy de l'île de Man", '1907-05-28', None, False, 1, False, 'Course de moto sur routes ouvertes, la plus ancienne encore disputée.', 'u:https://fr.wikipedia.org/w/index.php?search=Tourist%20Trophy%20de%20l%27%C3%AEle%20de%20Man'),
     (8305, SME, "Premières 500 miles d'Indianapolis", '1911-05-30', None, False, 2, False, "Course sur l'ovale construit en 1909.", 'u:https://fr.wikipedia.org/w/index.php?search=500%20miles%20d%27Indianapolis%201911'),
-    (8306, SME, 'Premier rallye Monte-Carlo', '1911-01', None, False, 1, False, "Les concurrents partent de toute l'Europe pour rejoindre Monaco.", 'u:https://fr.wikipedia.org/w/index.php?search=Rallye%20automobile%20Monte-Carlo'),
+    (8306, SME, 'Premier rallye Monte-Carlo', '1911-01-21', None, False, 1, False, "Les concurrents partent de toute l'Europe pour rejoindre Monaco.", 'u:https://fr.wikipedia.org/w/index.php?search=Rallye%20automobile%20Monte-Carlo'),
     (8307, SME, 'Premières 24 Heures du Mans', '1923-05-26', '1923-05-27', False, 3, False, "La plus célèbre course d'endurance du monde.", 'u:https://fr.wikipedia.org/w/index.php?search=24%20Heures%20du%20Mans%201923'),
     (8308, SME, 'Premier Grand Prix de Monaco', '1929-04-14', None, False, 2, False, 'Course dans les rues de la principauté.', 'u:https://fr.wikipedia.org/w/index.php?search=Grand%20Prix%20automobile%20de%20Monaco%201929'),
     (8309, SME, 'Premier championnat du monde moto', '1949', None, False, 1, False, "Le premier Grand Prix est disputé à l'île de Man.", 'u:https://fr.wikipedia.org/w/index.php?search=Championnat%20du%20monde%20de%20vitesse%20moto'),
@@ -42,7 +42,7 @@ LOT_STA = [
     (8414, STA, 'Parc des Princes', '1972-05-25', None, False, 2, False, 'Version actuelle du stade parisien, dessinée par Roger Taillibert.', 'u:https://fr.wikipedia.org/w/index.php?search=Parc%20des%20Princes'),
     (8415, STA, 'Stade Rungrado-Premier-Mai', '1989-05-01', None, False, 1, False, 'À Pyongyang, longtemps annoncé comme le plus grand stade du monde.', 'u:https://fr.wikipedia.org/w/index.php?search=Stade%20Rungrado-Premier-Mai'),
     (8416, STA, 'Allianz Arena', '2005-05-30', None, False, 1, False, 'Stade du Bayern Munich, dont la façade change de couleur.', 'u:https://fr.wikipedia.org/w/index.php?search=Allianz%20Arena'),
-    (8417, STA, 'Nouveau stade de Wembley', '2007-03-09', None, False, 1, False, 'Reconstruit avec son grand arc de 133 m.', 'u:https://fr.wikipedia.org/w/index.php?search=Stade%20de%20Wembley'),
+    (8417, STA, 'Nouveau stade de Wembley', '2007-05-19', None, False, 1, False, "Reconstruit avec son grand arc de 133 m ; inauguré officiellement pour la finale de la Coupe d'Angleterre.", 'u:https://fr.wikipedia.org/w/index.php?search=Stade%20de%20Wembley'),
 ]
 
 NOUVELLES_FAMILLES_SMS = {SME: 'spo', STA: 'spo'}

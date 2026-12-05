@@ -23,7 +23,7 @@ LOT_MC = [
     (4817, MC, 'Breitling Navitimer', '1952', None, False, 1, False, 'Chronographe à règle à calcul pour les pilotes.', 'u:https://fr.wikipedia.org/w/index.php?search=Breitling%20Navitimer'),
     (4818, MC, 'Blancpain Fifty Fathoms', '1953', None, False, 2, False, 'Une des premières montres de plongée modernes, adoptée par les nageurs de combat français.', 'u:https://fr.wikipedia.org/w/index.php?search=Fifty%20Fathoms'),
     (4819, MC, 'Rolex Submariner', '1953', None, False, 2, False, 'Montre de plongée devenue la plus imitée au monde.', 'u:https://fr.wikipedia.org/w/index.php?search=Rolex%20Submariner'),
-    (4820, MC, 'Rolex GMT-Master', '1954', None, True, 1, False, 'Deux fuseaux horaires, créée pour les pilotes de la Pan Am.', 'u:https://fr.wikipedia.org/w/index.php?search=Rolex%20GMT-Master'),
+    (4820, MC, 'Rolex GMT-Master', '1954', None, True, 1, False, 'Deux fuseaux horaires, créée pour les pilotes de la Pan Am ; lancée en 1954 ou 1955 selon les sources.', 'u:https://fr.wikipedia.org/w/index.php?search=Rolex%20GMT-Master'),
     (4821, MC, 'Rolex Day-Date', '1956', None, False, 1, False, 'Première montre à afficher le jour en toutes lettres et la date.', 'u:https://fr.wikipedia.org/w/index.php?search=Rolex%20Day-Date'),
     (4822, MC, 'Hamilton Ventura, première montre électrique', '1957', None, False, 2, False, 'Première montre-bracelet fonctionnant à pile, au boîtier triangulaire.', 'u:https://fr.wikipedia.org/w/index.php?search=Hamilton%20Ventura'),
     (4823, MC, 'Omega Speedmaster', '1957', None, False, 2, False, "Chronographe pour l'automobile, choisi plus tard par la NASA.", 'u:https://fr.wikipedia.org/w/index.php?search=Omega%20Speedmaster'),
@@ -41,7 +41,7 @@ LOT_MC = [
     (4835, MC, 'Le conflit Lip', '1973-06', None, False, 2, False, "Les ouvriers de l'usine de Besançon occupent l'usine et vendent eux-mêmes les montres.", 'u:https://fr.wikipedia.org/w/index.php?search=Lip%20%28entreprise%29'),
     (4836, MC, 'Patek Philippe Nautilus', '1976', None, False, 2, False, 'Autre montre sport en acier de Gérald Genta, devenue très recherchée.', 'u:https://fr.wikipedia.org/w/index.php?search=Patek%20Philippe%20Nautilus'),
     (4837, MC, 'Casio G-Shock', '1983', None, False, 2, False, 'Montre conçue pour résister à une chute de dix mètres.', 'u:https://fr.wikipedia.org/w/index.php?search=G-Shock'),
-    (4838, MC, 'Casio F-91W', '1989', None, True, 1, False, "Montre numérique bon marché vendue à des millions d'exemplaires.", 'u:https://fr.wikipedia.org/w/index.php?search=Casio%20F-91W'),
+    (4838, MC, 'Casio F-91W', '1989-06', None, False, 1, False, "Montre numérique bon marché vendue à des millions d'exemplaires.", 'u:https://fr.wikipedia.org/w/index.php?search=Casio%20F-91W'),
     (4839, MC, 'Apple Watch', '2015-04-24', None, False, 2, False, 'Montre connectée qui devient en quelques années la montre la plus vendue au monde.', 'u:https://fr.wikipedia.org/w/index.php?search=Apple%20Watch'),
 ]
 
