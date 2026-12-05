@@ -1192,4 +1192,17 @@ LIENS = [
     (6433, 20910, 'lie'),  # Louis XIV → La perruque
     (6433, 20911, 'lie'),  # Louis XIV → La coiffure à la Fontange
     (14417, 20920, 'lie'),  # Marlon Brando → Le tee-shirt sort des dessous
+    # Lot 12 (5 décembre 2026) : proposés par outils/candidats_liens.py, relus un par un.
+    (15509, 714, 'lie'),  # Rosa Luxemburg → Assassinat de Rosa Luxemburg
+    (15511, 717, 'lie'),  # Léon Trotski → Assassinat de Léon Trotski
+    (15525, 723, 'lie'),  # Malcolm X → Assassinat de Malcolm X
+    (15527, 725, 'lie'),  # Martin Luther King → Assassinat de Martin Luther King
+    (15523, 732, 'lie'),  # Anouar el-Sadate → Assassinat d'Anouar el-Sadate
+    (15522, 733, 'lie'),  # Indira Gandhi → Assassinat d'Indira Gandhi
+    (15524, 738, 'lie'),  # Yitzhak Rabin → Assassinat d'Yitzhak Rabin
+    (15526, 5931, 'lie'),  # Robert Badinter → Procès de Patrick Henry
+    (15527, 8821, 'lie'),  # Martin Luther King → La marche sur Washington
+    (15526, 8826, 'lie'),  # Robert Badinter → Abolition de la peine de mort en France
+    (15530, 9820, 'lie'),  # Václav Havel → La révolution de Velours
+    (15532, 11910, 'lie'),  # Lech Wałęsa → Solidarność
 ]
