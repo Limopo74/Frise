@@ -216,7 +216,7 @@ T = """
 
 NOMS = {'CY': 'Chypre', 
  'AE': 'Émirats arabes unis', 'AF': 'Afghanistan', 'AR': 'Argentine', 'AT': 'Autriche', 'AU': 'Australie', 'BA': 'Bosnie-Herzégovine',
- 'BD': 'Bangladesh', 'BE': 'Belgique', 'BF': 'Burkina Faso', 'BR': 'Brésil', 'BY': 'Biélorussie', 'CA': 'Canada', 'MZ': 'Mozambique', 'CV': 'Cap-Vert', 'CM': 'Cameroun', 'MT': 'Malte', 'AM': 'Arménie', 'GA': 'Gabon', 'SI': 'Slovénie', 'KW': 'Koweït', 'NC': 'Nouvelle-Calédonie', 'PF': 'Polynésie française', 'LT': 'Lituanie', 'EE': 'Estonie', 'LV': 'Lettonie', 'BJ': 'Bénin', 'NI': 'Nicaragua', 'SV': 'Salvador', 'LR': 'Liberia', 'MM': 'Birmanie', 'AO': 'Angola', 'GT': 'Guatemala', 'PS': 'Palestine', 'SG': 'Singapour', 'MN': 'Mongolie', 'NE': 'Niger', 'ET': 'Éthiopie', 'GH': 'Ghana', 'LK': 'Sri Lanka', 'PH': 'Philippines', 'LY': 'Libye', 'CO': 'Colombie', 'NG': 'Nigeria', 'MC': 'Monaco', 'SN': 'Sénégal', 'BH': 'Bahreïn', 'KP': 'Corée du Nord', 'UY': 'Uruguay', 'QA': 'Qatar', 'LU': 'Luxembourg', 'IS': 'Islande', 'NP': 'Népal', 'IQ': 'Irak', 'NZ': 'Nouvelle-Zélande', 'CD': 'Congo (RDC)',
+ 'BD': 'Bangladesh', 'BE': 'Belgique', 'BF': 'Burkina Faso', 'BR': 'Brésil', 'BY': 'Biélorussie', 'CA': 'Canada', 'ZM': 'Zambie', 'MZ': 'Mozambique', 'CV': 'Cap-Vert', 'CM': 'Cameroun', 'MT': 'Malte', 'AM': 'Arménie', 'GA': 'Gabon', 'SI': 'Slovénie', 'KW': 'Koweït', 'NC': 'Nouvelle-Calédonie', 'PF': 'Polynésie française', 'LT': 'Lituanie', 'EE': 'Estonie', 'LV': 'Lettonie', 'BJ': 'Bénin', 'NI': 'Nicaragua', 'SV': 'Salvador', 'LR': 'Liberia', 'MM': 'Birmanie', 'AO': 'Angola', 'GT': 'Guatemala', 'PS': 'Palestine', 'SG': 'Singapour', 'MN': 'Mongolie', 'NE': 'Niger', 'ET': 'Éthiopie', 'GH': 'Ghana', 'LK': 'Sri Lanka', 'PH': 'Philippines', 'LY': 'Libye', 'CO': 'Colombie', 'NG': 'Nigeria', 'MC': 'Monaco', 'SN': 'Sénégal', 'BH': 'Bahreïn', 'KP': 'Corée du Nord', 'UY': 'Uruguay', 'QA': 'Qatar', 'LU': 'Luxembourg', 'IS': 'Islande', 'NP': 'Népal', 'IQ': 'Irak', 'NZ': 'Nouvelle-Zélande', 'CD': 'Congo (RDC)',
  'CH': 'Suisse', 'CI': 'Côte d’Ivoire', 'CL': 'Chili', 'CN': 'Chine', 'CZ': 'Tchéquie', 'DE': 'Allemagne', 'DK': 'Danemark',
  'DZ': 'Algérie', 'EG': 'Égypte', 'ES': 'Espagne', 'FJ': 'Fidji', 'GN': 'Guinée', 'CU': 'Cuba', 'TN': 'Tunisie', 'YE': 'Yémen', 'EU': 'Europe', 'FI': 'Finlande', 'FR': 'France', 'GB': 'Royaume-Uni', 'GR': 'Grèce',
  'GW': 'Guinée-Bissau', 'GY': 'Guyana', 'HT': 'Haïti', 'HU': 'Hongrie', 'ID': 'Indonésie', 'IE': 'Irlande', 'IL': 'Israël', 'IN': 'Inde', 'IR': 'Iran',
@@ -339,6 +339,8 @@ from lot_chanteurs2 import PAYS_CH2  # noqa: E402
 T += PAYS_CH2
 from lot_sportifs2 import PAYS_SP2  # noqa: E402
 T += PAYS_SP2
+from lot_politiques2 import PAYS_PO2  # noqa: E402
+T += PAYS_PO2
 
 from lot_batisseurs import PAYS_BAT  # noqa: E402
 T += PAYS_BAT
