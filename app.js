@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.18 du 5 décembre 2026';
+const VERSION_APPLI = '2.19 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -312,6 +312,10 @@ function graduations() {
 }
 
 function dessiner(maintenant) {
+  dessinerFrise(maintenant);
+  apresDessin();
+}
+function dessinerFrise(maintenant) {
   dessinPrevu = false;
   majRepere();
   const t = maintenant || performance.now();
@@ -826,14 +830,55 @@ let geste = null, aBouge = false, trace = [], animElan = 0, dernierAppui = { t: 
 
 function montrerNoms() { vue.nomsJusqua = performance.now() + 1300; demanderDessin(); setTimeout(demanderDessin, 1350); }
 
+// Ancre du zoom : un nom qui garde sa hauteur pendant que la frise range ses lignes autrement
+let ancre = null;
+const milieuTravers = () => (VERTICAL ? (RUBAN + W - HAUT_VIE) / 2 : (HAUT_VIE + H - BANDE - BAS) / 2);
+const traversDe = (z) => (VERTICAL ? z.x : z.y);
+function plusProche(axe, travers) {
+  let mieux = null, d0 = Infinity;
+  for (const z of zonesTouche) {
+    const a0 = VERTICAL ? z.y : z.x, a1 = a0 + (VERTICAL ? z.h : z.w);
+    const t = VERTICAL ? z.x + 20 : z.y + z.h / 2;
+    const d = (axe < a0 ? a0 - axe : axe > a1 ? axe - a1 : 0) + Math.abs(t - travers) * 2;
+    if (d < d0) { d0 = d; mieux = z; }
+  }
+  return mieux;
+}
+function poserAncre(axe, travers, preferChoix) {
+  const z = (preferChoix && vue.choix && zonesTouche.find((x) => x.id === vue.choix)) || plusProche(axe, travers);
+  ancre = z ? { id: z.id, t: traversDe(z), axe } : null;
+}
+function tenirAncre(maintenant) {
+  if (!ancre) return;
+  const z = zonesTouche.find((x) => x.id === ancre.id);
+  if (!z) {
+    // Le nom a disparu en dézoomant : on suit son voisin le plus proche, sans faire sauter la frise
+    const autre = plusProche(ancre.axe, ancre.t);
+    ancre = autre ? { id: autre.id, t: traversDe(autre), axe: ancre.axe } : null;
+    return;
+  }
+  const d = traversDe(z) - ancre.t;
+  if (Math.abs(d) < 0.5) return;
+  vue.oy += d; borner();
+  dessiner(maintenant);
+}
+// Position sur l'axe du temps du nom choisi s'il est à l'écran, sinon le milieu
+function axeDuChoix() {
+  const z = vue.choix && zonesTouche.find((x) => x.id === vue.choix);
+  if (!z) return centreAxe();
+  return Math.max(MARGE, Math.min(MARGE + longueurUtile(), VERTICAL ? z.y + 4 : z.x + 6));
+}
+
 function zoomerEn(px, facteur) {
+  poserAncre(px, milieuTravers(), true);
   const ym = anA(px);
   vue.s *= facteur;
   borner();
   vue.c = ym - (px - MARGE) / longueurUtile() * vue.s + vue.s / 2;
   borner();
+  const m = performance.now();
+  dessiner(m); tenirAncre(m); ancre = null;
   memoriserVue();
-  demanderDessin();
 }
 
 toile.addEventListener('pointerdown', (e) => {
@@ -854,6 +899,7 @@ toile.addEventListener('pointerdown', (e) => {
   } else if (pointeurs.size === 2) {
     const [a, b] = [...pointeurs.values()];
     geste = { mode: 'pince', d0: Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), s0: vue.s, ym: anA(VERTICAL ? (a.y + b.y) / 2 : (a.x + b.x) / 2) };
+    poserAncre(VERTICAL ? (a.y + b.y) / 2 : (a.x + b.x) / 2, VERTICAL ? (a.x + b.x) / 2 : (a.y + b.y) / 2, false);
     aBouge = true;
   }
 });
@@ -881,7 +927,8 @@ toile.addEventListener('pointermove', (e) => {
     borner();
     vue.c = geste.ym - (mid - MARGE) / longueurUtile() * vue.s + vue.s / 2;
     borner();
-    demanderDessin();
+    const m = performance.now();
+    dessiner(m); tenirAncre(m);
   }
 });
 
@@ -890,6 +937,7 @@ function finPointeur(e) {
   clearTimeout(minuterieLong);
   const etaitGlisse = geste && geste.mode === 'glisse' && pointeurs.size === 1;
   pointeurs.delete(e.pointerId);
+  if (geste && geste.mode === 'pince') ancre = null;
   if (pointeurs.size === 1 && geste && geste.mode === 'pince') {
     const [p] = [...pointeurs.values()];
     geste = { mode: 'glisse', x0: p.x, y0: p.y, c0: vue.c, oy0: vue.oy };
@@ -945,8 +993,9 @@ function zoomParAppui() { return Math.max(Math.min(vue.s, PLANCHER_APPUI), vue.s
 
 // Zoom en douceur : px est la position sur l'axe du temps qui reste sous le doigt
 let animZoom = 0;
-function zoomerAnime(px, facteur, versS, versC) {
+function zoomerAnime(px, facteur, versS, versC, travers, preferChoix) {
   cancelAnimationFrame(animZoom);
+  poserAncre(px, travers != null ? travers : milieuTravers(), preferChoix);
   const ym = anA(px), s0 = vue.s, c0 = vue.c, t0 = performance.now();
   const s1 = Math.max(0.6, versS || vue.s * facteur);
   const pas = (m) => {
@@ -955,7 +1004,8 @@ function zoomerAnime(px, facteur, versS, versC) {
     vue.c = versC != null ? c0 + (versC - c0) * e : ym - (px - MARGE) / longueurUtile() * vue.s + vue.s / 2;
     borner();
     dessiner(m);
-    if (k < 1) animZoom = requestAnimationFrame(pas); else memoriserVue();
+    tenirAncre(m);
+    if (k < 1) animZoom = requestAnimationFrame(pas); else { ancre = null; memoriserVue(); }
   };
   animZoom = requestAnimationFrame(pas);
 }
@@ -1024,7 +1074,7 @@ function appui(x, y, type) {
   }
   if (type !== 'mouse' && maintenant - dernierAppui.t < 320 && Math.hypot(x - dernierAppui.x, y - dernierAppui.y) < 40) {
     dernierAppui.t = 0;
-    zoomerAnime(VERTICAL ? y : x, 1, zoomParAppui());
+    zoomerAnime(VERTICAL ? y : x, 1, zoomParAppui(), null, VERTICAL ? x : y, false);
     return;
   }
   dernierAppui = { t: maintenant, x, y, id: null };
@@ -1085,6 +1135,17 @@ function ouvrirFeuille(type, html) {
   voile.classList.add('ouvert');
   synchroRetour();
 }
+// Saisie en cours : le premier geste de fermeture prévient, le second abandonne la fiche
+let formulaireDepart = '', abandonDemande = 0;
+const valeursFormulaire = () => ['f-n', 'f-a', 'f-b', 'f-t'].map((id) => (document.getElementById(id) || {}).value || '').join('|');
+function fermerSiPossible() {
+  if (feuilleType === 'formulaire' && valeursFormulaire() !== formulaireDepart && performance.now() - abandonDemande > 3000) {
+    abandonDemande = performance.now();
+    message('Fiche non enregistrée : refaites le geste pour l’abandonner');
+    return;
+  }
+  fermerFeuille();
+}
 function fermerFeuille() {
   feuilleType = null;
   pileFiches.length = 0;
@@ -1111,15 +1172,15 @@ window.addEventListener('popstate', () => {
   if (ignorerRetour) { ignorerRetour = false; return; }
   entreeRetour = false;
   if (feuilleType === 'fiche' && pileFiches.length) ficheAvant();
-  else if (feuilleType) fermerFeuille();
+  else if (feuilleType) fermerSiPossible();
   else if (rechercheOuverte) basculerRecherche(false);
   else if (typeof quiz !== 'undefined' && quiz) arreterJeu();
   synchroRetour();
 });
 
 // Le clic qui suit un appui sur la frise ne doit pas refermer la fiche qu'il vient d'ouvrir
-voile.addEventListener('click', () => { if (performance.now() - feuilleOuverteA > 450) fermerFeuille(); });
-document.getElementById('fermer').addEventListener('click', fermerFeuille);
+voile.addEventListener('click', () => { if (performance.now() - feuilleOuverteA > 450) fermerSiPossible(); });
+document.getElementById('fermer').addEventListener('click', fermerSiPossible);
 
 // Faire glisser la poignée vers le bas ferme la feuille
 const poignee = document.getElementById('poignee');
@@ -1135,7 +1196,7 @@ function finPoignee(e) {
   yPoignee = null;
   feuille.classList.remove('glisse');
   feuille.style.transform = '';
-  if (dy > 60) fermerFeuille();
+  if (dy > 60) fermerSiPossible();
 }
 poignee.addEventListener('pointerup', finPoignee);
 poignee.addEventListener('pointercancel', finPoignee);
@@ -1319,6 +1380,7 @@ function ouvrirFormulaire(f) {
     (ficheOrigine(f) ? '<p class="aide">Vous avez modifié cette fiche : elle ne reçoit plus les corrections des mises à jour.</p>' +
       '<div class="actions"><button class="bouton discret" id="f-origine">Revenir à la fiche d’origine</button></div>' : ''));
 
+  formulaireDepart = valeursFormulaire(); abandonDemande = 0;
   contenu.querySelectorAll('[data-fam]').forEach((b) => {
     b.onclick = () => {
       etat.f = b.dataset.fam;
@@ -1755,7 +1817,7 @@ function message(txt) {
 
 document.getElementById('bt-familles').onclick = () => { basculerRecherche(false); feuilleType === 'familles' ? fermerFeuille() : ouvrirFamilles(); };
 btRecherche.onclick = () => basculerRecherche(!rechercheOuverte);
-document.getElementById('bt-ajouter').onclick = () => { basculerRecherche(false); feuilleType === 'formulaire' ? fermerFeuille() : ouvrirFormulaire(null); };
+document.getElementById('bt-ajouter').onclick = () => { basculerRecherche(false); feuilleType === 'formulaire' ? fermerSiPossible() : ouvrirFormulaire(null); };
 document.getElementById('bt-reglages').onclick = () => { basculerRecherche(false); feuilleType === 'reglages' ? fermerFeuille() : ouvrirReglages(); };
 
 document.addEventListener('keydown', (e) => {
@@ -1768,6 +1830,32 @@ document.addEventListener('keydown', (e) => {
   if (e.key === '+' || e.key === '=') zoomerEn(centreAxe(), 0.6);
   if (e.key === '-') zoomerEn(centreAxe(), 1.6);
 });
+
+/* ---------- Frise vide : dire pourquoi et proposer une sortie ---------- */
+
+const videEl = document.getElementById('vide');
+let attenteVide = 0;
+function apresDessin() {
+  const vide = zonesTouche.length === 0 && !rechercheOuverte && !(typeof quiz !== 'undefined' && quiz);
+  if (!vide) { clearTimeout(attenteVide); attenteVide = 0; if (!videEl.hidden) videEl.hidden = true; return; }
+  if (!videEl.hidden || attenteVide) return;
+  // Un court délai : pendant un glissement, la frise peut être vide un instant
+  attenteVide = setTimeout(() => { attenteVide = 0; if (zonesTouche.length === 0) montrerVide(); }, 500);
+}
+function montrerVide() {
+  const masquees = new Set(reglages.masquees), rubMasquees = new Set(reglages.rubMasquees);
+  const visibles = donnees.fiches.filter((f) => FAM[f.f] && !masquees.has(f.f) && !(f.r && rubMasquees.has(f.r)));
+  if (!visibles.length) {
+    videEl.innerHTML = '<p>Aucune famille affichée</p><button class="bouton discret" id="vide-tout">Tout afficher</button>';
+    document.getElementById('vide-tout').onclick = () => { reglages.masquees = []; reglages.rubMasquees = []; sauvegarder(); videEl.hidden = true; demanderDessin(); };
+  } else {
+    const ecart = (f) => { const b = f.b != null ? f.b : f.a; return vue.c < f.a ? f.a - vue.c : vue.c > b ? vue.c - b : 0; };
+    const proche = visibles.reduce((m, f) => (ecart(f) < ecart(m) || (ecart(f) === ecart(m) && f.i > m.i) ? f : m));
+    videEl.innerHTML = '<p>Aucune fiche à cette époque</p><button class="bouton discret" id="vide-proche">Aller à « ' + echapper(proche.n) + ' »</button>';
+    document.getElementById('vide-proche').onclick = () => { videEl.hidden = true; vue.choix = proche.id; vue.couloir = false; viserFiche(proche); };
+  }
+  videEl.hidden = false;
+}
 
 /* ---------- Se repérer : période affichée, zoom et retour à aujourd'hui ---------- */
 
@@ -1818,8 +1906,9 @@ function majRepere() {
   repereEl.classList.add('visible');
   cacherRepereDans(2500);
 }
-document.getElementById('bt-plus').onclick = () => zoomerAnime(centreAxe(), 0.5);
-document.getElementById('bt-moins').onclick = () => zoomerAnime(centreAxe(), 2);
+// + et − zooment autour du nom choisi, qui reste à sa place
+document.getElementById('bt-plus').onclick = () => zoomerAnime(axeDuChoix(), 0.5, null, null, null, true);
+document.getElementById('bt-moins').onclick = () => zoomerAnime(axeDuChoix(), 2, null, null, null, true);
 // Le calendrier reste, même sans les boutons + et −
 function appliquerBoutonsZoom() { document.body.classList.toggle('sans-zoom', !!reglages.sansBoutonsZoom); }
 appliquerBoutonsZoom();

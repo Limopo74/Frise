@@ -379,3 +379,13 @@ body.sans-zoom #bt-aujourdhui { margin: 0; }
 .apercu::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: -18px; }
 /* Les boutons de zoom passaient devant les résultats de recherche */
 body.recherche-ouverte #zoom { display: none; }
+
+/* Frise vide */
+#vide {
+  position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%); width: min(300px, 80vw);
+  display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; zoom: var(--ech, 1);
+}
+#vide[hidden] { display: none; }
+#vide p { margin: 0; font-size: 15px; font-weight: 600; color: var(--gris); }
+#vide .bouton { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.vertical #vide { left: calc(50% + 30px); }
