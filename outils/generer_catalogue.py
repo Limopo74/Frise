@@ -8,7 +8,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from fiches_source import FICHES, FAMILLE_DE, REMPLACEES, S  # noqa: E402
 from periodes import PERIODES  # noqa: E402
-from wiki_verifies import OK as WIKI_OK  # noqa: E402
+from wiki_verifies import OK as WIKI_OK, CORRECTIONS as WIKI_CORR  # noqa: E402
 from urllib.parse import quote, unquote  # noqa: E402
 
 RECHERCHE = 'https://fr.wikipedia.org/w/index.php?search='
@@ -70,6 +70,8 @@ def main():
             f['t'] = texte
         if src:
             f['s'] = lien_direct(src[2:]) if src.startswith('u:') else S[src]
+            if num in WIKI_CORR and f['s'].startswith(RECHERCHE):
+                f['s'] = 'https://fr.wikipedia.org/wiki/' + quote(WIKI_CORR[num].replace(' ', '_'), safe="_()',-.")
         if num in PERIODES:
             lib, d1, d2 = PERIODES[num]
             f['pl'] = lib
