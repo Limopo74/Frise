@@ -17,23 +17,25 @@ const FAMILLES = [
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 
 /* Thèmes : des sous-catégories de plusieurs familles réunies. Choisir un thème ne masque rien :
-   ses fiches gardent la couleur de leur famille, tout le reste passe en pâle. */
+   ses fiches gardent la couleur de leur famille, tout le reste passe en pâle.
+   Un thème avec « fam » tient presque entier dans une seule famille : c'est un regroupement,
+   proposé sous cette famille et non avec les thèmes transversaux. */
 const THEMES = [
   { id: 'guerre', nom: 'Guerre et paix', rubs: ['Guerres', 'Batailles et grands événements de guerre', 'Grands traités', 'Révolutions', 'Assassinats politiques', 'Avions militaires', 'Résistantes et résistants', "Espions et affaires d'espionnage"] },
   { id: 'lieux', nom: 'Lieux et bâtiments', rubs: ['Architectes', "Courants d'architecture", 'Monuments et chantiers', 'Cathédrales et édifices religieux', 'Grands musées', 'Jardins célèbres', 'Grands stades', 'Fondation des villes', 'Expositions universelles'] },
   { id: 'croyances', nom: 'Croyances', rubs: ['Grandes religions', 'Cathédrales et édifices religieux', 'Dérives sectaires', 'Fêtes et traditions', 'Mythes et épopées'] },
   { id: 'communication', nom: 'Communication', rubs: ['Grands journaux', 'Télécommunications', 'Informatique', 'Grands discours'] },
   { id: 'sante', nom: 'Santé', rubs: ['Grandes épidémies', 'Médecine', 'Hygiène', 'Alimentation'] },
-  // Croisements : des personnes et ce qu'elles ont fait, reliés par les liens des fiches
-  { id: 'peinture', nom: 'Peintres et courants', rubs: ['Peintres', 'Courants de peinture', "Chefs-d'œuvre de la peinture"] },
-  { id: 'mode', nom: 'Stylistes et mode', rubs: ['Stylistes', 'Courants de mode'] },
-  { id: 'musique', nom: 'Musique', rubs: ['Compositeurs', 'Chanteuses et chanteurs', 'Musiciens et groupes', 'Courants musicaux', 'Opéras et ballets', 'Grandes chansons françaises'] },
-  { id: 'livres', nom: 'Écrivains et livres', rubs: ['Écrivains', 'Poètes', 'Grands livres', 'Pièces de théâtre'] },
-  { id: 'bd', nom: 'Dessinateurs et BD', rubs: ['Dessinateurs', 'Bandes dessinées'] },
-  { id: 'inventions', nom: 'Inventeurs et inventions', rubs: ['Inventeurs', 'Ingénieurs', 'Inventions'] },
-  { id: 'voitures', nom: 'Voitures', rubs: ['Automobile', 'Belles voitures', 'Sports mécaniques'] },
   // Procès : les procès et seulement les personnes reliées à l'un d'eux (accusés, avocats), pas tous les écrivains ou tous les rois
   { id: 'proces', nom: 'Procès et accusés', rubs: ['Procès célèbres'], lies: true },
+  // Regroupements : des personnes et ce qu'elles ont fait, dans une même famille
+  { id: 'peinture', fam: 'art', nom: 'Peintres et courants', rubs: ['Peintres', 'Courants de peinture', "Chefs-d'œuvre de la peinture"] },
+  { id: 'mode', fam: 'art', nom: 'Stylistes et mode', rubs: ['Stylistes', 'Courants de mode'] },
+  { id: 'bd', fam: 'art', nom: 'Dessinateurs et BD', rubs: ['Dessinateurs', 'Bandes dessinées'] },
+  { id: 'musique', fam: 'let', nom: 'Musique', rubs: ['Compositeurs', 'Chanteuses et chanteurs', 'Musiciens et groupes', 'Courants musicaux', 'Opéras et ballets', 'Grandes chansons françaises'] },
+  { id: 'livres', fam: 'let', nom: 'Écrivains et livres', rubs: ['Écrivains', 'Poètes', 'Grands livres', 'Pièces de théâtre'] },
+  { id: 'inventions', fam: 'tec', nom: 'Inventeurs et inventions', rubs: ['Inventeurs', 'Ingénieurs', 'Inventions'] },
+  { id: 'voitures', fam: 'tec', nom: 'Voitures', rubs: ['Automobile', 'Belles voitures', 'Sports mécaniques'] },
 ];
 const themeActif = () => THEMES.find((t) => t.id === donnees.reglages.themeFiches) || null;
 // Fiches reliées aux fiches d'un thème marqué « lies » (calculées une fois par thème)
@@ -53,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.06 du 5 décembre 2026';
+const VERSION_APPLI = '3.07 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1751,22 +1753,30 @@ function ouvrirFormulaire(f) {
 
 /* ---------- Familles affichées ---------- */
 
+function boutonTheme(t) {
+  return '<button class="choix-theme" data-theme="' + t.id + '" aria-pressed="' + (reglages.themeFiches === t.id) + '">' + echapper(t.nom) + ' <span>' + donnees.fiches.filter((f) => dansTheme(t, f)).length + '</span></button>';
+}
+
 function ouvrirFamilles() {
   const masquees = new Set(reglages.masquees);
   ouvrirFeuille('familles',
     '<p class="titre-feuille" data-i="couches">Familles affichées</p>' +
     '<div class="actions" style="margin:0 0 10px"><button class="bouton discret" id="tout">Tout afficher</button><button class="bouton discret" id="rien">Tout désélectionner</button></div>' +
-    '<p class="petit-titre" data-i="lien">Thèmes</p><div class="sous-categories themes">' +
-    THEMES.map((t) => '<button class="choix-rub choix-theme" data-theme="' + t.id + '" aria-pressed="' + (reglages.themeFiches === t.id) + '">' + echapper(t.nom) + ' <span>' + donnees.fiches.filter((f) => dansTheme(t, f)).length + '</span></button>').join('') +
-    '</div>' +
+    '<button class="choix-famille seul" id="personnages" aria-pressed="' + !reglages.sansPersonnages + '"><span class="case case-personnes"></span>Personnages <span style="color:var(--gris)">' + donnees.fiches.filter((f) => f.p).length + '</span></button>' +
+    '<p class="aide-panneau">Les vies, dans toutes les familles</p>' +
     '<p class="petit-titre" style="margin-top:14px">Familles</p>' +
+    '<p class="aide-panneau">Ce qui s’affiche sur la frise</p>' +
     '<div class="grille-familles">' +
-    '<button class="choix-famille" id="personnages" aria-pressed="' + !reglages.sansPersonnages + '"><span class="case case-personnes"></span>Personnages <span style="color:var(--gris)">' + donnees.fiches.filter((f) => f.p).length + '</span></button>' +
     FAMILLES.map((x) => {
       const nb = donnees.fiches.filter((f) => f.f === x.id).length;
       const on = !masquees.has(x.id);
       return '<button class="choix-famille" data-fam="' + x.id + '" aria-pressed="' + on + '"><span class="case" style="border-color:' + x.couleur + ';background:' + (on ? x.couleur : 'transparent') + '"></span>' + echapper(x.nom) + ' <span style="color:var(--gris)">' + nb + '</span></button>';
     }).join('') + '</div>' +
+    '<p class="petit-titre" data-i="cible" style="margin-top:14px">Thèmes</p>' +
+    '<p class="aide-panneau">Met en avant à travers les familles ; le reste pâlit</p>' +
+    '<div class="sous-categories themes">' +
+    THEMES.filter((t) => !t.fam).map(boutonTheme).join('') +
+    '</div>' +
     sousCategories());
   // Rubriques de chaque famille, pour réactiver l'une quand on réactive l'autre
   const rubsDe = new Map(), famDe = new Map();
@@ -1874,9 +1884,10 @@ function sousCategories() {
   }
   if (!parFamille.size) return '';
   const masquees = new Set(reglages.rubMasquees);
-  return '<p class="petit-titre" data-i="etiquette" style="margin-top:14px">Sous-catégories</p><div class="sous-categories">' +
+  return '<p class="petit-titre" data-i="etiquette" style="margin-top:14px">Sous-catégories</p><p class="aide-panneau">Pastilles pleines : regroupements à mettre en avant</p><div class="sous-categories">' +
     FAMILLES.filter((x) => parFamille.has(x.id)).map((x) =>
       '<div class="groupe-rub"><span class="nom-fam" style="color:' + x.couleur + '">' + echapper(x.nom) + '</span>' +
+      THEMES.filter((t) => t.fam === x.id).map(boutonTheme).join('') +
       [...parFamille.get(x.id)].sort((p, q) => p[0].localeCompare(q[0], 'fr')).map(([r, nb]) =>
         '<button class="choix-rub" data-rub="' + echapper(r) + '" aria-pressed="' + !masquees.has(r) + '" style="--c:' + x.couleur + '">' + echapper(r) + ' <span>' + nb + '</span></button>').join('') +
       '</div>').join('') + '</div>';

@@ -41,6 +41,8 @@ Plusieurs sessions modifient ce dépôt en même temps. Ces règles évitent qu'
 
 ## Thèmes
 
-- `THEMES` dans `app.js`. Un thème doit réunir des sous-catégories de plusieurs familles, ou croiser des personnes et ce qu'elles ont fait.
+- `THEMES` dans `app.js`. Un thème doit réunir des sous-catégories de plusieurs familles (moins d'environ 80 % de ses fiches dans une seule famille).
   Pas de thème qui recopie une famille entière : le filtre des familles le fait déjà.
+- Un regroupement qui tient presque entier dans une famille (personnes et ce qu'elles ont fait : Peinture, Musique…) prend `fam: '<famille>'` :
+  il s'affiche sous sa famille, dans les sous-catégories, et non avec les thèmes.
 - `lies: true` ajoute au thème les fiches reliées à ses fiches (utilisé pour « Procès et accusés »).

@@ -455,7 +455,13 @@ body.bas .rep-niveau::before, body:not(.bas):not(.vertical) .rep-niveau::before 
 body.bas #theme-actif { top: calc(60px + env(safe-area-inset-top)); }
 body.vertical #theme-actif { left: calc(50% + 30px); }
 .sous-categories.themes { flex-direction: row; flex-wrap: wrap; gap: 6px; }
-.choix-theme { --c: var(--encre); }
+/* Thèmes et regroupements mettent en avant (pastille pleine) ; les sous-catégories affichent ou cachent (contour) */
+.choix-theme { min-height: 40px; padding: 0 13px; border: 0; border-radius: 20px; background: var(--doux); color: var(--encre); font-size: 13px; }
+.choix-theme span { color: var(--gris); }
+.choix-theme[aria-pressed="true"] { background: var(--encre); color: var(--fond); }
+.choix-theme[aria-pressed="true"] span { color: inherit; opacity: .7; }
+.aide-panneau { font-size: 12px; color: var(--gris); margin: -4px 0 8px; }
+.choix-famille.seul { width: auto; }
 .liens-suite { display: contents; }
 .liens-suite[hidden] { display: none; }
 .nb-liens { color: var(--gris); font-weight: 600; }
