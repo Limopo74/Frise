@@ -1209,4 +1209,87 @@ LIENS = [
     (15609, 5904, 'lie'),  # Jeanne d'Arc → Procès de Gilles de Rais
     (15609, 10204, 'lie'),  # Jeanne d'Arc → Traité de Troyes
     (15609, 3063, 'lie'),  # Jeanne d'Arc → Jeanne d'Arc délivre Orléans
+    # Lot 13 (5 décembre 2026) : assassinats, crises économiques, expositions universelles et crises politiques reliés à leur guerre, leur cause ou leurs acteurs, vérifiés à la main.
+    (711, 3018, 'debut'),  # Attentat de Sarajevo → Première Guerre mondiale
+    (711, 1557, 'lie'),  # Attentat de Sarajevo → Crise de juillet 1914
+    (699, 3010, 'episode'),  # Assassinat de Wallenstein → Guerre de Trente Ans
+    (692, 3007, 'episode'),  # Assassinat de Louis d'Orléans → Guerre de Cent Ans
+    (693, 3007, 'episode'),  # Assassinat de Jean sans Peur → Guerre de Cent Ans
+    (692, 693, 'lie'),  # Assassinat de Louis d'Orléans → Assassinat de Jean sans Peur
+    (718, 3021, 'episode'),  # Assassinat de l'amiral Darlan → Seconde Guerre mondiale
+    (721, 3026, 'episode'),  # Assassinat de Ngô Đình Diệm → Guerre du Viêt Nam
+    (737, 11320, 'debut'),  # Avion du président Habyarimana → Génocide des Tutsi au Rwanda
+    (739, 3110, 'lie'),  # Assassinat d'Ahmed Chah Massoud → Attentats du 11 septembre 2001
+    (726, 6134, 'lie'),  # Assassinat de Robert Kennedy → John F. Kennedy
+    (703, 6442, 'lie'),  # Assassinat du duc de Berry → Louis XVIII
+    (713, 6448, 'lie'),  # Assassinat de Raspoutine → Nicolas II
+    (724, 8828, 'lie'),  # Assassinat de Hendrik Verwoerd → Fin de l'apartheid : premières élections libres
+    (1467, 1468, 'debut'),  # Jeudi noir à Wall Street → Grande Dépression
+    (1468, 6330, 'lie'),  # Grande Dépression → Adolf Hitler
+    (1470, 1468, 'lie'),  # Faillite de la Creditanstalt → Grande Dépression
+    (1469, 1468, 'lie'),  # Dust Bowl → Grande Dépression
+    (1466, 1558, 'lie'),  # Hyperinflation en Allemagne → Occupation de la Ruhr
+    (1462, 544, 'lie'),  # Krach de Vienne et Longue Dépression → Exposition universelle de Vienne 1873
+    (1451, 1452, 'lie'),  # Système de Law → Bulle des mers du Sud
+    (1453, 9806, 'lie'),  # Crise de 1788-1789 → La Révolution française
+    (1454, 9806, 'lie'),  # Effondrement des assignats → La Révolution française
+    (1458, 9812, 'lie'),  # Crise de 1847 → Révolution de février 1848 et Printemps des peuples
+    (1472, 6136, 'lie'),  # Fin de la convertibilité du dollar en or → Richard Nixon
+    (3028, 1473, 'debut'),  # Guerre du Kippour → Premier choc pétrolier
+    (1474, 9819, 'lie'),  # Second choc pétrolier → La révolution iranienne
+    (1474, 3029, 'lie'),  # Second choc pétrolier → Guerre Iran-Irak
+    (1485, 1486, 'lie'),  # Crise des subprimes → Crise de la dette grecque
+    (1488, 1539, 'lie'),  # Récession du Covid-19 → Pandémie de Covid-19
+    (1490, 3036, 'lie'),  # Retour de l'inflation et crise de l'énergie → Invasion de l'Ukraine par la Russie
+    (1443, 1494, 'lie'),  # Crise du IIIe siècle romain → Peste de Cyprien
+    (1450, 6433, 'lie'),  # Grand hiver de 1709 → Louis XIV
+    (548, 359, 'lie'),  # Exposition universelle de Paris 1889 → Tour Eiffel
+    (545, 19512, 'lie'),  # Exposition du Centenaire de Philadelphie 1876 → Le téléphone
+    (546, 357, 'lie'),  # Exposition universelle de Paris 1878 → Statue de la Liberté
+    (552, 487, 'lie'),  # Exposition de Saint-Louis 1904 → Jeux d'été de Saint-Louis 1904
+    (552, 10211, 'lie'),  # Exposition de Saint-Louis 1904 → Vente de la Louisiane
+    (555, 361, 'lie'),  # Exposition Panama-Pacifique de San Francisco 1915 → Canal de Panama
+    (557, 10533, 'lie'),  # Exposition internationale de Paris 1937 → Guernica
+    (559, 368, 'lie'),  # Expo 58 de Bruxelles → Atomium
+    (566, 5709, 'lie'),  # Expo 92 de Séville → Christophe Colomb
+    (543, 6001, 'lie'),  # Exposition universelle de Paris 1867 → Louis-Napoléon Bonaparte
+    (541, 6001, 'lie'),  # Exposition universelle de Paris 1855 → Louis-Napoléon Bonaparte
+    (573, 1539, 'lie'),  # Expo 2020 de Dubaï → Pandémie de Covid-19
+    (1544, 5913, 'lie'),  # Affaire du collier de la reine → Procès de Marie-Antoinette
+    (1546, 6441, 'lie'),  # Coup d'État du 18 Brumaire → Napoléon Ier
+    (1546, 9806, 'fin'),  # Coup d'État du 18 Brumaire → La Révolution française
+    (1547, 6441, 'lie'),  # Les Cent-Jours → Napoléon Ier
+    (1547, 3075, 'lie'),  # Les Cent-Jours → Bataille de Waterloo
+    (1550, 3017, 'lie'),  # Commune de Paris → Guerre franco-allemande de 1870
+    (1551, 6003, 'lie'),  # Crise du 16 mai 1877 → Patrice de Mac Mahon
+    (1553, 361, 'lie'),  # Scandale de Panama → Canal de Panama
+    (1557, 3018, 'debut'),  # Crise de juillet 1914 → Première Guerre mondiale
+    (1558, 3083, 'lie'),  # Occupation de la Ruhr → Traité de Versailles
+    (1559, 6330, 'lie'),  # Incendie du Reichstag → Adolf Hitler
+    (1561, 3021, 'lie'),  # Accords de Munich → Seconde Guerre mondiale
+    (1561, 6330, 'lie'),  # Accords de Munich → Adolf Hitler
+    (1562, 3023, 'episode'),  # Blocus de Berlin → Guerre froide
+    (1564, 3023, 'episode'),  # Insurrection de Budapest → Guerre froide
+    (1563, 6337, 'lie'),  # Crise de Suez → Gamal Abdel Nasser
+    (1565, 3025, 'episode'),  # Crise de mai 1958 → Guerre d'Algérie
+    (1565, 6018, 'lie'),  # Crise de mai 1958 → Charles de Gaulle
+    (1566, 3025, 'episode'),  # Putsch des généraux → Guerre d'Algérie
+    (1567, 3023, 'episode'),  # Construction du mur de Berlin → Guerre froide
+    (1567, 1576, 'lie'),  # Construction du mur de Berlin → Chute du mur de Berlin
+    (1567, 12313, 'lie'),  # Construction du mur de Berlin → « Ich bin ein Berliner »
+    (1568, 3023, 'episode'),  # Crise des missiles de Cuba → Guerre froide
+    (1568, 6134, 'lie'),  # Crise des missiles de Cuba → John F. Kennedy
+    (1569, 3023, 'episode'),  # Printemps de Prague → Guerre froide
+    (1570, 6018, 'lie'),  # Mai 68 → Charles de Gaulle
+    (1571, 11514, 'lie'),  # Coup d'État au Chili → Salvador Allende
+    (1574, 11910, 'lie'),  # État de guerre en Pologne → Solidarność
+    (1577, 1578, 'lie'),  # Putsch de Moscou → Fin de l'URSS
+    (1577, 6343, 'lie'),  # Putsch de Moscou → Mikhaïl Gorbatchev
+    (1578, 3023, 'fin'),  # Fin de l'URSS → Guerre froide
+    (1579, 15529, 'lie'),  # Crise constitutionnelle russe → Boris Eltsine
+    (1584, 9823, 'lie'),  # Printemps arabe → La révolution tunisienne
+    (1584, 3035, 'lie'),  # Printemps arabe → Guerre civile syrienne
+    (1585, 3036, 'lie'),  # Révolution de Maïdan → Invasion de l'Ukraine par la Russie
+    (1573, 9819, 'lie'),  # Crise des otages en Iran → La révolution iranienne
+    (1581, 6142, 'lie'),  # Élection Bush contre Gore → George W. Bush
 ]
