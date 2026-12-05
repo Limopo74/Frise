@@ -14,7 +14,6 @@ def wp(recherche):
 LOT_EC2 = [
     (9101, EC, 'Ésope', '-620', '-564', True, 2, True, "Fabuliste grec à qui l'on attribue Le Lièvre et la Tortue ; La Fontaine s'en inspire.", wp('Ésope')),
     (9103, EC, 'Boccace', '1313-06-16', '1375-12-21', False, 2, True, "Auteur florentin du Décaméron : cent nouvelles racontées pendant la peste noire.", wp('Boccace')),
-    (9107, EC, 'Miguel de Cervantes', '1547-09-29', '1616-04-22', False, 3, True, "Auteur de Don Quichotte, chevalier rêveur qui charge les moulins à vent.", wp('Miguel de Cervantes')),
     (9108, EC, 'Charles Perrault', '1628-01-12', '1703-05-16', False, 2, True, "Il met par écrit Cendrillon, le Petit Chaperon rouge et la Belle au bois dormant.", wp('Charles Perrault')),
     (9112, EC, 'Chateaubriand', '1768-09-04', '1848-07-04', False, 2, True, "Père du romantisme français, auteur des Mémoires d'outre-tombe.", wp('François-René de Chateaubriand')),
     (9119, EC, 'Hans Christian Andersen', '1805-04-02', '1875-08-04', False, 2, True, "Auteur danois de La Petite Sirène et du Vilain Petit Canard.", wp('Hans Christian Andersen')),
@@ -42,5 +41,5 @@ LOT_PH2 = [
 
 
 PAYS_ECPH2 = """
-9101 GR|9103 IT|9107 ES|9108 FR|9112 FR|9119 DK|9122 GB|9130 GB|9135 IE|9138 GB|9142 EG|9202 GR|9206 CN|9207 GR|9215 GB|9216 GB|9224 GB|9227 GB|9237 GB|9245 FR|9246 FR|9247 FR|9249 DE
+9101 GR|9103 IT|9108 FR|9112 FR|9119 DK|9122 GB|9130 GB|9135 IE|9138 GB|9142 EG|9202 GR|9206 CN|9207 GR|9215 GB|9216 GB|9224 GB|9227 GB|9237 GB|9245 FR|9246 FR|9247 FR|9249 DE
 """
