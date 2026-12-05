@@ -1000,4 +1000,30 @@ LIENS = [
     (1492, 3002, 'lie'),  # Peste d'Athènes → Guerre du Péloponnèse
     (8408, 498, 'lie'),  # Stade olympique de Berlin → Jeux d'été de Berlin 1936
     (20102, 10301, 'lie'),  # Les maisons rondes de Jéricho → Jéricho
+    # Lot 7 (5 décembre 2026) : bâtisseurs créés (16001 à 16021) reliés aux monuments qu'ils ont fait bâtir ou conçus.
+    (16001, 334, 'bati'),  # Khéops → Pyramide de Khéops
+    (16002, 13201, 'bati'),  # Nabuchodonosor II → Jardins suspendus de Babylone
+    (16003, 338, 'bati'),  # Vespasien → Colisée
+    (16004, 339, 'bati'),  # Hadrien → Panthéon de Rome
+    (16005, 404, 'bati'),  # Abd al-Malik → Dôme du Rocher
+    (16006, 405, 'bati'),  # Al-Walid Ier → Grande Mosquée des Omeyyades de Damas
+    (16005, 16006, 'lie'),  # Abd al-Malik → Al-Walid Ier
+    (16007, 383, 'bati'),  # Suger → Basilique Saint-Denis
+    (16008, 343, 'bati'),  # Yongle → Cité interdite
+    (16009, 423, 'bati'),  # Ivan le Terrible → Cathédrale Saint-Basile de Moscou
+    (16010, 13206, 'bati'),  # Marie de Médicis → Jardin du Luxembourg
+    (16010, 6431, 'lie'),  # Marie de Médicis → Henri IV
+    (16011, 347, 'bati'),  # Shah Jahan → Taj Mahal
+    (16011, 13209, 'bati'),  # Shah Jahan → Jardins de Shalimar à Lahore
+    (16012, 425, 'cree'),  # Sedefkâr Mehmed Ağa → Mosquée bleue
+    (93, 16012, 'maitre'),  # Mimar Sinan → Sedefkâr Mehmed Ağa
+    (16013, 352, 'cree'),  # Charles Barry → Palais de Westminster
+    (16014, 401, 'cree'),  # Paul Abadie → Basilique du Sacré-Cœur
+    (16015, 13212, 'cree'),  # Frederick Law Olmsted → Central Park
+    (16016, 356, 'bati'),  # Louis II de Bavière → Château de Neuschwanstein
+    (16017, 363, 'cree'),  # Gutzon Borglum → Mont Rushmore
+    (16018, 364, 'cree'),  # William Van Alen → Chrysler Building
+    (16019, 377, 'cree'),  # César Pelli → Tours Petronas
+    (16020, 10615, 'cree'),  # Gae Aulenti → Musée d'Orsay
+    (16021, 373, 'cree'),  # Johan Otto von Spreckelsen → Grande Arche de la Défense
 ]

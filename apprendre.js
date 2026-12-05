@@ -167,6 +167,7 @@ const TYPES_LIENS = {
   fin: ['met fin à', 'se termine par'],
   debut: ['déclenche', 'déclenchée par'],
   conserve: ['conservé dans', 'conserve'],
+  bati: ['a fait bâtir', 'bâti sur ordre de'],
   influence: ['a influencé', 'influencé par'],
   maitre: ['maître de', 'élève de'],
   rival: ['rival de', 'rival de'],

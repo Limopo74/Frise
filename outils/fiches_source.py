@@ -1372,6 +1372,9 @@ from lot_ecrivains3_favorites import LOT_EC3, LOT_FAV, NOUVELLES_FAMILLES_EFS  #
 FICHES += LOT_EC3 + LOT_FAV
 from lot_peintres_compositeurs2 import LOT_PE2, LOT_CO2, NOUVELLES_FAMILLES_PC2  # noqa: E402
 FICHES += LOT_PE2 + LOT_CO2
+# Bâtisseurs des monuments (numéros 16001 et suivants)
+from lot_batisseurs import LOT_BAT  # noqa: E402
+FICHES += LOT_BAT
 from lot_photographes2 import LOT_PG2  # noqa: E402
 FICHES += LOT_PG2
 

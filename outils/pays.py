@@ -334,6 +334,9 @@ T += PAYS_EFS
 from lot_peintres_compositeurs2 import PAYS_PC2  # noqa: E402
 T += PAYS_PC2
 
+from lot_batisseurs import PAYS_BAT  # noqa: E402
+T += PAYS_BAT
+
 def lire():
     pays = {}
     for morceau in T.replace('\n', '|').split('|'):
