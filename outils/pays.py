@@ -185,6 +185,8 @@ from lot_mecaniques_stades import PAYS_SMS  # noqa: E402
 T += PAYS_SMS
 from lot_ecrivains import PAYS_ECR  # noqa: E402
 T += PAYS_ECR
+from lot_philosophes import PAYS_PHI  # noqa: E402
+T += PAYS_PHI
 
 def lire():
     pays = {}
