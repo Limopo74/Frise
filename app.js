@@ -15,8 +15,23 @@ const FAMILLES = [
   { id: 'spo', nom: 'Sport', couleur: '#EA580C' },
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
+
+/* Thèmes : des sous-catégories de plusieurs familles réunies. Choisir un thème ne masque rien :
+   ses fiches gardent la couleur de leur famille, tout le reste passe en pâle. */
+const THEMES = [
+  { id: 'guerre', nom: 'Guerre et paix', rubs: ['Guerres', 'Batailles et grands événements de guerre', 'Grands traités', 'Révolutions', 'Assassinats politiques', 'Avions militaires', 'Résistantes et résistants', "Espions et affaires d'espionnage"] },
+  { id: 'lieux', nom: 'Lieux et bâtiments', rubs: ['Monuments et chantiers', 'Cathédrales et édifices religieux', 'Grands musées', 'Jardins célèbres', 'Grands stades', 'Fondation des villes', 'Expositions universelles'] },
+  { id: 'croyances', nom: 'Croyances', rubs: ['Grandes religions', 'Cathédrales et édifices religieux', 'Dérives sectaires', 'Fêtes et traditions', 'Mythes et épopées'] },
+  { id: 'communication', nom: 'Communication', rubs: ['Grands journaux', 'Télécommunications', 'Informatique', 'Grands discours'] },
+  { id: 'sante', nom: 'Santé', rubs: ['Grandes épidémies', 'Médecine', 'Hygiène', 'Alimentation'] },
+];
+const themeActif = () => THEMES.find((t) => t.id === donnees.reglages.themeFiches) || null;
+function alphaTheme(f) {
+  const t = themeActif();
+  return !t || t.rubs.includes(f.r) ? 1 : 0.12;
+}
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.52 du 5 décembre 2026';
+const VERSION_APPLI = '2.53 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -408,7 +423,7 @@ function dessinerFrise(maintenant) {
       if (r < 0) { lignes.push(fin); r = lignes.length - 1; } else lignes[r] = fin;
       const yy = y + r * 24;
       const dedans = !vue.couloir || !choisie || ((f.b != null ? f.b : f.a) >= corA && f.a <= corB);
-      ctx.globalAlpha = (dedans ? 1 : 0.18) * attenuation(f);
+      ctx.globalAlpha = (dedans ? 1 : 0.18) * attenuation(f) * alphaTheme(f);
       if (yy > hautZone - 24 && yy < basCouloirs + 4) {
         const tX = xs + tx;
         let encreNom = couleurs.encre, encreDates = couleurs.gris, base = yy + 11;
@@ -581,7 +596,7 @@ function dessinerRubanVies(haut, bas, iMin, choisie) {
       if (yy < haut + PH - pas || yy > bas + 2) continue;
       const on = allume(f);
       if (on && ca != null && f.id !== vue.choix) allumes.push({ f, yy });
-      ctx.globalAlpha = (on ? 1 : 0.2) * attenuation(f);
+      ctx.globalAlpha = (on ? 1 : 0.2) * attenuation(f) * alphaTheme(f);
       ctx.fillStyle = FAM[f.f].couleur;
       if (nomme) {
         ctx.fillRect(xs, yy + 14, xe - xs, 2.5);
@@ -899,7 +914,7 @@ function dessinerVertical(naissance) {
       if (r < 0) { voies.push(fin); r = voies.length - 1; } else voies[r] = fin;
       const xx = x + r * VOIE;
       const dedans = !vue.couloir || !choisie || ((f.b != null ? f.b : f.a) >= corA && f.a <= corB);
-      ctx.globalAlpha = (dedans ? 1 : 0.18) * attenuation(f);
+      ctx.globalAlpha = (dedans ? 1 : 0.18) * attenuation(f) * alphaTheme(f);
       if (xx > gauche - VOIE && xx < droite + 4) {
         const tX = xx + 10 + (extra ? 5 : 0);
         let encreNom = couleurs.encre;
@@ -1669,6 +1684,10 @@ function ouvrirFamilles() {
   ouvrirFeuille('familles',
     '<p class="titre-feuille" data-i="couches">Familles affichées</p>' +
     '<div class="actions" style="margin:0 0 10px"><button class="bouton discret" id="tout">Tout afficher</button><button class="bouton discret" id="rien">Tout désélectionner</button></div>' +
+    '<p class="petit-titre" data-i="lien">Thèmes</p><div class="sous-categories themes">' +
+    THEMES.map((t) => '<button class="choix-rub choix-theme" data-theme="' + t.id + '" aria-pressed="' + (reglages.themeFiches === t.id) + '">' + echapper(t.nom) + ' <span>' + donnees.fiches.filter((f) => t.rubs.includes(f.r)).length + '</span></button>').join('') +
+    '</div>' +
+    '<p class="petit-titre" style="margin-top:14px">Familles</p>' +
     '<div class="grille-familles">' +
     '<button class="choix-famille" id="personnages" aria-pressed="' + !reglages.sansPersonnages + '"><span class="case case-personnes"></span>Personnages <span style="color:var(--gris)">' + donnees.fiches.filter((f) => f.p).length + '</span></button>' +
     FAMILLES.map((x) => {
@@ -1717,13 +1736,21 @@ function ouvrirFamilles() {
       sauvegarder(); demanderDessin();
     };
   });
+  // Thème : un seul à la fois ; le choisir réaffiche ses sous-catégories et leurs familles
+  contenu.querySelectorAll('[data-theme]').forEach((b) => {
+    b.onclick = () => {
+      const t = THEMES.find((x) => x.id === b.dataset.theme);
+      choisirTheme(reglages.themeFiches === t.id ? null : t);
+      ouvrirFamilles();
+    };
+  });
   // Personnages : toutes les vies, dans toutes les familles, d'un seul geste
   document.getElementById('personnages').onclick = (e) => {
     reglages.sansPersonnages = !reglages.sansPersonnages;
     e.currentTarget.setAttribute('aria-pressed', String(!reglages.sansPersonnages));
     sauvegarder(); demanderDessin();
   };
-  document.getElementById('tout').onclick = () => { reglages.masquees = []; reglages.rubMasquees = []; reglages.sansPersonnages = false; sauvegarder(); demanderDessin(); ouvrirFamilles(); };
+  document.getElementById('tout').onclick = () => { reglages.masquees = []; reglages.rubMasquees = []; reglages.sansPersonnages = false; delete reglages.themeFiches; majTheme(); sauvegarder(); demanderDessin(); ouvrirFamilles(); };
   document.getElementById('rien').onclick = () => {
     reglages.masquees = FAMILLES.map((x) => x.id);
     reglages.rubMasquees = [...famDe.keys()];
@@ -1731,6 +1758,36 @@ function ouvrirFamilles() {
     sauvegarder(); demanderDessin(); ouvrirFamilles();
   };
 }
+
+function choisirTheme(t) {
+  if (t) {
+    reglages.themeFiches = t.id;
+    reglages.rubMasquees = reglages.rubMasquees.filter((r) => !t.rubs.includes(r));
+    const fams = new Set(donnees.fiches.filter((f) => t.rubs.includes(f.r)).map((f) => f.f));
+    reglages.masquees = reglages.masquees.filter((id) => !fams.has(id));
+  } else delete reglages.themeFiches;
+  sauvegarder(); majTheme(); demanderDessin();
+  if (t) amenerTheme(t);
+}
+// Si aucune fiche du thème n'est à l'écran, la frise glisse jusqu'à la plus importante de l'époque affichée
+function amenerTheme(t) {
+  dessiner(performance.now());
+  const dans = (f) => t.rubs.includes(f.r);
+  const ids = new Set(donnees.fiches.filter(dans).map((f) => f.id));
+  if (zonesTouche.some((z) => ids.has(z.id) && z.y + z.h > 0 && z.y < H && z.x + z.w > 0 && z.x < W)) return;
+  const cible = donnees.fiches.filter((f) => dans(f) && X(f.b != null ? f.b : f.a) > 0 && X(f.a) < W).sort((p, q) => q.i - p.i)[0];
+  if (cible) centrerSur(cible);
+}
+// Pastille du thème choisi, en haut : la toucher le retire
+function majTheme() {
+  const el = document.getElementById('theme-actif');
+  if (!el) return;
+  const t = themeActif();
+  el.hidden = !t;
+  if (t) { el.querySelector('span').textContent = t.nom; el.setAttribute('aria-label', 'Thème ' + t.nom + ', toucher pour le retirer'); }
+}
+document.getElementById('theme-actif').onclick = () => choisirTheme(null);
+majTheme();
 
 // Sous-catégories : les rubriques des fiches, rangées sous leur famille
 function sousCategories() {
@@ -1837,7 +1894,7 @@ function resumesReglages() {
   return {
     ecran: 'Apparence ' + ({ clair: 'claire', sombre: 'sombre' }[reglages.theme] || 'auto') + ' · Frise ' +
       ({ bas: 'temps en bas', vertical: 'temps qui descend', horizontal: 'couchée' }[reglages.sens] || 'auto') + ' · Texte ' + ({ petit: 'petit', grand: 'grand' }[reglages.taille] || 'normal'),
-    frise: 'Familles ' + (reglages.melange ? 'mêlées' : 'séparées') + ' · ' + nbFam + ' sur ' + FAMILLES.length + ' affichées' + (reglages.sansPersonnages ? ' · sans personnages' : ''),
+    frise: 'Familles ' + (reglages.melange ? 'mêlées' : 'séparées') + ' · ' + nbFam + ' sur ' + FAMILLES.length + ' affichées' + (reglages.sansPersonnages ? ' · sans personnages' : '') + (themeActif() ? ' · thème ' + themeActif().nom : ''),
     noms: [{ moins: 'L’essentiel', plus: 'Plus de noms' }[reglages.densite], phrase(aCote) || 'Noms seuls'].filter(Boolean).join(' · '),
     gestes: phrase(gestes) || 'Tout désactivé',
     vie: /^-?\d{1,4}$/.test(reglages.naissance) ? 'Naissance en ' + reglages.naissance : 'Année de naissance non indiquée',

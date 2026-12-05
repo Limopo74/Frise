@@ -434,3 +434,16 @@ body.bas #repere .rep-droite, body:not(.bas):not(.vertical) #repere .rep-droite 
 .rep-niveau::before { content: "  ·  "; white-space: pre; }
 body.bas .rep-niveau, body:not(.bas):not(.vertical) .rep-niveau { display: block; font-size: 11px; font-weight: 600; opacity: .75; }
 body.bas .rep-niveau::before, body:not(.bas):not(.vertical) .rep-niveau::before { content: none; }
+
+/* Thème choisi : pastille en haut, la toucher le retire */
+#theme-actif {
+  position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 3; zoom: var(--ech, 1);
+  display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 14px; border: 0; border-radius: 16px;
+  background: var(--encre); color: var(--fond); font-size: 13px; font-weight: 700;
+}
+#theme-actif[hidden] { display: none; }
+#theme-actif svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+body.bas #theme-actif { top: calc(60px + env(safe-area-inset-top)); }
+body.vertical #theme-actif { left: calc(50% + 30px); }
+.sous-categories.themes { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+.choix-theme { --c: var(--encre); }
