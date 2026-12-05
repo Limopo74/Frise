@@ -1,0 +1,39 @@
+# Histoire de l'Océanie et Europe du Nord et de l'Est (suite) (lot 112)
+OCE = "Histoire de l'Océanie"
+ENE = "Europe du Nord et de l'Est"
+
+LOT_OCE = [
+    (15801, OCE, "Roggeveen à l'île de Pâques", '1722-04-05', None, False, 1, False, "Un navigateur néerlandais aborde l'île le jour de Pâques, d'où son nom ; ses habitants l'appellent Rapa Nui.", 'u:https://fr.wikipedia.org/w/index.php?search=Jakob%20Roggeveen'),
+    (15802, OCE, 'Guerres de Nouvelle-Zélande', '1845', '1872', False, 2, False, "Des tribus maories combattent l'armée coloniale et perdent une grande partie de leurs terres.", 'u:https://fr.wikipedia.org/w/index.php?search=Guerres%20de%20Nouvelle-Z%C3%A9lande'),
+    (15803, OCE, 'La France prend la Nouvelle-Calédonie', '1853-09-24', None, False, 2, False, "Un amiral français prend possession de l'archipel, qui devient aussi un bagne à partir de 1864.", 'u:https://fr.wikipedia.org/w/index.php?search=Nouvelle-Cal%C3%A9donie'),
+    (15804, OCE, 'Insurrection kanak de 1878', '1878-06', '1879', False, 1, False, 'Menés notamment par le chef Ataï, des Kanaks se soulèvent contre la spoliation de leurs terres ; la répression est très dure.', 'u:https://fr.wikipedia.org/w/index.php?search=Insurrection%20kanak%20de%201878'),
+    (15805, OCE, "Renversement de la reine d'Hawaï", '1893-01-17', None, False, 1, False, "Des colons américains renversent la reine Liliʻuokalani ; les États-Unis annexent l'archipel en 1898.", 'u:https://fr.wikipedia.org/w/index.php?search=Lili%CA%BBuokalani'),
+    (15806, OCE, 'Bataille des Dardanelles', '1915-04-25', '1916-01-09', False, 2, False, 'Le débarquement raté des soldats australiens et néo-zélandais (ANZAC) à Gallipoli fonde leur mémoire nationale.', 'u:https://fr.wikipedia.org/w/index.php?search=Bataille%20des%20Dardanelles'),
+    (15807, OCE, 'Bataille de Guadalcanal', '1942-08-07', '1943-02-09', False, 2, False, 'Première grande offensive américaine dans le Pacifique : six mois de combats contre le Japon dans les îles Salomon.', 'u:https://fr.wikipedia.org/w/index.php?search=Bataille%20de%20Guadalcanal'),
+    (15808, OCE, 'Essais nucléaires de Bikini', '1946-07-01', '1958', False, 1, False, 'Les États-Unis font exploser 23 bombes sur cet atoll des îles Marshall, dont les habitants ont été déplacés.', 'u:https://fr.wikipedia.org/w/index.php?search=Atoll%20de%20Bikini'),
+    (15809, OCE, 'Indépendance des Samoa', '1962-01-01', None, False, 1, False, 'Les Samoa occidentales, sous tutelle de la Nouvelle-Zélande, deviennent le premier État indépendant des îles du Pacifique.', 'u:https://fr.wikipedia.org/w/index.php?search=Samoa'),
+    (15810, OCE, 'Indépendance de la Papouasie-Nouvelle-Guinée', '1975-09-16', None, False, 1, False, "L'Australie accorde l'indépendance à ce pays où l'on parle plus de 800 langues.", 'u:https://fr.wikipedia.org/w/index.php?search=Papouasie-Nouvelle-Guin%C3%A9e'),
+    (15811, OCE, 'Sabotage du Rainbow Warrior', '1985-07-10', None, False, 2, False, 'Des agents secrets français coulent à Auckland le navire de Greenpeace qui protestait contre les essais nucléaires ; un photographe meurt.', 'u:https://fr.wikipedia.org/w/index.php?search=Affaire%20du%20Rainbow%20Warrior'),
+    (15812, OCE, "Coup d'État aux Fidji", '1987-05-14', None, False, 1, False, "Un officier renverse le gouvernement élu, jugé trop favorable à la communauté indienne ; d'autres coups suivront.", 'u:https://fr.wikipedia.org/w/index.php?search=Coups%20d%27%C3%89tat%20de%201987%20aux%20Fidji'),
+    (15813, OCE, "Drame d'Ouvéa", '1988-04-22', '1988-05-05', False, 2, False, "Des indépendantistes tuent quatre gendarmes et prennent des otages ; l'assaut de la grotte fait 21 morts, dont 19 Kanaks.", 'u:https://fr.wikipedia.org/w/index.php?search=Prise%20d%27otages%20d%27Ouv%C3%A9a'),
+    (15814, OCE, 'Arrêt Mabo', '1992-06-03', None, False, 1, False, "La Haute Cour d'Australie reconnaît que les Aborigènes possédaient leurs terres avant l'arrivée des Britanniques.", 'u:https://fr.wikipedia.org/w/index.php?search=Arr%C3%AAt%20Mabo'),
+    (15901, ENE, 'Baptême de Mieszko Ier', '966', None, False, 2, False, "Le premier souverain connu de la Pologne se fait baptiser ; on y voit la naissance de l'État polonais.", 'u:https://fr.wikipedia.org/w/index.php?search=Bapt%C3%AAme%20de%20la%20Pologne'),
+    (15902, ENE, 'Bataille du lac Peïpous', '1242-04-05', None, False, 1, False, "Le prince russe Alexandre Nevski arrête les chevaliers Teutoniques sur la glace d'un lac.", 'u:https://fr.wikipedia.org/w/index.php?search=Bataille%20du%20lac%20Pe%C3%AFpous'),
+    (15903, ENE, 'Mindaugas, roi de Lituanie', '1253', None, False, 1, False, 'Converti au christianisme, il devient le premier et seul roi de Lituanie ; le pays fête son couronnement le 6 juillet.', 'u:https://fr.wikipedia.org/w/index.php?search=Mindaugas'),
+    (15904, ENE, 'Gustave Vasa, roi de Suède', '1523-06-06', None, False, 1, False, "Son élection met fin à l'Union de Kalmar ; c'est aujourd'hui la fête nationale suédoise.", 'u:https://fr.wikipedia.org/w/index.php?search=Gustave%20Ier%20Vasa'),
+    (15905, ENE, 'Bataille de Poltava', '1709-07-08', None, False, 2, False, "Pierre le Grand écrase l'armée du roi de Suède Charles XII : la Russie devient la puissance du Nord.", 'u:https://fr.wikipedia.org/w/index.php?search=Bataille%20de%20Poltava'),
+    (15906, ENE, 'Constitution du 3 mai 1791', '1791-05-03', None, False, 2, False, "La Pologne-Lituanie adopte la première constitution écrite moderne d'Europe, quatre ans avant ses partages définitifs.", 'u:https://fr.wikipedia.org/w/index.php?search=Constitution%20du%203%20mai%201791'),
+    (15907, ENE, 'Insurrection de novembre', '1830-11-29', '1831', False, 1, False, "Les Polonais se soulèvent contre la Russie ; après l'échec, des milliers d'exilés partent vers la France.", 'u:https://fr.wikipedia.org/w/index.php?search=Insurrection%20de%20novembre'),
+    (15908, ENE, 'Holodomor', '1932', '1933', False, 2, False, "Famine provoquée par la politique de Staline en Ukraine : environ 3,9 millions de morts selon les démographes, davantage selon d'autres estimations.", 'u:https://fr.wikipedia.org/w/index.php?search=Holodomor'),
+    (15909, ENE, "Guerre d'Hiver", '1939-11-30', '1940-03-13', False, 2, False, "La Finlande résiste à l'invasion soviétique pendant plus de trois mois, mais doit céder une partie de son territoire.", 'u:https://fr.wikipedia.org/w/index.php?search=Guerre%20d%27Hiver'),
+    (15910, ENE, 'Massacre de Katyn', '1940-04', '1940-05', False, 2, False, "La police secrète soviétique exécute près de 22 000 Polonais, surtout des officiers ; Moscou nie jusqu'en 1990.", 'u:https://fr.wikipedia.org/w/index.php?search=Massacre%20de%20Katyn'),
+    (15911, ENE, 'Sauvetage des Juifs du Danemark', '1943-10', None, False, 2, False, "Prévenus d'une rafle, environ 7 200 Juifs danois passent en Suède à bord de bateaux de pêche, presque toute la communauté.", 'u:https://fr.wikipedia.org/w/index.php?search=Sauvetage%20des%20Juifs%20au%20Danemark'),
+    (15912, ENE, "Indépendance de l'Islande", '1944-06-17', None, False, 1, False, "L'Islande rompt ses derniers liens avec le Danemark et proclame la République.", 'u:https://fr.wikipedia.org/w/index.php?search=Islande'),
+    (15913, ENE, 'Indépendance de la Lituanie', '1990-03-11', None, False, 2, False, 'Première république soviétique à proclamer son indépendance ; Moscou réplique par un blocus puis par la force en janvier 1991.', 'u:https://fr.wikipedia.org/w/index.php?search=Acte%20de%20r%C3%A9tablissement%20de%20l%27%C3%89tat%20lituanien'),
+]
+
+NOUVELLES_FAMILLES_OCE = {OCE: 'rep', ENE: 'rep'}
+
+PAYS_OCE = """
+15801 CL,NL|15802 NZ,GB|15803 NC,FR|15804 NC,FR|15805 US|15806 TR,AU,NZ|15807 SB,US,JP|15808 MH,US|15809 WS,NZ|15810 PG,AU|15811 NZ,FR|15812 FJ|15813 NC,FR|15814 AU|15901 PL|15902 RU,EE|15903 LT|15904 SE|15905 UA,RU,SE|15906 PL,LT|15907 PL,RU|15908 UA|15909 FI,RU|15910 RU,PL,UA|15911 DK,SE|15912 IS,DK|15913 LT|
+"""
