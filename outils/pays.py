@@ -218,6 +218,8 @@ from lot_traites_villes import PAYS_TVI  # noqa: E402
 T += PAYS_TVI
 from lot_femmes import PAYS_GFE  # noqa: E402
 T += PAYS_GFE
+from lot_oeuvres_musees import PAYS_COB  # noqa: E402
+T += PAYS_COB
 
 def lire():
     pays = {}
