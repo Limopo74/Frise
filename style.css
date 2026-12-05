@@ -124,7 +124,7 @@ body.en-route #voile.ouvert { opacity: 0; }
 #poignee span { width: 42px; height: 4px; border-radius: 2px; background: var(--gris); opacity: .5; }
 #fermer {
   position: absolute; right: 8px; top: 6px; width: 40px; height: 40px; border: 0; border-radius: 20px;
-  background: var(--doux); font-size: 18px; line-height: 1;
+  background: var(--doux); font-size: 18px; line-height: 1; z-index: 2;
 }
 #contenu { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
@@ -464,6 +464,15 @@ body.vertical #theme-actif { left: calc(50% + 30px); }
 .choix-theme[data-i]::before { width: 1em; height: 1em; margin-right: .35em; vertical-align: -.15em; opacity: .7; }
 .choix-theme[aria-pressed="true"] { background: var(--encre); color: var(--fond); }
 .choix-theme[aria-pressed="true"] span { color: inherit; opacity: .7; }
+.resume-selection {
+  position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px;
+  margin: 0 0 12px; padding: 4px 0 10px; background: var(--feuille); border-bottom: 1px solid var(--trait);
+}
+.puce-sel { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border: 0; border-radius: 14px; background: var(--doux); color: var(--encre); font-size: 12px; font-weight: 600; }
+.puce-sel i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.puce-sel.theme { background: var(--encre); color: var(--fond); min-height: 32px; }
+.puce-sel.theme b { font-weight: 400; font-size: 15px; opacity: .7; }
+.puce-sel.vide { color: var(--gris); }
 .aide-panneau { font-size: 12px; color: var(--gris); margin: -4px 0 8px; }
 .choix-famille.seul { width: auto; }
 .liens-suite { display: contents; }

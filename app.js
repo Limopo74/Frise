@@ -55,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.24 du 5 décembre 2026';
+const VERSION_APPLI = '3.25 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1899,10 +1899,12 @@ function ouvrirFeuille(type, html) {
   }
   if (type === 'familles' && feuilleType !== 'familles') filtresALOuverture = signatureFiltres();
   const quitteFamilles = feuilleType === 'familles' && type !== 'familles';
+  // Le panneau des familles redessiné sur lui-même garde sa position
+  const garder = type === 'familles' && feuilleType === 'familles' ? contenu.scrollTop : 0;
   feuilleType = type;
   if (quitteFamilles) apresPanneauFamilles();
   contenu.innerHTML = html;
-  contenu.scrollTop = 0;
+  contenu.scrollTop = garder;
   void feuille.offsetHeight;
   feuille.classList.add('ouvert'); feuille.setAttribute('aria-hidden', 'false');
   suivreFeuille();
@@ -2310,6 +2312,7 @@ function ouvrirFamilles() {
   const masquees = new Set(reglages.masquees);
   ouvrirFeuille('familles',
     '<p class="titre-feuille" data-i="couches">Familles affichées</p>' +
+    '<div class="resume-selection" id="resume-sel" aria-live="polite">' + resumeFamilles() + '</div>' +
     '<div class="actions" style="margin:0 0 10px"><button class="bouton discret" id="tout">Tout afficher</button><button class="bouton discret" id="rien">Tout désélectionner</button></div>' +
     '<button class="choix-famille seul" id="personnages" aria-pressed="' + !reglages.sansPersonnages + '"><span class="case case-personnes"></span>Personnages <span style="color:var(--gris)">' + donnees.fiches.filter((f) => f.p).length + '</span></button>' +
     '<p class="aide-panneau">Les vies, dans toutes les familles</p>' +
@@ -2340,6 +2343,7 @@ function ouvrirFamilles() {
     rubsDe.get(f.f).add(f.r);
     if (!famDe.has(f.r)) famDe.set(f.r, f.f);
   }
+  brancherResume();
   const marquerRub = (r, on) => contenu.querySelectorAll('[data-rub]').forEach((x) => { if (x.dataset.rub === r) x.setAttribute('aria-pressed', String(on)); });
   const marquerFam = (id, on) => {
     const b = contenu.querySelector('[data-fam="' + id + '"]');
@@ -2355,7 +2359,7 @@ function ouvrirFamilles() {
       // Réactiver une sous-catégorie réactive aussi sa famille, sinon rien n'apparaît
       const id = famDe.get(r);
       if (!on && id && reglages.masquees.includes(id)) { reglages.masquees = reglages.masquees.filter((x) => x !== id); marquerFam(id, true); }
-      sauvegarder(); demanderDessin();
+      sauvegarder(); demanderDessin(); majResume();
     };
   });
   contenu.querySelectorAll('[data-fam]').forEach((b) => {
@@ -2369,7 +2373,7 @@ function ouvrirFamilles() {
         reglages.rubMasquees = reglages.rubMasquees.filter((r) => !rubs.has(r));
         rubs.forEach((r) => marquerRub(r, true));
       }
-      sauvegarder(); demanderDessin();
+      sauvegarder(); demanderDessin(); majResume();
     };
   });
   contenu.querySelectorAll('[data-epingle]').forEach((b) => {
@@ -2377,6 +2381,7 @@ function ouvrirFamilles() {
       if (basculerEpingle(b.dataset.epingle) === false) return;
       b.setAttribute('aria-pressed', String(reglages.epinglees.includes(b.dataset.epingle)));
       marquerFam(b.dataset.epingle, !reglages.masquees.includes(b.dataset.epingle));
+      majResume();
     };
   });
   // Thème : un seul à la fois ; le choisir réaffiche ses sous-catégories et leurs familles
@@ -2391,7 +2396,7 @@ function ouvrirFamilles() {
   document.getElementById('personnages').onclick = (e) => {
     reglages.sansPersonnages = !reglages.sansPersonnages;
     e.currentTarget.setAttribute('aria-pressed', String(!reglages.sansPersonnages));
-    sauvegarder(); demanderDessin();
+    sauvegarder(); demanderDessin(); majResume();
   };
   document.getElementById('tout').onclick = () => { reglages.masquees = []; reglages.rubMasquees = []; reglages.sansPersonnages = false; delete reglages.themeFiches; majTheme(); sauvegarder(); demanderDessin(); ouvrirFamilles(); };
   document.getElementById('rien').onclick = () => {
@@ -2400,6 +2405,34 @@ function ouvrirFamilles() {
     reglages.sansPersonnages = true;
     sauvegarder(); demanderDessin(); ouvrirFamilles();
   };
+}
+
+// Ce qui est choisi, résumé en haut du panneau ; reste visible quand on fait défiler
+function resumeFamilles() {
+  const morceaux = [];
+  const t = themeActif();
+  if (t) morceaux.push('<button class="puce-sel theme" id="sel-theme" aria-label="Thème ' + echapper(t.nom) + ', toucher pour le retirer">' + echapper(t.nom) + '<b aria-hidden="true">×</b></button>');
+  const vues = FAMILLES.filter((x) => !reglages.masquees.includes(x.id));
+  if (vues.length === FAMILLES.length) morceaux.push('<span class="puce-sel">Toutes les familles</span>');
+  else if (!vues.length) morceaux.push('<span class="puce-sel vide">Aucune famille</span>');
+  else if (vues.length <= 4) vues.forEach((x) => morceaux.push('<span class="puce-sel"><i style="background:' + x.couleur + '"></i>' + echapper(x.nom) + '</span>'));
+  else morceaux.push('<span class="puce-sel">' + vues.length + ' familles sur ' + FAMILLES.length + '</span>');
+  // Seules comptent les sous-catégories cachées dans une famille affichée
+  const cachees = new Set(donnees.fiches.filter((f) => f.r && reglages.rubMasquees.includes(f.r) && !reglages.masquees.includes(f.f)).map((f) => f.r)).size;
+  if (cachees && vues.length) morceaux.push('<span class="puce-sel">' + cachees + ' sous-catégorie' + (cachees > 1 ? 's' : '') + ' masquée' + (cachees > 1 ? 's' : '') + '</span>');
+  if (reglages.sansPersonnages) morceaux.push('<span class="puce-sel">Sans personnages</span>');
+  if (reglages.epinglees.length) morceaux.push('<span class="puce-sel">Épinglées : ' + reglages.epinglees.filter((id) => FAM[id]).map((id) => echapper(FAM[id].nom)).join(', ') + '</span>');
+  return morceaux.join('');
+}
+function brancherResume() {
+  const b = document.getElementById('sel-theme');
+  if (b) b.onclick = () => { choisirTheme(null); ouvrirFamilles(); };
+}
+function majResume() {
+  const el = document.getElementById('resume-sel');
+  if (!el) return;
+  el.innerHTML = resumeFamilles();
+  brancherResume();
 }
 
 function choisirTheme(t) {
