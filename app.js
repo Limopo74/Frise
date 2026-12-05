@@ -11,11 +11,12 @@ const FAMILLES = [
   { id: 'let', nom: 'Lettres et musique', couleur: '#CA8A04' },
   { id: 'exp', nom: 'Explorations', couleur: '#16A34A' },
   { id: 'con', nom: 'Conflits', couleur: '#DC2626' },
+  { id: 'quo', nom: 'Vie quotidienne', couleur: '#8B5E3C' },
   { id: 'spo', nom: 'Sport', couleur: '#EA580C' },
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.35 du 5 décembre 2026';
+const VERSION_APPLI = '2.36 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
