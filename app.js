@@ -138,6 +138,13 @@ function synchroniserCatalogue() {
 }
 synchroniserCatalogue();
 
+// Version du catalogue d'une fiche que l'on a modifiée dans le téléphone
+function ficheOrigine(f) {
+  if (!f || !f.k || !f.perso || typeof CATALOGUE === 'undefined') return null;
+  return CATALOGUE.fiches.find((c) => c.k === f.k) || null;
+}
+function nbFichesCatalogue() { return donnees.fiches.filter((f) => f.k).length; }
+
 let attenteSauvegarde = 0;
 function sauvegarder() {
   clearTimeout(attenteSauvegarde);
@@ -1297,7 +1304,9 @@ function ouvrirFormulaire(f) {
     '<p class="aide">Dates : 1815, 6/1815, 18/06/1815, −3300 ou « vers 1450 ». Plus l’importance est haute, plus la fiche reste visible quand on dézoome.</p>' +
     '<div class="actions"><button class="bouton plein" id="f-ok">' + (nouvelle ? 'Ajouter à la frise' : 'Enregistrer') + '</button>' +
     (nouvelle ? '' : '<button class="bouton danger" id="f-suppr">Supprimer</button>') +
-    '<span class="erreur" id="f-erreur"></span></div>');
+    '<span class="erreur" id="f-erreur"></span></div>' +
+    (ficheOrigine(f) ? '<p class="aide">Vous avez modifié cette fiche : elle ne reçoit plus les corrections des mises à jour.</p>' +
+      '<div class="actions"><button class="bouton discret" id="f-origine">Revenir à la fiche d’origine</button></div>' : ''));
 
   contenu.querySelectorAll('[data-fam]').forEach((b) => {
     b.onclick = () => {
@@ -1339,6 +1348,17 @@ function ouvrirFormulaire(f) {
     centrerSur(fiche, true);
     ouvrirFiche(fiche.id);
     message(nouvelle ? 'Fiche ajoutée et enregistrée' : 'Modifications enregistrées');
+  };
+  const origine = document.getElementById('f-origine');
+  if (origine) origine.onclick = () => {
+    if (origine.dataset.sur !== 'oui') { origine.dataset.sur = 'oui'; origine.textContent = 'Toucher encore : vos modifications seront perdues'; return; }
+    const fiche = depuisCatalogue(ficheOrigine(f));
+    donnees.fiches[donnees.fiches.findIndex((x) => x.id === f.id)] = fiche;
+    sauvegarder();
+    largeurs.clear();
+    centrerSur(fiche, true);
+    ouvrirFiche(fiche.id);
+    message('Fiche d’origine remise');
   };
   const suppr = document.getElementById('f-suppr');
   if (suppr) suppr.onclick = () => {
@@ -1624,17 +1644,24 @@ async function actualiser() {
   message('Mise à jour…');
   donnees.vue = { c: vue.c, s: vue.s, oy: vue.oy };
   try { localStorage.setItem(CLE, JSON.stringify(donnees)); } catch (err) { /* rien */ }
+  let reseau = false;
   try {
     // On retélécharge chaque fichier depuis le site, sans passer par le cache du navigateur
     const fichiers = ['./', 'index.html', 'style.css', 'app.js', 'apprendre.js', 'catalogue.js', 'pays.js', 'sw.js', 'manifest.webmanifest'];
-    await Promise.all(fichiers.map((f) => fetch(f, { cache: 'reload' }).catch(() => {})));
+    const reponses = await Promise.all(fichiers.map((f) => fetch(f, { cache: 'reload' }).catch(() => null)));
+    reseau = reponses.every((r) => r && r.ok);
+    // Sans réseau, on garde l'appli en mémoire telle quelle
+    if (!reseau) { message('Pas de connexion : rien n’a changé'); return; }
     if ('serviceWorker' in navigator) {
       const inscrits = await navigator.serviceWorker.getRegistrations();
       await Promise.all(inscrits.map((r) => r.update().catch(() => {})));
     }
     if (window.caches) { const cles = await caches.keys(); await Promise.all(cles.map((k) => caches.delete(k))); }
   } catch (err) { /* hors ligne : on recharge quand même */ }
-  try { sessionStorage.setItem('frise-rouvrir', 'reglages'); } catch (err) { /* rien */ }
+  try {
+    sessionStorage.setItem('frise-rouvrir', 'reglages');
+    sessionStorage.setItem('frise-avant', JSON.stringify({ v: VERSION_APPLI, cat: typeof CATALOGUE === 'undefined' ? '' : CATALOGUE.version, nb: nbFichesCatalogue() }));
+  } catch (err) { /* rien */ }
   location.reload();
 }
 
@@ -1825,6 +1852,21 @@ if (!localStorage.getItem(CLE)) sauvegarder();
 // L'appli installée au tout début était bloquée à l'horizontale : on demande au téléphone de la libérer
 try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('any').catch(() => {}); } catch (err) { /* rien */ }
 
+// Compare l'appli d'avant et d'après « Actualiser » pour dire ce qui a vraiment changé
+function bilanMiseAJour() {
+  let avant = null;
+  try { avant = JSON.parse(sessionStorage.getItem('frise-avant') || 'null'); sessionStorage.removeItem('frise-avant'); } catch (err) { /* rien */ }
+  const court = (v) => String(v).split(' ')[0];
+  if (!avant) return 'Version ' + court(VERSION_APPLI);
+  const cat = typeof CATALOGUE === 'undefined' ? '' : CATALOGUE.version;
+  if (avant.v === VERSION_APPLI && avant.cat === cat) return 'Déjà à jour : version ' + court(VERSION_APPLI);
+  const ecart = nbFichesCatalogue() - avant.nb;
+  const fiches = ecart > 0 ? ecart + (ecart > 1 ? ' fiches ajoutées' : ' fiche ajoutée')
+    : ecart < 0 ? -ecart + (ecart < -1 ? ' fiches retirées' : ' fiche retirée')
+    : avant.cat !== cat ? 'fiches corrigées' : '';
+  return 'Mise à jour : ' + court(avant.v) + ' → ' + court(VERSION_APPLI) + (fiches ? ' · ' + fiches : '');
+}
+
 // Après « Actualiser l'application », on revient sur les réglages
 let rouvrirReglages = false;
 try {
@@ -1832,7 +1874,7 @@ try {
     sessionStorage.removeItem('frise-rouvrir');
     rouvrirReglages = true;
     ouvrirReglages();
-    message('Application à jour : version ' + VERSION_APPLI);
+    message(bilanMiseAJour());
   }
 } catch (err) { /* rien */ }
 if (!rouvrirReglages && !reglages.guideVu) setTimeout(() => { if (!feuilleType) ouvrirGuide(0); }, 700);
