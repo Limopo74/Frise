@@ -1619,4 +1619,142 @@ LIENS = [
     (6022, 12318, 'lie'),  # Jacques Chirac → Villepin à l'ONU contre la guerre en Irak
     (9815, 10033, 'fin'),  # Révolution russe de février → Empire russe
     (150, 175, 'influence'),  # Diego Velázquez → Pablo Picasso
+    # Lot 3 (5 décembre 2026) : noms courts (candidats_liens.py --courts). La fiche liée cite la personne par son seul nom ;
+    # chaque cas relu (homonymes et marques écartés dans liens_refuses.py).
+    (439, 502, 'lie'),  # Emil Zátopek → Jeux d'été d'Helsinki 1952
+    (5709, 549, 'lie'),  # Christophe Colomb → Exposition colombienne de Chicago 1893
+    (175, 557, 'lie'),  # Pablo Picasso → Exposition internationale de Paris 1937
+    (579, 592, 'cree'),  # Walt Disney → Blanche-Neige et les Sept Nains
+    (579, 593, 'cree'),  # Walt Disney → Pinocchio (Disney)
+    (579, 595, 'cree'),  # Walt Disney → Bambi
+    (579, 596, 'cree'),  # Walt Disney → Cendrillon (Disney)
+    (579, 597, 'cree'),  # Walt Disney → Peter Pan (Disney)
+    (579, 598, 'cree'),  # Walt Disney → La Belle et le Clochard
+    (579, 599, 'cree'),  # Walt Disney → Ouverture de Disneyland
+    (579, 600, 'cree'),  # Walt Disney → La Belle au bois dormant (Disney)
+    (579, 601, 'cree'),  # Walt Disney → Les 101 Dalmatiens
+    (579, 1352, 'lie'),  # Walt Disney → Le Journal de Mickey
+    (9108, 600, 'influence'),  # Charles Perrault → La Belle au bois dormant (Disney)
+    (585, 617, 'cree'),  # Hayao Miyazaki → Princesse Mononoké
+    (585, 619, 'cree'),  # Hayao Miyazaki → Le Voyage de Chihiro
+    (585, 1270, 'cree'),  # Hayao Miyazaki → Nausicaä de la vallée du vent
+    (585, 1275, 'cree'),  # Hayao Miyazaki → Kiki la petite sorcière
+    (585, 1283, 'cree'),  # Hayao Miyazaki → Le Château ambulant
+    (585, 1286, 'cree'),  # Hayao Miyazaki → Le vent se lève
+    (585, 1291, 'cree'),  # Hayao Miyazaki → Le Garçon et le Héron
+    (585, 1263, 'lie'),  # Hayao Miyazaki → Heidi
+    (584, 1263, 'cree'),  # Isao Takahata → Heidi
+    (583, 1260, 'cree'),  # Osamu Tezuka → Astro, le petit robot (série)
+    (5810, 1007, 'lie'),  # Jean Mermoz → Lignes Latécoère, futur Aéropostale
+    (5809, 1007, 'lie'),  # Antoine de Saint-Exupéry → Lignes Latécoère, futur Aéropostale
+    (5809, 1113, 'lie'),  # Antoine de Saint-Exupéry → Lockheed P-38 Lightning
+    (5809, 11117, 'cree'),  # Antoine de Saint-Exupéry → Le Petit Prince
+    (6120, 706, 'lie'),  # James A. Garfield → Assassinat de James Garfield
+    (6325, 717, 'lie'),  # Joseph Staline → Assassinat de Léon Trotski
+    (6306, 1397, 'lie'),  # Jean-Baptiste Colbert → Saint-Gobain
+    (4514, 1399, 'cree'),  # Werner von Siemens → Siemens
+    (4038, 1410, 'cree'),  # Thomas Edison → General Electric
+    (5221, 1510, 'cree'),  # Ignace Semmelweis → Semmelweis et le lavage des mains
+    (7039, 1514, 'cree'),  # Robert Koch → Koch découvre le bacille de la tuberculose
+    (5241, 1523, 'cree'),  # Jonas Salk → Vaccin Salk contre la polio
+    (6305, 1542, 'lie'),  # Cardinal Mazarin → La Fronde
+    (6325, 1562, 'lie'),  # Joseph Staline → Blocus de Berlin
+    (15529, 1577, 'lie'),  # Boris Eltsine → Putsch de Moscou
+    (6343, 1578, 'lie'),  # Mikhaïl Gorbatchev → Fin de l'URSS
+    (4338, 4304, 'lie'),  # Charles Babbage → Le premier programme, par Ada Lovelace
+    (15622, 4739, 'lie'),  # Le 14e dalaï-lama → Exil du dalaï-lama en Inde
+    (14202, 5001, 'cree'),  # Louis Lumière → Première séance publique du Cinématographe
+    (14209, 5114, 'cree'),  # Alfred Hitchcock → Sueurs froides
+    (14209, 5117, 'cree'),  # Alfred Hitchcock → Psychose
+    (4639, 5140, 'lie'),  # Robert Oppenheimer → Oppenheimer
+    (145, 5414, 'influence'),  # Le Caravage → Le caravagisme
+    (15111, 5420, 'courant'),  # Camille Corot → L'école de Barbizon
+    (15112, 5420, 'courant'),  # Jean-François Millet → L'école de Barbizon
+    (15117, 5424, 'courant'),  # Georges Seurat → Le néo-impressionnisme
+    (15117, 10524, 'cree'),  # Georges Seurat → Un dimanche après-midi à l'île de la Grande Jatte
+    (15124, 5427, 'courant'),  # Amedeo Modigliani → L'École de Paris
+    (15127, 5429, 'courant'),  # Egon Schiele → L'expressionnisme
+    (15122, 5430, 'courant'),  # Georges Braque → Le cubisme
+    (15119, 5433, 'courant'),  # Kasimir Malevitch → Le suprématisme
+    (15119, 10530, 'cree'),  # Kasimir Malevitch → Carré noir
+    (15118, 5435, 'courant'),  # Piet Mondrian → De Stijl
+    (15130, 5437, 'courant'),  # Mark Rothko → L'expressionnisme abstrait
+    (15132, 5440, 'courant'),  # Jean-Michel Basquiat → Le street art
+    (6341, 5930, 'lie'),  # Simone Veil → Procès de Bobigny
+    (450, 8012, 'lie'),  # Michel Platini → La France championne d'Europe
+    (455, 8014, 'lie'),  # Diego Maradona → La main de Dieu
+    (464, 8019, 'lie'),  # Zinédine Zidane → La France championne du monde
+    (464, 8020, 'lie'),  # Zinédine Zidane → Le coup de tête de Zidane
+    (481, 8023, 'lie'),  # Kylian Mbappé → La finale de 2022
+    (475, 8023, 'lie'),  # Lionel Messi → La finale de 2022
+    (440, 8108, 'lie'),  # Jacques Anquetil → Anquetil et Poulidor au puy de Dôme
+    (15414, 8108, 'rival'),  # Raymond Poulidor → Anquetil et Poulidor au puy de Dôme
+    (444, 8110, 'lie'),  # Eddy Merckx → Record de l'heure de Merckx
+    (473, 8216, 'lie'),  # Rafael Nadal → Quatorzième Roland-Garros de Nadal
+    (15403, 8312, 'lie'),  # Juan Manuel Fangio → Cinquième titre de Fangio
+    (449, 8315, 'lie'),  # Alain Prost → Accrochage Prost-Senna à Suzuka
+    (6134, 8708, 'cree'),  # John F. Kennedy → Discours de Kennedy sur la Lune
+    (9618, 9620, 'courant'),  # Diego Rivera → Le muralisme mexicain
+    (11511, 9813, 'lie'),  # Emiliano Zapata → La révolution mexicaine
+    (15204, 10704, 'cree'),  # Gioachino Rossini → Le Barbier de Séville
+    (12622, 10805, 'cree'),  # Jacques Prévert → Les Feuilles mortes
+    (1314, 11121, 'cree'),  # Jean-Jacques Sempé → Le Petit Nicolas
+    (14912, 11231, 'cree'),  # Louis-Ferdinand Céline → Voyage au bout de la nuit
+    (6322, 11614, 'lie'),  # Léon Blum → Le Front populaire
+    (6018, 11618, 'cree'),  # Charles de Gaulle → La Ve République
+    (6018, 11619, 'lie'),  # Charles de Gaulle → Élection du président au suffrage universel
+    (14902, 12115, 'cree'),  # Anton Tchekhov → La Mouette
+    (14902, 12117, 'cree'),  # Anton Tchekhov → La Cerisaie
+    (6338, 12208, 'lie'),  # Nelson Mandela → Mandela et les Springboks
+    (14921, 12314, 'lie'),  # André Malraux → Malraux accueille Jean Moulin au Panthéon
+    (14921, 20134, 'cree'),  # André Malraux → Loi Malraux
+    (6021, 12914, 'lie'),  # François Mitterrand → Lutte du Larzac
+    (6212, 12919, 'lie'),  # Alain Juppé → Grèves de 1995
+    (6306, 13301, 'cree'),  # Jean-Baptiste Colbert → Création du prix de Rome
+    (6306, 9416, 'lie'),  # Jean-Baptiste Colbert → Fondation de l'Observatoire de Paris
+    (6306, 20212, 'lie'),  # Jean-Baptiste Colbert → Le savon de Marseille
+    (6306, 20604, 'cree'),  # Jean-Baptiste Colbert → La manufacture des Gobelins
+    (165, 14002, 'lie'),  # Claude Monet → Première exposition impressionniste
+    (178, 14007, 'lie'),  # Salvador Dalí → Exposition internationale du surréalisme
+    (152, 14013, 'lie'),  # Johannes Vermeer → Rétrospective Vermeer à Amsterdam
+    (104, 14110, 'lie'),  # Eugène Viollet-le-Duc → Restauration de la cité de Carcassonne
+    (104, 14111, 'lie'),  # Eugène Viollet-le-Duc → Château de Pierrefonds
+    (6325, 14701, 'lie'),  # Joseph Staline → Conférence de Téhéran
+    (6323, 14703, 'lie'),  # Winston Churchill → Conférence de Potsdam
+    (6325, 14703, 'lie'),  # Joseph Staline → Conférence de Potsdam
+    (6343, 14706, 'lie'),  # Mikhaïl Gorbatchev → Sommet de Reykjavik
+    (6343, 14707, 'lie'),  # Mikhaïl Gorbatchev → Sommet de Malte
+    (6325, 15908, 'lie'),  # Joseph Staline → Holodomor
+    (459, 16124, 'lie'),  # Michael Jordan → La Dream Team
+    (6337, 16307, 'lie'),  # Gamal Abdel Nasser → Révolution égyptienne de 1952
+    (6323, 16311, 'lie'),  # Winston Churchill → Conférence de Casablanca
+    (6325, 16323, 'lie'),  # Joseph Staline → Déportation des Tatars de Crimée
+    (6340, 16326, 'lie'),  # Fidel Castro → L'exode de Mariel
+    (6330, 3020, 'lie'),  # Adolf Hitler → Guerre d'Espagne
+    (6116, 3076, 'lie'),  # Abraham Lincoln → Bataille de Gettysburg
+    (6330, 3088, 'lie'),  # Adolf Hitler → Bataille d'Angleterre
+    (4337, 9323, 'cree'),  # Blaise Pascal → Naissance du calcul des probabilités
+    (4337, 19905, 'lie'),  # Blaise Pascal → L'expérience du puy de Dôme
+    (4341, 9341, 'cree'),  # John von Neumann → Théorie des jeux
+    (5728, 19213, 'lie'),  # Jules Dumont d'Urville → Catastrophe de Meudon
+    (6323, 19423, 'lie'),  # Winston Churchill → La Royal Navy passe au pétrole
+    (6204, 19433, 'cree'),  # Pierre Messmer → Plan Messmer
+    (6325, 19631, 'lie'),  # Joseph Staline → La collectivisation soviétique
+    (6201, 20135, 'cree'),  # Michel Debré → Loi Debré sur les bidonvilles
+    (93, 20209, 'bati'),  # Mimar Sinan → Le hammam de Çemberlitaş
+    (8618, 20516, 'cree'),  # Jean-Jacques Rousseau → L'Émile de Rousseau
+    (6314, 20613, 'cree'),  # Otto von Bismarck → L'assurance maladie de Bismarck
+    (6318, 20619, 'cree'),  # Georges Clemenceau → Le ministère du Travail
+    (8510, 20814, 'lie'),  # Michel de Montaigne → La chatte de Montaigne
+    (9108, 20815, 'cree'),  # Charles Perrault → Le Chat botté
+    (7033, 20825, 'cree'),  # Charles Darwin → Darwin et les animaux domestiques
+    (6136, 20839, 'lie'),  # Richard Nixon → Le discours Checkers
+    (157, 20913, 'lie'),  # Élisabeth Vigée Le Brun → La chemise à la reine
+    (7102, 20915, 'lie'),  # Charles Frederick Worth → Les premiers mannequins vivants
+    (7102, 20916, 'lie'),  # Charles Frederick Worth → La Chambre syndicale de la couture
+    (7109, 20919, 'cree'),  # Coco Chanel → La petite robe noire
+    (7109, 20921, 'cree'),  # Coco Chanel → Le tailleur Chanel
+    (4038, 21312, 'rival'),  # Thomas Edison → Le gramophone
+    (4516, 548, 'lie'),  # Gustave Eiffel → Exposition universelle de Paris 1889
+    (175, 3084, 'lie'),  # Pablo Picasso → Bombardement de Guernica
 ]
