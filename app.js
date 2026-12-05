@@ -55,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.27 du 5 décembre 2026';
+const VERSION_APPLI = '3.28 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -221,6 +221,8 @@ const vue = {
   choix: null, couloir: false, alphaNoms: 0, nomsJusqua: 0,
 };
 const reglages = donnees.reglages;
+// Familles rangées chacune dans sa bande : bascule faite une seule fois, le réglage reste libre ensuite
+if (!reglages.separeesV1) { reglages.melange = false; reglages.separeesV1 = true; }
 
 // Apparence : auto (suit le téléphone), clair ou sombre
 function appliquerTheme() {
@@ -673,7 +675,7 @@ function basculerEpingle(id) {
   return true;
 }
 // Noms des familles dessinés (pastilles) : un appui long y épingle ou libère la famille
-let zonesNomsFam = [];
+let zonesNomsFam = [], zonesPoints = [];
 
 function dessinerFrise(maintenant) {
   dessinPrevu = false;
@@ -721,13 +723,19 @@ function dessinerFrise(maintenant) {
   const rubMasquees = new Set(reglages.rubMasquees);
   zonesTouche = [];
   zonesNomsFam = [];
+  zonesPoints = [];
   const style = reglages.etiquette || 'trait';
   const pad = style === 'trait' ? 0 : 6;
   // Range les fiches d'une famille en lignes sans chevauchement, à partir de y ;
   // dessine (et rend touchables) celles qui tombent entre haut et bas. Rend le nombre de lignes.
-  const poserFamille = (visibles, y, haut, bas, dessin) => {
-    const lignes = [];
-    for (const f of visibles) {
+  // Comme une carte : au-delà de « limite » lignes, les fiches les moins importantes perdent leur nom
+  // et deviennent des points sur une ligne fine ; un appui sur cette ligne zoome.
+  const poserFamille = (visibles, y, haut, bas, dessin, limite = Infinity) => {
+    const lignes = [], points = [];
+    const lies = liesAuChoix();
+    const rang = (f) => (f.id === vue.choix ? 9 : lies.has(f.id) ? 8 : f.i);
+    const ordre = limite < Infinity ? visibles.slice().sort((p, q) => rang(q) - rang(p) || p.a - q.a) : visibles;
+    for (const f of ordre) {
       const coul = FAM[f.f].couleur;
       const x0 = X(f.a);
       const barre = f.b != null && X(f.b) - x0 > 4;
@@ -737,7 +745,8 @@ function dessinerFrise(maintenant) {
       const dv = datesVie(f);
       const dw = dv ? largeurTexte(dv, POLICE_DATES) + 6 : 0;
       const pk = pictoDe(f) ? LARGEUR_PICTO : 0;
-      const dr = drapeauxDe(f);
+      // Drapeaux seulement quand on est assez près (une vingtaine d'années à l'écran) : sinon ils encombrent
+      const dr = vue.s <= 20 || f.id === vue.choix ? drapeauxDe(f) : '';
       const nomAff = dr ? f.n + ' ' + dr : f.n;
       const tw = largeurTexte(nomAff, pol) + pk;
       // Position du nom par rapport au début de la fiche
@@ -752,10 +761,19 @@ function dessinerFrise(maintenant) {
         const long = tw + dw + 6 + pad;
         tx = xs - long >= 2 ? -long : Math.max(2, W - 8 - long) - xs;
       }
+      // Nom d'une barre qui dépasse à droite : il recule pour rester entier
+      if (barre && !dansBarre && xs + tx + tw + dw + 8 > W) tx = Math.max(2, W - 8 - tw - dw) - xs;
       const debutPris = xs + Math.min(0, tx - pad);
       const fin = xs + Math.max(lb, tx + tw + dw + 10 + pad);
-      let r = lignes.findIndex((e) => e + 4 < debutPris);
-      if (r < 0) { lignes.push(fin); r = lignes.length - 1; } else lignes[r] = fin;
+      // Première ligne où la place est libre (intervalles déjà pris par ligne)
+      // Un nom qui devrait être déplacé loin de sa date (date hors de l'écran) reste un point
+      if (limite < Infinity && !barre && (x0 < 0 || x0 > W - RESERVE - MARGE) && f.id !== vue.choix) { points.push(f); continue; }
+      let r = lignes.findIndex((pris) => pris.every(([d, e]) => e + 4 < debutPris || fin + 4 < d));
+      if (r < 0) {
+        if (lignes.length >= limite) { points.push(f); continue; }
+        lignes.push([]); r = lignes.length - 1;
+      }
+      lignes[r].push([debutPris, fin]);
       const yy = y + r * 24;
       const dedans = !vue.couloir || !choisie || ((f.b != null ? f.b : f.a) >= corA && f.a <= corB);
       ctx.globalAlpha = (dedans ? 1 : 0.18) * attenuation(f) * alphaTheme(f);
@@ -793,14 +811,34 @@ function dessinerFrise(maintenant) {
       ctx.globalAlpha = 1;
       if (dessin && vu && yy < bas - 4) { const zy = Math.max(haut, yy - 4); zonesTouche.push({ x: debutPris - 6, y: zy, w: fin - debutPris + 4, h: Math.min(yy + 22, bas) - zy, id: f.id }); }
     }
-    return lignes.length;
+    if (!points.length) return lignes.length;
+    // Ligne des points : les fiches sans nom, à leur date
+    const yp = y + lignes.length * 24 + 2;
+    const vuP = dessin === 'entier' ? yp >= haut && yp + 10 <= bas : yp > haut - 12 && yp < bas;
+    if (dessin && vuP) {
+      ctx.globalAlpha = 0.55;
+      for (const f of points) {
+        ctx.fillStyle = FAM[f.f].couleur;
+        const x0 = X(f.a), x1 = f.b != null ? X(f.b) : x0;
+        if (x1 - x0 > 4) ctx.fillRect(Math.max(-4, x0), yp + 3, Math.min(W + 4, x1) - Math.max(-4, x0), 2);
+        ctx.beginPath(); ctx.arc(x0, yp + 4, 2.5, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      zonesPoints.push({ y: Math.max(haut, yp - 6), h: 20, x0: Math.min(...points.map((f) => X(f.a))) - 12, x1: Math.max(...points.map((f) => X(f.b != null ? f.b : f.a))) + 12 });
+    }
+    return lignes.length + 0.5;
   };
 
   const groupes = groupesVisibles(iMin, (f) => X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10);
+  // Lignes de noms par famille : ce qui tient à l'écran, partagé entre les familles qui ont des fiches
+  const lignesEcran = Math.max(3, Math.floor((basCouloirs - hautZone - 30) / 24));
+  const nbAvec = Math.max(1, groupes.filter((g) => g.fiches.length).length);
+  const lignesBase = { moins: 2, plus: 5 }[reglages.densite] || 3;
+  const limite = nbAvec === 1 ? lignesEcran : Math.max(lignesBase, Math.floor(lignesEcran / nbAvec));
   // Familles épinglées : leur hauteur se mesure d'abord, elles se posent juste au-dessus du ruban.
   // Elles ne prennent jamais plus de la moitié de la place des couloirs.
   const epinglees = groupes.filter((g) => g.fam && estEpinglee(g.fam.id))
-    .map((g) => ({ ...g, n: poserFamille(g.fiches, 0, 0, 0, false) }));
+    .map((g) => ({ ...g, n: poserFamille(g.fiches, 0, 0, 0, false, limite) }));
   // Chacune garde sa hauteur si tout tient ; sinon la place se partage, sans qu'une famille en cache une autre
   const placeEp = Math.round((basCouloirs - hautZone) * 0.5) - 8;
   let resteEp = placeEp, aPartager = epinglees.slice().sort((p, q) => p.n - q.n);
@@ -824,7 +862,7 @@ function dessinerFrise(maintenant) {
     if (fam && estEpinglee(fam.id)) continue;
     const yDebut = y;
     if (fam) nomsFamilles.push({ fam, y: y - 18 });
-    const n = poserFamille(visibles, y, hautZone, basDefile, true);
+    const n = poserFamille(visibles, y, hautZone, basDefile, true, limite);
     // Une famille sans fiche à ce niveau ne prend presque pas de place
     if (n) y += n * 24 + 26; else if (fam) nomsFamilles.pop();
     if (fam && n) sections.push({ fam, haut: yDebut - 24, bas: y - 24 });
@@ -872,7 +910,7 @@ function dessinerFrise(maintenant) {
       nomsEp.push({ fam: g.fam, y: haut + 6 });
       ctx.save();
       ctx.beginPath(); ctx.rect(0, haut, W, g.h - 2); ctx.clip();
-      poserFamille(g.fiches, haut + 24, haut, haut + g.h - 2, 'entier');
+      poserFamille(g.fiches, haut + 24, haut, haut + g.h - 2, 'entier', limite);
       ctx.restore();
       haut += g.h;
     }
@@ -1842,6 +1880,9 @@ function appui(x, y, type) {
   const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
   const zone = dansFrise && zoneSous(x, y);
   const maintenant = performance.now();
+  // Ligne des points sans nom : un appui zoome à cet endroit, les noms apparaissent
+  const pt = !zone && dansFrise && zonesPoints.find((q) => y >= q.y && y <= q.y + q.h && x >= q.x0 && x <= q.x1);
+  if (pt) { dernierAppui.t = 0; zoomerAnime(x, 1, zoomParAppui(), null, y, false); return; }
   if (zone) {
     // Deux appuis sur le même nom, ou une fiche déjà ouverte : on ouvre sa fiche.
     // Un seul appui : le nom est choisi (souligné, avec ses liens).
