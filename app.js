@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.20 du 5 décembre 2026';
+const VERSION_APPLI = '2.21 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1589,7 +1589,7 @@ function brancherSegments(id, action) {
     b.onclick = () => {
       contenu.querySelectorAll('#' + id + ' [data-v]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       action(b.dataset.v);
-      sauvegarder(); demanderDessin();
+      sauvegarder(); demanderDessin(); majResumes();
     };
   });
 }
@@ -1598,12 +1598,40 @@ function brancherInterrupteur(id, action) {
     const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
     e.currentTarget.setAttribute('aria-pressed', String(on));
     action(on);
-    sauvegarder(); demanderDessin();
+    sauvegarder(); demanderDessin(); majResumes();
   };
 }
 
-// « Plus d’options » reste ouvert quand les réglages sont redessinés après un choix
-let reglagesPlus = false;
+// Une section des réglages ouverte à la fois ; elle reste ouverte quand la fenêtre est redessinée après un choix
+let reglagesOuvert = '';
+function section(id, icone, titre, corps) {
+  return '<details class="groupe" name="reglages" data-g="' + id + '"' + (reglagesOuvert === id ? ' open' : '') + '>' +
+    '<summary><span class="g-titre" data-i="' + icone + '">' + titre + '</span><span class="g-resume" id="res-' + id + '"></span></summary>' +
+    '<div class="g-corps">' + corps + '</div></details>';
+}
+// Ce que montre chaque section repliée : l'état actuel en quelques mots
+function resumesReglages() {
+  const nbPerso = donnees.fiches.filter((f) => !f.ex).length;
+  const nbEx = donnees.fiches.filter((f) => f.ex).length;
+  const nbFam = FAMILLES.filter((x) => !reglages.masquees.includes(x.id)).length;
+  const actifs = (liste) => liste.filter(([on]) => on).map(([, t]) => t);
+  const phrase = (mots) => mots.length ? mots.join(', ').replace(/^./, (c) => c.toUpperCase()) : '';
+  const aCote = actifs([[!reglages.sansDates, 'années'], [reglages.ages, 'âge'], [!reglages.sansDrapeaux, 'drapeaux'], [!reglages.sansPictos, 'pictogrammes']]);
+  const gestes = actifs([[!reglages.sansElan, 'élan'], [!reglages.sansZoomAppui, 'appui long'], [!reglages.sansBoutonsZoom, 'boutons + −']]);
+  return {
+    ecran: 'Apparence ' + ({ clair: 'claire', sombre: 'sombre' }[reglages.theme] || 'auto') + ' · Frise ' +
+      ({ bas: 'temps en bas', vertical: 'temps qui descend', horizontal: 'couchée' }[reglages.sens] || 'auto') + ' · Texte ' + ({ petit: 'petit', grand: 'grand' }[reglages.taille] || 'normal'),
+    frise: 'Familles ' + (reglages.melange ? 'mêlées' : 'séparées') + ' · ' + nbFam + ' sur ' + FAMILLES.length + ' affichées',
+    noms: [{ moins: 'L’essentiel', plus: 'Plus de noms' }[reglages.densite], phrase(aCote) || 'Noms seuls'].filter(Boolean).join(' · '),
+    gestes: phrase(gestes) || 'Tout désactivé',
+    vie: /^-?\d{1,4}$/.test(reglages.naissance) ? 'Naissance en ' + reglages.naissance : 'Année de naissance non indiquée',
+    fiches: nbPerso.toLocaleString('fr-FR') + ' à vous · ' + (nbEx ? nbEx.toLocaleString('fr-FR') + ' du catalogue' : 'catalogue retiré'),
+    appli: 'Guide, affichage par défaut',
+  };
+}
+function majResumes() {
+  for (const [id, t] of Object.entries(resumesReglages())) { const e = document.getElementById('res-' + id); if (e) e.textContent = t; }
+}
 function ouvrirReglages() {
   const nbPerso = donnees.fiches.filter((f) => !f.ex).length;
   const nbEx = donnees.fiches.filter((f) => f.ex).length;
@@ -1613,61 +1641,68 @@ function ouvrirReglages() {
   ouvrirFeuille('reglages',
     '<p class="titre-feuille" data-i="curseurs">Réglages</p><div class="reglages">' +
 
-    '<section><p class="petit-titre" data-i="oeil">Affichage</p>' +
-    choixSegments('r-theme', 'Apparence', [['', 'Auto'], ['clair', 'Clair'], ['sombre', 'Sombre']], reglages.theme || '') +
-    choixSegments('r-sens', 'Frise', [['auto', 'Auto'], ['bas', 'Temps en bas'], ['vertical', 'Temps qui descend'], ['horizontal', 'Téléphone couché']], reglages.sens) +
-    '<p class="aide">« Auto » suit le téléphone : le temps est toujours en bas, que le téléphone soit tenu droit ou couché. « Temps qui descend » range les années de haut en bas, sur le côté gauche.</p>' +
-    choixSegments('r-taille', 'Texte', [['petit', 'Petit'], ['normal', 'Normal'], ['grand', 'Grand']], reglages.taille || 'normal') +
-    '<button class="bouton discret" id="r-familles">Choisir les familles affichées</button>' +
-    '</section>' +
+    section('ecran', 'oeil', 'Écran',
+      choixSegments('r-theme', 'Apparence', [['', 'Auto'], ['clair', 'Clair'], ['sombre', 'Sombre']], reglages.theme || '') +
+      choixSegments('r-sens', 'Sens de la frise', [['auto', 'Auto'], ['bas', 'Temps en bas'], ['vertical', 'Temps qui descend'], ['horizontal', 'Téléphone couché']], reglages.sens) +
+      '<p class="aide">« Auto » garde le temps en bas, téléphone droit ou couché. « Temps qui descend » range les années de haut en bas, à gauche.</p>' +
+      choixSegments('r-taille', 'Taille du texte', [['petit', 'Petit'], ['normal', 'Normal'], ['grand', 'Grand']], reglages.taille || 'normal')) +
 
-    '<section><p class="petit-titre" data-i="cartes">Mes fiches</p>' +
-    '<div class="ligne"><button class="bouton" id="r-export">Exporter mes fiches</button>' +
-    '<label class="bouton" style="display:inline-flex;align-items:center">Importer<input type="file" id="r-import" accept=".json,application/json" hidden></label></div>' +
-    '<p class="aide">' + nbPerso + ' fiches à vous, ' + nbEx + ' fiches du catalogue, environ ' + ko + ' Ko dans ce téléphone. Rien n’est envoyé ailleurs : exportez de temps en temps pour ne rien perdre.</p>' +
-    '</section>' +
+    section('frise', 'couches', 'Frise',
+      choixSegments('r-melange', 'Familles', [['', 'Séparées'], ['1', 'Mêlées']], reglages.melange ? '1' : '') +
+      '<button class="bouton discret" id="r-familles">Choisir les familles affichées</button>' +
+      '<span class="etiquette">Fond</span>' +
+      interrupteur('r-bandes', 'Une bande grisée sur deux', !reglages.sansBandes) +
+      interrupteur('r-epoques', 'Bande des grandes époques', !reglages.sansEpoques) +
+      interrupteur('r-noms', 'Noms des familles toujours visibles', reglages.nomsToujours)) +
 
-    '<section><p class="petit-titre" data-i="info">Application</p>' +
-    '<button class="bouton discret" id="r-guide">Revoir le guide</button>' +
+    section('noms', 'etiquette', 'Noms',
+      choixSegments('r-densite', 'Noms visibles en dézoomant', [['moins', 'L’essentiel'], ['normal', 'Normal'], ['plus', 'Plus']], reglages.densite || 'normal') +
+      choixSegments('r-etiq', 'Étiquettes', [['trait', 'Trait'], ['teinte', 'Teintées'], ['plein', 'Pleines']], reglages.etiquette || 'trait') +
+      '<span class="etiquette">À côté des noms</span>' +
+      interrupteur('r-dates', 'Années de vie', !reglages.sansDates) +
+      interrupteur('r-ages', 'Âge', reglages.ages) +
+      interrupteur('r-drapeaux', 'Drapeaux des pays', !reglages.sansDrapeaux) +
+      interrupteur('r-pictos', 'Pictogrammes des rubriques', !reglages.sansPictos) +
+      '<span class="etiquette">Révision</span>' +
+      interrupteur('r-attenuer', 'Atténuer les fiches que je connais', !reglages.sansAttenuer)) +
+
+    section('gestes', 'deplacer', 'Gestes',
+      interrupteur('r-elan', 'La frise continue sur son élan après un glissement', !reglages.sansElan) +
+      interrupteur('r-zoom-appui', 'Appui long sur un nom : zoomer sur sa période', !reglages.sansZoomAppui) +
+      interrupteur('r-boutons-zoom', 'Boutons + et − sur la frise', !reglages.sansBoutonsZoom)) +
+
+    section('vie', 'personne', 'Ma vie',
+      '<label class="coche">Année de naissance <input class="champ-court" id="r-naissance" inputmode="numeric" maxlength="4" value="' + echapper(reglages.naissance) + '" placeholder="année"></label>' +
+      '<p class="aide">Ajoute une bande de votre vie le long de la frise, et votre âge dans les fiches.</p>') +
+
+    section('fiches', 'cartes', 'Mes fiches',
+      '<p class="aide" style="margin:0">' + nbPerso + ' fiches à vous, ' + nbEx + ' fiches du catalogue, environ ' + ko + ' Ko dans ce téléphone. Rien n’est envoyé ailleurs : exportez de temps en temps pour ne rien perdre.</p>' +
+      '<div class="ligne"><button class="bouton" id="r-export">Exporter mes fiches</button>' +
+      '<label class="bouton" style="display:inline-flex;align-items:center">Importer<input type="file" id="r-import" accept=".json,application/json" hidden></label></div>' +
+      '<span class="etiquette">Catalogue</span>' +
+      (nbEx
+        ? '<button class="bouton danger" id="r-ex">Retirer les fiches du catalogue</button>'
+        : '<button class="bouton" id="r-remettre">Remettre les fiches du catalogue</button>')) +
+
+    section('appli', 'info', 'Application',
+      '<button class="bouton discret" id="r-guide">Revoir le guide</button>' +
+      '<button class="bouton discret" id="r-defaut">Remettre l’affichage par défaut</button>' +
+      '<p class="aide" style="margin:0">Remet l’écran, la frise, les noms et les gestes comme au premier jour. Vos fiches ne changent pas.</p>') +
+
     '<div class="ligne pied"><button class="bouton discret" id="r-maj">Actualiser l’application</button><span class="aide" style="margin:0">Version ' + VERSION_APPLI + '</span></div>' +
-    '</section>' +
-
-    '<details class="plus"' + (reglagesPlus ? ' open' : '') + '><summary data-i="suite">Plus d’options</summary>' +
-    '<section><p class="petit-titre" data-i="oeil">Détails de la frise</p>' +
-    choixSegments('r-melange', 'Familles', [['', 'Séparées'], ['1', 'Mêlées']], reglages.melange ? '1' : '') +
-    choixSegments('r-etiq', 'Étiquettes', [['trait', 'Trait'], ['teinte', 'Teintées'], ['plein', 'Pleines']], reglages.etiquette || 'trait') +
-    choixSegments('r-densite', 'Fiches', [['moins', 'L’essentiel'], ['normal', 'Normal'], ['plus', 'Plus']], reglages.densite || 'normal') +
-    '<p class="aide">« Fiches » règle combien de noms restent visibles quand on dézoome.</p>' +
-    interrupteur('r-dates', 'Années de vie à côté des noms', !reglages.sansDates) +
-    interrupteur('r-ages', 'Âge à côté des noms', reglages.ages) +
-    interrupteur('r-bandes', 'Une bande grisée sur deux', !reglages.sansBandes) +
-    interrupteur('r-epoques', 'Bande des grandes époques', !reglages.sansEpoques) +
-    interrupteur('r-pictos', 'Pictogrammes des rubriques', !reglages.sansPictos) +
-    interrupteur('r-drapeaux', 'Drapeaux des pays', !reglages.sansDrapeaux) +
-    interrupteur('r-attenuer', 'Atténuer les fiches que je connais', !reglages.sansAttenuer) +
-    interrupteur('r-noms', 'Noms des familles toujours visibles', reglages.nomsToujours) +
-    '</section>' +
-
-    '<section><p class="petit-titre" data-i="personne">Ma vie</p>' +
-    '<label class="coche">Année de naissance <input class="champ-court" id="r-naissance" inputmode="numeric" maxlength="4" value="' + echapper(reglages.naissance) + '" placeholder="année"></label>' +
-    '<p class="aide">Ajoute une bande de votre vie le long de la frise, et votre âge dans les fiches.</p>' +
-    '</section>' +
-
-    '<section><p class="petit-titre" data-i="deplacer">Gestes</p>' +
-    interrupteur('r-elan', 'La frise continue sur son élan après un glissement', !reglages.sansElan) +
-    interrupteur('r-zoom-appui', 'Appui long sur un nom : zoomer sur sa période', !reglages.sansZoomAppui) +
-    interrupteur('r-boutons-zoom', 'Boutons + et − sur la frise', !reglages.sansBoutonsZoom) +
-    '</section>' +
-
-    '<section><p class="petit-titre" data-i="cartes">Catalogue</p>' +
-    (nbEx
-      ? '<button class="bouton danger" id="r-ex">Retirer les fiches du catalogue</button>'
-      : '<button class="bouton" id="r-remettre">Remettre les fiches du catalogue</button>') +
-    '<button class="bouton discret" id="r-defaut">Remettre l’affichage par défaut</button>' +
-    '</section>' +
-    '</details>' +
     '</div>');
-  contenu.querySelector('details.plus').ontoggle = (e) => { reglagesPlus = e.currentTarget.open; };
+  majResumes();
+  // Une seule section ouverte : le navigateur s'en charge avec name="reglages", ceci couvre les plus anciens
+  contenu.querySelectorAll('details.groupe').forEach((d) => {
+    d.ontoggle = () => {
+      if (d.open) {
+        reglagesOuvert = d.dataset.g;
+        contenu.querySelectorAll('details.groupe[open]').forEach((x) => { if (x !== d) x.open = false; });
+        // La section ouverte reste à l'écran
+        requestAnimationFrame(() => d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+      } else if (reglagesOuvert === d.dataset.g) reglagesOuvert = '';
+    };
+  });
 
   brancherSegments('r-theme', (v) => { reglages.theme = v; appliquerTheme(); lireCouleurs(); });
   brancherSegments('r-sens', (v) => { reglages.sens = v; vue.oy = 0; appliquerSens(); borner(); memoriserVue(); });
@@ -1691,7 +1726,7 @@ function ouvrirReglages() {
     const v = e.target.value.replace(/[^\d]/g, '').slice(0, 4);
     e.target.value = v;
     reglages.naissance = v.length === 4 ? v : '';
-    sauvegarder(); demanderDessin();
+    sauvegarder(); demanderDessin(); majResumes();
   };
   document.getElementById('r-guide').onclick = () => ouvrirGuide(0);
   document.getElementById('r-export').onclick = exporter;

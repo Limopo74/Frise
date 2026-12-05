@@ -116,7 +116,7 @@ button { cursor: pointer; }
 #feuille.fenetre.glisse { transition: none; }
 #feuille.fenetre #poignee { display: none; }
 #feuille.fenetre #fermer { top: 12px; right: 12px; }
-#feuille.fenetre #contenu { min-height: 0; }
+#feuille.fenetre #contenu { min-height: 0; scroll-padding-top: 52px; }
 #poignee { height: 24px; flex: none; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab; }
 #poignee span { width: 42px; height: 4px; border-radius: 2px; background: var(--gris); opacity: .5; }
 #fermer {
@@ -293,7 +293,7 @@ body.vertical #quiz { left: calc(50% + 30px * var(--ech, 1)); width: min(440px, 
 #quiz .q { font-size: 15px; margin: 0 0 4px; }
 #quiz .aide { margin: 0 0 10px; }
 #quiz .compteur { margin: 0 0 2px; }
-@media (min-width: 700px) { #feuille.fenetre .reglages { display: block; columns: 2; column-gap: 36px; } #feuille.fenetre .reglages section { break-inside: avoid; margin-bottom: 14px; } }
+
 
 /* Pays dans la fiche et le formulaire */
 .pays-fiche { color: var(--gris); font-weight: 600; margin-left: 8px; }
@@ -322,13 +322,29 @@ body.vertical #quiz { left: calc(50% + 30px * var(--ech, 1)); width: min(440px, 
 }
 .fiche-avant::before { content: ""; width: 18px; height: 18px; flex: none; margin-right: 4px; background: currentColor; -webkit-mask: var(--i-retour) center / contain no-repeat; mask: var(--i-retour) center / contain no-repeat; }
 
-/* Réglages : options repliées */
-.reglages details.plus { grid-column: 1 / -1; }
-.reglages details.plus > summary { display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
-.reglages details.plus > summary::-webkit-details-marker { display: none; }
-.reglages details.plus > summary::before { transition: transform .2s; }
-.reglages details.plus[open] > summary::before { transform: rotate(90deg); }
-.reglages details.plus > section { margin-top: 14px; }
+/* Réglages : sections repliables, une ouverte à la fois, avec l'état actuel sous le titre */
+#feuille.fenetre .reglages { display: block; max-width: 560px; }
+.reglages details.groupe { border-bottom: 1px solid var(--trait); }
+.reglages details.groupe > summary {
+  display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 10px;
+  padding: 11px 0; min-height: 44px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
+}
+.reglages details.groupe > summary::-webkit-details-marker { display: none; }
+.reglages details.groupe > summary::after {
+  content: ""; grid-column: 2; grid-row: 1 / 3; align-self: center; width: 18px; height: 18px; background: var(--gris);
+  -webkit-mask: var(--i-suite) center / contain no-repeat; mask: var(--i-suite) center / contain no-repeat;
+  transform: rotate(90deg); transition: transform .2s;
+}
+.reglages details.groupe[open] > summary::after { transform: rotate(-90deg); }
+.g-titre { grid-column: 1; font-size: 15px; font-weight: 700; color: var(--encre); }
+.g-titre[data-i]::before { width: 1.15em; height: 1.15em; margin-right: .45em; vertical-align: -.2em; }
+.g-resume { grid-column: 1; padding-left: 24px; font-size: 12.5px; color: var(--gris); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reglages details.groupe[open] .g-resume { visibility: hidden; height: 0; }
+.g-corps { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 2px 0 16px; }
+.g-corps .etiquette { margin-top: 6px; }
+.g-corps .interrupteur { width: 100%; }
+.reglages .pied { display: flex; justify-content: space-between; padding-top: 14px; }
+@media (prefers-reduced-motion: reduce) { .reglages details.groupe > summary::after { transition: none; } }
 
 /* Zoom et retour à aujourd'hui, posés sur la frise au-dessus des années */
 #zoom {

@@ -5,7 +5,7 @@ Une frise chronologique sans début ni fin, qui se parcourt comme une carte.
 - Glisser dans tous les sens pour voyager dans le temps et entre les familles.
 - Pincer ou toucher deux fois pour zoomer, du mois jusqu’à 100 000 ans.
 - Toucher un nom pour ouvrir sa fiche et voir qui vivait au même moment.
-- La frise est verticale par défaut (téléphone en portrait). Réglages : frise horizontale, apparence Auto / Clair / Sombre, actualiser l’application.
+- Réglages rangés en sections repliables (Écran, Frise, Noms, Gestes, Ma vie, Mes fiches, Application), chacune résumée en une ligne ; « Actualiser l’application » et le numéro de version restent toujours visibles en bas.
 
 Les fiches que vous ajoutez restent dans votre téléphone. Elles ne sont jamais envoyées sur GitHub ni ailleurs. Le bouton « Exporter mes fiches » des réglages crée un fichier de sauvegarde à garder de côté.
 
