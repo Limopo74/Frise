@@ -216,7 +216,7 @@ function brancherFicheApprendre(f) {
   contenu.querySelectorAll('[data-retirer]').forEach((b) => {
     b.onclick = () => { donnees.liens.splice(+b.dataset.retirer, 1); sauvegarder(); demanderDessin(); ouvrirFiche(f.id); };
   });
-  contenu.querySelectorAll('.lien [data-va]').forEach((b) => { b.onclick = () => ouvrirFiche(b.dataset.va); });
+  contenu.querySelectorAll('.lien [data-va]').forEach((b) => { b.onclick = () => allerAFiche(b.dataset.va); });
 }
 
 function ouvrirChoixLien(f) {
@@ -408,6 +408,7 @@ function arreterJeu() {
   quiz = null;
   boiteQuiz.hidden = true;
   demanderDessin();
+  synchroRetour();
 }
 
 // Repère du jeu : une ligne au milieu de l'axe du temps, avec l'année visée

@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.96 du 5 décembre 2026';
+const VERSION_APPLI = '1.97 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -295,6 +295,7 @@ function graduations() {
 
 function dessiner(maintenant) {
   dessinPrevu = false;
+  majRepere();
   const t = maintenant || performance.now();
   const viseAlpha = reglages.nomsToujours || t < vue.nomsJusqua ? 1 : 0;
   vue.alphaNoms += (viseAlpha - vue.alphaNoms) * 0.18;
@@ -1051,13 +1052,40 @@ function ouvrirFeuille(type, html) {
   void feuille.offsetHeight;
   feuille.classList.add('ouvert'); feuille.setAttribute('aria-hidden', 'false');
   voile.classList.add('ouvert');
+  synchroRetour();
 }
 function fermerFeuille() {
   feuilleType = null;
+  pileFiches.length = 0;
+  synchroRetour();
   feuille.classList.remove('ouvert'); feuille.setAttribute('aria-hidden', 'true');
   voile.classList.remove('ouvert');
   feuille.style.transform = '';
 }
+// Bouton Retour du téléphone : il ferme ce qui est ouvert, ou revient à la fiche d'avant,
+// au lieu de quitter l'appli. Une seule entrée d'historique tant que quelque chose est ouvert ;
+// le délai laisse passer les enchaînements (recherche fermée puis fiche ouverte).
+const pileFiches = [];
+let entreeRetour = false, ignorerRetour = false, attenteRetour = 0;
+function quelqueChoseOuvert() { return !!feuilleType || rechercheOuverte || (typeof quiz !== 'undefined' && !!quiz); }
+function synchroRetour() {
+  clearTimeout(attenteRetour);
+  attenteRetour = setTimeout(() => {
+    const ouvert = quelqueChoseOuvert();
+    if (ouvert && !entreeRetour) { history.pushState({ frise: 1 }, ''); entreeRetour = true; }
+    else if (!ouvert && entreeRetour) { entreeRetour = false; ignorerRetour = true; history.back(); }
+  }, 80);
+}
+window.addEventListener('popstate', () => {
+  if (ignorerRetour) { ignorerRetour = false; return; }
+  entreeRetour = false;
+  if (feuilleType === 'fiche' && pileFiches.length) ficheAvant();
+  else if (feuilleType) fermerFeuille();
+  else if (rechercheOuverte) basculerRecherche(false);
+  else if (typeof quiz !== 'undefined' && quiz) arreterJeu();
+  synchroRetour();
+});
+
 // Le clic qui suit un appui sur la frise ne doit pas refermer la fiche qu'il vient d'ouvrir
 voile.addEventListener('click', () => { if (performance.now() - feuilleOuverteA > 450) fermerFeuille(); });
 document.getElementById('fermer').addEventListener('click', fermerFeuille);
@@ -1085,9 +1113,14 @@ const echapper = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<
 
 /* ---------- Fiche ---------- */
 
-function ouvrirFiche(id) {
+function ouvrirFiche(id, retour) {
   const f = donnees.fiches.find((x) => x.id === id);
   if (!f) return;
+  if (!retour && feuilleType === 'fiche' && vue.choix && vue.choix !== id) {
+    pileFiches.push(vue.choix);
+    if (pileFiches.length > 40) pileFiches.shift();
+  }
+  const avant = pileFiches.length ? donnees.fiches.find((x) => x.id === pileFiches[pileFiches.length - 1]) : null;
   vue.choix = id;
   vue.couloir = false;
   demanderDessin();
@@ -1107,6 +1140,7 @@ function ouvrirFiche(id) {
     return '<button class="puce" data-va="' + o.id + '"><b>' + echapper(o.n) + '</b> <span>' + info + '</span></button>';
   }).join('');
   ouvrirFeuille('fiche',
+    (avant ? '<button class="fiche-avant" id="fiche-avant">' + echapper(avant.n) + '</button>' : '') +
     '<div class="fiche"><div class="gauche">' +
     '<div class="famille" style="color:' + fam.couleur + '"><span class="carre" style="background:' + fam.couleur + '"></span>' + echapper(fam.nom) + (f.r ? ' · ' + echapper(f.r) : '') + (nomsPays(f) ? '<span class="pays-fiche">' + echapper(nomsPays(f)) + '</span>' : '') + '</div>' +
     '<h2>' + echapper(f.n) + '</h2>' +
@@ -1127,8 +1161,29 @@ function ouvrirFiche(id) {
     '<div class="puces">' + puces + '</div></div></div>');
   document.getElementById('voir-epoque').onclick = () => { vue.couloir = true; fermerFeuille(); centrerSur(f, false); };
   document.getElementById('modifier').onclick = () => ouvrirFormulaire(f);
-  contenu.querySelectorAll('[data-va]').forEach((b) => { b.onclick = () => ouvrirFiche(b.dataset.va); });
+  contenu.querySelectorAll('[data-va]').forEach((b) => { b.onclick = () => allerAFiche(b.dataset.va); });
+  if (avant) document.getElementById('fiche-avant').onclick = ficheAvant;
   brancherFicheApprendre(f);
+}
+
+// Ouvre une fiche et amène son nom dans la partie de la frise qui reste visible au-dessus d'elle
+function allerAFiche(id, retour) {
+  const f = donnees.fiches.find((x) => x.id === id);
+  if (!f) return;
+  if (reglages.masquees.includes(f.f) || (f.r && reglages.rubMasquees.includes(f.r))) {
+    reglages.masquees = reglages.masquees.filter((x) => x !== f.f);
+    reglages.rubMasquees = reglages.rubMasquees.filter((x) => x !== f.r);
+    sauvegarder();
+  }
+  ouvrirFiche(id, retour);
+  viserFiche(f);
+}
+function ficheAvant() {
+  while (pileFiches.length) {
+    const id = pileFiches.pop();
+    if (donnees.fiches.some((x) => x.id === id)) { allerAFiche(id, true); return; }
+  }
+  fermerFeuille();
 }
 
 function centrerSur(f, ajusterZoom) {
@@ -1214,9 +1269,9 @@ function ouvrirFormulaire(f) {
     '<label>Titre court<input id="f-n" maxlength="60" value="' + echapper(etat.n) + '" placeholder="Ex. : Naissance de Proust"></label>' +
     '<label>Début<input id="f-a" inputmode="text" value="' + champsDate(etat.at) + '" placeholder="1871 ou 10/07/1871"></label>' +
     '<label>Fin, si durée<input id="f-b" inputmode="text" value="' + champsDate(etat.bt) + '" placeholder="1922"></label>' +
-    '<div class="large ligne" id="f-familles">' +
-    FAMILLES.map((x) => '<button class="rond" data-fam="' + x.id + '" aria-label="' + echapper(x.nom) + '" aria-pressed="' + (x.id === etat.f) + '"><i style="background:' + x.couleur + '"></i></button>').join('') +
-    '<b id="f-nom-famille" style="margin-left:4px;font-size:13px">' + echapper(FAM[etat.f].nom) + '</b></div>' +
+    '<div class="large grille-couleurs" id="f-familles" role="group" aria-label="Famille">' +
+    FAMILLES.map((x) => '<button type="button" class="choix-couleur" data-fam="' + x.id + '" aria-pressed="' + (x.id === etat.f) + '"><i style="background:' + x.couleur + '"></i>' + echapper(x.nom) + '</button>').join('') +
+    '</div>' +
     '<div class="large ligne"><span class="petit-titre" style="margin:0 6px 0 0">Importance</span><span id="f-imp" class="ligne">' +
     [1, 2, 3, 4, 5].map((k) => '<button class="niveau' + (k <= etat.i ? ' oui' : '') + '" data-imp="' + k + '" aria-label="Importance ' + k + '"><i></i></button>').join('') +
     '</span><label class="coche" style="margin-left:16px"><input type="checkbox" id="f-p"' + (etat.p ? ' checked' : '') + '> C’est une vie (une personne)</label></div>' +
@@ -1235,7 +1290,6 @@ function ouvrirFormulaire(f) {
     b.onclick = () => {
       etat.f = b.dataset.fam;
       contenu.querySelectorAll('[data-fam]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      document.getElementById('f-nom-famille').textContent = FAM[etat.f].nom;
     };
   });
   contenu.querySelectorAll('[data-imp]').forEach((b) => {
@@ -1380,6 +1434,7 @@ function basculerRecherche(ouvrir) {
   champ.value = ''; resultats.innerHTML = '';
   if (ouvrir) { fermerFeuille(); setTimeout(() => champ.focus(), 30); }
   demanderDessin();
+  synchroRetour();
 }
 champ.addEventListener('input', () => {
   const q = normaliser(champ.value.trim());
@@ -1395,8 +1450,7 @@ champ.addEventListener('input', () => {
     b.onclick = () => {
       const f = donnees.fiches.find((x) => x.id === b.dataset.va);
       basculerRecherche(false);
-      centrerSur(f, true);
-      ouvrirFiche(f.id);
+      allerAFiche(f.id);
     };
   });
 });
@@ -1430,6 +1484,8 @@ function brancherInterrupteur(id, action) {
   };
 }
 
+// « Plus d’options » reste ouvert quand les réglages sont redessinés après un choix
+let reglagesPlus = false;
 function ouvrirReglages() {
   const nbPerso = donnees.fiches.filter((f) => !f.ex).length;
   const nbEx = donnees.fiches.filter((f) => f.ex).length;
@@ -1444,6 +1500,22 @@ function ouvrirReglages() {
     choixSegments('r-sens', 'Frise', [['auto', 'Auto'], ['bas', 'Temps en bas'], ['vertical', 'Temps qui descend'], ['horizontal', 'Téléphone couché']], reglages.sens) +
     '<p class="aide">« Auto » suit le téléphone : le temps est toujours en bas, que le téléphone soit tenu droit ou couché. « Temps qui descend » range les années de haut en bas, sur le côté gauche.</p>' +
     choixSegments('r-taille', 'Texte', [['petit', 'Petit'], ['normal', 'Normal'], ['grand', 'Grand']], reglages.taille || 'normal') +
+    '<button class="bouton discret" id="r-familles">Choisir les familles affichées</button>' +
+    '</section>' +
+
+    '<section><p class="petit-titre" data-i="cartes">Mes fiches</p>' +
+    '<div class="ligne"><button class="bouton" id="r-export">Exporter mes fiches</button>' +
+    '<label class="bouton" style="display:inline-flex;align-items:center">Importer<input type="file" id="r-import" accept=".json,application/json" hidden></label></div>' +
+    '<p class="aide">' + nbPerso + ' fiches à vous, ' + nbEx + ' fiches du catalogue, environ ' + ko + ' Ko dans ce téléphone. Rien n’est envoyé ailleurs : exportez de temps en temps pour ne rien perdre.</p>' +
+    '</section>' +
+
+    '<section><p class="petit-titre" data-i="info">Application</p>' +
+    '<button class="bouton discret" id="r-guide">Revoir le guide</button>' +
+    '<div class="ligne pied"><button class="bouton discret" id="r-maj">Actualiser l’application</button><span class="aide" style="margin:0">Version ' + VERSION_APPLI + '</span></div>' +
+    '</section>' +
+
+    '<details class="plus"' + (reglagesPlus ? ' open' : '') + '><summary data-i="suite">Plus d’options</summary>' +
+    '<section><p class="petit-titre" data-i="oeil">Détails de la frise</p>' +
     choixSegments('r-melange', 'Familles', [['', 'Séparées'], ['1', 'Mêlées']], reglages.melange ? '1' : '') +
     choixSegments('r-etiq', 'Étiquettes', [['trait', 'Trait'], ['teinte', 'Teintées'], ['plein', 'Pleines']], reglages.etiquette || 'trait') +
     choixSegments('r-densite', 'Fiches', [['moins', 'L’essentiel'], ['normal', 'Normal'], ['plus', 'Plus']], reglages.densite || 'normal') +
@@ -1456,7 +1528,6 @@ function ouvrirReglages() {
     interrupteur('r-drapeaux', 'Drapeaux des pays', !reglages.sansDrapeaux) +
     interrupteur('r-attenuer', 'Atténuer les fiches que je connais', !reglages.sansAttenuer) +
     interrupteur('r-noms', 'Noms des familles toujours visibles', reglages.nomsToujours) +
-    '<button class="bouton discret" id="r-familles">Choisir les familles affichées</button>' +
     '</section>' +
 
     '<section><p class="petit-titre" data-i="personne">Ma vie</p>' +
@@ -1464,27 +1535,20 @@ function ouvrirReglages() {
     '<p class="aide">Ajoute une bande de votre vie le long de la frise, et votre âge dans les fiches.</p>' +
     '</section>' +
 
-    '<section><p class="petit-titre" data-i="deplacer">Se déplacer</p>' +
-    '<div class="ligne"><button class="bouton discret" id="r-moins">Dézoomer</button><button class="bouton discret" id="r-plus">Zoomer</button><button class="bouton discret" id="r-ajd">Aujourd’hui</button></div>' +
+    '<section><p class="petit-titre" data-i="deplacer">Gestes</p>' +
     interrupteur('r-elan', 'La frise continue sur son élan après un glissement', !reglages.sansElan) +
     interrupteur('r-zoom-appui', 'Appui long sur un nom : zoomer sur sa période', !reglages.sansZoomAppui) +
-    '<p class="aide">Glisser : voyager. Pincer, toucher deux fois ou toucher une date : zoomer. Toucher une époque : la voir en entier. Un nom : un appui le choisit, deux appuis ouvrent sa fiche, un appui long zoome sur sa période.</p>' +
     '</section>' +
 
-    '<section><p class="petit-titre" data-i="cartes">Mes fiches</p>' +
-    '<div class="ligne"><button class="bouton" id="r-export">Exporter mes fiches</button>' +
-    '<label class="bouton" style="display:inline-flex;align-items:center">Importer<input type="file" id="r-import" accept=".json,application/json" hidden></label></div>' +
-    '<p class="aide">' + nbPerso + ' fiches à vous, ' + nbEx + ' fiches du catalogue, environ ' + ko + ' Ko dans ce téléphone. Rien n’est envoyé ailleurs : exportez de temps en temps pour ne rien perdre.</p>' +
+    '<section><p class="petit-titre" data-i="cartes">Catalogue</p>' +
     (nbEx
       ? '<button class="bouton danger" id="r-ex">Retirer les fiches du catalogue</button>'
       : '<button class="bouton" id="r-remettre">Remettre les fiches du catalogue</button>') +
-    '</section>' +
-
-    '<section><p class="petit-titre" data-i="info">Application</p>' +
     '<button class="bouton discret" id="r-defaut">Remettre l’affichage par défaut</button>' +
-    '<div class="ligne pied"><button class="bouton discret" id="r-maj">Actualiser l’application</button><span class="aide" style="margin:0">Version ' + VERSION_APPLI + '</span></div>' +
     '</section>' +
+    '</details>' +
     '</div>');
+  contenu.querySelector('details.plus').ontoggle = (e) => { reglagesPlus = e.currentTarget.open; };
 
   brancherSegments('r-theme', (v) => { reglages.theme = v; appliquerTheme(); lireCouleurs(); });
   brancherSegments('r-sens', (v) => { reglages.sens = v; vue.oy = 0; appliquerSens(); borner(); memoriserVue(); });
@@ -1509,9 +1573,7 @@ function ouvrirReglages() {
     reglages.naissance = v.length === 4 ? v : '';
     sauvegarder(); demanderDessin();
   };
-  document.getElementById('r-moins').onclick = () => zoomerEn(centreAxe(), 2.5);
-  document.getElementById('r-plus').onclick = () => zoomerEn(centreAxe(), 0.4);
-  document.getElementById('r-ajd').onclick = () => { vue.c = ANNEE_EN_COURS - vue.s * 0.3; borner(); memoriserVue(); fermerFeuille(); demanderDessin(); };
+  document.getElementById('r-guide').onclick = () => ouvrirGuide(0);
   document.getElementById('r-export').onclick = exporter;
   document.getElementById('r-maj').onclick = actualiser;
   document.getElementById('r-import').onchange = (e) => importer(e.target.files[0]);
@@ -1650,6 +1712,49 @@ document.addEventListener('keydown', (e) => {
   if (e.key === '-') zoomerEn(centreAxe(), 1.6);
 });
 
+/* ---------- Se repérer : période affichée, zoom et retour à aujourd'hui ---------- */
+
+const repereEl = document.getElementById('repere');
+const btAujourdhui = document.getElementById('bt-aujourdhui');
+let repereC = null, repereS = null, attenteRepere = 0;
+// La période et l'échelle s'affichent un instant chaque fois que la frise bouge
+function majRepere() {
+  if (vue.c === repereC && vue.s === repereS) return;
+  const premier = repereC === null;
+  repereC = vue.c; repereS = vue.s;
+  const debut = anA(MARGE), fin = Math.min(anA(MARGE + longueurUtile()), ANNEE_EN_COURS);
+  btAujourdhui.hidden = anA(MARGE + longueurUtile()) >= ANNEE_EN_COURS;
+  if (premier || feuilleType || rechercheOuverte || (typeof quiz !== 'undefined' && quiz)) return;
+  repereEl.textContent = formatAn(debut) + ' – ' + formatAn(fin) + '   ·   ' + nomNiveau();
+  repereEl.classList.add('visible');
+  clearTimeout(attenteRepere);
+  attenteRepere = setTimeout(() => repereEl.classList.remove('visible'), 1300);
+}
+document.getElementById('bt-plus').onclick = () => zoomerAnime(centreAxe(), 0.5);
+document.getElementById('bt-moins').onclick = () => zoomerAnime(centreAxe(), 2);
+btAujourdhui.onclick = () => zoomerAnime(centreAxe(), 1, vue.s, ANNEE_EN_COURS - vue.s * 0.3);
+
+/* ---------- Guide des gestes, à la première ouverture ---------- */
+
+const ETAPES_GUIDE = [
+  ['deplacer', 'Se déplacer', 'Glissez la frise le long des années pour changer d’époque, et en travers pour passer d’une famille à l’autre.', 'Pincez ou touchez deux fois pour zoomer. Les boutons + et − font la même chose.'],
+  ['cible', 'Les noms', 'Un appui souligne un nom. Deux appuis ouvrent sa fiche. Un appui long zoome sur sa période.', 'Touchez une date sur la bande des années pour zoomer sur ce moment.'],
+  ['retour', 'Revenir', 'Le bouton Retour du téléphone ferme la fiche ou ramène à la fiche d’avant. La flèche en haut de la fiche fait la même chose.', 'Quand vous êtes loin, le calendrier à côté de + et − ramène à aujourd’hui. Ce guide reste dans les réglages.'],
+];
+function ouvrirGuide(etape) {
+  reglages.guideVu = true; sauvegarder();
+  const [icone, titre, l1, l2] = ETAPES_GUIDE[etape];
+  const derniere = etape === ETAPES_GUIDE.length - 1;
+  ouvrirFeuille('guide',
+    '<p class="compteur">' + (etape + 1) + ' / ' + ETAPES_GUIDE.length + '</p>' +
+    '<p class="titre-feuille" data-i="' + icone + '">' + titre + '</p>' +
+    '<p class="texte">' + l1 + '</p><p class="texte">' + l2 + '</p>' +
+    '<div class="actions"><button class="bouton plein" id="g-suite">' + (derniere ? 'Commencer' : 'Suivant') + '</button>' +
+    (derniere ? '' : '<button class="bouton discret" id="g-passer">Passer</button>') + '</div>');
+  document.getElementById('g-suite').onclick = () => (derniere ? fermerFeuille() : ouvrirGuide(etape + 1));
+  if (!derniere) document.getElementById('g-passer').onclick = fermerFeuille;
+}
+
 /* ---------- Démarrage ---------- */
 
 let redimPrevu = false;
@@ -1672,13 +1777,16 @@ if (!localStorage.getItem(CLE)) sauvegarder();
 try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('any').catch(() => {}); } catch (err) { /* rien */ }
 
 // Après « Actualiser l'application », on revient sur les réglages
+let rouvrirReglages = false;
 try {
   if (sessionStorage.getItem('frise-rouvrir') === 'reglages') {
     sessionStorage.removeItem('frise-rouvrir');
+    rouvrirReglages = true;
     ouvrirReglages();
     message('Application à jour : version ' + VERSION_APPLI);
   }
 } catch (err) { /* rien */ }
+if (!rouvrirReglages && !reglages.guideVu) setTimeout(() => { if (!feuilleType) ouvrirGuide(0); }, 700);
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
