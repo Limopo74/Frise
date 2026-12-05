@@ -259,6 +259,8 @@ from lot_monde import PAYS_MON  # noqa: E402
 T += PAYS_MON
 from lot_regions import PAYS_REG  # noqa: E402
 T += PAYS_REG
+from lot_sculpture_theatre import PAYS_STR  # noqa: E402
+T += PAYS_STR
 
 def lire():
     pays = {}
