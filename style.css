@@ -374,3 +374,6 @@ body.sans-zoom #bt-aujourdhui { margin: 0; }
 .rep-bornes span:first-child { left: 0; }
 .rep-bornes span:nth-child(2) { transform: translateX(-50%); }
 .rep-bornes span:last-child { right: 0; }
+#repere.visible { pointer-events: auto; cursor: pointer; }
+/* Zone à toucher plus haute que la barre elle-même */
+.apercu::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: -18px; }

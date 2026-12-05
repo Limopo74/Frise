@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.07 du 5 décembre 2026';
+const VERSION_APPLI = '2.08 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1743,6 +1743,23 @@ repereEl.innerHTML = '<span class="rep-texte"></span><span class="apercu">' +
   '<b class="fenetre"></b></span><span class="rep-bornes"><span>−100 000</span><span>0</span><span>aujourd’hui</span></span>';
 repereEl.querySelector('.rep-bornes span:nth-child(2)').style.left = (posApercu(0) * 100).toFixed(2) + '%';
 const repereTexte = repereEl.querySelector('.rep-texte'), repereFenetre = repereEl.querySelector('.fenetre');
+const repereApercu = repereEl.querySelector('.apercu');
+function cacherRepereDans(ms) {
+  clearTimeout(attenteRepere);
+  attenteRepere = setTimeout(() => repereEl.classList.remove('visible'), ms);
+}
+// Toucher l'aperçu montre en entier la grande époque touchée ; l'encadré reste le temps de choisir
+repereEl.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  const r = repereApercu.getBoundingClientRect();
+  if (e.clientY < r.top - 12) { cacherRepereDans(3000); return; }
+  const p = Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width));
+  const ep = EPOQUES_LARGES.find((x) => p >= posApercu(x.a) && p < posApercu(Math.min(x.b, ANNEE_EN_COURS + 1))) || EPOQUES_LARGES[EPOQUES_LARGES.length - 1];
+  const debut = Math.max(ep.a, MIN_AN), fin = Math.min(ep.b, ANNEE_EN_COURS + 1);
+  zoomerAnime(centreAxe(), 1, (fin - debut) * 1.12, (debut + fin) / 2);
+  repereEl.classList.add('visible');
+  cacherRepereDans(3000);
+});
 // La période et l'échelle s'affichent un instant chaque fois que la frise bouge
 function majRepere() {
   if (vue.c === repereC && vue.s === repereS) return;
@@ -1756,8 +1773,7 @@ function majRepere() {
   repereFenetre.style.left = (g * 100) + '%';
   repereFenetre.style.width = Math.max(0, (d - g) * 100) + '%';
   repereEl.classList.add('visible');
-  clearTimeout(attenteRepere);
-  attenteRepere = setTimeout(() => repereEl.classList.remove('visible'), 1800);
+  cacherRepereDans(2500);
 }
 document.getElementById('bt-plus').onclick = () => zoomerAnime(centreAxe(), 0.5);
 document.getElementById('bt-moins').onclick = () => zoomerAnime(centreAxe(), 2);
