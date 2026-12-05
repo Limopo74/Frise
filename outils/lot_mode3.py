@@ -25,7 +25,7 @@ LOT_CM3 = [
     (20912, CM, 'La Galerie des modes', '1778', '1787', False, 1, False, "Des gravures en couleurs montrent chaque nouveauté : la mode se diffuse par l'image.", wp('Galerie des Modes et Costumes français')),
     (20913, CM, 'La chemise à la reine', '1783', None, False, 1, False, "Peinte par Vigée Le Brun en robe de mousseline, Marie-Antoinette fait scandale.", wp('Marie-Antoinette en chemise')),
     (20914, CM, 'Les sans-culottes', '1792', None, False, 2, False, "Le pantalon de l'ouvrier, opposé à la culotte des nobles, devient un signe politique.", wp('Sans-culottes')),
-    (20915, CM, 'Les premiers mannequins vivants', '1853', None, False, 1, False, "Chez Gagelin à Paris, Marie Vernet présente les châles sur elle ; elle épousera Worth.", wp('Marie Vernet Worth')),
+    (20915, CM, 'Les premiers mannequins vivants', '1853', None, True, 1, False, "Chez Gagelin à Paris, Marie Vernet présente les châles sur elle ; elle épousera Worth.", wp('Marie Vernet Worth')),
     (20916, CM, 'La Chambre syndicale de la couture', '1868', None, False, 2, False, "Worth organise les couturiers parisiens : la haute couture devient une institution.", wp('Fédération de la haute couture et de la mode')),
     (20917, CM, 'Le japonisme dans la mode', '1870', None, True, 1, False, "Kimonos et motifs japonais inspirent robes d'intérieur et tissus à Paris.", wp('Japonisme')),
     (20918, CM, 'Le wax en Afrique de l\'Ouest', '1890', None, True, 2, False, "Des tissus imprimés hollandais, inspirés du batik, deviennent l'emblème des élégantes africaines.", wp('Wax (tissu)')),
