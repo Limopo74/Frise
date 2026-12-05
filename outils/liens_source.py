@@ -2701,4 +2701,207 @@ LIENS = [
     (79, 8306, 'lie'),  # Lancia Stratos → Rallye Monte-Carlo : quatre victoires
     (4431, 8306, 'lie'),  # Audi quattro → Rallye Monte-Carlo : victoire en 1984
     (4430, 8306, 'lie'),  # Renault 5 Turbo → Rallye Monte-Carlo : victoire en 1981
+    # Lot 16 (5 décembre 2026) : liens des 104 fiches partenaires (cinéma, presse, bande dessinée, musique)
+    (21631, 5121, 'cree'),  # cinéaste → Les Dents de la mer
+    (21631, 5126, 'cree'),  # cinéaste → E.T.
+    (21632, 5124, 'cree'),  # cinéaste → La Guerre des étoiles
+    (21633, 5120, 'cree'),  # cinéaste → Le Parrain
+    (21633, 5125, 'cree'),  # cinéaste → Apocalypse Now
+    (21634, 5123, 'cree'),  # cinéaste → Taxi Driver
+    (21634, 5129, 'cree'),  # cinéaste → Les Affranchis
+    (21635, 5133, 'cree'),  # cinéaste → Titanic
+    (21635, 5137, 'cree'),  # cinéaste → Avatar
+    (21636, 5131, 'cree'),  # cinéaste → Pulp Fiction
+    (21637, 5136, 'cree'),  # cinéaste → The Dark Knight
+    (21637, 5138, 'cree'),  # cinéaste → Inception
+    (21637, 5140, 'cree'),  # cinéaste → Oppenheimer
+    (21638, 5127, 'cree'),  # cinéaste → Blade Runner
+    (21639, 5135, 'cree'),  # cinéaste → Le Seigneur des anneaux
+    (21640, 5111, 'cree'),  # cinéaste → La vie est belle
+    (21641, 5122, 'cree'),  # cinéaste → Vol au-dessus d'un nid de coucou
+    (21642, 5009, 'cree'),  # cinéaste → La Belle et la Bête
+    (21643, 5003, 'cree'),  # cinéaste → Napoléon
+    (21644, 5019, 'cree'),  # cinéaste → Les Parapluies de Cherbourg
+    (21645, 5021, 'cree'),  # cinéaste → Un homme et une femme
+    (21646, 5028, 'cree'),  # cinéaste → Au revoir les enfants
+    (21647, 5029, 'cree'),  # cinéaste → Le Grand Bleu
+    (21648, 5034, 'cree'),  # cinéaste → Amélie Poulain
+    (21649, 5013, 'cree'),  # cinéaste → Et Dieu… créa la femme
+    (21650, 5037, 'cree'),  # cinéaste → The Artist
+    (21631, 21680, 'cree'),  # Spielberg → DreamWorks : il le cofonde
+    (21632, 21613, 'lie'),  # George Lucas → Pixar : né de son atelier d'images de synthèse
+    (5133, 1207, 'lie'),  # Titanic, le film → Naufrage du Titanic
+    (21649, 21651, 'lie'),  # Roger Vadim → Brigitte Bardot : époux, il la révèle
+    (21651, 5013, 'lie'),  # Bardot → joue dans le film
+    (21652, 5019, 'lie'),  # Deneuve → joue dans le film
+    (21653, 5024, 'lie'),  # Depardieu → joue dans le film
+    (21653, 5030, 'lie'),  # Depardieu → joue dans le film
+    (21654, 5029, 'lie'),  # Jean Reno → joue dans le film
+    (21654, 5031, 'lie'),  # Jean Reno → joue dans le film
+    (21655, 5031, 'lie'),  # Clavier → joue dans le film
+    (21655, 5026, 'lie'),  # Clavier → joue dans le film
+    (21656, 5036, 'lie'),  # Omar Sy → joue dans le film
+    (21656, 10927, 'lie'),  # Omar Sy → joue dans le film
+    (21657, 5034, 'lie'),  # Audrey Tautou → joue dans le film
+    (21658, 5037, 'lie'),  # Dujardin → joue dans le film
+    (21659, 5123, 'lie'),  # De Niro → joue dans le film
+    (21659, 5129, 'lie'),  # De Niro → joue dans le film
+    (21660, 5120, 'lie'),  # Al Pacino → joue dans le film
+    (14417, 5120, 'lie'),  # Marlon Brando → joue dans le film
+    (14417, 5125, 'lie'),  # Marlon Brando → joue dans le film
+    (14417, 12125, 'lie'),  # Marlon Brando → joue dans le film
+    (21662, 5122, 'lie'),  # Jack Nicholson → joue dans le film
+    (21663, 5132, 'lie'),  # Tom Hanks → joue dans le film
+    (21663, 616, 'lie'),  # Tom Hanks → joue dans le film
+    (21664, 5107, 'lie'),  # Judy Garland → joue dans le film
+    (21665, 5112, 'lie'),  # Gene Kelly → joue dans le film
+    (21666, 5111, 'lie'),  # James Stewart → joue dans le film
+    (21666, 5114, 'lie'),  # James Stewart → joue dans le film
+    (21667, 5130, 'lie'),  # Jodie Foster → joue dans le film
+    (21667, 5123, 'lie'),  # Jodie Foster → joue dans le film
+    (21668, 5130, 'lie'),  # Anthony Hopkins → joue dans le film
+    (21669, 4911, 'lie'),  # Christopher Lee → joue dans le film
+    (21669, 5135, 'lie'),  # Christopher Lee → joue dans le film
+    (21670, 4903, 'lie'),  # Sean Connery → joue dans le film
+    (21670, 4904, 'lie'),  # Sean Connery → joue dans le film
+    (21670, 4905, 'lie'),  # Sean Connery → joue dans le film
+    (21670, 4906, 'lie'),  # Sean Connery → joue dans le film
+    (21670, 4907, 'lie'),  # Sean Connery → joue dans le film
+    (21670, 4909, 'lie'),  # Sean Connery → joue dans le film
+    (21671, 4908, 'lie'),  # George Lazenby → joue dans le film
+    (21672, 4910, 'lie'),  # Roger Moore → joue dans le film
+    (21672, 4911, 'lie'),  # Roger Moore → joue dans le film
+    (21672, 4912, 'lie'),  # Roger Moore → joue dans le film
+    (21672, 4913, 'lie'),  # Roger Moore → joue dans le film
+    (21672, 4914, 'lie'),  # Roger Moore → joue dans le film
+    (21672, 4915, 'lie'),  # Roger Moore → joue dans le film
+    (21672, 4916, 'lie'),  # Roger Moore → joue dans le film
+    (21673, 4917, 'lie'),  # Timothy Dalton → joue dans le film
+    (21673, 4918, 'lie'),  # Timothy Dalton → joue dans le film
+    (21674, 4919, 'lie'),  # Pierce Brosnan → joue dans le film
+    (21674, 4920, 'lie'),  # Pierce Brosnan → joue dans le film
+    (21674, 4921, 'lie'),  # Pierce Brosnan → joue dans le film
+    (21674, 4922, 'lie'),  # Pierce Brosnan → joue dans le film
+    (21675, 4923, 'lie'),  # Daniel Craig → joue dans le film
+    (21675, 4924, 'lie'),  # Daniel Craig → joue dans le film
+    (21675, 4925, 'lie'),  # Daniel Craig → joue dans le film
+    (21675, 4926, 'lie'),  # Daniel Craig → joue dans le film
+    (21675, 4927, 'lie'),  # Daniel Craig → joue dans le film
+    (21676, 4921, 'lie'),  # Sophie Marceau → joue dans le film
+    (21657, 7109, 'lie'),  # Audrey Tautou → Coco Chanel : elle la joue dans Coco avant Chanel
+    (21634, 21659, 'lie'),  # Scorsese → De Niro : une dizaine de films ensemble
+    (21677, 5103, 'lie'),  # Warner Bros. → film du studio
+    (21677, 5134, 'lie'),  # Warner Bros. → film du studio
+    (21677, 5136, 'lie'),  # Warner Bros. → film du studio
+    (21677, 5138, 'lie'),  # Warner Bros. → film du studio
+    (21677, 582, 'lie'),  # Warner Bros. → Chuck Jones : les Looney Tunes
+    (21677, 581, 'lie'),  # Warner Bros. → Tex Avery
+    (21678, 5107, 'lie'),  # Metro-Goldwyn-Mayer → film du studio
+    (21678, 5112, 'lie'),  # Metro-Goldwyn-Mayer → film du studio
+    (21678, 5116, 'lie'),  # Metro-Goldwyn-Mayer → film du studio
+    (21678, 581, 'lie'),  # MGM → Tex Avery : Droopy
+    (21679, 579, 'lie'),  # The Walt Disney Company → Walt Disney : son fondateur
+    (21679, 594, 'lie'),  # The Walt Disney Company → film ou parc du groupe
+    (21679, 610, 'lie'),  # The Walt Disney Company → film ou parc du groupe
+    (21679, 612, 'lie'),  # The Walt Disney Company → film ou parc du groupe
+    (21679, 613, 'lie'),  # The Walt Disney Company → film ou parc du groupe
+    (21679, 625, 'lie'),  # The Walt Disney Company → film ou parc du groupe
+    (21679, 626, 'lie'),  # The Walt Disney Company → film ou parc du groupe
+    (21679, 627, 'lie'),  # The Walt Disney Company → film ou parc du groupe
+    (21679, 21613, 'lie'),  # Disney → Pixar : rachat en 2006
+    (21679, 21681, 'lie'),  # Disney → Marvel : rachat en 2009
+    (21680, 620, 'cree'),  # DreamWorks → Shrek
+    (21681, 1364, 'lie'),  # Marvel Comics → Spider-Man
+    (21681, 5139, 'lie'),  # Marvel → Avengers: Endgame
+    (21682, 1353, 'lie'),  # DC Comics → série de l'éditeur
+    (21682, 1355, 'lie'),  # DC Comics → série de l'éditeur
+    (21682, 1382, 'lie'),  # DC Comics → série de l'éditeur
+    (21682, 21681, 'rival'),  # DC Comics → Marvel Comics
+    (21683, 5029, 'lie'),  # Gaumont → film produit ou distribué
+    (21683, 5031, 'lie'),  # Gaumont → film produit ou distribué
+    (21683, 5036, 'lie'),  # Gaumont → film produit ou distribué
+    (21684, 20425, 'cree'),  # Mattel → La poupée Barbie
+    (1414, 1011, 'cree'),  # Boeing → avion de la marque
+    (1414, 1023, 'cree'),  # Boeing → avion de la marque
+    (1414, 1025, 'cree'),  # Boeing → avion de la marque
+    (1414, 1028, 'cree'),  # Boeing → avion de la marque
+    (1414, 1031, 'cree'),  # Boeing → avion de la marque
+    (1414, 1037, 'cree'),  # Boeing → avion de la marque
+    (21686, 1023, 'lie'),  # Pan Am → premier client du Boeing 707
+    (21686, 1031, 'lie'),  # Pan Am → premier client du Boeing 747
+    (21686, 1014, 'lie'),  # Pan Am → ses hydravions Clipper
+    (21686, 4820, 'lie'),  # Pan Am → la Rolex GMT-Master conçue pour ses pilotes
+    (21687, 1206, 'lie'),  # White Star Line → Olympic
+    (21687, 1207, 'lie'),  # White Star Line → Naufrage du Titanic
+    (21688, 13305, 'lie'),  # Pulitzer → Prix Pulitzer : créés par son legs
+    (21688, 1345, 'lie'),  # Pulitzer → The Yellow Kid : dans son New York World
+    (21688, 20416, 'lie'),  # Pulitzer → Les mots croisés : parus dans son New York World
+    (21689, 21688, 'rival'),  # Hearst → Pulitzer
+    (21689, 5109, 'influence'),  # Hearst → Citizen Kane
+    (21689, 1345, 'lie'),  # Hearst → The Yellow Kid : il débauche Outcault
+    (21690, 659, 'cree'),  # Lord Northcliffe → Daily Mail
+    (21690, 636, 'lie'),  # Lord Northcliffe → The Times : il le rachète en 1908
+    (21691, 668, 'cree'),  # Henry Luce → Time
+    (21692, 672, 'cree'),  # Beuve-Méry → Le Monde
+    (21693, 671, 'lie'),  # Lazareff → France-Soir
+    (21694, 677, 'cree'),  # Françoise Giroud → L'Express
+    (21695, 677, 'cree'),  # Servan-Schreiber → L'Express
+    (21696, 675, 'cree'),  # Prouvost → Paris Match
+    (21697, 674, 'cree'),  # Augstein → Der Spiegel
+    (21698, 684, 'cree'),  # Plenel → Mediapart
+    (21698, 672, 'lie'),  # Plenel → Le Monde : directeur de la rédaction
+    (21699, 1362, 'cree'),  # Goscinny → Astérix
+    (21699, 1357, 'lie'),  # Goscinny → Lucky Luke : scénariste
+    (21699, 11121, 'cree'),  # Goscinny → Le Petit Nicolas
+    (21699, 1361, 'cree'),  # Goscinny → Pilote : cofondateur
+    (21699, 1311, 'lie'),  # Goscinny → Uderzo
+    (21700, 1364, 'cree'),  # Stan Lee → Spider-Man
+    (21700, 21681, 'lie'),  # Stan Lee → Marvel
+    (21729, 1364, 'cree'),  # Steve Ditko → Spider-Man
+    (21701, 1355, 'cree'),  # Bob Kane → Batman
+    (21730, 1355, 'cree'),  # Bill Finger → Batman
+    (21702, 1373, 'cree'),  # Van Hamme → Thorgal
+    (21702, 1379, 'cree'),  # Van Hamme → XIII
+    (21703, 1382, 'cree'),  # Alan Moore → Watchmen
+    (21704, 1377, 'cree'),  # Geluck → Le Chat
+    (1377, 657, 'lie'),  # Le Chat → Le Soir : il y naît
+    (21705, 1363, 'cree'),  # Roba → Boule et Bill
+    (1363, 1354, 'lie'),  # Boule et Bill → Spirou : publiés dans le journal
+    (21706, 1345, 'cree'),  # Outcault → The Yellow Kid
+    (21707, 1348, 'cree'),  # Forton → Les Pieds Nickelés
+    (21708, 1375, 'cree'),  # Binet → Les Bidochon
+    (21709, 1385, 'cree'),  # Kishimoto → Naruto (manga)
+    (21709, 1282, 'influence'),  # Kishimoto → Naruto (série)
+    (21710, 1389, 'cree'),  # Isayama → L'Attaque des Titans (manga)
+    (21710, 1285, 'influence'),  # Isayama → L'Attaque des Titans (série)
+    (21711, 1276, 'influence'),  # Takeuchi → Sailor Moon
+    (21712, 611, 'cree'),  # Groening → Les Simpson
+    (21713, 1273, 'lie'),  # Dorothée → Club Dorothée
+    (21713, 605, 'lie'),  # Dorothée → Goldorak : diffusé dans Récré A2
+    (21714, 10904, 'cree'),  # Roddenberry → Star Trek
+    (21715, 5030, 'influence'),  # Rostand → Cyrano de Bergerac, le film
+    (21716, 5107, 'influence'),  # Baum → Le Magicien d'Oz
+    (21717, 5116, 'influence'),  # Lew Wallace → Ben-Hur
+    (21718, 5127, 'influence'),  # Philip K. Dick → Blade Runner
+    (21719, 5120, 'influence'),  # Mario Puzo → Le Parrain
+    (21720, 5125, 'influence'),  # Conrad → Apocalypse Now : d'après Au cœur des ténèbres
+    (9138, 5135, 'influence'),  # Tolkien → Le Seigneur des anneaux, le film
+    (12103, 5118, 'influence'),  # Roméo et Juliette → West Side Story
+    (330, 5118, 'cree'),  # Bernstein → West Side Story : la musique
+    (21721, 267, 'lie'),  # Morrison → The Doors
+    (21722, 280, 'lie'),  # Cobain → Nirvana
+    (21723, 274, 'lie'),  # Sting → The Police
+    (21731, 266, 'lie'),  # Roger Waters → Pink Floyd
+    (21732, 276, 'lie'),  # Robert Smith → The Cure
+    (21733, 282, 'lie'),  # Chris Martin → Coldplay
+    (21734, 277, 'lie'),  # Catherine Ringer → Les Rita Mitsouko
+    (21735, 278, 'lie'),  # Nicola Sirkis → Indochine
+    (21736, 272, 'lie'),  # Jean-Louis Aubert → Téléphone
+    (21722, 10128, 'courant'),  # Kurt Cobain → Le grunge
+    (21726, 202, 'lie'),  # Les Trois Ténors → l'un des trois
+    (21726, 21724, 'lie'),  # Les Trois Ténors → l'un des trois
+    (21726, 21725, 'lie'),  # Les Trois Ténors → l'un des trois
+    (21726, 20205, 'lie'),  # Les Trois Ténors → Thermes de Caracalla : premier concert
+    (21727, 20028, 'cree'),  # Kellogg → Les corn flakes
+    (21728, 20741, 'cree'),  # Hachette → Le Livre de Poche
 ]
