@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.22 du 5 décembre 2026';
+const VERSION_APPLI = '2.23 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1787,7 +1787,7 @@ async function actualiser() {
 async function exporter() {
   const images = typeof toutesLesImages === 'function' ? await toutesLesImages() : {};
   const contenuFichier = JSON.stringify({ application: 'Frise du temps', version: 2, exporte: new Date().toISOString(), fiches: donnees.fiches, reglages,
-    apprentissage: donnees.appr || {}, liens: donnees.liens || [], images }, null, 1);
+    apprentissage: donnees.appr || {}, liens: donnees.liens || [], supprimees: donnees.supprimees || [], images }, null, 1);
   const lien = document.createElement('a');
   lien.href = URL.createObjectURL(new Blob([contenuFichier], { type: 'application/json' }));
   lien.download = 'frise-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json';
@@ -1815,8 +1815,18 @@ function importer(fichier) {
         if (typeof f.k === 'number') propre.k = f.k;
         if (f.ec) propre.ec = true;
         if (f.perso) propre.perso = true;
+        // Période secondaire (règne, construction…)
+        if (typeof f.pl === 'string' && typeof f.pa === 'number' && typeof f.pb === 'number') {
+          Object.assign(propre, { pl: f.pl.slice(0, 60), pa: f.pa, pat: String(f.pat || ''), pb: f.pb, pbt: String(f.pbt || ''), pec: !!f.pec });
+        }
         if (existants.has(propre.id)) donnees.fiches[donnees.fiches.findIndex((x) => x.id === propre.id)] = propre;
         else { donnees.fiches.push(propre); ajoutees++; }
+      }
+      // Fiches du catalogue supprimées : elles restent supprimées
+      if (Array.isArray(d.supprimees)) {
+        const ids = d.supprimees.filter((id) => typeof id === 'string' && /^c\d+$/.test(id));
+        donnees.supprimees = [...new Set([...(donnees.supprimees || []), ...ids])];
+        donnees.fiches = donnees.fiches.filter((f) => !(f.k && !f.perso && ids.includes(f.id)));
       }
       // Apprentissage, liens et images de la sauvegarde
       if (d.apprentissage && typeof d.apprentissage === 'object') {
