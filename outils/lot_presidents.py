@@ -36,7 +36,7 @@ _FR = [
     (6022, 'Jacques Chirac', '1932-11-29', '2019-09-26', 4, "Deux fois Premier ministre (1974-1976 et 1986-1988), puis président : fin du service militaire obligatoire, quinquennat, refus de la guerre d'Irak en 2003.", 'Jacques Chirac', '1995-05-17', '2007-05-16'),
     (6023, 'Nicolas Sarkozy', '1955-01-28', 'en cours', 3, "Président pendant la crise financière de 2008 ; condamné par la justice après son mandat.", 'Nicolas Sarkozy', '2007-05-16', '2012-05-15'),
     (6024, 'François Hollande', '1954-08-12', 'en cours', 3, "Mariage pour tous, accord de Paris sur le climat ; président pendant les attentats de 2015.", 'François Hollande', '2012-05-15', '2017-05-14'),
-    (6025, 'Emmanuel Macron', '1977-12-21', 'en cours', 4, "Plus jeune président de la République, élu à 39 ans, réélu en 2022. Son second mandat se termine le 14 mai 2027.", 'Emmanuel Macron', '2017-05-14', 'en cours'),
+    (6025, 'Emmanuel Macron', '1977-12-21', 'en cours', 4, "Plus jeune président de la République, élu à 39 ans, réélu en 2022. Son second mandat s'achève dans la nuit du 13 au 14 mai 2027.", 'Emmanuel Macron', '2017-05-14', 'en cours'),
 ]
 
 _US = [

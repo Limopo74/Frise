@@ -1107,7 +1107,7 @@ FICHES += [
     (1125, AM, 'Lockheed C-130 Hercules', '1954-08-23', None, False, 3, False, "Avion de transport militaire le plus répandu, construit sans interruption depuis les années 1950.", W('Lockheed C-130 Hercules')),
     (1126, AM, 'Lockheed U-2', '1955-08-04', None, False, 2, False, "Avion espion à très haute altitude. L'un d'eux est abattu au-dessus de l'URSS en 1960.", W('Lockheed U-2')),
     (1127, AM, 'MiG-21', '1955-06-16', None, False, 3, False, "Chasseur soviétique supersonique le plus produit de l'histoire, utilisé par une soixantaine de pays.", W('Mikoyan-Gourevitch MiG-21')),
-    (1128, AM, 'Dassault Mirage III', '1956-11-17', None, False, 4, False, "Chasseur à aile delta, premier avion européen à Mach 2 en service. Célèbre après la guerre des Six Jours.", W('Dassault Mirage III')),
+    (1128, AM, 'Dassault Mirage III', '1956-11-17', None, False, 4, False, "Chasseur à aile delta, premier avion de combat d'Europe de l'Ouest à dépasser Mach 2 en vol horizontal, en 1958. Célèbre après la guerre des Six Jours.", W('Dassault Mirage III')),
     (1129, AM, 'McDonnell F-4 Phantom II', '1958-05-27', None, False, 3, False, "Chasseur-bombardier américain de la guerre du Viêt Nam, construit à plus de 5 000 exemplaires.", W('McDonnell Douglas F-4 Phantom II')),
     (1130, AM, 'Dassault Mirage IV', '1959-06-17', '2005-06-23', False, 3, False, "Bombardier supersonique porteur de la bombe atomique française de 1964 à 1996, puis avion de reconnaissance.", W('Dassault Mirage IV')),
     (1131, AM, 'Transall C-160', '1963-02-25', None, False, 2, False, "Avion de transport franco-allemand, pilier des opérations françaises en Afrique pendant 60 ans.", W('Transall C-160')),
