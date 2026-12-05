@@ -48,7 +48,7 @@ LOT_AD = [
     (20834, AD, 'Balto et la course du sérum', '1925-02-02', None, False, 2, False, "Des attelages de chiens apportent à Nome, en Alaska, le sérum contre la diphtérie.", wp('Course au sérum vers Nome de 1925')),
     (20835, AD, 'Le hamster doré', '1930', None, False, 1, False, "Le zoologiste Israel Aharoni capture une famille en Syrie ; presque tous les hamsters en descendent.", wp('Hamster doré')),
     (20836, AD, 'Hachikō', '1925', '1935-03-08', False, 2, False, "À Tokyo, ce chien attend chaque jour à la gare de Shibuya son maître mort.", wp('Hachikō')),
-    (20837, AD, 'Lassie', '1943', None, False, 1, False, "Le film Fidèle Lassie fait de la colley l'héroïne de toute une génération.", wp('Lassie')),
+    (20837, AD, 'Lassie', '1943', None, False, 1, False, "Le film Fidèle Lassie fait de Lassie, une chienne colley, l'héroïne de toute une génération.", wp('Lassie')),
     (20838, AD, 'La litière pour chats', '1947', None, False, 1, False, "Ed Lowe propose de l'argile absorbante : les chats peuvent vivre dedans.", wp('Litière pour chat')),
     (20839, AD, 'Le discours Checkers', '1952-09-23', None, False, 1, False, "Accusé, Nixon jure à la télévision qu'il gardera le chien offert à ses filles.", wp('Discours Checkers')),
     (20840, AD, 'La zoothérapie', '1961', None, False, 1, False, "Le psychologue Boris Levinson décrit l'aide que son chien apporte aux enfants qu'il soigne.", wp('Zoothérapie')),

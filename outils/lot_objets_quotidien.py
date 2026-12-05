@@ -49,7 +49,7 @@ LOT_OQ = [
     (20735, OQ, 'Le moulin-légumes Moulinex', '1932', None, False, 1, False, "Jean Mantelet invente un presse-purée parce que celle de sa femme a des grumeaux.", wp('Moulinex')),
     (20736, OQ, 'Le chariot de supermarché', '1937', None, False, 1, False, "Sylvan Goldman met deux paniers sur une chaise pliante à roulettes.", wp('Chariot de supermarché')),
     (20737, OQ, 'Le stylo à bille', '1938', None, False, 2, False, "Le journaliste hongrois László Bíró brevète un stylo à bille ; Bic le rendra bon marché.", wp('Stylo à bille')),
-    (20738, OQ, 'Les bas nylon', '1940-05-15', None, False, 2, False, "Quatre millions de paires vendues en deux jours aux États-Unis.", wp('Bas (vêtement)')),
+    (20738, OQ, 'Les bas nylon', '1940-05-15', None, False, 2, False, "Le jour de leur mise en vente aux États-Unis, la ruée est telle que quatre millions de paires partent en quelques jours.", wp('Bas (vêtement)')),
     (20739, OQ, 'Le Tupperware', '1946', None, False, 1, False, "Des boîtes en plastique hermétiques, vendues pendant des réunions à domicile.", wp('Tupperware')),
     (20740, OQ, 'La télécommande', '1950', None, False, 1, False, "La « Lazy Bones » de Zenith, reliée au téléviseur par un fil.", wp('Télécommande')),
     (20741, OQ, 'Le Livre de Poche', '1953-02-09', None, False, 2, False, "Hachette lance des romans à petit prix ; le premier est Kœnigsmark de Pierre Benoit.", wp('Le Livre de poche')),

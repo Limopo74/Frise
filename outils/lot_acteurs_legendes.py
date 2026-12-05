@@ -29,7 +29,7 @@ LOT_ACT = [
     (14424, ACT, 'Elizabeth Taylor', '1932-02-27', '2011-03-23', False, 2, True, 'Enfant star puis Cléopâtre ; engagée très tôt contre le sida.', 'u:https://fr.wikipedia.org/w/index.php?search=Elizabeth%20Taylor'),
     (14425, ACT, 'Jean-Paul Belmondo', '1933-04-09', '2021-09-06', False, 2, True, "À bout de souffle puis les films d'action dont il fait lui-même les cascades.", 'u:https://fr.wikipedia.org/w/index.php?search=Jean-Paul%20Belmondo'),
     (14426, ACT, 'Alain Delon', '1935-11-08', '2024-08-18', False, 2, True, 'Plein Soleil, Le Guépard, Le Samouraï.', 'u:https://fr.wikipedia.org/w/index.php?search=Alain%20Delon'),
-    (14427, ACT, 'Romy Schneider', '1938-09-23', '1982-05-29', False, 2, True, 'Sissi, puis grande actrice du cinéma français : César, Les Choses de la vie.', 'u:https://fr.wikipedia.org/w/index.php?search=Romy%20Schneider'),
+    (14427, ACT, 'Romy Schneider', '1938-09-23', '1982-05-29', False, 2, True, 'Sissi, puis grande actrice du cinéma français : Les Choses de la vie, César et Rosalie.', 'u:https://fr.wikipedia.org/w/index.php?search=Romy%20Schneider'),
 ]
 
 LOT_LEG = [
