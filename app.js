@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.30 du 5 décembre 2026';
+const VERSION_APPLI = '2.31 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -606,7 +606,7 @@ function brancherFicheApprendre() {}
 function groupesVisibles(iMin, dansVue) {
   const masquees = new Set(reglages.masquees);
   const rubMasquees = new Set(reglages.rubMasquees);
-  const garde = (f) => FAM[f.f] && !masquees.has(f.f) && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix) && dansVue(f) && !(quiz && quiz.cible === f.id);
+  const garde = (f) => FAM[f.f] && !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix) && dansVue(f) && !(quiz && quiz.cible === f.id);
   const parDate = (p, q) => p.a - q.a;
   if (reglages.melange) return [{ fam: null, fiches: donnees.fiches.filter(garde).sort(parDate) }];
   return FAMILLES.filter((fam) => !masquees.has(fam.id))
@@ -1273,7 +1273,8 @@ function ouvrirFiche(id, retour) {
 function allerAFiche(id, retour) {
   const f = donnees.fiches.find((x) => x.id === id);
   if (!f) return;
-  if (reglages.masquees.includes(f.f) || (f.r && reglages.rubMasquees.includes(f.r))) {
+  if (reglages.masquees.includes(f.f) || (f.r && reglages.rubMasquees.includes(f.r)) || (f.p && reglages.sansPersonnages)) {
+    if (f.p) reglages.sansPersonnages = false;
     reglages.masquees = reglages.masquees.filter((x) => x !== f.f);
     reglages.rubMasquees = reglages.rubMasquees.filter((x) => x !== f.r);
     sauvegarder();
@@ -1466,6 +1467,7 @@ function ouvrirFamilles() {
     '<p class="titre-feuille" data-i="couches">Familles affichées</p>' +
     '<div class="actions" style="margin:0 0 10px"><button class="bouton discret" id="tout">Tout afficher</button><button class="bouton discret" id="rien">Tout désélectionner</button></div>' +
     '<div class="grille-familles">' +
+    '<button class="choix-famille" id="personnages" aria-pressed="' + !reglages.sansPersonnages + '"><span class="case case-personnes"></span>Personnages <span style="color:var(--gris)">' + donnees.fiches.filter((f) => f.p).length + '</span></button>' +
     FAMILLES.map((x) => {
       const nb = donnees.fiches.filter((f) => f.f === x.id).length;
       const on = !masquees.has(x.id);
@@ -1512,10 +1514,17 @@ function ouvrirFamilles() {
       sauvegarder(); demanderDessin();
     };
   });
-  document.getElementById('tout').onclick = () => { reglages.masquees = []; reglages.rubMasquees = []; sauvegarder(); demanderDessin(); ouvrirFamilles(); };
+  // Personnages : toutes les vies, dans toutes les familles, d'un seul geste
+  document.getElementById('personnages').onclick = (e) => {
+    reglages.sansPersonnages = !reglages.sansPersonnages;
+    e.currentTarget.setAttribute('aria-pressed', String(!reglages.sansPersonnages));
+    sauvegarder(); demanderDessin();
+  };
+  document.getElementById('tout').onclick = () => { reglages.masquees = []; reglages.rubMasquees = []; reglages.sansPersonnages = false; sauvegarder(); demanderDessin(); ouvrirFamilles(); };
   document.getElementById('rien').onclick = () => {
     reglages.masquees = FAMILLES.map((x) => x.id);
     reglages.rubMasquees = [...famDe.keys()];
+    reglages.sansPersonnages = true;
     sauvegarder(); demanderDessin(); ouvrirFamilles();
   };
 }
@@ -1625,7 +1634,7 @@ function resumesReglages() {
   return {
     ecran: 'Apparence ' + ({ clair: 'claire', sombre: 'sombre' }[reglages.theme] || 'auto') + ' · Frise ' +
       ({ bas: 'temps en bas', vertical: 'temps qui descend', horizontal: 'couchée' }[reglages.sens] || 'auto') + ' · Texte ' + ({ petit: 'petit', grand: 'grand' }[reglages.taille] || 'normal'),
-    frise: 'Familles ' + (reglages.melange ? 'mêlées' : 'séparées') + ' · ' + nbFam + ' sur ' + FAMILLES.length + ' affichées',
+    frise: 'Familles ' + (reglages.melange ? 'mêlées' : 'séparées') + ' · ' + nbFam + ' sur ' + FAMILLES.length + ' affichées' + (reglages.sansPersonnages ? ' · sans personnages' : ''),
     noms: [{ moins: 'L’essentiel', plus: 'Plus de noms' }[reglages.densite], phrase(aCote) || 'Noms seuls'].filter(Boolean).join(' · '),
     gestes: phrase(gestes) || 'Tout désactivé',
     vie: /^-?\d{1,4}$/.test(reglages.naissance) ? 'Naissance en ' + reglages.naissance : 'Année de naissance non indiquée',
@@ -1754,7 +1763,7 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: false, masquees: [], rubMasquees: [] });
+    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: false, masquees: [], rubMasquees: [], sansPersonnages: false });
     vue.oy = 0;
     appliquerTheme(); lireCouleurs(); largeurs.clear(); coupes.clear(); redimensionner(); borner(); appliquerBoutonsZoom();
     sauvegarder(); ouvrirReglages();
@@ -1900,10 +1909,10 @@ function apresDessin() {
 }
 function montrerVide() {
   const masquees = new Set(reglages.masquees), rubMasquees = new Set(reglages.rubMasquees);
-  const visibles = donnees.fiches.filter((f) => FAM[f.f] && !masquees.has(f.f) && !(f.r && rubMasquees.has(f.r)));
+  const visibles = donnees.fiches.filter((f) => FAM[f.f] && !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && !(f.r && rubMasquees.has(f.r)));
   if (!visibles.length) {
     videEl.innerHTML = '<p>Aucune famille affichée</p><button class="bouton discret" id="vide-tout">Tout afficher</button>';
-    document.getElementById('vide-tout').onclick = () => { reglages.masquees = []; reglages.rubMasquees = []; sauvegarder(); videEl.hidden = true; demanderDessin(); };
+    document.getElementById('vide-tout').onclick = () => { reglages.masquees = []; reglages.rubMasquees = []; reglages.sansPersonnages = false; sauvegarder(); videEl.hidden = true; demanderDessin(); };
   } else {
     const ecart = (f) => { const b = f.b != null ? f.b : f.a; return vue.c < f.a ? f.a - vue.c : vue.c > b ? vue.c - b : 0; };
     const proche = visibles.reduce((m, f) => (ecart(f) < ecart(m) || (ecart(f) === ecart(m) && f.i > m.i) ? f : m));

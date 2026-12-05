@@ -9,6 +9,6 @@ Une frise chronologique sans début ni fin, qui se parcourt comme une carte.
 
 Les fiches que vous ajoutez restent dans votre téléphone. Elles ne sont jamais envoyées sur GitHub ni ailleurs. Le bouton « Exporter mes fiches » des réglages crée un fichier de sauvegarde à garder de côté.
 
-Les fiches recherchées et sourcées (automobile, architectes, peintres…) sont dans `catalogue.js`, produit par `outils/generer_catalogue.py` à partir de `outils/fiches_source.py`. À chaque mise à jour, l'application ajoute les nouvelles fiches sans toucher à celles que vous avez créées ou modifiées. Chaque fiche a une sous-catégorie, que l'on peut masquer depuis l'icône des familles.
+Les fiches recherchées et sourcées (automobile, architectes, peintres…) sont dans `catalogue.js`, produit par `outils/generer_catalogue.py` à partir de `outils/fiches_source.py`. À chaque mise à jour, l'application ajoute les nouvelles fiches sans toucher à celles que vous avez créées ou modifiées. Chaque fiche a une sous-catégorie, que l'on peut masquer depuis l'icône des familles. Le choix « Personnages », au même endroit, masque ou réaffiche d'un coup toutes les personnes, quelle que soit leur famille.
 
 Fichiers : `index.html`, `style.css`, `app.js` (la frise), `catalogue.js` (les fiches recherchées, produites par `outils/`), `sw.js` (usage hors ligne), `manifest.webmanifest` (installation sur l’écran d’accueil).

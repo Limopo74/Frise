@@ -153,6 +153,9 @@ button { cursor: pointer; }
 .choix-famille { display: flex; align-items: center; gap: 10px; height: 40px; border: 0; background: none; font-size: 14px; text-align: left; padding: 0; }
 .choix-famille .case { width: 20px; height: 20px; border: 2px solid; flex: none; }
 .choix-famille[aria-pressed="false"] { opacity: .5; }
+/* Personnages : toutes familles confondues, donc sans couleur de famille */
+.choix-famille .case-personnes { border-color: var(--encre); border-radius: 50%; }
+.choix-famille[aria-pressed="true"] .case-personnes { background: var(--encre); }
 .sous-categories { display: flex; flex-direction: column; gap: 8px; }
 .groupe-rub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .groupe-rub .nom-fam { font-size: 12px; font-weight: 700; min-width: 92px; }

@@ -330,7 +330,7 @@ function appuiJeu(x, y) {
 
 function demarrerJeu() {
   const masquees = new Set(reglages.masquees);
-  const pool = donnees.fiches.filter((f) => !masquees.has(f.f) && f.a > -5000 && f.a < ANNEE_EN_COURS);
+  const pool = donnees.fiches.filter((f) => !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && f.a > -5000 && f.a < ANNEE_EN_COURS);
   const prioritaires = pool.filter((f) => etatAppr(f.id).r);
   const autres = pool.filter((f) => !etatAppr(f.id).r && f.i >= 3);
   const melanger = (t) => t.map((v) => [Math.random(), v]).sort((p, q) => p[0] - q[0]).map((v) => v[1]);
