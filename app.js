@@ -124,8 +124,10 @@ function synchroniserCatalogue() {
   donnees.fiches = donnees.fiches.filter((f) => !(f.ex && !f.k && remplacees.has(f.n)));
   const parId = new Map(donnees.fiches.map((f, i) => [f.id, i]));
   const ids = new Set();
+  const supprimees = new Set(donnees.supprimees || []);
   for (const c of CATALOGUE.fiches) {
     const fiche = depuisCatalogue(c);
+    if (supprimees.has(fiche.id)) continue;
     ids.add(fiche.id);
     const i = parId.get(fiche.id);
     if (i == null) donnees.fiches.push(fiche);
@@ -1364,6 +1366,8 @@ function ouvrirFormulaire(f) {
   if (suppr) suppr.onclick = () => {
     if (suppr.dataset.sur !== 'oui') { suppr.dataset.sur = 'oui'; suppr.textContent = 'Toucher encore pour supprimer définitivement'; return; }
     donnees.fiches = donnees.fiches.filter((x) => x.id !== f.id);
+    // Une fiche du catalogue supprimée ne revient pas à la mise à jour suivante
+    if (f.k) donnees.supprimees = [...new Set([...(donnees.supprimees || []), f.id])];
     vue.choix = null; vue.couloir = false;
     sauvegarder(); fermerFeuille(); demanderDessin();
     message('Fiche supprimée');
@@ -1625,6 +1629,7 @@ function ouvrirReglages() {
   if (btRemettre) btRemettre.onclick = () => {
     reglages.sansCatalogue = false;
     donnees.catalogue = null;
+    donnees.supprimees = [];
     synchroniserCatalogue();
     largeurs.clear(); sauvegarder(); demanderDessin(); ouvrirReglages();
     message('Fiches du catalogue remises');
