@@ -247,41 +247,234 @@ function liensOrdonnes(id) {
     .filter((o) => o.autre)
     .sort((p, q) => q.autre.i - p.autre.i || (p.autre.p ? 1 : 0) - (q.autre.p ? 1 : 0) || p.autre.a - q.autre.a);
 }
-const MAX_FILS = 8;
+const MAX_FILS = 8, MAX_FILS_MODE = 24;
 function dessinerLiens(haut, bas) {
   if (!vue.choix) return;
   const liens = liensDe(vue.choix);
   if (!liens.length) return;
   const zone = (id) => zonesTouche.find((z) => z.id === id);
-  const depart = zone(vue.choix);
-  if (!depart) return;
+  const enMode = !!modeLiens && modeLiens.id === vue.choix;
+  const H0 = haut != null ? haut : 0, B0 = Math.min(bas != null ? bas : H, basBarreLiens());
   // Les traits fins du ruban sont bas : on vise leur milieu, pas celui d'un nom
   const cx = (z) => z.x + Math.min(z.w, 60) / 2, cy = (z) => z.y + Math.min(z.h, 26) / 2;
   // Un fil ne va que vers un nom visible : les fiches sorties de l'écran ou cachées sous le ruban sont ignorées
   const visible = (z) => {
     const y = cy(z), x = cx(z);
-    if (x < 0 || x > W || y < (haut != null ? haut : 0) || y > (bas != null ? bas : H)) return false;
+    if (x < 0 || x > W || y < H0 || y > B0) return false;
     return z.ruban || !zoneVies || y < zoneVies.haut;
   };
-  if (!visible(depart)) return;
+  const depart = zone(vue.choix);
   ctx.save();
-  if (haut != null) { ctx.beginPath(); ctx.rect(0, haut, W, bas - haut); ctx.clip(); }
-  ctx.strokeStyle = couleurs.encre; ctx.globalAlpha = 0.6; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
-  // Au plus 8 fils, dans l'ordre de la fiche, pour que la frise reste lisible
-  let nb = 0;
-  for (const { l } of liensOrdonnes(vue.choix)) {
-    if (nb >= MAX_FILS) break;
-    const autre = zone(l.a === vue.choix ? l.b : l.a);
+  ctx.beginPath(); ctx.rect(0, H0, W, B0 - H0); ctx.clip();
+  if (enMode) dessinerHorsCadre(H0, B0);
+  if (!depart) { ctx.restore(); return; }
+  // En mode Liens, une longue période commencée hors de l'écran garde son point de départ au bord
+  // En mode Liens, les fils partent et arrivent juste devant les noms, pour ne pas barrer le texte ;
+  // une longue période commencée hors de l'écran garde son point de départ au bord
+  let x0 = enMode ? depart.x - 4 : cx(depart), y0 = cy(depart);
+  if (enMode && depart.x + depart.w > 12 && depart.x < W - 12) x0 = Math.min(Math.max(x0, 10), W - 14);
+  if (enMode ? (x0 < 0 || x0 > W || y0 < H0 || y0 > B0) : !visible(depart)) { ctx.restore(); return; }
+  const choisie = donnees.fiches.find((f) => f.id === vue.choix);
+  const actuel = enMode && modeLiens.i >= 0 ? modeLiens.ordre[modeLiens.i] : null;
+  const fils = [];
+  for (const { l, autre: fa } of liensOrdonnes(vue.choix)) {
+    if (fils.length >= (enMode ? MAX_FILS_MODE : MAX_FILS)) break;
+    const autre = zone(fa.id);
     if (!autre || !visible(autre)) continue;
-    nb++;
-    const x0 = cx(depart), y0 = cy(depart), x1 = cx(autre), y1 = cy(autre);
+    const x1 = enMode ? autre.x - 4 : cx(autre), y1 = cy(autre);
+    // Mode Liens : des arcs qui s'ouvrent vers la gauche, de plus en plus larges avec l'écart
+    const q = enMode ? { qx: Math.max(0, Math.min(x0, x1) - 18 - Math.abs(y1 - y0) * 0.18), qy: (y0 + y1) / 2 }
+      : { qx: (x0 + x1) / 2 + (y1 - y0) * 0.25, qy: (y0 + y1) / 2 - (x1 - x0) * 0.25 };
+    fils.push({ l, id: fa.id, x1, y1, qx: q.qx, qy: q.qy });
+  }
+  if (!enMode) {
+    // Hors du mode Liens : un fil discret, en pointillé
+    ctx.strokeStyle = couleurs.encre; ctx.globalAlpha = 0.6; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
+    for (const o of fils) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(o.qx, o.qy, o.x1, o.y1); ctx.stroke(); }
+    ctx.restore();
+    return;
+  }
+  // Mode Liens : fils pleins, couleur de la famille ; pendant le parcours, le lien en cours ressort
+  ctx.strokeStyle = FAM[choisie.f].couleur; ctx.lineCap = 'round';
+  for (const o of fils) {
+    const lui = o.id === actuel;
+    ctx.globalAlpha = actuel ? (lui ? 1 : 0.18) : 0.75;
+    ctx.lineWidth = lui ? 3 : 1.8;
+    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(o.qx, o.qy, o.x1, o.y1); ctx.stroke();
+    ctx.beginPath(); ctx.arc(o.x1, o.y1, lui ? 4 : 3, 0, 2 * Math.PI); ctx.fillStyle = ctx.strokeStyle; ctx.fill();
+  }
+  // Le genre de lien écrit sur le fil, près de la fiche liée (tous s'ils sont peu nombreux, sinon celui du parcours)
+  const pol = police(600, 11);
+  ctx.font = pol; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+  for (const o of fils) {
+    if (actuel ? o.id !== actuel : fils.length > 6) continue;
+    const t = TYPES_LIENS[o.l.t] ? TYPES_LIENS[o.l.t][o.l.a === vue.choix ? 0 : 1] : 'lié à';
+    const k = 0.8, u = 1 - k;
+    const px = u * u * x0 + 2 * u * k * o.qx + k * k * o.x1, py = u * u * y0 + 2 * u * k * o.qy + k * k * o.y1;
+    const w = largeurTexte(t, pol) + 12;
+    const bx = Math.min(Math.max(px, w / 2 + 4), W - w / 2 - 4);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = couleurs.fond; ctx.strokeStyle = FAM[choisie.f].couleur; ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(x0, y0);
-    ctx.quadraticCurveTo((x0 + x1) / 2 + (y1 - y0) * 0.25, (y0 + y1) / 2 - (x1 - x0) * 0.25, x1, y1);
-    ctx.stroke();
+    if (ctx.roundRect) ctx.roundRect(bx - w / 2, py - 9, w, 18, 9); else ctx.rect(bx - w / 2, py - 9, w, 18);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = couleurs.encre; ctx.fillText(t, bx, py + 0.5);
   }
   ctx.restore();
 }
+
+// Mode Liens : les fiches liées hors de l'écran sont comptées au bord, du côté où elles se trouvent
+function dessinerHorsCadre(H0, B0) {
+  const g = vue.c - vue.s / 2, d = vue.c + vue.s / 2;
+  let avant = 0, apres = 0;
+  for (const id of modeLiens.ids) {
+    const f = donnees.fiches.find((x) => x.id === id);
+    if (!f) continue;
+    if ((f.b != null ? f.b : f.a) < g) avant++; else if (f.a > d) apres++;
+  }
+  const pol = police(700, 12);
+  ctx.save();
+  ctx.font = pol; ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
+  const marque = (n, sens) => {
+    if (!n) return;
+    const t = sens < 0 ? (VERTICAL ? '↑ ' : '← ') + n : n + (VERTICAL ? ' ↓' : ' →');
+    const w = largeurTexte(t, pol) + 16;
+    let x, y;
+    if (VERTICAL) { x = (RUBAN + W - HAUT_VIE) / 2; y = sens < 0 ? H0 + 18 : B0 - 18; }
+    else { y = (H0 + B0) / 2; x = sens < 0 ? RUBAN + w / 2 + 10 : W - w / 2 - 6; }
+    ctx.fillStyle = couleurs.encre; ctx.globalAlpha = 0.85;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x - w / 2, y - 12, w, 24, 12); else ctx.rect(x - w / 2, y - 12, w, 24);
+    ctx.fill();
+    ctx.globalAlpha = 1; ctx.fillStyle = couleurs.fond; ctx.fillText(t, x, y + 0.5);
+  };
+  marque(avant, -1); marque(apres, 1);
+  ctx.restore();
+}
+
+/* ---------- Mode Liens : la fiche se réduit à une barre, la frise ne montre qu'elle et ses fiches liées ---------- */
+
+const barreLiens = document.createElement('div');
+barreLiens.id = 'barre-liens';
+barreLiens.hidden = true;
+barreLiens.setAttribute('role', 'group');
+barreLiens.setAttribute('aria-label', 'Liens de la fiche');
+barreLiens.innerHTML =
+  '<button id="bl-jouer" aria-label="Parcourir les liens"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="lecture" d="M6.5 4.5v11l9-5.5Z"/><path class="pause" d="M7 4.5v11M13 4.5v11"/></svg></button>' +
+  '<button id="bl-texte"><b></b><span></span></button>' +
+  '<button id="bl-fermer" aria-label="Quitter les liens"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg></button>';
+document.body.appendChild(barreLiens);
+const PAUSE_LIEN = 2400;
+
+function entrerLiens(f) {
+  const autres = liensOrdonnes(f.id).map((o) => o.autre);
+  if (!autres.length) return;
+  const ordre = autres.slice().sort((p, q) => p.a - q.a || q.i - p.i).map((o) => o.id);
+  fermerFeuille();
+  modeLiens = { id: f.id, ids: new Set(ordre), ordre, i: -1, joue: false, tm: 0 };
+  vue.choix = f.id; vue.couloir = false; vue.oy = 0;
+  document.body.classList.add('mode-liens');
+  barreLiens.hidden = false;
+  majBarreLiens();
+  synchroRetour();
+  cadrerLiens();
+}
+// Toute la fiche et ses liens à l'écran (sans les quelques fiches très éloignées : elles sont comptées au bord)
+function cadrerLiens() {
+  if (!modeLiens) return;
+  const liste = [modeLiens.id, ...modeLiens.ordre].map((id) => donnees.fiches.find((x) => x.id === id)).filter(Boolean);
+  const p = periodeSelection(liste);
+  if (!p) return;
+  vue.oy = 0;
+  // Puis les familles défilent jusqu'à la fiche choisie, d'où partent les fils
+  allerVers((p.debut + p.fin) / 2, Math.max(8, (p.fin - p.debut) * 1.25), () => defilerVersLien(liste[0]));
+}
+function quitterLiens() {
+  if (!modeLiens) return;
+  clearTimeout(modeLiens.tm);
+  modeLiens = null;
+  document.body.classList.remove('mode-liens');
+  barreLiens.hidden = true;
+  vue.oy = 0;
+  synchroRetour();
+  demanderDessin();
+}
+function majBarreLiens() {
+  const m = modeLiens;
+  if (!m) return;
+  const f = donnees.fiches.find((x) => x.id === m.id);
+  const b = barreLiens.querySelector('b'), sp = barreLiens.querySelector('#bl-texte span');
+  const n = m.ordre.length;
+  if (m.i >= 0) {
+    const o = donnees.fiches.find((x) => x.id === m.ordre[m.i]);
+    const l = liensDe(m.id).find((x) => x.a === o.id || x.b === o.id);
+    const t = l && TYPES_LIENS[l.t] ? TYPES_LIENS[l.t][l.a === m.id ? 0 : 1] : 'lié à';
+    b.textContent = formatAn(o.a) + ' · ' + o.n;
+    sp.textContent = t + ' · ' + (m.i + 1) + ' sur ' + n;
+  } else {
+    b.textContent = f ? f.n : '';
+    sp.textContent = n + (n > 1 ? ' liens' : ' lien');
+  }
+  barreLiens.classList.toggle('joue', m.joue);
+  document.getElementById('bl-jouer').setAttribute('aria-label', m.joue ? 'Arrêter le parcours' : 'Parcourir les liens');
+}
+// Parcours : un lien après l'autre, dans l'ordre du temps ; la frise ne bouge que si la fiche liée est hors de l'écran
+function pasLiens() {
+  const m = modeLiens;
+  if (!m || !m.joue) return;
+  m.i++;
+  if (m.i >= m.ordre.length) { m.joue = false; m.i = -1; majBarreLiens(); cadrerLiens(); return; }
+  const f = donnees.fiches.find((x) => x.id === m.ordre[m.i]);
+  majBarreLiens();
+  if (f) amenerLien(f);
+  m.tm = setTimeout(pasLiens, PAUSE_LIEN);
+}
+function amenerLien(f) {
+  const g = vue.c - vue.s / 2, d = vue.c + vue.s / 2, marge = vue.s * 0.06;
+  const A = f.a, B = f.b != null ? f.b : f.a;
+  const signaler = () => { defilerVersLien(f); eclat = { id: f.id, t0: performance.now() }; demanderDessin(); };
+  if (B < g + marge || A > d - marge) allerVers(Math.min(Math.max(vue.c, B - vue.s / 2 + marge * 2), A + vue.s / 2 - marge * 2), vue.s, signaler);
+  else signaler();
+}
+// Fait défiler les familles jusqu'au nom de la fiche liée s'il est caché en haut ou en bas
+function defilerVersLien(f) {
+  dessiner(performance.now());
+  const z = zonesTouche.find((x) => x.id === f.id) || placesFiches.get(f.id);
+  if (!z) return;
+  const oy0 = vue.oy;
+  let oy1 = oy0;
+  if (VERTICAL) {
+    if (z.x < RUBAN + 4 || z.x + z.w > W - HAUT_VIE - 4) oy1 = oy0 + z.x - RUBAN - 30;
+  } else {
+    const bas = Math.min(H - BANDE - BAS, basBarreLiens());
+    if (z.y < HAUT_VIE + 30 || z.y > bas - 30) oy1 = oy0 + z.y - (HAUT_VIE + bas) / 2;
+  }
+  if (oy1 === oy0) return;
+  const t0 = performance.now(), T = mouvementReduit.matches ? 0 : 260;
+  const pas = (m) => {
+    const q = T ? Math.min(1, (m - t0) / T) : 1;
+    vue.oy = oy0 + (oy1 - oy0) * (1 - Math.pow(1 - q, 3));
+    borner(); dessiner(m);
+    if (q < 1) requestAnimationFrame(pas);
+  };
+  requestAnimationFrame(pas);
+}
+document.getElementById('bl-jouer').onclick = () => {
+  const m = modeLiens;
+  if (!m) return;
+  clearTimeout(m.tm);
+  m.joue = !m.joue;
+  if (m.joue) { if (m.i >= m.ordre.length - 1) m.i = -1; pasLiens(); } else majBarreLiens();
+};
+// Le texte de la barre rouvre la fiche affichée : la fiche choisie, ou le lien en cours pendant le parcours
+document.getElementById('bl-texte').onclick = () => {
+  const m = modeLiens;
+  if (!m) return;
+  const id = m.i >= 0 ? m.ordre[m.i] : m.id;
+  quitterLiens();
+  allerAFiche(id);
+};
+document.getElementById('bl-fermer').onclick = quitterLiens;
 
 /* ---------- Images des fiches (gardées dans le téléphone) ---------- */
 
@@ -367,6 +560,7 @@ function blocFicheApprendre(f, partie) {
     });
   return '<div id="fa-photo"></div>' +
     '<p class="petit-titre" data-i="lien">Liens' + (puces.length > 8 ? ' <span class="nb-liens">' + puces.length + '</span>' : '') + '</p><div class="puces">' +
+    (puces.length ? '<button class="puce voir-liens" id="fa-voir-liens">Voir sur la frise</button>' : '') +
     puces.slice(0, 8).join('') +
     (puces.length > 8 ? '<span class="liens-suite" hidden>' + puces.slice(8).join('') + '</span><button class="puce ajout" id="fa-plus-liens">Voir les ' + (puces.length - 8) + ' autres</button>' : '') +
     '<button class="puce ajout" id="fa-lier">Ajouter un lien</button></div>' +
@@ -375,6 +569,8 @@ function blocFicheApprendre(f, partie) {
 }
 
 function brancherFicheApprendre(f) {
+  const voirLiens = document.getElementById('fa-voir-liens');
+  if (voirLiens) voirLiens.onclick = () => entrerLiens(f);
   const plus = document.getElementById('fa-plus-liens');
   if (plus) plus.onclick = () => { contenu.querySelector('.liens-suite').hidden = false; plus.remove(); };
   const revoir = document.getElementById('fa-revoir');

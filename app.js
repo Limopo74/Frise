@@ -51,11 +51,12 @@ function dansTheme(t, f) {
   return liesTheme.get(t.id).has(f.id);
 }
 function alphaTheme(f) {
+  if (modeLiens) return 1;
   const t = themeActif();
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.30 du 5 décembre 2026';
+const VERSION_APPLI = '3.31 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -238,6 +239,8 @@ const ctx = toile.getContext('2d');
 let W = 0, H = 0, DPR = 1, BANDE = 40, HAUT_VIE = 0, oyMax = 0;
 let couleurs = {};
 let zonesTouche = [];
+// Place de chaque nom posé dans les couloirs, même hors de l'écran (frise couchée) : sert à y faire défiler
+let placesFiches = new Map();
 let dessinPrevu = false;
 
 function lireCouleurs() {
@@ -656,7 +659,7 @@ function apresPanneauFamilles() {
 /* ---------- Familles épinglées : gardées au-dessus du ruban, quoi qu'on fasse défiler ---------- */
 
 const MAX_EPINGLEES = 3;
-const estEpinglee = (id) => !VERTICAL && !reglages.melange && reglages.epinglees.includes(id);
+const estEpinglee = (id) => !VERTICAL && !reglages.melange && !modeLiens && reglages.epinglees.includes(id);
 function basculerEpingle(id) {
   if (!FAM[id]) return;
   if (reglages.epinglees.includes(id)) {
@@ -700,7 +703,7 @@ function dessinerFrise(maintenant) {
 
   const choisie = vue.choix ? donnees.fiches.find((f) => f.id === vue.choix) : null;
   let corA = 0, corB = 0;
-  if (vue.couloir && choisie) {
+  if ((vue.couloir || modeLiens) && choisie) {
     corA = choisie.b != null ? choisie.a : choisie.a - 0.5;
     corB = choisie.b != null ? choisie.b : choisie.a + 0.5;
     const x0 = Math.max(-2, X(corA)), x1 = Math.min(W + 2, X(corB));
@@ -714,7 +717,7 @@ function dessinerFrise(maintenant) {
   // Couloirs des familles : on range les fiches visibles en lignes sans chevauchement
   const iMin = importanceMini();
   // Une fiche ouverte monte du bas : le ruban se pose au-dessus d'elle, pour garder les vies en vue
-  const basRuban = Math.max(hautZone + 140, Math.min(basZone, basFeuille()));
+  const basRuban = Math.max(hautZone + 140, Math.min(basZone, basFeuille(), basBarreLiens()));
   // Au-dessus d'une feuille, la place est comptée : le ruban en prend au moins les trois cinquièmes
   const part = basRuban < basZone ? Math.max(0.6, partVies()) : partVies();
   const hautVies = rubanActif() ? Math.max(POIGNEE_VIES, Math.round((basRuban - hautZone) * part)) : 0;
@@ -722,6 +725,7 @@ function dessinerFrise(maintenant) {
   const masquees = new Set(reglages.masquees);
   const rubMasquees = new Set(reglages.rubMasquees);
   zonesTouche = [];
+  placesFiches = new Map();
   zonesNomsFam = [];
   zonesPoints = [];
   const style = reglages.etiquette || 'trait';
@@ -809,6 +813,7 @@ function dessinerFrise(maintenant) {
         if (f.id === vue.choix) { ctx.fillStyle = dansBarre ? '#FFFFFF' : coul; ctx.fillRect(tX, base + 2, tw, 2); }
       }
       ctx.globalAlpha = 1;
+      if (dessin) placesFiches.set(f.id, { x: debutPris - 6, y: yy - 4, w: fin - debutPris + 4, h: 26 });
       if (dessin && vu && yy < bas - 4) { const zy = Math.max(haut, yy - 4); zonesTouche.push({ x: debutPris - 6, y: zy, w: fin - debutPris + 4, h: Math.min(yy + 22, bas) - zy, id: f.id }); }
     }
     if (!points.length) return lignes.length;
@@ -834,7 +839,8 @@ function dessinerFrise(maintenant) {
   const lignesEcran = Math.max(3, Math.floor((basCouloirs - hautZone - 30) / 24));
   const nbAvec = Math.max(1, groupes.filter((g) => g.fiches.length).length);
   const lignesBase = { moins: 2, plus: 5 }[reglages.densite] || 3;
-  const limite = nbAvec === 1 ? lignesEcran : Math.max(lignesBase, Math.floor(lignesEcran / nbAvec));
+  // Mode Liens : toutes les fiches liées gardent leur nom
+  const limite = modeLiens ? Infinity : nbAvec === 1 ? lignesEcran : Math.max(lignesBase, Math.floor(lignesEcran / nbAvec));
   // Familles épinglées : leur hauteur se mesure d'abord, elles se posent juste au-dessus du ruban.
   // Elles ne prennent jamais plus de la moitié de la place des couloirs.
   const epinglees = groupes.filter((g) => g.fam && estEpinglee(g.fam.id))
@@ -1010,6 +1016,12 @@ function basFeuille() {
   const el = document.getElementById('feuille');
   if (!el || !el.classList.contains('ouvert') || el.classList.contains('fenetre')) return Infinity;
   return (el.getBoundingClientRect().top - toileHaut) / ECH;
+}
+// Haut de la barre du mode Liens, dans la toile : les noms ne passent pas dessous
+function basBarreLiens() {
+  const el = document.getElementById('barre-liens');
+  if (!modeLiens || !el || el.hidden) return Infinity;
+  return (el.getBoundingClientRect().top - toileHaut) / ECH - 6;
 }
 // Pendant que la feuille monte ou descend, la frise suit
 function suivreFeuille() {
@@ -1242,6 +1254,8 @@ function dessinerEpoques(vertical, debut, ep) {
 
 // Fonctions d'apprentissage : remplacées par apprendre.js une fois chargé
 let quiz = null;
+// Mode Liens (apprendre.js) : { id, ids, ordre, i, joue } quand la frise ne montre qu'une fiche et ses liens
+let modeLiens = null;
 const LARGEUR_PICTO = 15;
 function attenuation() { return 1; }
 function pictoDe() { return null; }
@@ -1261,7 +1275,8 @@ function brancherFicheApprendre() {}
 const DUREE_LONGUE = 30;
 const POIGNEE_VIES = 26;
 let zoneVies = null, oyVMax = 0;
-function rubanActif() { return !VERTICAL && !reglages.sansRuban; }
+// En mode Liens, tout reste dans les familles : la fiche et ses liens se lisent en noms
+function rubanActif() { return !VERTICAL && !reglages.sansRuban && !modeLiens; }
 // Entreprises, journaux, séries, groupes et modèles de voitures : ce qui dure sans être une période de l'histoire ;
 // ils restent dans leur famille
 const HORS_RUBAN = new Set(['Grandes entreprises', 'Grands journaux', 'Bandes dessinées', 'Musiciens et groupes', 'Automobile']);
@@ -1274,10 +1289,12 @@ function partVies() { return typeof reglages.partVies === 'number' ? Math.max(0,
 function groupesVisibles(iMin, dansVue) {
   const masquees = new Set(reglages.masquees);
   const rubMasquees = new Set(reglages.rubMasquees);
-  const garde = (f) => FAM[f.f] && !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && !dansRuban(f) && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix || liesAuChoix().has(f.id)) && dansVue(f) && !(quiz && quiz.cible === f.id);
+  // Mode Liens : seulement la fiche et ses fiches liées, quels que soient les filtres
+  const garde = modeLiens ? (f) => FAM[f.f] && (f.id === modeLiens.id || modeLiens.ids.has(f.id)) && dansVue(f)
+    : (f) => FAM[f.f] && !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && !dansRuban(f) && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix || liesAuChoix().has(f.id)) && dansVue(f) && !(quiz && quiz.cible === f.id);
   const parDate = (p, q) => p.a - q.a;
   if (reglages.melange) return [{ fam: null, fiches: donnees.fiches.filter(garde).sort(parDate) }];
-  return FAMILLES.filter((fam) => !masquees.has(fam.id))
+  return FAMILLES.filter((fam) => modeLiens || !masquees.has(fam.id))
     .map((fam) => ({ fam, fiches: donnees.fiches.filter((f) => f.f === fam.id && garde(f)).sort(parDate) }));
 }
 function rectArrondi(x, y, w, h, r) {
@@ -1364,7 +1381,7 @@ function dessinerVertical(naissance) {
 
   const choisie = vue.choix ? donnees.fiches.find((f) => f.id === vue.choix) : null;
   let corA = 0, corB = 0;
-  if (vue.couloir && choisie) {
+  if ((vue.couloir || modeLiens) && choisie) {
     corA = choisie.b != null ? choisie.a : choisie.a - 0.5;
     corB = choisie.b != null ? choisie.b : choisie.a + 0.5;
     const y0 = Math.max(-2, X(corA)), y1 = Math.min(H + 2, X(corB));
@@ -1875,7 +1892,7 @@ function ouvrirPeriode(axe) {
 function appuiJeu() { return false; }
 function appui(x, y, type) {
   if (appuiJeu(x, y)) return;
-  if (appuiRail(x, y)) { dernierAppui.t = 0; return; }
+  if (!modeLiens && appuiRail(x, y)) { dernierAppui.t = 0; return; }
   if (appuiSurLeTemps(x, y)) { dernierAppui.t = 0; return; }
   const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
   const zone = dansFrise && zoneSous(x, y);
@@ -1883,6 +1900,8 @@ function appui(x, y, type) {
   // Ligne des points sans nom : un appui zoome à cet endroit, les noms apparaissent
   const pt = !zone && dansFrise && zonesPoints.find((q) => y >= q.y && y <= q.y + q.h && x >= q.x0 && x <= q.x1);
   if (pt) { dernierAppui.t = 0; zoomerAnime(x, 1, zoomParAppui(), null, y, false); return; }
+  // Mode Liens : un nom ouvre sa fiche ; ailleurs, seul le double appui (zoom) agit
+  if (modeLiens && zone) { quitterLiens(); allerAFiche(zone.id); return; }
   if (zone) {
     // Deux appuis sur le même nom, ou une fiche déjà ouverte : on ouvre sa fiche.
     // Un seul appui : le nom est choisi (souligné, avec ses liens).
@@ -1903,7 +1922,7 @@ function appui(x, y, type) {
   }
   dernierAppui = { t: maintenant, x, y, id: null };
   if (vue.couloir) { vue.couloir = false; demanderDessin(); }
-  else if (vue.choix && feuilleType !== 'fiche') { vue.choix = null; demanderDessin(); }
+  else if (vue.choix && feuilleType !== 'fiche' && !modeLiens) { vue.choix = null; demanderDessin(); }
 }
 
 // Le double appui au doigt est déjà traité dans appui() : sur téléphone, le navigateur envoie aussi
@@ -1943,6 +1962,7 @@ let feuilleType = null;
 let feuilleOuverteA = 0;
 function ouvrirFeuille(type, html) {
   feuilleOuverteA = performance.now();
+  if (modeLiens) quitterLiens();
   if (type !== 'fiche') finTrajet(false);
   const fenetre = type === 'reglages' || type === 'aide';
   if (feuille.classList.contains('fenetre') !== fenetre) {
@@ -1998,7 +2018,7 @@ const pileFiches = [];
 // Série de fiches ouverte depuis la recherche : on passe d'un résultat à l'autre avec ‹ › ou en glissant
 let serie = null;
 let entreeRetour = false, ignorerRetour = false, attenteRetour = 0;
-function quelqueChoseOuvert() { return !!feuilleType || rechercheOuverte || (typeof quiz !== 'undefined' && !!quiz); }
+function quelqueChoseOuvert() { return !!feuilleType || rechercheOuverte || (typeof quiz !== 'undefined' && !!quiz) || !!modeLiens; }
 function synchroRetour() {
   clearTimeout(attenteRetour);
   attenteRetour = setTimeout(() => {
@@ -2014,6 +2034,7 @@ window.addEventListener('popstate', () => {
   else if (feuilleType) fermerSiPossible();
   else if (rechercheOuverte) basculerRecherche(false);
   else if (typeof quiz !== 'undefined' && quiz) arreterJeu();
+  else if (modeLiens) quitterLiens();
   synchroRetour();
 });
 
@@ -2890,7 +2911,7 @@ document.getElementById('bt-reglages').onclick = () => { basculerRecherche(false
 
 document.addEventListener('keydown', (e) => {
   if (e.target.matches('input, textarea')) return;
-  if (e.key === 'Escape') { fermerFeuille(); basculerRecherche(false); }
+  if (e.key === 'Escape') { if (modeLiens) quitterLiens(); fermerFeuille(); basculerRecherche(false); }
   const temps = VERTICAL ? { ArrowUp: -1, ArrowDown: 1 } : { ArrowLeft: -1, ArrowRight: 1 };
   const travers = VERTICAL ? { ArrowLeft: -1, ArrowRight: 1 } : { ArrowUp: -1, ArrowDown: 1 };
   if (temps[e.key]) { vue.c += temps[e.key] * vue.s * 0.15; bornerEnSignalant(1, 1); demanderDessin(); memoriserVue(); }
