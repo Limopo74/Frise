@@ -301,6 +301,8 @@ from lot_mouvements_musicals import PAYS_MCA  # noqa: E402
 T += PAYS_MCA
 from lot_jardins_prix import PAYS_JPN  # noqa: E402
 T += PAYS_JPN
+from lot_cirque_festivals import PAYS_CHF  # noqa: E402
+T += PAYS_CHF
 
 def lire():
     pays = {}
