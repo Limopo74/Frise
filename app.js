@@ -55,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.18 du 5 décembre 2026';
+const VERSION_APPLI = '3.19 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -383,7 +383,31 @@ function graduations() {
 function dessiner(maintenant) {
   dessinerFrise(maintenant);
   dessinerBords(maintenant || performance.now());
+  dessinerEclat(maintenant || performance.now());
   apresDessin();
+}
+
+// Arrivée d'un trajet vers une fiche liée : un cadre s'élargit et s'efface autour de son nom
+let eclat = null;
+const DUREE_ECLAT = 900;
+function dessinerEclat(m) {
+  if (!eclat) return;
+  const k = (m - eclat.t0) / DUREE_ECLAT;
+  if (k >= 1) { eclat = null; return; }
+  const z = zonesTouche.find((x) => x.id === eclat.id);
+  const f = z && donnees.fiches.find((x) => x.id === eclat.id);
+  if (f) {
+    const g = 3 + 9 * (1 - Math.pow(1 - k, 3));
+    ctx.save();
+    ctx.globalAlpha = 0.9 * (1 - k);
+    ctx.strokeStyle = FAM[f.f].couleur;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(z.x - g, z.y - g, z.w + 2 * g, z.h + 2 * g, 4 + g); else ctx.rect(z.x - g, z.y - g, z.w + 2 * g, z.h + 2 * g);
+    ctx.stroke();
+    ctx.restore();
+  }
+  requestAnimationFrame(demanderDessin);
 }
 
 /* ---------- Bords : on voit quand on ne peut pas aller plus loin ---------- */
@@ -1341,6 +1365,7 @@ toile.addEventListener('pointerdown', (e) => {
   cancelAnimationFrame(animElan);
   if (typeof animZoom !== 'undefined') cancelAnimationFrame(animZoom);
   if (typeof animVisee !== 'undefined') cancelAnimationFrame(animVisee);
+  if (typeof finTrajet !== 'undefined') finTrajet(false);
   toile.setPointerCapture(e.pointerId);
   pointeurs.set(e.pointerId, { x: (e.clientX / ECH), y: ((e.clientY - toileHaut) / ECH) });
   clearTimeout(minuterieLong);
@@ -1678,6 +1703,7 @@ let feuilleType = null;
 let feuilleOuverteA = 0;
 function ouvrirFeuille(type, html) {
   feuilleOuverteA = performance.now();
+  if (type !== 'fiche') finTrajet(false);
   const fenetre = type === 'reglages';
   if (feuille.classList.contains('fenetre') !== fenetre) {
     feuille.classList.add('glisse');
@@ -1708,6 +1734,7 @@ function fermerSiPossible() {
   fermerFeuille();
 }
 function fermerFeuille() {
+  finTrajet(false);
   feuilleType = null;
   pileFiches.length = 0;
   serie = null;
@@ -1744,7 +1771,11 @@ window.addEventListener('popstate', () => {
 });
 
 // Le clic qui suit un appui sur la frise ne doit pas refermer la fiche qu'il vient d'ouvrir
-voile.addEventListener('click', () => { if (performance.now() - feuilleOuverteA > 450) fermerSiPossible(); });
+voile.addEventListener('click', () => {
+  // Un appui pendant le trajet vers une fiche liée l'arrête et remonte la fiche
+  if (trajet) { cancelAnimationFrame(animVisee); finTrajet(false); return; }
+  if (performance.now() - feuilleOuverteA > 450) fermerSiPossible();
+});
 document.getElementById('fermer').addEventListener('click', fermerSiPossible);
 
 // Faire glisser la poignée vers le bas ferme la feuille
@@ -1843,9 +1874,30 @@ function allerAFiche(id, retour) {
     reglages.masquees = reglages.masquees.filter((x) => x !== f.f);
     reglages.rubMasquees = reglages.rubMasquees.filter((x) => x !== f.r);
     sauvegarder();
+    message('« ' + f.n + ' » était masquée : sa catégorie est de nouveau affichée');
   }
+  // D'une fiche à une autre (lien, contemporain, retour) : la fiche descend le temps du trajet
+  const voyage = feuilleType === 'fiche' && !mouvementReduit.matches;
   ouvrirFiche(id, retour);
-  viserFiche(f);
+  if (voyage) debutTrajet(f);
+  viserFiche(f, voyage);
+}
+
+// Trajet entre deux fiches : la fiche s'efface vers le bas, la frise se déplace, puis la fiche remonte
+const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
+let trajet = null;
+function debutTrajet(f) {
+  trajet = { id: f.id };
+  document.body.classList.add('en-route');
+  suivreFeuille();
+}
+function finTrajet(signaler) {
+  if (!trajet) return;
+  const id = trajet.id;
+  trajet = null;
+  document.body.classList.remove('en-route');
+  suivreFeuille();
+  if (signaler) { eclat = { id, t0: performance.now() }; demanderDessin(); }
 }
 function pasSerie(sens) {
   if (!serie) return;
@@ -1906,9 +1958,10 @@ function centrerSur(f, ajusterZoom) {
 // Appui sur un nom : la frise zoome en douceur sur la période de la fiche,
 // et la garde visible au-dessus de la fiche ouverte en bas de l'écran
 let animVisee = 0;
-function viserFiche(f) {
+function viserFiche(f, voyage) {
   cancelAnimationFrame(animElan);
   cancelAnimationFrame(animVisee);
+  const fini = () => { memoriserVue(); if (voyage) finTrajet(true); };
   const A = f.a, B = f.b != null ? f.b : f.a;
   const duree = B - A;
   // Une durée remplit environ les deux tiers de l'écran ; un événement : une trentaine d'années autour
@@ -1918,27 +1971,30 @@ function viserFiche(f) {
   const basVisible = Math.max(H * 0.35, H - hautFeuille);
   // En vertical, le temps descend : la période doit tenir dans la partie visible au-dessus de la fiche
   if (VERTICAL && duree > 0.5) s1 = Math.max(s1, duree * longueurUtile() / Math.max(80, basVisible - 50));
-  const c0 = vue.c, s0 = vue.s, t0 = performance.now(), T = 380;
+  const c0 = vue.c, s0 = vue.s, t0 = performance.now();
   const cible = (s) => {
     if (!VERTICAL) return (A + B) / 2;
     // Frise verticale : le milieu de la période au milieu de la partie visible
     const p = (basVisible - 10) / 2;
     return (A + B) / 2 + s / 2 - (p - MARGE) / longueurUtile() * s;
   };
+  // En trajet, la frise prend de la hauteur pour montrer d'où l'on part et où l'on va
+  const bosse = voyage ? Math.max(0, Math.log(Math.abs(cible(s1) - c0) * 1.3) - (Math.log(s0) + Math.log(s1)) / 2) : 0;
+  const T = voyage ? Math.min(1100, 520 + 160 * bosse) : 380;
   const pas = (maintenant) => {
     const k = Math.min(1, (maintenant - t0) / T);
-    const e = 1 - Math.pow(1 - k, 3);
-    vue.s = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * e);
+    const e = voyage ? (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2) : 1 - Math.pow(1 - k, 3);
+    vue.s = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * e + bosse * 4 * e * (1 - e));
     vue.c = c0 + (cible(vue.s) - c0) * e;
     borner();
     dessiner(maintenant);
     if (k < 1) { animVisee = requestAnimationFrame(pas); return; }
     // Puis on fait défiler jusqu'à la ligne ou la colonne de la fiche
     const zone = zonesTouche.find((z) => z.id === f.id);
-    if (!zone) { memoriserVue(); return; }
+    if (!zone) { fini(); return; }
     if (zone.ruban) {
       if (zone.y < zoneVies.haut + zoneVies.ph || zone.y > zoneVies.bas - 20) vue.oyV = Math.max(0, Math.min(oyVMax, vue.oyV + zone.y - (zoneVies.haut + zoneVies.bas) / 2));
-      dessiner(performance.now()); memoriserVue(); return;
+      dessiner(performance.now()); fini(); return;
     }
     const oy0 = vue.oy;
     const oy1 = VERTICAL
@@ -1950,7 +2006,7 @@ function viserFiche(f) {
       vue.oy = oy0 + (oy1 - oy0) * (1 - Math.pow(1 - q, 3));
       borner();
       dessiner(m);
-      if (q < 1) animVisee = requestAnimationFrame(defile); else memoriserVue();
+      if (q < 1) animVisee = requestAnimationFrame(defile); else fini();
     };
     animVisee = requestAnimationFrame(defile);
   };

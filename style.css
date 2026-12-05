@@ -102,6 +102,9 @@ button { cursor: pointer; }
 }
 #feuille.ouvert { transform: translateY(0); }
 #feuille.glisse { transition: none; }
+/* Trajet vers une fiche liée : la fiche descend, la frise reste visible en entier */
+body.en-route #feuille.ouvert { transform: translateY(105%); }
+body.en-route #voile.ouvert { opacity: 0; }
 /* Fenêtre au centre de l'écran (réglages) */
 #feuille.fenetre {
   left: 50%; right: auto; top: 50%; bottom: auto;
