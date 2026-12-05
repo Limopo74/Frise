@@ -1319,4 +1319,11 @@ LIENS = [
     (21344, 19520, 'cree'),  # Guglielmo Marconi → Marconi traverse l'Atlantique
     (21345, 20727, 'cree'),  # Willis Carrier → La climatisation
     (21347, 20737, 'cree'),  # László Bíró → Le stylo à bille
+    # Automobile, Aviation et Expositions universelles
+    (5810, 21424, 'lie'),  # Jean Mermoz → Mermoz traverse l'Atlantique Sud
+    (5807, 21425, 'lie'),  # Amelia Earhart → traversée de l'Atlantique en solitaire
+    (5809, 21427, 'lie'),  # Antoine de Saint-Exupéry → Disparition de Saint-Exupéry
+    (116, 21441, 'lie'),  # Le Corbusier → Exposition des arts décoratifs 1925
+    (114, 21443, 'lie'),  # Mies van der Rohe → Exposition de Barcelone 1929 (pavillon allemand)
+    (1419, 21417, 'lie'),  # Volkswagen → Le scandale du diesel
 ]
