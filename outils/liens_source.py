@@ -2379,5 +2379,4 @@ LIENS = [
     (10427, 12718, 'lie'),  # Lucie Aubrac → Raymond Aubrac : époux, résistants ensemble
     (6102, 6106, 'lie'),  # John Adams → John Quincy Adams : père et fils, tous deux présidents
     (12109, 10704, 'influence'),  # Le Barbier de Séville → Le Barbier de Séville : opéra de Rossini tiré de la pièce de Beaumarchais
-    (14501, 11207, 'influence'),  # Le Cid → Le Cid : la pièce de Corneille tirée de la légende du Cid
 ]
