@@ -20,30 +20,40 @@ const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
    ses fiches gardent la couleur de leur famille, tout le reste passe en pâle. */
 const THEMES = [
   { id: 'guerre', nom: 'Guerre et paix', rubs: ['Guerres', 'Batailles et grands événements de guerre', 'Grands traités', 'Révolutions', 'Assassinats politiques', 'Avions militaires', 'Résistantes et résistants', "Espions et affaires d'espionnage"] },
-  { id: 'lieux', nom: 'Lieux et bâtiments', rubs: ['Monuments et chantiers', 'Cathédrales et édifices religieux', 'Grands musées', 'Jardins célèbres', 'Grands stades', 'Fondation des villes', 'Expositions universelles'] },
+  { id: 'lieux', nom: 'Lieux et bâtiments', rubs: ['Architectes', "Courants d'architecture", 'Monuments et chantiers', 'Cathédrales et édifices religieux', 'Grands musées', 'Jardins célèbres', 'Grands stades', 'Fondation des villes', 'Expositions universelles'] },
   { id: 'croyances', nom: 'Croyances', rubs: ['Grandes religions', 'Cathédrales et édifices religieux', 'Dérives sectaires', 'Fêtes et traditions', 'Mythes et épopées'] },
   { id: 'communication', nom: 'Communication', rubs: ['Grands journaux', 'Télécommunications', 'Informatique', 'Grands discours'] },
   { id: 'sante', nom: 'Santé', rubs: ['Grandes épidémies', 'Médecine', 'Hygiène', 'Alimentation'] },
   // Croisements : des personnes et ce qu'elles ont fait, reliés par les liens des fiches
-  { id: 'archi', nom: 'Architectes et bâtiments', rubs: ['Architectes', 'Monuments et chantiers', 'Cathédrales et édifices religieux', "Courants d'architecture"] },
   { id: 'peinture', nom: 'Peintres et courants', rubs: ['Peintres', 'Courants de peinture', "Chefs-d'œuvre de la peinture"] },
   { id: 'mode', nom: 'Stylistes et mode', rubs: ['Stylistes', 'Courants de mode'] },
   { id: 'musique', nom: 'Musique', rubs: ['Compositeurs', 'Chanteuses et chanteurs', 'Musiciens et groupes', 'Courants musicaux', 'Opéras et ballets', 'Grandes chansons françaises'] },
   { id: 'livres', nom: 'Écrivains et livres', rubs: ['Écrivains', 'Poètes', 'Grands livres', 'Pièces de théâtre'] },
   { id: 'bd', nom: 'Dessinateurs et BD', rubs: ['Dessinateurs', 'Bandes dessinées'] },
   { id: 'inventions', nom: 'Inventeurs et inventions', rubs: ['Inventeurs', 'Ingénieurs', 'Inventions'] },
-  { id: 'savants', nom: 'Savants et découvertes', rubs: ['Savantes et savants', 'Physiciens', 'Physique', 'Chimie', 'Mathématiques', 'Astronomie', 'Biologie et évolution', 'Médecine'] },
-  { id: 'voitures', nom: 'Voitures', rubs: ['Automobile', 'Belles voitures', 'Ingénieurs'] },
-  { id: 'explorations', nom: 'Explorateurs', rubs: ['Explorateurs', 'Aventuriers', 'Conquête spatiale'] },
-  { id: 'proces', nom: 'Procès et accusés', rubs: ['Procès célèbres', 'Écrivains', 'Philosophes', 'Grandes figures politiques', 'Rois, reines et empereurs'] },
+  { id: 'voitures', nom: 'Voitures', rubs: ['Automobile', 'Belles voitures', 'Sports mécaniques'] },
+  // Procès : les procès et seulement les personnes reliées à l'un d'eux (accusés, avocats), pas tous les écrivains ou tous les rois
+  { id: 'proces', nom: 'Procès et accusés', rubs: ['Procès célèbres'], lies: true },
 ];
 const themeActif = () => THEMES.find((t) => t.id === donnees.reglages.themeFiches) || null;
+// Fiches reliées aux fiches d'un thème marqué « lies » (calculées une fois par thème)
+const liesTheme = new Map();
+function dansTheme(t, f) {
+  if (t.rubs.includes(f.r)) return true;
+  if (!t.lies || typeof liensDe !== 'function') return false;
+  if (!liesTheme.has(t.id)) {
+    const ids = new Set();
+    for (const x of donnees.fiches) if (t.rubs.includes(x.r)) for (const l of liensDe(x.id)) ids.add(l.a === x.id ? l.b : l.a);
+    liesTheme.set(t.id, ids);
+  }
+  return liesTheme.get(t.id).has(f.id);
+}
 function alphaTheme(f) {
   const t = themeActif();
-  return !t || t.rubs.includes(f.r) ? 1 : 0.12;
+  return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.98 du 5 décembre 2026';
+const VERSION_APPLI = '2.99 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1747,7 +1757,7 @@ function ouvrirFamilles() {
     '<p class="titre-feuille" data-i="couches">Familles affichées</p>' +
     '<div class="actions" style="margin:0 0 10px"><button class="bouton discret" id="tout">Tout afficher</button><button class="bouton discret" id="rien">Tout désélectionner</button></div>' +
     '<p class="petit-titre" data-i="lien">Thèmes</p><div class="sous-categories themes">' +
-    THEMES.map((t) => '<button class="choix-rub choix-theme" data-theme="' + t.id + '" aria-pressed="' + (reglages.themeFiches === t.id) + '">' + echapper(t.nom) + ' <span>' + donnees.fiches.filter((f) => t.rubs.includes(f.r)).length + '</span></button>').join('') +
+    THEMES.map((t) => '<button class="choix-rub choix-theme" data-theme="' + t.id + '" aria-pressed="' + (reglages.themeFiches === t.id) + '">' + echapper(t.nom) + ' <span>' + donnees.fiches.filter((f) => dansTheme(t, f)).length + '</span></button>').join('') +
     '</div>' +
     '<p class="petit-titre" style="margin-top:14px">Familles</p>' +
     '<div class="grille-familles">' +
@@ -1824,8 +1834,10 @@ function ouvrirFamilles() {
 function choisirTheme(t) {
   if (t) {
     reglages.themeFiches = t.id;
-    reglages.rubMasquees = reglages.rubMasquees.filter((r) => !t.rubs.includes(r));
-    const fams = new Set(donnees.fiches.filter((f) => t.rubs.includes(f.r)).map((f) => f.f));
+    const dedans = donnees.fiches.filter((f) => dansTheme(t, f));
+    const rubs = new Set(dedans.map((f) => f.r));
+    reglages.rubMasquees = reglages.rubMasquees.filter((r) => !rubs.has(r));
+    const fams = new Set(dedans.map((f) => f.f));
     reglages.masquees = reglages.masquees.filter((id) => !fams.has(id));
   } else delete reglages.themeFiches;
   sauvegarder(); majTheme(); demanderDessin();
@@ -1834,7 +1846,7 @@ function choisirTheme(t) {
 // Si aucune fiche du thème n'est à l'écran, la frise glisse jusqu'à la plus importante de l'époque affichée
 function amenerTheme(t) {
   dessiner(performance.now());
-  const dans = (f) => t.rubs.includes(f.r);
+  const dans = (f) => dansTheme(t, f);
   const ids = new Set(donnees.fiches.filter(dans).map((f) => f.id));
   if (zonesTouche.some((z) => ids.has(z.id) && z.y + z.h > 0 && z.y < H && z.x + z.w > 0 && z.x < W)) return;
   const cible = donnees.fiches.filter((f) => dans(f) && X(f.b != null ? f.b : f.a) > 0 && X(f.a) < W).sort((p, q) => q.i - p.i)[0];
