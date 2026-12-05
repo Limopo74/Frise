@@ -47,7 +47,7 @@ FA = 'Films américains'
 
 LOT_FA = [
     (5101, FA, "Naissance d'une nation", '1915', None, False, 2, False, "D. W. Griffith invente une grande partie du langage du cinéma, au service d'un récit raciste qui glorifie le Ku Klux Klan.", 'u:https://fr.wikipedia.org/w/index.php?search=Naissance%20d%27une%20nation'),
-    (5102, FA, 'Le Kid', '1921', None, False, 2, False, 'Premier long métrage de Charlie Chaplin.', 'u:https://fr.wikipedia.org/w/index.php?search=Le%20Kid'),
+    (5102, FA, 'Le Kid', '1921', None, False, 2, False, 'Premier long métrage réalisé par Charlie Chaplin.', 'u:https://fr.wikipedia.org/w/index.php?search=Le%20Kid'),
     (5103, FA, 'Le Chanteur de jazz', '1927', None, False, 3, False, 'Premier long métrage avec des scènes parlées et chantées : fin du cinéma muet.', 'u:https://fr.wikipedia.org/w/index.php?search=Le%20Chanteur%20de%20jazz'),
     (5104, FA, 'Les Lumières de la ville', '1931', None, False, 2, False, "Chaplin reste muet alors que le parlant s'impose.", 'u:https://fr.wikipedia.org/w/index.php?search=Les%20Lumi%C3%A8res%20de%20la%20ville'),
     (5105, FA, 'King Kong', '1933', None, False, 2, False, "Le singe géant sur l'Empire State Building ; prouesse d'animation image par image.", 'u:https://fr.wikipedia.org/w/index.php?search=King%20Kong%20%28film%2C%201933%29'),
