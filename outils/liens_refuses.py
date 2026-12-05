@@ -155,4 +155,11 @@ REFUSES = [
     (20841, 8703, "Même thème seulement : deux programmes spatiaux différents"),  # Félicette → Laïka
     (20429, 3023, "Fiche carrefour déjà chargée"),  # Fischer-Spassky → Guerre froide
     (20037, 3021, "Fiche carrefour déjà chargée"),  # Tickets de rationnement → Seconde Guerre mondiale
+    # Lot 10
+    (4826, 4445, "Même nom pris à la Carrera Panamericana, sans autre lien"),  # Heuer Carrera → Porsche Carrera GT
+    (8920, 10320, "Lien trop vague : la fondation de la ville n'explique pas la catastrophe"),  # Katrina → Fondation de La Nouvelle-Orléans
+    (19737, 4311, "Lien indirect : le premier transistor est en germanium"),  # Le silicium monocristallin → Le transistor
+    (19721, 19736, "Même ville, Sheffield, sans autre lien"),  # Acier de Huntsman → Acier inoxydable
+    (14508, 7447, "Photo prise par Shipton et Ward, pas par Hillary"),  # Empreintes du yéti → Edmund Hillary
+    (16117, 3023, "Fiche carrefour déjà chargée"),  # Roswell → Guerre froide
 ]

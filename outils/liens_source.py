@@ -2478,4 +2478,125 @@ LIENS = [
     (20538, 10221, 'lie'),  # Création de l'Unicef → Charte des Nations unies
     (20545, 8611, 'lie'),  # Le programme Erasmus → Érasme : porte son nom
     (20550, 1539, 'lie'),  # Les écoles fermées par le Covid → Pandémie de Covid-19
+    # Lot 10 (5 décembre 2026) : rubriques les plus vides (sectes, séries, montres, cirque, design, mythes, pirates, prix, comédies musicales)
+    (750, 752, 'lie'),  # Ordre du Temple solaire : Suisse et Québec → Vercors : même secte
+    (751, 760, 'lie'),  # Attentat au sarin de Tokyo → Asahara exécuté : son commanditaire, condamné
+    (753, 756, 'lie'),  # Rapport parlementaire sur les sectes → Loi About-Picard : la loi en découle
+    (753, 757, 'lie'),  # Rapport parlementaire sur les sectes → Miviludes : mission née des suites du rapport
+    (756, 763, 'lie'),  # Loi About-Picard → Loi de 2024 : la complète d'un délit de sujétion
+    (10903, 10606, 'lie'),  # Belphégor → Musée du Louvre : le fantôme hante le musée
+    (10906, 6417, 'lie'),  # Les Rois maudits → Philippe le Bel : la saga commence sous son règne
+    (10917, 11010, 'lie'),  # Kaamelott → Les romans de la Table ronde
+    (4803, 4804, 'lie'),  # Montre Marie-Antoinette → Le tourbillon : même horloger, Breguet
+    (21501, 4805, 'lie'),  # Patek Philippe → Première montre-bracelet
+    (21501, 4812, 'lie'),  # Patek Philippe → Calatrava
+    (21501, 4813, 'lie'),  # Patek Philippe → Supercomplication Henry Graves
+    (21501, 4836, 'lie'),  # Patek Philippe → Nautilus
+    (21502, 4825, 'lie'),  # Seikosha → Grand Seiko
+    (21503, 21505, 'lie'),  # La montre à un dollar → La montre Mickey : même fabricant, Ingersoll
+    (4806, 1003, 'lie'),  # Cartier Santos → Le 14-bis de Santos-Dumont : dessinée pour lui
+    (21504, 4808, 'lie'),  # Rolex → Oyster
+    (21504, 4809, 'lie'),  # Rolex → Perpetual
+    (21504, 4815, 'lie'),  # Rolex → Datejust
+    (21504, 4819, 'lie'),  # Rolex → Submariner
+    (21504, 21507, 'lie'),  # Rolex → Explorer
+    (21504, 4820, 'lie'),  # Rolex → GMT-Master
+    (21504, 4821, 'lie'),  # Rolex → Day-Date
+    (4811, 1010, 'lie'),  # Longines Lindbergh → Lindbergh traverse l'Atlantique : conçue avec lui après son vol
+    (21505, 579, 'lie'),  # La montre Mickey → Walt Disney
+    (4823, 4831, 'lie'),  # Omega Speedmaster → La Speedmaster sur la Lune
+    (4822, 4833, 'lie'),  # Hamilton Ventura → Hamilton Pulsar
+    (4834, 4836, 'lie'),  # Royal Oak → Nautilus : deux dessins de Gérald Genta
+    (4837, 4838, 'lie'),  # Casio G-Shock → Casio F-91W
+    (4839, 1431, 'lie'),  # Apple Watch → Apple
+    (21511, 4839, 'lie'),  # La Pebble → Apple Watch : la montre connectée avant Apple
+    (4830, 8308, 'lie'),  # Heuer Monaco → Grand Prix de Monaco : nommée d'après la course
+    (13502, 13504, 'lie'),  # Cirque Napoléon → Léotard invente le trapèze volant : dans cette salle
+    (13502, 6001, 'lie'),  # Cirque Napoléon → Louis-Napoléon Bonaparte : porte son nom
+    (13505, 13514, 'lie'),  # Cirque de Barnum → Ringling Bros. : les deux cirques fusionnent en 1919
+    (4204, 5520, 'lie'),  # Lampe Bauhaus → Le Bauhaus : née dans l'école
+    (4205, 4219, 'lie'),  # Lampe PH → Suspension PH Artichoke : même designer, Poul Henningsen
+    (4213, 4225, 'lie'),  # Lettera 22 → Valentine : deux machines Olivetti
+    (4222, 4223, 'lie'),  # Radio Cubo → Téléviseur Algol : Zanuso et Sapper
+    (4222, 4224, 'lie'),  # Radio Cubo → Téléphone Grillo : Zanuso et Sapper
+    (4226, 4222, 'lie'),  # Lampe Tizio → Radio Cubo : Richard Sapper
+    (4217, 4230, 'lie'),  # Braun SK 4 → Braun ET 66 : Dieter Rams
+    (4229, 4231, 'lie'),  # Bouilloire de Graves → Juicy Salif : deux objets Alessi
+    (4231, 4133, 'lie'),  # Juicy Salif → Chaise Louis Ghost : Philippe Starck
+    (8905, 11216, 'lie'),  # Tambora → Frankenstein : écrit pendant l'année sans été
+    (8503, 11007, 'cree'),  # Ovide → Les Métamorphoses
+    (11007, 12118, 'influence'),  # Les Métamorphoses → Pygmalion : le mythe vient d'Ovide
+    (16104, 306, 'influence'),  # La Chanson des Nibelungen → Richard Wagner : la Tétralogie
+    (16106, 10024, 'lie'),  # L'épopée de Soundiata → Empire du Mali : récit de sa fondation
+    (11011, 16105, 'lie'),  # L'Edda poétique → L'Edda de Snorri : mêmes mythes nordiques
+    (16107, 11010, 'lie'),  # Les Mabinogion → Les romans de la Table ronde : premiers récits sur Arthur
+    (11009, 6411, 'lie'),  # La Chanson de Roland → Charlemagne
+    (12805, 6433, 'lie'),  # Jean Bart → Louis XIV : corsaire à son service
+    (12807, 6433, 'lie'),  # Duguay-Trouin → Louis XIV : corsaire à son service
+    (12802, 6429, 'lie'),  # Grace O'Malley → Élisabeth Ire : elle la rencontre en 1593
+    (12814, 3015, 'lie'),  # Déclaration de Paris → Guerre de Crimée : signée au congrès qui y met fin
+    (13303, 13304, 'lie'),  # Prix Goncourt → Prix Femina : créé en réaction
+    (13306, 13314, 'lie'),  # Oscars → César : leur équivalent français
+    (13307, 13309, 'rival'),  # Mostra de Venise → Festival de Cannes : Cannes naît contre une Mostra sous influence fasciste
+    (13603, 14403, 'rival'),  # Buster Keaton → Charlie Chaplin
+    (11221, 13011, 'influence'),  # Les Misérables → la comédie musicale
+    (12118, 13003, 'influence'),  # Pygmalion → My Fair Lady
+    (13007, 13012, 'lie'),  # Jesus Christ Superstar → Cats : Andrew Lloyd Webber
+    (13012, 13013, 'lie'),  # Cats → Le Fantôme de l'Opéra : Andrew Lloyd Webber
+    (13013, 354, 'lie'),  # Le Fantôme de l'Opéra → Opéra Garnier : l'histoire s'y déroule
+    (8523, 13015, 'influence'),  # Victor Hugo → Notre-Dame de Paris, la comédie musicale : tirée de son roman
+    (13006, 3026, 'lie'),  # Hair → Guerre du Viêt Nam : contre la guerre
+    # Lot 11 (5 décembre 2026) : agriculture, arts du monde, métaux et matériaux, rugby
+    (19611, 10019, 'lie'),  # L'assolement triennal → Empire carolingien : il se répand sous les Carolingiens
+    (19613, 10315, 'lie'),  # Les chinampas aztèques → Fondation de Tenochtitlan
+    (19621, 19634, 'lie'),  # La moissonneuse de McCormick → La moissonneuse-batteuse automotrice
+    (19630, 20533, 'lie'),  # Naissance de la biodynamie → École Steiner-Waldorf : même fondateur, Rudolf Steiner
+    (19630, 19642, 'lie'),  # Naissance de la biodynamie → Le label AB
+    (19635, 9738, 'lie'),  # Le DDT → Printemps silencieux : le livre qui le dénonce
+    (19641, 19647, 'lie'),  # Les quotas laitiers → Fin des quotas laitiers
+    (19641, 19638, 'lie'),  # Les quotas laitiers → Politique agricole commune
+    (19636, 10221, 'lie'),  # Création de la FAO → Charte des Nations unies
+    (19616, 19617, 'lie'),  # Le semoir de Jethro Tull → La rotation de Norfolk : la révolution agricole anglaise
+    (9613, 6430, 'lie'),  # La miniature moghole → Akbar : elle s'épanouit à sa cour
+    (9615, 9614, 'courant'),  # Hiroshige → L'estampe ukiyo-e
+    (9615, 169, 'influence'),  # Hiroshige → Van Gogh : il copie ses estampes
+    (9621, 5436, 'courant'),  # Wifredo Lam → Le surréalisme
+    (9609, 9610, 'lie'),  # Têtes de bronze d'Ife → Bronzes du Bénin : selon la tradition, Bénin apprend la fonte d'Ife
+    (9602, 19711, 'lie'),  # Statuettes de Nok → Le fer de la culture Nok : même culture
+    (19709, 3054, 'lie'),  # Les mines d'argent du Laurion → Bataille de Salamine : elles paient la flotte
+    (19715, 19720, 'lie'),  # La porcelaine chinoise → La porcelaine de Meissen : l'Europe en perce le secret
+    (19731, 21343, 'lie'),  # Le celluloïd → George Eastman : la pellicule souple en celluloïd
+    (19733, 14907, 'lie'),  # La ruée vers l'or du Klondike → Jack London : il y part en 1897
+    (19734, 19311, 'lie'),  # Le duralumin → Premier Zeppelin : matériau des zeppelins
+    (19748, 19750, 'lie'),  # Le continent de plastique → Vers un traité contre la pollution plastique
+    (20745, 19749, 'lie'),  # Le sac plastique → Fin des sacs plastiques en caisse
+    (16202, 12210, 'lie'),  # La France entre dans le Tournoi → Naissance du Tournoi des Six Nations
+    (16203, 16202, 'lie'),  # La France chassée du Tournoi → La France entre dans le Tournoi
+    (12206, 492, 'lie'),  # Les États-Unis champions olympiques → Jeux d'été de Paris 1924
+    (12212, 379, 'lie'),  # Quatrième titre de l'Afrique du Sud → Stade de France : la finale s'y joue
+    (12211, 534, 'lie'),  # Le rugby à 7 aux Jeux olympiques → Jeux d'été de Rio 2016
+    # Lot 12 (5 décembre 2026) : monnaie, sports nautiques, grands stades, légendes
+    (19823, 6441, 'lie'),  # Création de la Banque de France → Napoléon Ier : voulue par Bonaparte
+    (19824, 6441, 'lie'),  # Le franc germinal → Napoléon Ier : créé sous le Consulat
+    (19814, 19821, 'lie'),  # Le thaler → Le dollar américain : il lui donne son nom
+    (19822, 1467, 'lie'),  # L'accord de Buttonwood → Jeudi noir à Wall Street : la Bourse de New York qu'il fonde
+    (19831, 1465, 'lie'),  # La Réserve fédérale → Panique de 1907 : créée après elle
+    (19830, 658, 'lie'),  # L'indice Dow Jones → The Wall Street Journal : même fondateur, Charles Dow
+    (19837, 19847, 'lie'),  # Le GATT → L'Organisation mondiale du commerce : elle le remplace
+    (19844, 11622, 'lie'),  # Le Système monétaire européen → L'euro : l'écu, son ancêtre
+    (19817, 19809, 'lie'),  # Premiers billets en Europe → Premiers billets de banque en Chine
+    (13403, 13410, 'lie'),  # Duke Kahanamoku → Le surf aux Jeux olympiques : il le réclamait
+    (13410, 536, 'lie'),  # Le surf aux Jeux olympiques → Jeux d'été de Tokyo 2020
+    (13411, 538, 'lie'),  # Le surf à Teahupo'o → Jeux d'été de Paris 2024
+    (16132, 486, 'lie'),  # Le water-polo aux Jeux → Jeux d'été de Paris 1900
+    (13404, 489, 'lie'),  # Premières épreuves de natation féminine → Jeux d'été de Stockholm 1912
+    (16134, 498, 'lie'),  # Le canoë-kayak aux Jeux → Jeux d'été de Berlin 1936
+    (16137, 518, 'lie'),  # La planche à voile aux Jeux → Jeux d'été de Los Angeles 1984
+    (16138, 8532, 'lie'),  # Le tour du monde en moins de 80 jours → Jules Verne : le Trophée porte son nom
+    (8401, 504, 'lie'),  # Melbourne Cricket Ground → Jeux d'été de Melbourne 1956 : stade principal
+    (8413, 510, 'lie'),  # Stade Azteca → Jeux d'été de Mexico 1968 : le tournoi de football s'y joue
+    (8406, 8417, 'lie'),  # Stade de Wembley → Nouveau stade de Wembley
+    (8406, 500, 'lie'),  # Stade de Wembley → Jeux d'été de Londres 1948 : stade principal
+    (16112, 6433, 'lie'),  # L'homme au masque de fer → Louis XIV : prisonnier de son règne
+    (16119, 19033, 'lie'),  # Le Suaire de Turin daté → Datation au carbone 14
 ]
