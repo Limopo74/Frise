@@ -55,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.19 du 5 décembre 2026';
+const VERSION_APPLI = '3.20 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -149,6 +149,7 @@ function charger() {
 
 let donnees = charger();
 if (!donnees.reglages.rubMasquees) donnees.reglages.rubMasquees = [];
+if (!Array.isArray(donnees.reglages.epinglees)) donnees.reglages.epinglees = [];
 // Les fiches d'exemple de la première version sont retirées : il ne reste que le catalogue et vos fiches
 donnees.fiches = donnees.fiches.filter((f) => !(f.ex && !f.k && /^ex\d/.test(String(f.id))));
 
@@ -560,6 +561,30 @@ function familleSeule(id) {
   sauvegarder(); demanderDessin();
 }
 
+/* ---------- Familles épinglées : gardées au-dessus du ruban, quoi qu'on fasse défiler ---------- */
+
+const MAX_EPINGLEES = 3;
+const estEpinglee = (id) => !VERTICAL && !reglages.melange && reglages.epinglees.includes(id);
+function basculerEpingle(id) {
+  if (!FAM[id]) return;
+  if (reglages.epinglees.includes(id)) {
+    reglages.epinglees = reglages.epinglees.filter((x) => x !== id);
+    message(FAM[id].nom + ' libérée');
+  } else if (reglages.epinglees.length >= MAX_EPINGLEES) {
+    message(MAX_EPINGLEES + ' familles épinglées au plus : libérez-en une');
+    return false;
+  } else {
+    reglages.epinglees = reglages.epinglees.concat(id);
+    // Une famille épinglée mais masquée n'apparaîtrait pas : on la réaffiche
+    reglages.masquees = reglages.masquees.filter((x) => x !== id);
+    message(VERTICAL ? FAM[id].nom + ' épinglée · visible avec le temps en bas' : FAM[id].nom + ' épinglée · appui long pour la libérer');
+  }
+  sauvegarder(); demanderDessin();
+  return true;
+}
+// Noms des familles dessinés (pastilles) : un appui long y épingle ou libère la famille
+let zonesNomsFam = [];
+
 function dessinerFrise(maintenant) {
   dessinPrevu = false;
   majRepere();
@@ -605,18 +630,13 @@ function dessinerFrise(maintenant) {
   const masquees = new Set(reglages.masquees);
   const rubMasquees = new Set(reglages.rubMasquees);
   zonesTouche = [];
-  const nomsFamilles = [];
-  const sections = [];
-  let y = hautZone + 24 - vue.oy;
-  ctx.save();
-  ctx.beginPath(); ctx.rect(0, hautZone, W, basCouloirs - hautZone); ctx.clip();
-  ctx.textBaseline = 'alphabetic';
+  zonesNomsFam = [];
   const style = reglages.etiquette || 'trait';
   const pad = style === 'trait' ? 0 : 6;
-  for (const { fam, fiches: visibles } of groupesVisibles(iMin, (f) => X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10)) {
+  // Range les fiches d'une famille en lignes sans chevauchement, à partir de y ;
+  // dessine (et rend touchables) celles qui tombent entre haut et bas. Rend le nombre de lignes.
+  const poserFamille = (visibles, y, haut, bas, dessin) => {
     const lignes = [];
-    const yDebut = y;
-    if (fam) nomsFamilles.push({ fam, y: y - 18 });
     for (const f of visibles) {
       const coul = FAM[f.f].couleur;
       const x0 = X(f.a);
@@ -649,7 +669,9 @@ function dessinerFrise(maintenant) {
       const yy = y + r * 24;
       const dedans = !vue.couloir || !choisie || ((f.b != null ? f.b : f.a) >= corA && f.a <= corB);
       ctx.globalAlpha = (dedans ? 1 : 0.18) * attenuation(f) * alphaTheme(f);
-      if (yy > hautZone - 24 && yy < basCouloirs + 4) {
+      // Dans le bloc épinglé, seulement les lignes entières : pas de noms coupés à mi-hauteur
+      const vu = dessin === 'entier' ? yy >= haut && yy + 20 <= bas : yy > haut - 24 && yy < bas + 4;
+      if (dessin && vu) {
         const tX = xs + tx;
         let encreNom = couleurs.encre, encreDates = couleurs.gris, base = yy + 11;
         if (style === 'trait') {
@@ -679,11 +701,43 @@ function dessinerFrise(maintenant) {
         if (f.id === vue.choix) { ctx.fillStyle = dansBarre ? '#FFFFFF' : coul; ctx.fillRect(tX, base + 2, tw, 2); }
       }
       ctx.globalAlpha = 1;
-      zonesTouche.push({ x: debutPris - 6, y: yy - 4, w: fin - debutPris + 4, h: 26, id: f.id });
+      if (dessin && vu && yy < bas - 4) { const zy = Math.max(haut, yy - 4); zonesTouche.push({ x: debutPris - 6, y: zy, w: fin - debutPris + 4, h: Math.min(yy + 22, bas) - zy, id: f.id }); }
     }
+    return lignes.length;
+  };
+
+  const groupes = groupesVisibles(iMin, (f) => X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10);
+  // Familles épinglées : leur hauteur se mesure d'abord, elles se posent juste au-dessus du ruban.
+  // Elles ne prennent jamais plus de la moitié de la place des couloirs.
+  const epinglees = groupes.filter((g) => g.fam && estEpinglee(g.fam.id))
+    .map((g) => ({ ...g, n: poserFamille(g.fiches, 0, 0, 0, false) }));
+  // Chacune garde sa hauteur si tout tient ; sinon la place se partage, sans qu'une famille en cache une autre
+  const placeEp = Math.round((basCouloirs - hautZone) * 0.5) - 8;
+  let resteEp = placeEp, aPartager = epinglees.slice().sort((p, q) => p.n - q.n);
+  for (const g of epinglees) g.h = Math.max(1, g.n) * 24 + 26;
+  while (aPartager.length) {
+    const part = resteEp / aPartager.length;
+    const g = aPartager.shift();
+    if (g.h > part) { g.h = Math.max(48, Math.floor(part)); for (const o of aPartager) o.h = Math.max(48, Math.floor(part)); break; }
+    resteEp -= g.h;
+  }
+  const hautEpingle = epinglees.length ? 8 + epinglees.reduce((t, g) => t + g.h, 0) : 0;
+  const basDefile = basCouloirs - hautEpingle;
+
+  const nomsFamilles = [];
+  const sections = [];
+  let y = hautZone + 24 - vue.oy;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, hautZone, W, basDefile - hautZone); ctx.clip();
+  ctx.textBaseline = 'alphabetic';
+  for (const { fam, fiches: visibles } of groupes) {
+    if (fam && estEpinglee(fam.id)) continue;
+    const yDebut = y;
+    if (fam) nomsFamilles.push({ fam, y: y - 18 });
+    const n = poserFamille(visibles, y, hautZone, basDefile, true);
     // Une famille sans fiche à ce niveau ne prend presque pas de place
-    if (lignes.length) y += lignes.length * 24 + 26; else if (fam) nomsFamilles.pop();
-    if (fam && lignes.length) sections.push({ fam, haut: yDebut - 24, bas: y - 24 });
+    if (n) y += n * 24 + 26; else if (fam) nomsFamilles.pop();
+    if (fam && n) sections.push({ fam, haut: yDebut - 24, bas: y - 24 });
   }
   // Famille en haut de l'écran : son nom y reste accroché, poussé par la suivante qui arrive
   const iCourante = sections.reduce((k, sc, i) => (sc.haut <= hautZone + 24 ? i : k), 0);
@@ -701,27 +755,55 @@ function dessinerFrise(maintenant) {
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(12, yn, w, 16, 8) : ctx.rect(12, yn, w, 16); ctx.fill();
     ctx.fillStyle = fam.couleur;
     ctx.fillText(fam.nom, 19, yn + 12);
+    zonesNomsFam.push({ id: fam.id, x: 12, y: yn - 4, w, h: 24 });
   };
   ctx.font = police(700, 11);
   // Noms des autres familles : visibles en défilant, ou toujours si l'option est choisie
   if (vue.alphaNoms > 0.01) {
     ctx.globalAlpha = vue.alphaNoms;
     for (const { fam, y: yn } of nomsFamilles) {
-      if (fam === courante || yn < hautZone - 16 || yn > basCouloirs) continue;
+      if (fam === courante || yn < hautZone - 16 || yn > basDefile) continue;
       pastille(fam, yn);
     }
     ctx.globalAlpha = 1;
   }
   if (courante && yAccroche > hautZone - 16) pastille(courante, yAccroche);
   ctx.restore();
-  dessinerRail(sections, courante, hautZone, basCouloirs);
+
+  // Bloc des familles épinglées : fixe en hauteur, il suit le temps comme le reste
+  if (hautEpingle) {
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, basDefile, W, hautEpingle); ctx.clip();
+    ctx.fillStyle = couleurs.fond; ctx.fillRect(0, basDefile, W, hautEpingle);
+    ctx.textBaseline = 'alphabetic';
+    let haut = basDefile + 8;
+    const nomsEp = [];
+    for (const g of epinglees) {
+      nomsEp.push({ fam: g.fam, y: haut + 6 });
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, haut, W, g.h - 2); ctx.clip();
+      poserFamille(g.fiches, haut + 24, haut, haut + g.h - 2, 'entier');
+      ctx.restore();
+      haut += g.h;
+    }
+    ctx.font = police(700, 11);
+    for (const { fam, y: yn } of nomsEp) {
+      if (yn > basCouloirs) continue;
+      pastille(fam, yn);
+      // Petit trait plein devant le nom : cette famille est épinglée
+      ctx.fillStyle = fam.couleur; ctx.fillRect(4, yn + 3, 4, 10);
+    }
+    ctx.restore();
+    ctx.fillStyle = couleurs.encre; ctx.globalAlpha = 0.16; ctx.fillRect(0, basDefile, W, 1); ctx.globalAlpha = 1;
+  }
+  dessinerRail(sections, courante, hautZone, basDefile);
   if (hautVies) dessinerRubanVies(basCouloirs, basRuban, iMin, choisie);
   else zoneVies = null;
   // Après le ruban, pour relier aussi une vie du ruban à ses œuvres dans les couloirs
   dessinerLiens(hautZone, basRuban);
-  oyMax = Math.max(0, (y + vue.oy) - basCouloirs + 10);
+  oyMax = Math.max(0, (y + vue.oy) - basDefile + 10);
   if (vue.oy > oyMax) { vue.oy = oyMax; demanderDessin(); }
-  zoneBords = { vertical: false, h: hautZone, b: basCouloirs };
+  zoneBords = { vertical: false, h: hautZone, b: basDefile };
 
   // Bande de votre vie, épinglée en haut
   if (naissance != null) {
@@ -1555,6 +1637,18 @@ function appuiLong(x, y) {
     ouvrirPeriode(VERTICAL ? y : x);
     return;
   }
+  // Sur le rail ou le nom d'une famille : on l'épingle au-dessus du ruban, ou on la libère
+  if (!VERTICAL && !reglages.melange) {
+    const nomFam = zonesNomsFam.find((q) => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h);
+    const rail = !nomFam && zonesRail && x <= LARGEUR_RAIL && zonesRail.find((q) => y >= q.haut && y < q.bas);
+    const id = nomFam ? nomFam.id : rail ? rail.id : null;
+    if (id) {
+      appuiLongFait = true;
+      if (navigator.vibrate) navigator.vibrate(12);
+      basculerEpingle(id);
+      return;
+    }
+  }
   const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
   const zone = dansFrise && zoneSous(x, y);
   if (!zone || reglages.sansZoomAppui) return;
@@ -2132,6 +2226,11 @@ function ouvrirFamilles() {
       const on = !masquees.has(x.id);
       return '<button class="choix-famille" data-fam="' + x.id + '" aria-pressed="' + on + '"><span class="case" style="border-color:' + x.couleur + ';background:' + (on ? x.couleur : 'transparent') + '"></span>' + echapper(x.nom) + ' <span style="color:var(--gris)">' + nb + '</span></button>';
     }).join('') + '</div>' +
+    '<p class="petit-titre" style="margin-top:14px">Épinglées</p>' +
+    '<p class="aide-panneau">Restent au-dessus des vies quand on fait défiler · ' + MAX_EPINGLEES + ' au plus · aussi par appui long sur une famille</p>' +
+    '<div class="sous-categories themes">' +
+    FAMILLES.map((x) => '<button class="choix-rub" data-epingle="' + x.id + '" aria-pressed="' + reglages.epinglees.includes(x.id) + '" style="--c:' + x.couleur + '">' + echapper(x.nom) + '</button>').join('') +
+    '</div>' +
     '<p class="petit-titre" data-i="cible" style="margin-top:14px">Thèmes</p>' +
     '<p class="aide-panneau">Met en avant à travers les familles ; le reste pâlit</p>' +
     '<div class="sous-categories themes">' +
@@ -2176,6 +2275,13 @@ function ouvrirFamilles() {
         rubs.forEach((r) => marquerRub(r, true));
       }
       sauvegarder(); demanderDessin();
+    };
+  });
+  contenu.querySelectorAll('[data-epingle]').forEach((b) => {
+    b.onclick = () => {
+      if (basculerEpingle(b.dataset.epingle) === false) return;
+      b.setAttribute('aria-pressed', String(reglages.epinglees.includes(b.dataset.epingle)));
+      marquerFam(b.dataset.epingle, !reglages.masquees.includes(b.dataset.epingle));
     };
   });
   // Thème : un seul à la fois ; le choisir réaffiche ses sous-catégories et leurs familles
