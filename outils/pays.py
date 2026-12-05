@@ -353,6 +353,8 @@ from lot_oceanie_europe import PAYS_OCE  # noqa: E402
 T += PAYS_OCE
 from lot_legendes_sports2 import PAYS_LMB  # noqa: E402
 T += PAYS_LMB
+from lot_sports3 import PAYS_SP3B  # noqa: E402
+T += PAYS_SP3B
 
 from lot_batisseurs import PAYS_BAT  # noqa: E402
 T += PAYS_BAT

@@ -1,0 +1,47 @@
+# Rugby, athlétisme, cyclisme, tennis (suite) (lot 114)
+RUG3 = 'Rugby'
+ATH3 = 'Athlétisme'
+CYC3 = 'Cyclisme'
+TEN3 = 'Tennis'
+
+LOT_SP3B = [
+    (16201, RUG3, 'Premier championnat de France de rugby', '1892-03-20', None, False, 1, False, "Le Racing bat le Stade français 4 à 3 ; l'arbitre est Pierre de Coubertin.", 'u:https://fr.wikipedia.org/w/index.php?search=Championnat%20de%20France%20de%20rugby%20%C3%A0%20XV%201892'),
+    (16202, RUG3, 'La France entre dans le Tournoi', '1910-01-01', None, False, 1, False, 'Les quatre nations britanniques accueillent la France : naissance du Tournoi des cinq nations.', 'u:https://fr.wikipedia.org/w/index.php?search=Tournoi%20des%20cinq%20nations'),
+    (16203, RUG3, 'La France chassée du Tournoi', '1931', None, False, 1, False, "Accusée de payer ses joueurs et de jouer trop dur, la France est exclue du Tournoi ; elle n'y revient qu'en 1947.", 'u:https://fr.wikipedia.org/w/index.php?search=Tournoi%20des%20cinq%20nations%201931'),
+    (16204, RUG3, 'Premier Grand Chelem du XV de France', '1968-03-23', None, False, 2, False, 'En battant le pays de Galles 14 à 9 à Cardiff, la France gagne pour la première fois ses quatre matchs du Tournoi.', 'u:https://fr.wikipedia.org/w/index.php?search=Tournoi%20des%20cinq%20nations%201968'),
+    (16205, RUG3, 'Première Coupe du monde féminine', '1991-04-14', None, False, 1, False, "Les États-Unis battent l'Angleterre en finale à Cardiff, lors d'un tournoi encore organisé sans l'appui officiel du rugby mondial.", 'u:https://fr.wikipedia.org/w/index.php?search=Coupe%20du%20monde%20f%C3%A9minine%20de%20rugby%20%C3%A0%20XV%201991'),
+    (16206, RUG3, "L'essai du bout du monde", '1994-07-03', None, False, 2, False, "À Auckland, une contre-attaque partie de l'en-but français donne la victoire et la série face aux All Blacks.", 'u:https://fr.wikipedia.org/w/index.php?search=Essai%20du%20bout%20du%20monde'),
+    (16207, RUG3, "Première Coupe d'Europe des clubs", '1996-01-07', None, False, 1, False, 'Le Stade toulousain gagne la première finale contre Cardiff, après prolongation.', 'u:https://fr.wikipedia.org/w/index.php?search=Coupe%20d%27Europe%20de%20rugby%20%C3%A0%20XV%201995-1996'),
+    (16208, RUG3, 'France - Nouvelle-Zélande 1999', '1999-10-31', None, False, 2, False, 'En demi-finale de Coupe du monde, la France bat les All Blacks 43 à 31 après avoir été menée de 14 points.', 'u:https://fr.wikipedia.org/w/index.php?search=Coupe%20du%20monde%20de%20rugby%20%C3%A0%20XV%201999'),
+    (16209, RUG3, "Le Japon bat l'Afrique du Sud", '2015-09-19', None, False, 1, False, "À Brighton, le Japon bat les doubles champions du monde 34 à 32 : la plus grande surprise de l'histoire du rugby.", 'u:https://fr.wikipedia.org/w/index.php?search=Match%20Afrique%20du%20Sud-Japon'),
+    (16211, ATH3, 'Spyrídon Loúis gagne le premier marathon', '1896-04-10', None, False, 2, False, "Un porteur d'eau grec remporte la course créée pour les premiers Jeux modernes d'Athènes.", 'u:https://fr.wikipedia.org/w/index.php?search=Spyr%C3%ADdon%20Lo%C3%BAis'),
+    (16212, ATH3, "Création de la fédération internationale d'athlétisme", '1912-07-17', None, False, 1, False, "Dix-sept pays fondent à Stockholm l'IAAF, aujourd'hui World Athletics, qui homologue les records.", 'u:https://fr.wikipedia.org/w/index.php?search=World%20Athletics'),
+    (16213, ATH3, 'Le saut de Bob Beamon', '1968-10-18', None, False, 2, False, "À Mexico, l'Américain saute 8,90 m en longueur, 55 cm de plus que l'ancien record.", 'u:https://fr.wikipedia.org/w/index.php?search=Bob%20Beamon'),
+    (16214, ATH3, 'Le 400 m de Marita Koch', '1985-10-06', None, False, 1, False, "L'Allemande de l'Est court en 47 s 60, record encore jamais battu, dans une RDA au dopage d'État.", 'u:https://fr.wikipedia.org/w/index.php?search=Marita%20Koch'),
+    (16215, ATH3, 'Ben Johnson déchu', '1988-09-27', None, False, 2, False, "Trois jours après son 100 m record aux Jeux de Séoul, le Canadien est contrôlé positif et perd sa médaille d'or.", 'u:https://fr.wikipedia.org/w/index.php?search=Ben%20Johnson'),
+    (16216, ATH3, 'Mike Powell bat Bob Beamon', '1991-08-30', None, False, 1, False, "Aux Mondiaux de Tokyo, l'Américain saute 8,95 m et bat le record vieux de 23 ans ; il tient toujours.", 'u:https://fr.wikipedia.org/w/index.php?search=Mike%20Powell'),
+    (16217, ATH3, 'Le triple saut de Jonathan Edwards', '1995-08-07', None, False, 1, False, 'Aux Mondiaux de Göteborg, le Britannique saute 18,29 m, record du monde toujours en vigueur.', 'u:https://fr.wikipedia.org/w/index.php?search=Jonathan%20Edwards'),
+    (16218, ATH3, 'Record du décathlon de Kevin Mayer', '2018-09-16', None, False, 1, False, 'À Talence, le Français totalise 9 126 points et bat le record du monde du décathlon.', 'u:https://fr.wikipedia.org/w/index.php?search=Kevin%20Mayer'),
+    (16221, CYC3, 'Premier Paris-Brest-Paris', '1891-09-06', None, False, 1, False, "1 200 km d'une traite : Charles Terront l'emporte en un peu moins de trois jours.", 'u:https://fr.wikipedia.org/w/index.php?search=Paris-Brest-Paris'),
+    (16222, CYC3, 'Premier Liège-Bastogne-Liège', '1892-05-29', None, False, 1, False, 'Naissance de « la Doyenne », la plus ancienne des grandes classiques encore courues.', 'u:https://fr.wikipedia.org/w/index.php?search=Li%C3%A8ge-Bastogne-Li%C3%A8ge'),
+    (16223, CYC3, "Premier record de l'heure", '1893-05-11', None, False, 1, False, 'Henri Desgrange, futur créateur du Tour de France, parcourt 35,325 km en une heure sur piste à Paris.', 'u:https://fr.wikipedia.org/w/index.php?search=Record%20de%20l%27heure%20cycliste'),
+    (16224, CYC3, "Création de l'Union cycliste internationale", '1900-04-14', None, False, 1, False, "Des fédérations nationales fondent à Paris l'UCI, qui organise encore aujourd'hui le cyclisme mondial.", 'u:https://fr.wikipedia.org/w/index.php?search=Union%20cycliste%20internationale'),
+    (16225, CYC3, 'Premier Milan-San Remo', '1907-04-14', None, False, 1, False, 'Le Français Lucien Petit-Breton gagne la première « Primavera », la plus longue des classiques.', 'u:https://fr.wikipedia.org/w/index.php?search=Milan-San%20Remo'),
+    (16226, CYC3, 'Premier Tour des Flandres', '1913-05-25', None, False, 1, False, 'Naissance de la grande classique belge des monts pavés.', 'u:https://fr.wikipedia.org/w/index.php?search=Tour%20des%20Flandres'),
+    (16227, CYC3, 'Premier Tour de France féminin', '1984', None, False, 1, False, "L'Américaine Marianne Martin gagne la première édition, courue en même temps que le Tour des hommes.", 'u:https://fr.wikipedia.org/w/index.php?search=Tour%20de%20France%20f%C3%A9minin'),
+    (16228, CYC3, 'La triple couronne de Pogačar', '2024-09-29', None, False, 1, False, 'Champion du monde à Zurich, le Slovène gagne la même année Giro, Tour et Mondiaux, comme Merckx et Roche avant lui.', 'u:https://fr.wikipedia.org/w/index.php?search=Tadej%20Poga%C4%8Dar'),
+    (16231, TEN3, 'Inauguration du stade Roland-Garros', '1928', None, False, 2, False, "Construit pour défendre la Coupe Davis gagnée par les Mousquetaires, il porte le nom d'un aviateur.", 'u:https://fr.wikipedia.org/w/index.php?search=Stade%20Roland-Garros'),
+    (16232, TEN3, 'Althea Gibson gagne Roland-Garros', '1956-05-26', None, False, 2, False, "L'Américaine devient la première joueuse noire à remporter un tournoi du Grand Chelem.", 'u:https://fr.wikipedia.org/w/index.php?search=Althea%20Gibson'),
+    (16233, TEN3, 'Première Fed Cup', '1963-06', None, False, 1, False, "Les États-Unis gagnent à Londres la première coupe des nations féminine, aujourd'hui Billie Jean King Cup.", 'u:https://fr.wikipedia.org/w/index.php?search=Billie%20Jean%20King%20Cup'),
+    (16234, TEN3, "Le jeu décisif à l'US Open", '1970', None, False, 1, False, "L'US Open est le premier tournoi du Grand Chelem à adopter le tie-break pour finir les sets à 6-6.", 'u:https://fr.wikipedia.org/w/index.php?search=Jeu%20d%C3%A9cisif'),
+    (16235, TEN3, 'Naissance de la WTA', '1973-06-21', None, False, 2, False, "À Londres, autour de Billie Jean King, une soixantaine de joueuses fondent leur association pour l'égalité des gains.", 'u:https://fr.wikipedia.org/w/index.php?search=Women%27s%20Tennis%20Association'),
+    (16236, TEN3, 'La France gagne la Coupe Davis', '1991-12-01', None, False, 1, False, "À Lyon, l'équipe de Yannick Noah bat les États-Unis : premier titre français depuis 1932.", 'u:https://fr.wikipedia.org/w/index.php?search=Coupe%20Davis%201991'),
+    (16237, TEN3, 'Monica Seles poignardée', '1993-04-30', None, False, 1, False, 'En plein match à Hambourg, la numéro 1 mondiale est frappée par un admirateur de sa rivale Steffi Graf.', 'u:https://fr.wikipedia.org/w/index.php?search=Monica%20Seles'),
+    (16238, TEN3, 'Amélie Mauresmo gagne Wimbledon', '2006-07-08', None, False, 1, False, 'La Française bat Justine Henin en finale et remporte le tournoi le plus prestigieux.', 'u:https://fr.wikipedia.org/w/index.php?search=Am%C3%A9lie%20Mauresmo'),
+]
+
+NOUVELLES_FAMILLES_SP3B = {RUG3: 'spo', ATH3: 'spo', CYC3: 'spo', TEN3: 'spo'}
+
+PAYS_SP3B = """
+16201 FR|16202 FR,GB|16203 FR,GB|16204 FR,GB|16205 GB,US|16206 NZ,FR|16207 GB,FR|16208 GB,FR,NZ|16209 GB,JP,ZA|16211 GR|16212 SE|16213 MX,US|16214 AU,DE|16215 KR,CA|16216 JP,US|16217 SE,GB|16218 FR|16221 FR|16222 BE|16223 FR|16224 FR,CH|16225 IT|16226 BE|16227 FR,US|16228 CH,SI|16231 FR|16232 FR,US|16233 GB,US|16234 US|16235 GB,US|16236 FR,US|16237 DE,US|16238 GB,FR|
+"""
