@@ -55,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.22 du 5 décembre 2026';
+const VERSION_APPLI = '3.23 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1888,7 +1888,7 @@ let feuilleOuverteA = 0;
 function ouvrirFeuille(type, html) {
   feuilleOuverteA = performance.now();
   if (type !== 'fiche') finTrajet(false);
-  const fenetre = type === 'reglages';
+  const fenetre = type === 'reglages' || type === 'aide';
   if (feuille.classList.contains('fenetre') !== fenetre) {
     feuille.classList.add('glisse');
     if (feuille.classList.contains('ouvert')) feuille.classList.remove('ouvert');
@@ -2543,12 +2543,12 @@ function resumesReglages() {
   return {
     ecran: 'Apparence ' + ({ clair: 'claire', sombre: 'sombre' }[reglages.theme] || 'auto') + ' · Frise ' +
       ({ bas: 'temps en bas', vertical: 'temps qui descend', horizontal: 'couchée' }[reglages.sens] || 'auto') + ' · Texte ' + ({ petit: 'petit', grand: 'grand' }[reglages.taille] || 'normal'),
-    frise: 'Familles ' + (reglages.melange ? 'mêlées' : 'séparées') + ' · ' + nbFam + ' sur ' + FAMILLES.length + ' affichées' + (reglages.sansPersonnages ? ' · sans personnages' : '') + (themeActif() ? ' · thème ' + themeActif().nom : ''),
+    frise: 'Familles ' + (reglages.melange ? 'mêlées' : 'séparées') + ' · ' + nbFam + ' sur ' + FAMILLES.length + ' affichées' + (reglages.sansPersonnages ? ' · sans personnages' : '') + (reglages.epinglees.length ? ' · ' + reglages.epinglees.length + ' épinglée' + (reglages.epinglees.length > 1 ? 's' : '') : '') + (themeActif() ? ' · thème ' + themeActif().nom : ''),
     noms: [{ moins: 'L’essentiel', plus: 'Plus de noms' }[reglages.densite], phrase(aCote) || 'Noms seuls'].filter(Boolean).join(' · '),
     gestes: phrase(gestes) || 'Tout désactivé',
     vie: /^-?\d{1,4}$/.test(reglages.naissance) ? 'Naissance en ' + reglages.naissance : 'Année de naissance non indiquée',
     fiches: nbPerso.toLocaleString('fr-FR') + ' à vous · ' + (nbEx ? nbEx.toLocaleString('fr-FR') + ' du catalogue' : 'catalogue retiré'),
-    appli: 'Guide, affichage par défaut',
+    appli: 'Aide, guide, affichage par défaut',
   };
 }
 function majResumes() {
@@ -2576,7 +2576,9 @@ function ouvrirReglages() {
       interrupteur('r-epoques', 'Bande des grandes époques', !reglages.sansEpoques) +
       interrupteur('r-noms', 'Noms des familles toujours visibles', reglages.nomsToujours) +
       interrupteur('r-ruban', 'Vies et longues périodes dans un ruban', !reglages.sansRuban) +
-      '<p class="aide">Temps en bas : les personnes et ce qui dure 30 ans ou plus passent dans un ruban au-dessus des années. Tirez sa poignée pour lire les noms.</p>') +
+      '<p class="aide">Temps en bas : les personnes et ce qui dure 30 ans ou plus passent dans un ruban au-dessus des années. Tirez sa poignée pour lire les noms.</p>' +
+      (reglages.epinglees.length ? '<span class="etiquette">Épinglées</span><p class="aide" style="margin:0">' + reglages.epinglees.filter((x) => FAM[x]).map((x) => echapper(FAM[x].nom)).join(', ') + '</p>' +
+        '<button class="bouton discret" id="r-desepingler">Tout désépingler</button>' : '')) +
 
     section('noms', 'etiquette', 'Noms',
       choixSegments('r-densite', 'Noms visibles en dézoomant', [['moins', 'L’essentiel'], ['normal', 'Normal'], ['plus', 'Plus']], reglages.densite || 'normal') +
@@ -2602,15 +2604,17 @@ function ouvrirReglages() {
       '<p class="aide" style="margin:0">' + nbPerso + ' fiches à vous, ' + nbEx + ' fiches du catalogue, environ ' + ko + ' Ko dans ce téléphone. Rien n’est envoyé ailleurs : exportez de temps en temps pour ne rien perdre.</p>' +
       '<div class="ligne"><button class="bouton" id="r-export">Exporter mes fiches</button>' +
       '<label class="bouton" style="display:inline-flex;align-items:center">Importer<input type="file" id="r-import" accept=".json,application/json" hidden></label></div>' +
+      '<p class="aide" style="margin:0">Importer ajoute les fiches, vos liens et vos révisions. L’affichage de ce téléphone ne change pas.</p>' +
       '<span class="etiquette">Catalogue</span>' +
       (nbEx
         ? '<button class="bouton danger" id="r-ex">Retirer les fiches du catalogue</button>'
         : '<button class="bouton" id="r-remettre">Remettre les fiches du catalogue</button>')) +
 
     section('appli', 'info', 'Application',
+      '<button class="bouton discret" id="r-aide">Aide : toutes les fonctions</button>' +
       '<button class="bouton discret" id="r-guide">Revoir le guide</button>' +
       '<button class="bouton discret" id="r-defaut">Remettre l’affichage par défaut</button>' +
-      '<p class="aide" style="margin:0">Remet l’écran, la frise, les noms et les gestes comme au premier jour. Vos fiches ne changent pas.</p>') +
+      '<p class="aide" style="margin:0">Remet l’écran, la frise, les noms et les gestes comme au premier jour, sans familles épinglées ni thème. Vos fiches ne changent pas.</p>') +
 
     '<div class="ligne pied"><button class="bouton discret" id="r-maj">Actualiser l’application</button><span class="aide" style="margin:0">Version ' + VERSION_APPLI + '</span></div>' +
     '</div>');
@@ -2652,6 +2656,9 @@ function ouvrirReglages() {
     sauvegarder(); demanderDessin(); majResumes();
   };
   document.getElementById('r-guide').onclick = () => ouvrirGuide(0);
+  document.getElementById('r-aide').onclick = () => ouvrirAide();
+  const btDes = document.getElementById('r-desepingler');
+  if (btDes) btDes.onclick = () => { reglages.epinglees = []; sauvegarder(); demanderDessin(); ouvrirReglages(); message('Familles libérées'); };
   document.getElementById('r-export').onclick = exporter;
   document.getElementById('r-maj').onclick = actualiser;
   document.getElementById('r-import').onchange = (e) => importer(e.target.files[0]);
@@ -2675,7 +2682,8 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: false, masquees: [], rubMasquees: [], sansPersonnages: false, sansRuban: false, partVies: 0.3 });
+    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: false, masquees: [], rubMasquees: [], sansPersonnages: false, sansRuban: false, partVies: 0.3, epinglees: [] });
+    delete reglages.themeFiches; majTheme();
     vue.oy = 0;
     appliquerTheme(); lireCouleurs(); largeurs.clear(); coupes.clear(); redimensionner(); borner(); appliquerBoutonsZoom();
     sauvegarder(); ouvrirReglages();
@@ -2762,7 +2770,7 @@ function importer(fichier) {
       if (Array.isArray(d.liens)) {
         for (const l of d.liens) {
           if (l && typeof l.a === 'string' && typeof l.b === 'string' && !donnees.liens.some((x) => x.a === l.a && x.b === l.b))
-            donnees.liens.push({ a: l.a, b: l.b, t: ['influence', 'maitre', 'rival', 'lie'].includes(l.t) ? l.t : 'lie' });
+            donnees.liens.push({ a: l.a, b: l.b, t: typeof TYPES_LIENS !== 'undefined' && Object.prototype.hasOwnProperty.call(TYPES_LIENS, l.t) ? l.t : 'lie' });
         }
       }
       if (d.images && typeof d.images === 'object' && typeof ecrireImage === 'function') {
@@ -2931,6 +2939,73 @@ function ouvrirGuide(etape) {
     (derniere ? '' : '<button class="bouton discret" id="g-passer">Passer</button>') + '</div>');
   document.getElementById('g-suite').onclick = () => (derniere ? fermerFeuille() : ouvrirGuide(etape + 1));
   if (!derniere) document.getElementById('g-passer').onclick = fermerFeuille;
+}
+
+/* ---------- Aide : toutes les fonctions, rangées comme les réglages ---------- */
+
+const RUBRIQUES_AIDE = [
+  ['deplacer', 'Se déplacer', 'Glisser, zoomer, revenir à aujourd’hui', [
+    'Glissez le long des années pour changer d’époque, et en travers pour passer d’une famille à l’autre. La frise continue un peu sur son élan.',
+    'Pincez ou touchez deux fois pour zoomer, du mois jusqu’à 100 000 ans. Les boutons + et − font la même chose ; au bout du zoom, ils pâlissent.',
+    'Touchez une date sur la bande des années pour zoomer sur ce moment. Le calendrier, à côté de + et −, ramène à aujourd’hui.',
+    'Un bord qui s’éclaire veut dire qu’on ne peut pas aller plus loin.']],
+  ['cible', 'Les noms et les fiches', 'Un appui, deux appuis, appui long', [
+    'Un appui souligne un nom : ses fiches liées restent nettes, le reste pâlit, et un fil les relie. Deux appuis ouvrent sa fiche. Un appui long zoome sur sa période.',
+    'La fiche montre les dates, le texte, la source, les liens et qui vivait au même moment. « Voir son époque » referme la fiche et place la frise sur elle.',
+    'Toucher un lien fait voyager la frise jusqu’à la fiche liée. Un appui arrête le trajet.',
+    'Le bouton Retour du téléphone, ou la flèche en haut de la fiche, ramène à la fiche d’avant.']],
+  ['horloge', 'Se repérer dans le temps', 'Bande des années, période affichée, résumé', [
+    'Sous les années, la bande du temps nomme la décennie, le siècle ou le millénaire.',
+    'En bas à gauche, la période affichée reste écrite. Touchez-la pour voir sa place dans le temps entier et choisir une autre époque.',
+    'Un appui long sur une date ouvre le résumé de la période : les grands événements, les longues périodes en cours et les personnes qui vivaient alors.']],
+  ['personnes', 'Le ruban des vies', 'Personnes et longues périodes au-dessus des années', [
+    'Temps en bas, les personnes et ce qui dure 30 ans ou plus (empires, courants, guerres longues) sont rangés en traits fins au-dessus des années, par date de naissance.',
+    'Tirez la poignée du ruban, ou touchez-la, pour passer des traits aux noms.',
+    'Toucher un événement allume les vies qui le traversent.',
+    'Les entreprises, journaux, BD, groupes et modèles de voitures restent dans leur famille. Réglages › Frise pour retirer le ruban.']],
+  ['couches', 'Les familles', 'Rail de gauche, filtres, épingles', [
+    'À gauche, le rail aux couleurs des familles montre où vous êtes. Touchez une couleur pour n’afficher que cette famille, et la frise se place sur sa période ; touchez-la encore pour retrouver ce que vous aviez avant.',
+    'L’icône des familles, en bas, choisit les familles et sous-catégories affichées. « Personnages » masque ou réaffiche d’un coup toutes les personnes.',
+    'Épingler une famille la garde au-dessus des vies quoi qu’on fasse défiler, trois au plus : appui long sur la couleur du rail ou le nom de la famille, ou dans le panneau des familles. Le même geste la libère.',
+    'Le rail et les épingles ne servent qu’avec le temps en bas et les familles séparées.']],
+  ['lien', 'Thèmes et liens', 'Ce qui traverse les familles', [
+    'Un thème (Guerre et paix, Musique, Procès et accusés…) met en avant ses fiches dans toutes les familles ; le reste pâlit sans disparaître, et la frise se place sur sa période. La pastille en haut de l’écran retire le thème.',
+    'Les liens relient une personne à ses œuvres, son courant ou ses inventions. Ils sont dans « Liens » de la fiche ; « Ajouter un lien » crée les vôtres.',
+    'Le courant d’une personne choisie s’affiche en bande pâle derrière la frise.']],
+  ['loupe', 'Rechercher', 'Trouver une fiche et passer à la suivante', [
+    'La loupe cherche dans les noms. Une fiche ouverte depuis la recherche affiche « ‹ 2 / 12 › » : les flèches, ou un glissement sur la fiche, passent au résultat suivant.']],
+  ['chapeau', 'Apprendre', 'Révisions et jeu', [
+    'Dans une fiche, « À revoir » la fait revenir dans Apprendre à intervalles de plus en plus longs ; après 5 réussites de suite, elle devient connue.',
+    '« Je connais » la marque connue ; les fiches connues pâlissent sur la frise (Réglages › Noms pour l’enlever).',
+    '« Place-la sur la frise » cache une fiche : glissez la frise pour mettre le repère sur sa date. Série de 5.']],
+  ['plus', 'Mes fiches', 'Ajouter, modifier, sauvegarder', [
+    'Le + en bas ajoute une fiche ; « Modifier » dans une fiche la change. « Image » ajoute une photo, gardée dans le téléphone.',
+    'Vos fiches restent dans ce téléphone, rien n’est envoyé. Réglages › Mes fiches › « Exporter » crée une sauvegarde à garder de côté ; « Importer » la remet.',
+    'Les fiches du catalogue arrivent avec les mises à jour sans toucher aux vôtres. « Actualiser l’application », en bas des réglages, charge la dernière version.']],
+  ['curseurs', 'Les réglages', 'Ce que change chaque section', [
+    'Écran : clair ou sombre, sens de la frise, taille du texte. Frise : familles séparées ou mêlées, fond, époques, ruban. Noms : combien de noms, leur style, années, âge, drapeaux, pictogrammes.',
+    'Gestes : élan, appui long, boutons + et −. Ma vie : votre année de naissance ajoute une bande de votre vie et votre âge dans les fiches.',
+    '« Remettre l’affichage par défaut » ne touche pas à vos fiches.']],
+];
+let aideOuverte = '';
+function ouvrirAide() {
+  ouvrirFeuille('aide',
+    '<p class="titre-feuille" data-i="info">Aide</p><div class="reglages">' +
+    RUBRIQUES_AIDE.map(([id, titre, resume, textes]) =>
+      '<details class="groupe" name="aide" data-g="' + id + '"' + (aideOuverte === id ? ' open' : '') + '>' +
+      '<summary><span class="g-titre" data-i="' + id + '">' + titre + '</span><span class="g-resume">' + resume + '</span></summary>' +
+      '<div class="g-corps">' + textes.map((t) => '<p class="aide" style="margin:0">' + t + '</p>').join('') + '</div></details>').join('') +
+    '<div class="ligne pied"><button class="bouton discret" id="aide-retour">Retour aux réglages</button></div></div>');
+  contenu.querySelectorAll('details.groupe').forEach((d) => {
+    d.ontoggle = () => {
+      if (d.open) {
+        aideOuverte = d.dataset.g;
+        contenu.querySelectorAll('details.groupe[open]').forEach((x) => { if (x !== d) x.open = false; });
+        requestAnimationFrame(() => d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+      } else if (aideOuverte === d.dataset.g) aideOuverte = '';
+    };
+  });
+  document.getElementById('aide-retour').onclick = ouvrirReglages;
 }
 
 /* ---------- Démarrage ---------- */
