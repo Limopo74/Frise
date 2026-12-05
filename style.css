@@ -326,6 +326,14 @@ body.vertical #quiz { left: calc(50% + 30px * var(--ech, 1)); width: min(440px, 
 }
 .fiche-avant::before { content: ""; width: 18px; height: 18px; flex: none; margin-right: 4px; background: currentColor; -webkit-mask: var(--i-retour) center / contain no-repeat; mask: var(--i-retour) center / contain no-repeat; }
 
+/* Fiche ouverte depuis la recherche : passer d'un résultat à l'autre */
+.serie { display: flex; align-items: center; gap: 2px; margin: -6px 0 4px -10px; color: var(--gris); }
+.serie-rang { min-width: 52px; text-align: center; font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.serie-bouton { width: 44px; height: 44px; border: 0; background: none; color: var(--encre); display: flex; align-items: center; justify-content: center; }
+.serie-bouton::before { content: ""; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--i-suite) center / contain no-repeat; mask: var(--i-suite) center / contain no-repeat; }
+.serie-bouton.precedent::before { -webkit-mask-image: var(--i-retour); mask-image: var(--i-retour); }
+.serie-bouton:disabled { color: var(--trait); }
+
 /* Réglages : sections repliables, une ouverte à la fois, avec l'état actuel sous le titre */
 #feuille.fenetre .reglages { display: block; max-width: 560px; }
 .reglages details.groupe { border-bottom: 1px solid var(--trait); }

@@ -43,7 +43,7 @@ function alphaTheme(f) {
   return !t || t.rubs.includes(f.r) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.86 du 5 décembre 2026';
+const VERSION_APPLI = '2.87 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1392,6 +1392,7 @@ function fermerSiPossible() {
 function fermerFeuille() {
   feuilleType = null;
   pileFiches.length = 0;
+  serie = null;
   synchroRetour();
   feuille.classList.remove('ouvert'); feuille.setAttribute('aria-hidden', 'true');
   voile.classList.remove('ouvert');
@@ -1402,6 +1403,8 @@ function fermerFeuille() {
 // au lieu de quitter l'appli. Une seule entrée d'historique tant que quelque chose est ouvert ;
 // le délai laisse passer les enchaînements (recherche fermée puis fiche ouverte).
 const pileFiches = [];
+// Série de fiches ouverte depuis la recherche : on passe d'un résultat à l'autre avec ‹ › ou en glissant
+let serie = null;
 let entreeRetour = false, ignorerRetour = false, attenteRetour = 0;
 function quelqueChoseOuvert() { return !!feuilleType || rechercheOuverte || (typeof quiz !== 'undefined' && !!quiz); }
 function synchroRetour() {
@@ -1450,10 +1453,12 @@ const echapper = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<
 
 /* ---------- Fiche ---------- */
 
-function ouvrirFiche(id, retour) {
+function ouvrirFiche(id, retour, dansSerie) {
   const f = donnees.fiches.find((x) => x.id === id);
   if (!f) return;
-  if (!retour && feuilleType === 'fiche' && vue.choix && vue.choix !== id) {
+  // Une fiche ouverte hors de la série (Au même moment, Liens…) quitte la série
+  if (serie && !dansSerie && serie.ids[serie.i] !== id) serie = null;
+  if (!retour && !dansSerie && feuilleType === 'fiche' && vue.choix && vue.choix !== id) {
     pileFiches.push(vue.choix);
     if (pileFiches.length > 40) pileFiches.shift();
   }
@@ -1476,8 +1481,12 @@ function ouvrirFiche(id, retour) {
     const info = f.b != null ? (o.ec ? formatAn(o.a) + '–' : formatAn(o.a) + '–' + formatAn(o.b)) : Math.floor(A - o.a) + ' ans';
     return '<button class="puce" data-va="' + o.id + '"><b>' + echapper(o.n) + '</b> <span>' + info + '</span></button>';
   }).join('');
-  ouvrirFeuille('fiche',
-    (avant ? '<button class="fiche-avant" id="fiche-avant">' + echapper(avant.n) + '</button>' : '') +
+  const barreSerie = serie ? '<div class="serie" role="group" aria-label="Résultats de la recherche">' +
+    '<button class="serie-bouton precedent" id="serie-avant" aria-label="Résultat précédent"' + (serie.i > 0 ? '' : ' disabled') + '></button>' +
+    '<span class="serie-rang">' + (serie.i + 1) + ' / ' + serie.ids.length + '</span>' +
+    '<button class="serie-bouton" id="serie-apres" aria-label="Résultat suivant"' + (serie.i < serie.ids.length - 1 ? '' : ' disabled') + '></button></div>' : '';
+  ouvrirFeuille('fiche', barreSerie +
+    (avant && !serie ? '<button class="fiche-avant" id="fiche-avant">' + echapper(avant.n) + '</button>' : '') +
     '<div class="fiche"><div class="gauche">' +
     '<div class="famille" style="color:' + fam.couleur + '"><span class="carre" style="background:' + fam.couleur + '"></span>' + echapper(fam.nom) + (f.r ? ' · ' + echapper(f.r) : '') + (nomsPays(f) ? '<span class="pays-fiche">' + echapper(nomsPays(f)) + '</span>' : '') + '</div>' +
     '<h2>' + echapper(f.n) + '</h2>' +
@@ -1499,7 +1508,11 @@ function ouvrirFiche(id, retour) {
   document.getElementById('voir-epoque').onclick = () => { vue.couloir = true; fermerFeuille(); centrerSur(f, false); };
   document.getElementById('modifier').onclick = () => ouvrirFormulaire(f);
   contenu.querySelectorAll('[data-va]').forEach((b) => { b.onclick = () => allerAFiche(b.dataset.va); });
-  if (avant) document.getElementById('fiche-avant').onclick = ficheAvant;
+  if (avant && !serie) document.getElementById('fiche-avant').onclick = ficheAvant;
+  if (serie) {
+    document.getElementById('serie-avant').onclick = () => pasSerie(-1);
+    document.getElementById('serie-apres').onclick = () => pasSerie(1);
+  }
   brancherFicheApprendre(f);
 }
 
@@ -1516,6 +1529,31 @@ function allerAFiche(id, retour) {
   ouvrirFiche(id, retour);
   viserFiche(f);
 }
+function pasSerie(sens) {
+  if (!serie) return;
+  const i = serie.i + sens;
+  if (i < 0 || i >= serie.ids.length) return;
+  const f = donnees.fiches.find((x) => x.id === serie.ids[i]);
+  if (!f) return;
+  serie.i = i;
+  ouvrirFiche(f.id, false, true);
+  viserFiche(f);
+}
+// Glisser à gauche ou à droite sur une fiche de la série : résultat suivant ou précédent.
+// Un geste qui part du bord de l'écran est laissé au geste Retour d'Android.
+let departGlisse = null;
+contenu.addEventListener('touchstart', (e) => {
+  const t = e.touches[0];
+  departGlisse = serie && feuilleType === 'fiche' && e.touches.length === 1 && t.clientX > 28 && t.clientX < innerWidth - 28
+    ? { x: t.clientX, y: t.clientY, quand: performance.now() } : null;
+}, { passive: true });
+contenu.addEventListener('touchend', (e) => {
+  if (!departGlisse) return;
+  const t = e.changedTouches[0], dx = t.clientX - departGlisse.x, dy = t.clientY - departGlisse.y;
+  const rapide = performance.now() - departGlisse.quand < 600;
+  departGlisse = null;
+  if (rapide && Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) pasSerie(dx < 0 ? 1 : -1);
+}, { passive: true });
 function ficheAvant() {
   while (pileFiches.length) {
     const id = pileFiches.pop();
@@ -1862,7 +1900,10 @@ champ.addEventListener('input', () => {
   resultats.querySelectorAll('[data-va]').forEach((b) => {
     b.onclick = () => {
       const f = donnees.fiches.find((x) => x.id === b.dataset.va);
+      const ids = trouves.map((x) => x.id);
       basculerRecherche(false);
+      // La série s'installe avant l'ouverture pour que la fiche affiche tout de suite ‹ 3 / 12 ›
+      serie = ids.length > 1 ? { ids, i: ids.indexOf(f.id) } : null;
       allerAFiche(f.id);
     };
   });
