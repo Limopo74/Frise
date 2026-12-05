@@ -14,7 +14,6 @@ LOT_CAN = [
     (8908, CAN, 'Séisme de San Francisco', '1906-04-18', None, False, 2, False, 'Séisme puis incendie qui ravagent la ville.', 'u:https://fr.wikipedia.org/w/index.php?search=S%C3%A9isme%20de%201906%20%C3%A0%20San%20Francisco'),
     (8909, CAN, 'Séisme de Messine', '1908-12-28', None, False, 1, False, "Le plus meurtrier d'Europe au XXe siècle.", 'u:https://fr.wikipedia.org/w/index.php?search=S%C3%A9isme%20de%201908%20%C3%A0%20Messine'),
     (8910, CAN, 'Grand séisme du Kantō', '1923-09-01', None, False, 2, False, 'Tokyo et Yokohama détruites, plus de 100 000 morts.', 'u:https://fr.wikipedia.org/w/index.php?search=S%C3%A9isme%20de%201923%20de%20Kant%C5%8D'),
-    (8911, CAN, 'Le Dust Bowl', '1930', '1936', True, 1, False, 'Tempêtes de poussière dans les Grandes Plaines américaines.', 'u:https://fr.wikipedia.org/w/index.php?search=Dust%20Bowl'),
     (8912, CAN, 'Séisme de Valdivia', '1960-05-22', None, False, 2, False, 'Le plus puissant séisme jamais mesuré (9,5).', 'u:https://fr.wikipedia.org/w/index.php?search=S%C3%A9isme%20de%201960%20%C3%A0%20Valdivia'),
     (8913, CAN, 'Cyclone de Bhola', '1970-11-12', None, False, 2, False, "Le cyclone le plus meurtrier connu, dans l'actuel Bangladesh.", 'u:https://fr.wikipedia.org/w/index.php?search=Cyclone%20de%20Bhola'),
     (8914, CAN, 'Séisme de Tangshan', '1976-07-28', None, False, 2, False, 'Ville chinoise rasée ; bilan officiel de plus de 240 000 morts.', 'u:https://fr.wikipedia.org/w/index.php?search=S%C3%A9isme%20de%201976%20%C3%A0%20Tangshan'),
@@ -37,5 +36,5 @@ LOT_CAN = [
 ]
 
 PAYS_CAN = """
-8901 GR|8902 IT|8903 PT|8904 IS|8905 ID|8906 ID|8907 FR|8908 US|8909 IT|8910 JP|8911 US|8912 CL|8913 BD|8914 CN|8915 US|8916 CO|8917 FR|8918 FR|8919 ID,TH,LK,IN|8920 US|8921 HT|8922 FR|8923 IS|8924 JP|8925 PH|8926 AU|8927 TR,SY|8928 LY|8929 ES|8930 FR
+8901 GR|8902 IT|8903 PT|8904 IS|8905 ID|8906 ID|8907 FR|8908 US|8909 IT|8910 JP|8912 CL|8913 BD|8914 CN|8915 US|8916 CO|8917 FR|8918 FR|8919 ID,TH,LK,IN|8920 US|8921 HT|8922 FR|8923 IS|8924 JP|8925 PH|8926 AU|8927 TR,SY|8928 LY|8929 ES|8930 FR
 """

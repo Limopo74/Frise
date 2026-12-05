@@ -66,13 +66,13 @@ LOT_CMU = [
     (10119, CMU, 'Festival de Woodstock', '1969-08-15', '1969-08-18', False, 2, False, 'Près de 400 000 personnes : symbole de la contre-culture.', 'u:https://fr.wikipedia.org/w/index.php?search=Festival%20de%20Woodstock'),
     (10120, CMU, "L'afrobeat", '1970', 'en cours', True, 1, False, 'Fela Kuti mêle jazz, funk et rythmes yoruba.', 'u:https://fr.wikipedia.org/w/index.php?search=Afrobeat'),
     (10121, CMU, 'Naissance du hip-hop', '1973-08-11', None, False, 3, False, 'DJ Kool Herc anime une fête dans le Bronx : date symbolique du hip-hop.', 'u:https://fr.wikipedia.org/w/index.php?search=Hip-hop'),
-    (10122, CMU, 'Le disco', '1974', '1980', True, 2, False, 'Musique de danse des clubs, de Donna Summer aux Bee Gees.', 'u:https://fr.wikipedia.org/w/index.php?search=Disco'),
+    (10122, CMU, 'La musique disco', '1974', '1980', True, 2, False, 'Musique de danse des clubs, de Donna Summer aux Bee Gees.', 'u:https://fr.wikipedia.org/w/index.php?search=Disco'),
     (10123, CMU, 'Le punk rock', '1976', '1979', True, 2, False, 'Ramones, Sex Pistols, The Clash : trois accords et la rage.', 'u:https://fr.wikipedia.org/w/index.php?search=Punk%20rock'),
     (10124, CMU, 'Lancement de MTV', '1981-08-01', None, False, 1, False, "La chaîne de clips change la façon d'écouter et de regarder la musique.", 'u:https://fr.wikipedia.org/w/index.php?search=MTV'),
     (10125, CMU, 'Première Fête de la musique', '1982-06-21', None, False, 2, False, 'Lancée par Jack Lang et Maurice Fleuret ; reprise dans le monde entier.', 'u:https://fr.wikipedia.org/w/index.php?search=F%C3%AAte%20de%20la%20musique'),
     (10126, CMU, 'La house et la techno', '1984', '1995', True, 2, False, 'Musiques électroniques nées à Chicago et Détroit.', 'u:https://fr.wikipedia.org/w/index.php?search=Techno'),
     (10127, CMU, 'Le rap français', '1990', 'en cours', True, 2, False, "MC Solaar, IAM, NTM, puis l'un des premiers marchés du rap au monde.", 'u:https://fr.wikipedia.org/w/index.php?search=Hip-hop%20fran%C3%A7ais'),
-    (10128, CMU, 'Le grunge', '1991', '1994', True, 1, False, "Nirvana et l'album Nevermind.", 'u:https://fr.wikipedia.org/w/index.php?search=Grunge'),
+    (10128, CMU, 'Le rock grunge', '1991', '1994', True, 1, False, "Nirvana et l'album Nevermind.", 'u:https://fr.wikipedia.org/w/index.php?search=Grunge'),
     (10129, CMU, 'La K-pop', '1996', 'en cours', True, 1, False, 'Musique populaire sud-coréenne, devenue un phénomène mondial.', 'u:https://fr.wikipedia.org/w/index.php?search=K-pop'),
 ]
 
