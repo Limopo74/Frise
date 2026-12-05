@@ -1829,4 +1829,193 @@ LIENS = [
     (15803, 10035, 'episode'),  # La France prend la Nouvelle-Calédonie → Second Empire
     (708, 10038, 'episode'),  # Assassinat d'Élisabeth d’Autriche (Sissi) → Autriche-Hongrie
     (6001, 10035, 'cree'),  # Louis-Napoléon Bonaparte → Second Empire
+    # Lot 5 (5 décembre 2026) : maîtres, élèves, influences et rivaux. Liens absents des textes des fiches :
+    # chacun s'appuie sur un fait connu, noté en commentaire (sources : articles Wikipédia des deux personnes).
+    (15101, 133, 'maitre'),  # Cimabue → Giotto : Giotto, élève de Cimabue selon Vasari
+    (12006, 138, 'maitre'),  # Andrea del Verrocchio → Léonard de Vinci : Léonard entre dans l'atelier de Verrocchio vers 1469
+    (138, 140, 'rival'),  # Léonard de Vinci → Michel-Ange : les deux fresques rivales du Palazzo Vecchio (1504)
+    (138, 141, 'influence'),  # Léonard de Vinci → Raphaël : Raphaël reprend à Florence la manière de Léonard
+    (145, 148, 'influence'),  # Le Caravage → Georges de La Tour : La Tour, peintre caravagesque
+    (145, 147, 'influence'),  # Le Caravage → Artemisia Gentileschi : Artemisia, fille d'un ami du Caravage, peint dans sa manière
+    (156, 159, 'maitre'),  # Jacques-Louis David → Jean-Auguste-Dominique Ingres : Ingres entre dans l'atelier de David en 1797
+    (159, 160, 'rival'),  # Jean-Auguste-Dominique Ingres → Eugène Delacroix : querelle de la ligne et de la couleur
+    (158, 15110, 'rival'),  # William Turner → John Constable : les deux paysagistes anglais exposent face à face à la Royal Academy
+    (162, 165, 'influence'),  # Édouard Manet → Claude Monet : Manet, modèle des futurs impressionnistes
+    (15114, 164, 'maitre'),  # Camille Pissarro → Paul Cézanne : Cézanne peint auprès de Pissarro à Pontoise et Auvers
+    (15114, 168, 'maitre'),  # Camille Pissarro → Paul Gauguin : Pissarro guide les débuts de Gauguin
+    (163, 15116, 'influence'),  # Edgar Degas → Mary Cassatt : Degas invite Cassatt chez les impressionnistes en 1877
+    (163, 172, 'influence'),  # Edgar Degas → Henri de Toulouse-Lautrec : Toulouse-Lautrec admire et suit Degas
+    (164, 175, 'influence'),  # Paul Cézanne → Pablo Picasso : Cézanne, source du cubisme
+    (164, 15122, 'influence'),  # Paul Cézanne → Georges Braque : les paysages de l'Estaque de Braque d'après Cézanne
+    (164, 174, 'influence'),  # Paul Cézanne → Henri Matisse : Matisse achète et garde les Trois Baigneuses de Cézanne
+    (15113, 174, 'maitre'),  # Gustave Moreau → Henri Matisse : Matisse élève de Gustave Moreau aux Beaux-Arts
+    (175, 15122, 'lie'),  # Pablo Picasso → Georges Braque : inventeurs du cubisme, côte à côte de 1908 à 1914
+    (170, 15127, 'influence'),  # Gustav Klimt → Egon Schiele : Klimt soutient et guide le jeune Schiele
+    (173, 15120, 'lie'),  # Wassily Kandinsky → Paul Klee : professeurs ensemble au Bauhaus
+    (182, 15132, 'lie'),  # Andy Warhol → Jean-Michel Basquiat : tableaux peints à quatre mains (1984-1985)
+    (9618, 179, 'lie'),  # Diego Rivera → Frida Kahlo : mariés en 1929
+    (12014, 12017, 'maitre'),  # Auguste Rodin → Camille Claudel : Camille Claudel élève puis collaboratrice de Rodin
+    (12014, 12015, 'maitre'),  # Auguste Rodin → Antoine Bourdelle : Bourdelle praticien de Rodin pendant quinze ans
+    (12015, 12023, 'maitre'),  # Antoine Bourdelle → Alberto Giacometti : Giacometti élève de Bourdelle à la Grande Chaumière
+    (12004, 90, 'rival'),  # Lorenzo Ghiberti → Filippo Brunelleschi : concours des portes du baptistère de Florence (1401)
+    (95, 100, 'maitre'),  # François Mansart → Jules Hardouin-Mansart : Hardouin-Mansart, petit-neveu et élève de François Mansart
+    (96, 97, 'rival'),  # Gian Lorenzo Bernini (le Bernin) → Francesco Borromini : les deux maîtres du baroque romain
+    (112, 116, 'maitre'),  # Auguste Perret → Le Corbusier : Le Corbusier travaille chez Perret en 1908-1909
+    (116, 119, 'influence'),  # Le Corbusier → Oscar Niemeyer : Niemeyer travaille avec Le Corbusier à Rio (1936)
+    (113, 114, 'lie'),  # Walter Gropius → Ludwig Mies van der Rohe : directeurs successifs du Bauhaus
+    (108, 111, 'maitre'),  # Louis Sullivan → Frank Lloyd Wright : Wright, dessinateur chez Sullivan à Chicago
+    (125, 127, 'lie'),  # Richard Rogers → Renzo Piano : architectes associés du Centre Pompidou
+    (125, 126, 'lie'),  # Richard Rogers → Norman Foster : associés dans l'agence Team 4
+    (129, 132, 'maitre'),  # Rem Koolhaas → Zaha Hadid : Zaha Hadid élève de Koolhaas, puis associée à OMA
+    (297, 298, 'influence'),  # Joseph Haydn → Wolfgang Amadeus Mozart : quatuors dédiés par Mozart à Haydn
+    (299, 300, 'influence'),  # Ludwig van Beethoven → Franz Schubert : Schubert porte une torche aux obsèques de Beethoven
+    (299, 311, 'influence'),  # Ludwig van Beethoven → Johannes Brahms : la Première de Brahms, « dixième de Beethoven »
+    (304, 311, 'influence'),  # Robert Schumann → Johannes Brahms : Schumann annonce Brahms dans l'article « Voies nouvelles » (1853)
+    (293, 302, 'influence'),  # Jean-Sébastien Bach → Felix Mendelssohn : Mendelssohn fait rejouer la Passion selon saint Matthieu (1829)
+    (287, 288, 'rival'),  # Jean-Baptiste Lully → Marc-Antoine Charpentier : monopole de Lully sur l'opéra
+    (15212, 324, 'maitre'),  # Nikolaï Rimski-Korsakov → Igor Stravinsky : Stravinsky élève de Rimski-Korsakov
+    (15207, 15210, 'influence'),  # Mikhaïl Glinka → Modeste Moussorgski : Glinka, modèle du Groupe des Cinq
+    (317, 323, 'maitre'),  # Gabriel Fauré → Maurice Ravel : Ravel élève de Fauré au Conservatoire
+    (320, 321, 'lie'),  # Claude Debussy → Erik Satie : amis depuis 1891
+    (321, 327, 'influence'),  # Erik Satie → Francis Poulenc : Satie, parrain du Groupe des Six
+    (319, 15217, 'influence'),  # Gustav Mahler → Arnold Schoenberg : Mahler soutient Schoenberg à Vienne
+    (329, 331, 'maitre'),  # Olivier Messiaen → Pierre Boulez : Boulez élève de Messiaen au Conservatoire
+    (329, 15226, 'maitre'),  # Olivier Messiaen → Iannis Xenakis : Xenakis suit la classe de Messiaen
+    (14806, 15222, 'maitre'),  # Nadia Boulanger → Aaron Copland : Copland élève de Nadia Boulanger à Fontainebleau
+    (317, 14806, 'maitre'),  # Gabriel Fauré → Nadia Boulanger : Nadia Boulanger élève de Fauré
+    (308, 313, 'influence'),  # Charles Gounod → Georges Bizet : Bizet admire Gounod, dont il transcrit la musique
+    (312, 317, 'maitre'),  # Camille Saint-Saëns → Gabriel Fauré : Fauré élève de Saint-Saëns à l'école Niedermeyer
+    (311, 315, 'influence'),  # Johannes Brahms → Antonín Dvořák : Brahms fait éditer Dvořák chez Simrock
+    (307, 318, 'influence'),  # Giuseppe Verdi → Giacomo Puccini : Puccini se tourne vers l'opéra après avoir vu Aida, selon la tradition
+    (293, 15202, 'lie'),  # Jean-Sébastien Bach → Georg Philipp Telemann : Telemann parrain de Carl Philipp Emanuel Bach
+    (314, 322, 'influence'),  # Piotr Ilitch Tchaïkovski → Sergueï Rachmaninov : Tchaïkovski encourage le jeune Rachmaninov
+    (15222, 330, 'influence'),  # Aaron Copland → Leonard Bernstein : Copland soutient les débuts de Bernstein
+    (9202, 8605, 'influence'),  # Démocrite → Épicure : l'atomisme d'Épicure vient de Démocrite
+    (8608, 8609, 'influence'),  # Averroès → Thomas d'Aquin : Thomas d'Aquin lit Aristote à travers Averroès
+    (8617, 8620, 'influence'),  # David Hume → Emmanuel Kant : Hume « réveille » Kant de son sommeil dogmatique
+    (8622, 8628, 'influence'),  # Georg Wilhelm Friedrich Hegel → Karl Marx : Marx, d'abord jeune hégélien
+    (8623, 8629, 'influence'),  # Arthur Schopenhauer → Friedrich Nietzsche : Nietzsche découvre Schopenhauer en 1865
+    (8632, 8633, 'influence'),  # Martin Heidegger → Jean-Paul Sartre : L'Être et le Néant répond à Être et Temps
+    (8632, 8634, 'maitre'),  # Martin Heidegger → Hannah Arendt : Arendt étudiante de Heidegger à Marbourg
+    (8633, 8635, 'lie'),  # Jean-Paul Sartre → Simone de Beauvoir : compagnons de vie et de pensée
+    (8614, 8616, 'influence'),  # John Locke → Voltaire : Voltaire fait connaître Locke en France (Lettres philosophiques)
+    (8615, 8625, 'influence'),  # Montesquieu → Alexis de Tocqueville : Tocqueville, lecteur de Montesquieu
+    (8624, 8626, 'influence'),  # Auguste Comte → John Stuart Mill : Mill correspond avec Comte et le fait connaître en Angleterre
+    (9237, 8631, 'maitre'),  # Bertrand Russell → Ludwig Wittgenstein : Wittgenstein élève de Russell à Cambridge
+    (7019, 8613, 'influence'),  # René Descartes → Baruch Spinoza : Spinoza publie les Principes de la philosophie de Descartes
+    (9216, 8612, 'lie'),  # Francis Bacon → Thomas Hobbes : Hobbes secrétaire de Francis Bacon
+    (8611, 9215, 'lie'),  # Érasme → Thomas More : amis ; Érasme écrit l'Éloge de la folie chez More
+    (8617, 9224, 'influence'),  # David Hume → Adam Smith : amis d'Édimbourg
+    (4705, 9206, 'influence'),  # Confucius → Mencius : Mencius, continuateur de Confucius
+    (9207, 8606, 'influence'),  # Zénon de Kition → Sénèque : Sénèque, philosophe stoïcien
+    (9207, 8607, 'influence'),  # Zénon de Kition → Marc Aurèle : Marc Aurèle, empereur stoïcien
+    (7004, 6403, 'maitre'),  # Aristote → Alexandre le Grand : Aristote précepteur d'Alexandre
+    (8501, 8502, 'influence'),  # Homère → Virgile : l'Énéide imite l'Iliade et l'Odyssée
+    (8502, 8506, 'influence'),  # Virgile → Dante : Virgile, guide de Dante dans l'Enfer
+    (8506, 9103, 'influence'),  # Dante → Boccace : Boccace écrit une vie de Dante et commente la Comédie
+    (12604, 9103, 'lie'),  # Pétrarque → Boccace : amis et correspondants
+    (8528, 8535, 'maitre'),  # Gustave Flaubert → Guy de Maupassant : Flaubert relit et guide Maupassant
+    (8534, 8535, 'lie'),  # Émile Zola → Guy de Maupassant : Les Soirées de Médan (1880)
+    (8534, 164, 'lie'),  # Émile Zola → Paul Cézanne : amis d'enfance à Aix
+    (8529, 8536, 'influence'),  # Charles Baudelaire → Arthur Rimbaud : Rimbaud : Baudelaire, « le premier voyant »
+    (12614, 8536, 'lie'),  # Paul Verlaine → Arthur Rimbaud : compagnons de route et d'écriture (1871-1873)
+    (8526, 8529, 'influence'),  # Edgar Allan Poe → Charles Baudelaire : Baudelaire traduit Poe
+    (8529, 12613, 'influence'),  # Charles Baudelaire → Stéphane Mallarmé : Mallarmé, héritier de Baudelaire
+    (9112, 8523, 'influence'),  # Chateaubriand → Victor Hugo : « Je veux être Chateaubriand ou rien »
+    (8525, 8528, 'lie'),  # George Sand → Gustave Flaubert : amitié et correspondance
+    (12617, 175, 'lie'),  # Guillaume Apollinaire → Pablo Picasso : amis du Bateau-Lavoir
+    (8633, 8548, 'rival'),  # Jean-Paul Sartre → Albert Camus : rupture de 1952 après L'Homme révolté
+    (8544, 14915, 'lie'),  # Ernest Hemingway → F. Scott Fitzgerald : amis à Paris dans les années 1920
+    (14916, 8550, 'influence'),  # William Faulkner → Gabriel García Márquez : García Márquez se réclame de Faulkner
+    (8542, 8550, 'influence'),  # Franz Kafka → Gabriel García Márquez : La Métamorphose décide García Márquez à écrire
+    (8513, 8517, 'rival'),  # Pierre Corneille → Jean Racine : Bérénice et Tite et Bérénice joués la même saison (1670)
+    (8515, 287, 'lie'),  # Molière → Jean-Baptiste Lully : comédies-ballets écrites ensemble
+    (9101, 8514, 'influence'),  # Ésope → Jean de La Fontaine : fables reprises d'Ésope
+    (14909, 15215, 'lie'),  # Stefan Zweig → Richard Strauss : livret de La Femme silencieuse (1935)
+    (8623, 14906, 'influence'),  # Arthur Schopenhauer → Thomas Mann : Thomas Mann, lecteur de Schopenhauer
+    (8522, 15210, 'influence'),  # Alexandre Pouchkine → Modeste Moussorgski : Boris Godounov d'après Pouchkine
+    (8527, 9119, 'lie'),  # Charles Dickens → Hans Christian Andersen : Andersen reçu chez Dickens (1857)
+    (12622, 14211, 'lie'),  # Jacques Prévert → Marcel Carné : scénariste de Carné (Les Enfants du paradis)
+    (12621, 178, 'lie'),  # Federico García Lorca → Salvador Dalí : amis de la Résidence des étudiants de Madrid
+    (195, 15330, 'lie'),  # Serge Gainsbourg → Jane Birkin : couple et duos des années 1970
+    (186, 190, 'lie'),  # Édith Piaf → Yves Montand : Piaf lance Montand en 1944
+    (186, 193, 'lie'),  # Édith Piaf → Charles Aznavour : Piaf prend Aznavour sous son aile
+    (15332, 15333, 'lie'),  # France Gall → Michel Berger : couple et chansons écrites par Berger
+    (242, 241, 'lie'),  # Charlie Parker → Dizzy Gillespie : créateurs du bebop
+    (247, 248, 'lie'),  # Miles Davis → John Coltrane : Coltrane dans le quintette de Miles Davis
+    (247, 253, 'lie'),  # Miles Davis → Herbie Hancock : Hancock dans le quintette de Miles Davis
+    (242, 247, 'influence'),  # Charlie Parker → Miles Davis : Miles Davis débute dans le quintette de Parker
+    (237, 238, 'lie'),  # Stéphane Grappelli → Django Reinhardt : Quintette du Hot Club de France
+    (240, 248, 'lie'),  # Thelonious Monk → John Coltrane : Coltrane joue avec Monk en 1957
+    (249, 264, 'influence'),  # Chuck Berry → The Beatles : les Beatles reprennent Chuck Berry
+    (249, 265, 'influence'),  # Chuck Berry → The Rolling Stones : les Rolling Stones reprennent Chuck Berry
+    (14204, 14208, 'influence'),  # D. W. Griffith → Sergueï Eisenstein : Eisenstein écrit sur Griffith, son modèle
+    (14220, 14221, 'lie'),  # Jean-Luc Godard → François Truffaut : figures de la Nouvelle Vague
+    (14209, 14221, 'influence'),  # Alfred Hitchcock → François Truffaut : livre d'entretiens Hitchcock/Truffaut (1966)
+    (167, 14207, 'lie'),  # Pierre-Auguste Renoir → Jean Renoir : Jean Renoir, fils du peintre
+    (14206, 14213, 'influence'),  # John Ford → Akira Kurosawa : Kurosawa admire John Ford
+    (5601, 5602, 'lie'),  # Nicéphore Niépce → Louis Daguerre : associés à partir de 1829
+    (5602, 5603, 'rival'),  # Louis Daguerre → William Henry Fox Talbot : deux inventions de la photographie (1839)
+    (5604, 5602, 'rival'),  # Hippolyte Bayard → Louis Daguerre : Bayard éclipsé par Daguerre
+    (5612, 5614, 'lie'),  # Alfred Stieglitz → Edward Steichen : galerie 291 et Photo-Secession
+    (5612, 15126, 'lie'),  # Alfred Stieglitz → Georgia O'Keeffe : mariés en 1924
+    (5616, 5624, 'lie'),  # Man Ray → Lee Miller : Lee Miller assistante et compagne de Man Ray
+    (5625, 5629, 'lie'),  # Henri Cartier-Bresson → Robert Capa : fondateurs de Magnum (1947)
+    (5629, 5626, 'lie'),  # Robert Capa → Gerda Taro : compagnons, photographes de la guerre d'Espagne
+    (5608, 5609, 'lie'),  # Eadweard Muybridge → Étienne-Jules Marey : travaux parallèles sur le mouvement décomposé
+    (5611, 5616, 'influence'),  # Eugène Atget → Man Ray : Man Ray fait connaître Atget aux surréalistes
+    (5615, 5621, 'lie'),  # Edward Weston → Ansel Adams : Groupe f/64 (1932)
+    (5618, 5625, 'influence'),  # André Kertész → Henri Cartier-Bresson : Cartier-Bresson : « nous lui devons tous quelque chose »
+    (7016, 7017, 'maitre'),  # Tycho Brahe → Johannes Kepler : Kepler assistant de Tycho Brahe à Prague
+    (7026, 7028, 'lie'),  # Antoine Lavoisier → Pierre-Simon de Laplace : expériences communes sur la chaleur (1783)
+    (7031, 7027, 'rival'),  # Georges Cuvier → Jean-Baptiste de Lamarck : fixisme contre transformisme
+    (7025, 7027, 'maitre'),  # Buffon → Jean-Baptiste de Lamarck : Lamarck protégé de Buffon
+    (7032, 7033, 'influence'),  # Alexander von Humboldt → Charles Darwin : Darwin embarque le récit de voyage de Humboldt
+    (7037, 7039, 'rival'),  # Louis Pasteur → Robert Koch : rivalité franco-allemande sur les microbes
+    (5223, 7041, 'maitre'),  # Jean-Martin Charcot → Sigmund Freud : Freud stagiaire de Charcot à la Salpêtrière (1885)
+    (4622, 4623, 'lie'),  # Pierre Curie → Marie Curie : mariés en 1895, Nobel 1903 ensemble
+    (4618, 4623, 'lie'),  # Henri Becquerel → Marie Curie : Nobel de physique 1903 partagé
+    (4623, 4633, 'lie'),  # Marie Curie → Irène Joliot-Curie : mère et fille, toutes deux Nobel
+    (4633, 4634, 'lie'),  # Irène Joliot-Curie → Frédéric Joliot-Curie : mariés, Nobel de chimie 1935 ensemble
+    (4624, 4629, 'maitre'),  # Ernest Rutherford → Niels Bohr : Bohr travaille chez Rutherford à Manchester (1912)
+    (4629, 4637, 'maitre'),  # Niels Bohr → Werner Heisenberg : Heisenberg à l'institut de Bohr à Copenhague
+    (4627, 4629, 'rival'),  # Albert Einstein → Niels Bohr : débats sur la physique quantique (congrès Solvay)
+    (4632, 4627, 'lie'),  # Satyendranath Bose → Albert Einstein : statistique de Bose-Einstein (1924)
+    (4610, 4615, 'influence'),  # Michael Faraday → James Clerk Maxwell : Maxwell met en équations les lignes de force de Faraday
+    (4615, 4620, 'influence'),  # James Clerk Maxwell → Heinrich Hertz : Hertz prouve les ondes prédites par Maxwell
+    (4612, 4614, 'lie'),  # James Prescott Joule → Lord Kelvin : effet Joule-Thomson
+    (7023, 5211, 'influence'),  # Leonhard Euler → Joseph-Louis Lagrange : Euler soutient le jeune Lagrange
+    (7030, 7029, 'lie'),  # Carl Friedrich Gauss → Sophie Germain : correspondance sous un nom d'homme
+    (5206, 4337, 'lie'),  # Pierre de Fermat → Blaise Pascal : correspondance de 1654 sur les probabilités
+    (4603, 7021, 'maitre'),  # Christian Huygens → Gottfried Wilhelm Leibniz : Leibniz apprend les mathématiques avec Huygens à Paris
+    (4601, 4602, 'maitre'),  # Galilée → Evangelista Torricelli : Torricelli secrétaire de Galilée en 1641
+    (5230, 4628, 'influence'),  # David Hilbert → Emmy Noether : Hilbert fait venir Emmy Noether à Göttingen
+    (5242, 7046, 'lie'),  # Francis Crick → Rosalind Franklin : l'ADN : le cliché 51 de Franklin
+    (5233, 7044, 'influence'),  # Henrietta Leavitt → Edwin Hubble : Hubble mesure les distances grâce à la loi de Leavitt
+    (4508, 4512, 'lie'),  # Marc Isambard Brunel → Isambard Kingdom Brunel : père et fils, tunnel sous la Tamise
+    (4513, 4519, 'lie'),  # John Augustus Roebling → Emily Roebling : Emily achève le pont de Brooklyn commencé par John Roebling
+    (4537, 4540, 'rival'),  # Frank Whittle → Hans von Ohain : deux inventeurs du moteur à réaction
+    (4536, 4541, 'rival'),  # Sergueï Korolev → Wernher von Braun : course à l'espace
+    (4038, 4040, 'rival'),  # Thomas Edison → Nikola Tesla : guerre des courants
+    (4603, 4028, 'maitre'),  # Christian Huygens → Denis Papin : Papin assistant de Huygens à Paris
+    (7102, 7107, 'maitre'),  # Charles Frederick Worth → Paul Poiret : Poiret travaille chez Worth
+    (7114, 7128, 'maitre'),  # Christian Dior → Yves Saint Laurent : Saint Laurent assistant puis successeur de Dior
+    (7111, 7121, 'maitre'),  # Elsa Schiaparelli → Hubert de Givenchy : Givenchy travaille chez Schiaparelli (1947-1951)
+    (7112, 7121, 'influence'),  # Cristóbal Balenciaga → Hubert de Givenchy : Givenchy, disciple de Balenciaga
+    (7114, 7119, 'maitre'),  # Christian Dior → Pierre Cardin : Cardin premier tailleur chez Dior
+    (7112, 7120, 'maitre'),  # Cristóbal Balenciaga → André Courrèges : Courrèges dix ans chez Balenciaga
+    (7109, 7111, 'rival'),  # Coco Chanel → Elsa Schiaparelli : rivales de la mode parisienne des années 1930
+    (7117, 7124, 'maitre'),  # Pierre Balmain → Karl Lagerfeld : Lagerfeld assistant de Balmain
+    (7119, 7142, 'maitre'),  # Pierre Cardin → Jean Paul Gaultier : Gaultier débute chez Cardin
+    (7142, 7143, 'maitre'),  # Jean Paul Gaultier → Martin Margiela : Margiela assistant de Gaultier
+    (7124, 7128, 'rival'),  # Karl Lagerfeld → Yves Saint Laurent : rivaux de la mode parisienne
+    (12506, 324, 'lie'),  # Vaslav Nijinski → Igor Stravinsky : Le Sacre du printemps (1913)
+    (12507, 12510, 'maitre'),  # Martha Graham → Merce Cunningham : Cunningham danseur de Martha Graham
+    (12510, 15223, 'lie'),  # Merce Cunningham → John Cage : compagnons de vie et de création
+    (1303, 1302, 'lie'),  # Hergé → Edgar P. Jacobs : Jacobs collaborateur de Hergé sur Tintin
+    (1305, 1310, 'maitre'),  # Jijé → André Franquin : Franquin élève de Jijé
+    (1305, 1309, 'maitre'),  # Jijé → Morris : Morris élève de Jijé
+    (14803, 318, 'lie'),  # Arturo Toscanini → Giacomo Puccini : Toscanini dirige la création de La Bohème et de Turandot
+    (14804, 324, 'lie'),  # Pierre Monteux → Igor Stravinsky : Monteux dirige la création du Sacre du printemps
+    (14805, 14807, 'rival'),  # Wilhelm Furtwängler → Herbert von Karajan : rivaux à la tête du Philharmonique de Berlin
 ]
