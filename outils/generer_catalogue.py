@@ -8,6 +8,20 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from fiches_source import FICHES, FAMILLE_DE, REMPLACEES, S  # noqa: E402
 from periodes import PERIODES  # noqa: E402
+from wiki_verifies import OK as WIKI_OK  # noqa: E402
+from urllib.parse import quote, unquote  # noqa: E402
+
+RECHERCHE = 'https://fr.wikipedia.org/w/index.php?search='
+WIKI_OK = set(WIKI_OK)
+
+
+def lien_direct(url):
+    """Remplace une recherche Wikipédia par le lien de l'article, quand le titre a été vérifié."""
+    if url.startswith(RECHERCHE):
+        terme = unquote(url[len(RECHERCHE):])
+        if terme in WIKI_OK:
+            return 'https://fr.wikipedia.org/wiki/' + quote(terme.replace(' ', '_'), safe="_()',-.")
+    return url
 from importances import IMPORTANCES  # noqa: E402
 
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
@@ -55,7 +69,7 @@ def main():
         if texte:
             f['t'] = texte
         if src:
-            f['s'] = src[2:] if src.startswith('u:') else S[src]
+            f['s'] = lien_direct(src[2:]) if src.startswith('u:') else S[src]
         if num in PERIODES:
             lib, d1, d2 = PERIODES[num]
             f['pl'] = lib

@@ -25,6 +25,8 @@ Plusieurs sessions modifient ce dépôt en même temps. Ces règles évitent qu'
   (et ses pays dans `outils/pays.py`), puis lancer les générateurs.
 - Numéros : prendre une plage libre (vérifier dans `catalogue.js` et `grep` dans `outils/`), jamais réutiliser un numéro.
 - Chaque fiche a une source. Préférer le lien exact d'un article (`fr.wikipedia.org/wiki/…`) à une recherche Wikipédia.
+  Les recherches dont le terme est un titre d'article vérifié (`outils/wiki_verifies.py`, liste OK) deviennent des liens directs dans `catalogue.js`.
+  `SANS_ARTICLE` et `HOMONYMIE` listent les recherches à corriger dans les lots.
 - Dates incertaines : `vers` à True, et le dire dans le texte.
 - Importance : à l'échelle de toute l'histoire, pas de la rubrique. 5 : tournant de l'histoire du monde (révolution néolithique, Révolution française, premiers pas sur la Lune) ; 4 : grand repère de son siècle ; 3 : marquant dans son domaine. Le premier avion de ligne d'une rubrique n'est pas un 5. Les corrections d'importance se font dans `outils/importances.py`, avec leur raison.
 - Avant d'ajouter une personne, vérifier qu'elle n'existe pas déjà sous un autre nom (ex. « Louis-Napoléon Bonaparte » pour Napoléon III).
