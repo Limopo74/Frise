@@ -2018,4 +2018,165 @@ LIENS = [
     (14803, 318, 'lie'),  # Arturo Toscanini → Giacomo Puccini : Toscanini dirige la création de La Bohème et de Turandot
     (14804, 324, 'lie'),  # Pierre Monteux → Igor Stravinsky : Monteux dirige la création du Sacre du printemps
     (14805, 14807, 'rival'),  # Wilhelm Furtwängler → Herbert von Karajan : rivaux à la tête du Philharmonique de Berlin
+    # Lot 6 (5 décembre 2026) : familles peu reliées (explorateurs, sport, religions, empires, histoire du monde, vie quotidienne).
+    # Pas d'ajout aux fiches carrefour (Seconde Guerre mondiale, guerre froide, IIIe République).
+    (7445, 7447, 'lie'),  # Tenzing Norgay → Edmund Hillary : premiers au sommet de l'Everest, ensemble (1953)
+    (5825, 13406, 'lie'),  # Florence Arthaud → Première Route du Rhum : Florence Arthaud gagne la Route du Rhum en 1990
+    (5830, 13408, 'lie'),  # Ellen MacArthur → Premier Vendée Globe : Ellen MacArthur deuxième du Vendée Globe 2000-2001
+    (8720, 8718, 'lie'),  # Explosion de Challenger → Premier vol de la navette spatiale : navette spatiale Challenger
+    (8724, 8718, 'lie'),  # Désintégration de Columbia → Premier vol de la navette spatiale : navette spatiale Columbia
+    (8715, 8721, 'lie'),  # Saliout 1, première station spatiale → La station Mir : stations soviétiques, de Saliout à Mir
+    (8721, 8723, 'lie'),  # La station Mir → Station spatiale internationale : Mir, modèle et prédécesseur de l'ISS
+    (8728, 8723, 'lie'),  # Thomas Pesquet dans l'espace → Station spatiale internationale : Thomas Pesquet à bord de l'ISS
+    (8722, 8730, 'lie'),  # Lancement du télescope Hubble → Lancement du télescope James-Webb : James-Webb, successeur de Hubble
+    (8727, 19550, 'lie'),  # Une fusée revient se poser → Starlink : fusées réutilisables de SpaceX, qui lancent Starlink
+    (5701, 10305, 'lie'),  # Pythéas → Fondation de Marseille : Pythéas, navigateur grec de Marseille
+    (5702, 10011, 'lie'),  # Zhang Qian → Dynastie Han : ambassadeur de l'empereur Han Wudi
+    (5703, 5704, 'lie'),  # Érik le Rouge → Leif Erikson : Leif Erikson, fils d'Érik le Rouge
+    (5706, 10024, 'lie'),  # Ibn Battûta → Empire du Mali : Ibn Battûta visite le Mali en 1352
+    (5708, 5713, 'lie'),  # Bartolomeu Dias → Vasco de Gama : Dias passe le cap de Bonne-Espérance, Vasco de Gama poursuit jusqu'à l'Inde
+    (6440, 5725, 'lie'),  # Louis XVI → Lapérouse : expédition voulue par Louis XVI
+    (5724, 8619, 'influence'),  # Louis-Antoine de Bougainville → Denis Diderot : Supplément au voyage de Bougainville
+    (5729, 5732, 'lie'),  # David Livingstone → Henry Morton Stanley : « Docteur Livingstone, je présume ? » (1871)
+    (5732, 5733, 'rival'),  # Henry Morton Stanley → Pierre Savorgnan de Brazza : course au Congo
+    (5735, 5740, 'influence'),  # Fridtjof Nansen → Roald Amundsen : Amundsen part avec le Fram de Nansen
+    (5740, 5739, 'rival'),  # Roald Amundsen → Robert Falcon Scott : course au pôle Sud (1911-1912)
+    (5741, 5739, 'lie'),  # Ernest Shackleton → Robert Falcon Scott : Shackleton dans l'expédition Discovery de Scott
+    (5734, 7433, 'lie'),  # Robert Peary → Matthew Henson : expéditions communes vers le pôle Nord
+    (5742, 5747, 'lie'),  # Auguste Piccard → Jacques Piccard : père et fils, pionniers des profondeurs et de la stratosphère
+    (5747, 5826, 'lie'),  # Jacques Piccard → Bertrand Piccard : père et fils
+    (5723, 10321, 'lie'),  # James Cook → Fondation de Sydney : Sydney fondée à Botany Bay, découverte par Cook
+    (434, 492, 'lie'),  # Paavo Nurmi → Jeux d'été de Paris 1924 : cinq médailles d'or à Paris en 1924
+    (434, 490, 'lie'),  # Paavo Nurmi → Jeux d'été d'Anvers 1920 : trois médailles d'or à Anvers en 1920
+    (7110, 435, 'lie'),  # Jean Patou → Suzanne Lenglen : Patou habille Suzanne Lenglen
+    (435, 8202, 'lie'),  # Suzanne Lenglen → Premier tournoi de Wimbledon : six fois gagnante de Wimbledon
+    (441, 8007, 'lie'),  # Pelé → Pelé champion du monde à 17 ans
+    (441, 8010, 'lie'),  # Pelé → Le Brésil de 1970
+    (442, 506, 'lie'),  # Muhammad Ali → Jeux d'été de Rome 1960 : médaille d'or à Rome sous le nom de Cassius Clay
+    (451, 8211, 'lie'),  # Björn Borg → Borg-McEnroe à Wimbledon
+    (452, 8202, 'lie'),  # Martina Navrátilová → Premier tournoi de Wimbledon : neuf fois gagnante de Wimbledon
+    (466, 8214, 'lie'),  # Roger Federer → Federer-Nadal à Wimbledon
+    (466, 473, 'rival'),  # Roger Federer → Rafael Nadal : la grande rivalité du tennis masculin
+    (476, 466, 'rival'),  # Novak Djokovic → Roger Federer : les « Big Three »
+    (476, 473, 'rival'),  # Novak Djokovic → Rafael Nadal : les « Big Three »
+    (470, 475, 'rival'),  # Cristiano Ronaldo → Lionel Messi : rivaux du football mondial
+    (8211, 8202, 'lie'),  # Borg-McEnroe à Wimbledon → Premier tournoi de Wimbledon : finale de Wimbledon
+    (8214, 8202, 'lie'),  # Federer-Nadal à Wimbledon → Premier tournoi de Wimbledon : finale de Wimbledon
+    (16238, 8202, 'lie'),  # Amélie Mauresmo gagne Wimbledon → Premier tournoi de Wimbledon : victoire à Wimbledon
+    (8207, 16231, 'lie'),  # Les Mousquetaires gagnent la Coupe Davis → Inauguration du stade Roland-Garros : le stade est bâti pour défendre la Coupe Davis gagnée par les Mousquetaires
+    (8212, 16231, 'lie'),  # Yannick Noah gagne Roland-Garros → Inauguration du stade Roland-Garros
+    (8216, 16231, 'lie'),  # Quatorzième Roland-Garros de Nadal → Inauguration du stade Roland-Garros
+    (16232, 16231, 'lie'),  # Althea Gibson gagne Roland-Garros → Inauguration du stade Roland-Garros
+    (8205, 8207, 'lie'),  # Première Coupe Davis → Les Mousquetaires gagnent la Coupe Davis
+    (8002, 8003, 'lie'),  # Fondation de la FIFA → Première Coupe du monde : la FIFA organise la première Coupe du monde
+    (8003, 8016, 'lie'),  # Première Coupe du monde → Première Coupe du monde féminine
+    (8004, 8411, 'lie'),  # Le Maracanazo → Maracanã : défaite du Brésil au Maracanã
+    (8013, 8015, 'lie'),  # Drame du Heysel → Catastrophe de Hillsborough : deux drames de stade liés à Liverpool
+    (481, 8022, 'lie'),  # Kylian Mbappé → La France championne du monde, deuxième étoile
+    (8019, 8022, 'lie'),  # La France championne du monde → La France championne du monde, deuxième étoile : première et deuxième étoiles
+    (484, 485, 'lie'),  # Congrès de la Sorbonne → Jeux d'été d'Athènes 1896 : Coubertin fait voter le retour des Jeux
+    (483, 485, 'influence'),  # Jeux antiques d'Olympie → Jeux d'été d'Athènes 1896 : Jeux antiques, modèle des Jeux modernes
+    (16211, 485, 'episode'),  # Spyrídon Loúis gagne le premier marathon → Jeux d'été d'Athènes 1896
+    (12001, 483, 'lie'),  # Phidias → Jeux antiques d'Olympie : statue de Zeus à Olympie par Phidias
+    (13104, 510, 'episode'),  # Le saut de Dick Fosbury → Jeux d'été de Mexico 1968
+    (16213, 510, 'episode'),  # Le saut de Bob Beamon → Jeux d'été de Mexico 1968
+    (16213, 16216, 'lie'),  # Le saut de Bob Beamon → Mike Powell bat Bob Beamon : record de Beamon battu par Mike Powell
+    (8101, 8301, 'lie'),  # Paris-Rouen, première course de ville à ville → Paris-Rouen, premier concours automobile : même parcours, à vélo puis en voiture
+    (8307, 8311, 'lie'),  # Premières 24 Heures du Mans → Catastrophe des 24 Heures du Mans
+    (8305, 8403, 'lie'),  # Premières 500 miles d'Indianapolis → Indianapolis Motor Speedway
+    (8113, 8114, 'lie'),  # Affaire Festina → Lance Armstrong déchu : affaires de dopage du cyclisme
+    (16215, 520, 'episode'),  # Ben Johnson déchu → Jeux d'été de Séoul 1988
+    (16215, 457, 'lie'),  # Ben Johnson déchu → Carl Lewis : Carl Lewis récupère la médaille d'or
+    (12401, 12403, 'lie'),  # Naissance du basket-ball → Premier tournoi olympique de basket
+    (12404, 12407, 'lie'),  # Naissance de la NBA → Le sixième titre de Michael Jordan
+    (16123, 1528, 'lie'),  # Magic Johnson annonce sa séropositivité → Épidémie de sida
+    (16123, 16124, 'lie'),  # Magic Johnson annonce sa séropositivité → La Dream Team : Magic Johnson dans la Dream Team
+    (12202, 12203, 'lie'),  # Fondation de la Rugby Football Union → Premier match international de rugby
+    (12202, 12204, 'lie'),  # Fondation de la Rugby Football Union → Naissance du rugby à XIII : le rugby à XIII naît d'une scission avec la Rugby Football Union
+    (13402, 13407, 'lie'),  # Naissance de la Coupe de l'America → Australia II gagne la Coupe de l'America
+    (4724, 10015, 'episode'),  # Grand schisme d'Orient → Empire byzantin
+    (4715, 10012, 'episode'),  # Le christianisme, religion de l'Empire romain → Empire romain
+    (14605, 4726, 'lie'),  # Innocent III → François d'Assise : Innocent III approuve l'ordre de François d'Assise
+    (15607, 3006, 'lie'),  # Bernard de Clairvaux → Croisades : Bernard de Clairvaux prêche la deuxième croisade
+    (15608, 4729, 'influence'),  # Jan Hus → Martin Luther : Luther se réclame de Jan Hus
+    (4725, 8609, 'influence'),  # Maïmonide → Thomas d'Aquin : Thomas d'Aquin cite « Rabbi Moyses »
+    (15605, 4716, 'lie'),  # Rachi → Talmud de Babylone : commentaire du Talmud par Rachi
+    (4718, 15701, 'lie'),  # Mahomet → Ali ibn Abi Talib : cousin et gendre de Mahomet
+    (15715, 10016, 'lie'),  # Voyage de Xuanzang en Inde → Dynastie Tang : moine voyageur sous les Tang
+    (15619, 20132, 'cree'),  # Abbé Pierre → L'appel de l'abbé Pierre
+    (15621, 6338, 'lie'),  # Desmond Tutu → Nelson Mandela : deux figures de la lutte contre l'apartheid
+    (10413, 6441, 'rival'),  # Madame de Staël → Napoléon Ier : exilée par Napoléon
+    (10407, 3006, 'lie'),  # Aliénor d'Aquitaine → Croisades : Aliénor part en croisade avec Louis VII (1147)
+    (15004, 6433, 'lie'),  # Madame de Maintenon → Louis XIV : épouse secrète de Louis XIV
+    (15006, 6436, 'lie'),  # Madame de Pompadour → Louis XV : favorite de Louis XV
+    (15002, 6427, 'lie'),  # Diane de Poitiers → Henri II : favorite d'Henri II
+    (15002, 14107, 'lie'),  # Diane de Poitiers → Château de Chenonceau : Chenonceau, offert par Henri II
+    (10008, 3001, 'lie'),  # Empire perse achéménide → Guerres médiques
+    (3003, 10008, 'fin'),  # Conquêtes d'Alexandre le Grand → Empire perse achéménide
+    (16005, 10017, 'lie'),  # Abd al-Malik → Califat omeyyade : calife omeyyade, bâtisseur du Dôme du Rocher
+    (10310, 10018, 'episode'),  # Fondation de Bagdad → Califat abbasside
+    (10315, 10027, 'lie'),  # Fondation de Tenochtitlan → Empire aztèque : capitale de l'Empire aztèque
+    (11404, 10031, 'fin'),  # Restauration Meiji → Shogunat Tokugawa
+    (11403, 10031, 'episode'),  # Arrivée du commodore Perry → Shogunat Tokugawa
+    (11401, 10032, 'episode'),  # Première guerre de l'opium → Dynastie Qing
+    (11402, 10032, 'episode'),  # Révolte des Taiping → Dynastie Qing
+    (11405, 10032, 'lie'),  # Sun Yat-sen → Dynastie Qing : Sun Yat-sen, artisan de la chute des Qing
+    (12601, 10016, 'lie'),  # Li Bai → Dynastie Tang : poète de l'époque Tang
+    (12602, 10016, 'lie'),  # Du Fu → Dynastie Tang : poète de l'époque Tang
+    (21328, 10021, 'lie'),  # Bi Sheng → Dynastie Song : caractères mobiles sous les Song
+    (14604, 10022, 'episode'),  # L'humiliation de Canossa → Saint-Empire romain germanique
+    (6426, 10022, 'lie'),  # Charles Quint → Saint-Empire romain germanique : empereur du Saint-Empire
+    (4709, 10009, 'lie'),  # Ashoka diffuse le bouddhisme → Empire Maurya : Ashoka, empereur Maurya
+    (19802, 10003, 'episode'),  # Le Code d'Hammurabi → Premier empire de Babylone
+    (11308, 11309, 'lie'),  # Ménélik II → Bataille d'Adoua : victoire de Ménélik II sur l'Italie
+    (11313, 11314, 'cree'),  # Kwame Nkrumah → Indépendance du Ghana
+    (11310, 11317, 'lie'),  # Hailé Sélassié → Création de l'Organisation de l'unité africaine : OUA créée à Addis-Abeba
+    (11312, 12624, 'lie'),  # Léopold Sédar Senghor → Aimé Césaire : fondateurs de la négritude
+    (11502, 9810, 'lie'),  # Toussaint Louverture → La révolution haïtienne : chef de la révolution haïtienne
+    (11513, 10428, 'lie'),  # Juan Perón → Eva Perón : époux
+    (11514, 11519, 'lie'),  # Salvador Allende → Le non à Pinochet : Pinochet, auteur du coup d'État contre Allende
+    (11401, 11418, 'lie'),  # Première guerre de l'opium → Rétrocession de Hong Kong : Hong Kong cédée en 1842
+    (11804, 11805, 'lie'),  # Les Maoris en Nouvelle-Zélande → Traité de Waitangi : traité entre les Maoris et la Couronne
+    (11804, 15802, 'lie'),  # Les Maoris en Nouvelle-Zélande → Guerres de Nouvelle-Zélande
+    (11807, 15811, 'lie'),  # Essais nucléaires en Polynésie → Sabotage du Rainbow Warrior : le Rainbow Warrior partait protester contre les essais
+    (15813, 11808, 'lie'),  # Drame d'Ouvéa → Accords de Matignon : les accords suivent le drame d'Ouvéa
+    (6323, 15806, 'lie'),  # Winston Churchill → Bataille des Dardanelles : Churchill, promoteur de l'expédition des Dardanelles
+    (15806, 3018, 'episode'),  # Bataille des Dardanelles → Première Guerre mondiale
+    (11701, 11702, 'lie'),  # Accords Sykes-Picot → La révolte arabe
+    (6326, 16306, 'cree'),  # Mustafa Kemal Atatürk → Proclamation de la République turque
+    (6326, 11704, 'lie'),  # Mustafa Kemal Atatürk → Abolition du califat
+    (11705, 11706, 'lie'),  # Naissance de l'Arabie saoudite → Découverte du pétrole en Arabie saoudite
+    (16309, 3035, 'lie'),  # L'État islamique proclame un califat → Guerre civile syrienne
+    (11715, 3035, 'fin'),  # Chute de Bachar el-Assad → Guerre civile syrienne
+    (11713, 3031, 'debut'),  # Invasion du Koweït par l'Irak → Guerre du Golfe
+    (14613, 14614, 'lie'),  # Renonciation de Benoît XVI → François
+    (14614, 14615, 'lie'),  # François → Élection de Léon XIV
+    (14612, 1574, 'lie'),  # Jean-Paul II → État de guerre en Pologne : le pape polonais soutient Solidarność
+    (12801, 6425, 'lie'),  # Barberousse → Soliman le Magnifique : amiral de Soliman
+    (12803, 3067, 'lie'),  # Francis Drake → Défaite de l'Invincible Armada
+    (12803, 6429, 'lie'),  # Francis Drake → Élisabeth Ire : corsaire d'Élisabeth Ire
+    (8903, 8616, 'influence'),  # Séisme de Lisbonne → Voltaire : Poème sur le désastre de Lisbonne
+    (4733, 13903, 'lie'),  # Édit de Nantes → Exode des huguenots : révocation de l'édit de Nantes (1685)
+    (6422, 13901, 'lie'),  # Isabelle la Catholique → Expulsion des Juifs d'Espagne : décret de l'Alhambra
+    (357, 13906, 'lie'),  # Statue de la Liberté → Ouverture d'Ellis Island : la statue accueille les immigrants d'Ellis Island
+    (3026, 13912, 'lie'),  # Guerre du Viêt Nam → Les boat people
+    (3036, 13915, 'lie'),  # Invasion de l'Ukraine par la Russie → Exode d'Ukraine
+    (3012, 13904, 'lie'),  # Guerre de Sept Ans → Le Grand Dérangement
+    (13902, 20318, 'lie'),  # Départ du Mayflower → Le premier Thanksgiving : les colons du Mayflower
+    (6439, 11907, 'lie'),  # Catherine II → Partages de la Pologne
+    (6437, 11907, 'lie'),  # Frédéric II de Prusse → Partages de la Pologne
+    (10220, 15909, 'lie'),  # Pacte germano-soviétique → Guerre d'Hiver : pacte qui laisse la Finlande à l'URSS
+    (6325, 15910, 'lie'),  # Joseph Staline → Massacre de Katyn : massacre ordonné par Staline et le Politburo (1940)
+    (11911, 1578, 'lie'),  # La Voie balte → Fin de l'URSS
+    (10303, 3004, 'lie'),  # Fondation de Carthage → Guerres puniques
+    (7037, 20024, 'cree'),  # Louis Pasteur → La pasteurisation
+    (11614, 20628, 'lie'),  # Le Front populaire → Les congés payés et les 40 heures
+    (6322, 20628, 'lie'),  # Léon Blum → Les congés payés et les 40 heures
+    (1570, 20638, 'lie'),  # Mai 68 → Les accords de Grenelle
+    (6021, 20641, 'lie'),  # François Mitterrand → La retraite à 60 ans
+    (6441, 20518, 'cree'),  # Napoléon Ier → Les lycées
+    (6441, 20519, 'cree'),  # Napoléon Ier → Le baccalauréat
+    (20535, 20546, 'influence'),  # Déclaration de Genève des droits de l'enfant → Convention internationale des droits de l'enfant
+    (8820, 20539, 'lie'),  # Rosa Parks refuse de céder sa place → Brown contre Board of Education
+    (20819, 20820, 'lie'),  # La SPA → La loi Grammont
 ]
