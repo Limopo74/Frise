@@ -56,7 +56,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.47 du 5 décembre 2026';
+const VERSION_APPLI = '3.48 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -522,7 +522,7 @@ const LARGEUR_RAIL = 22;
 function dessinerRail(sections, courante, haut, bas) {
   zonesRail = null;
   const L = bas - haut;
-  if (reglages.melange || L < 150) return;
+  if (reglages.melange || modeLiens || L < 150) return;
   const MINI = 12, GAP = 2;
   const taille = new Map(sections.map((sc) => [sc.fam.id, sc.bas - sc.haut]));
   const total = sections.reduce((t, sc) => t + sc.bas - sc.haut, 0) || 1;
@@ -1331,6 +1331,9 @@ function groupesVisibles(iMin, dansVue) {
   const garde = modeLiens ? (f) => FAM[f.f] && (f.id === modeLiens.id || modeLiens.ids.has(f.id)) && dansVue(f)
     : (f) => FAM[f.f] && !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && !dansRuban(f) && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix || liesAuChoix().has(f.id)) && dansVue(f) && !(quiz && quiz.cible === f.id);
   const parDate = (p, q) => p.a - q.a;
+  // Mode Liens : la fiche et ses fiches liées se rangent ensemble, dans l'ordre du temps, sans les écarts des familles ;
+  // chacune garde sa date et sa couleur, les fils restent courts. En sortant, tout reprend sa place.
+  if (modeLiens) return [{ fam: null, fiches: donnees.fiches.filter(garde).sort(parDate) }];
   if (reglages.melange) return [{ fam: null, fiches: donnees.fiches.filter(garde).sort(parDate) }];
   return FAMILLES.filter((fam) => modeLiens || !masquees.has(fam.id))
     .map((fam) => ({ fam, fiches: donnees.fiches.filter((f) => f.f === fam.id && garde(f)).sort(parDate) }));
