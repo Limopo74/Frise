@@ -10,6 +10,6 @@ const p={};(q.pages||[]).forEach(x=>p[x.title]=x);
 b.forEach(t=>{let s=n[t]||t;let s2=r[s]||s;const pg=p[s2];
 if(!pg){res[t]='?'}else if(pg.missing||pg.invalid){res[t]='MISSING'}else{res[t]=(pg.pageprops&&pg.pageprops.disambiguation!==undefined?'DIS:':'')+pg.title}});
 document.getElementById('o').textContent='lot '+i;}
-const out=[];T.forEach((t,i)=>{if(res[t]!==t)out.push(i+'|'+res[t])});
-document.getElementById('o').textContent='FINI '+out.length+'\n'+out.join('\n');})();
+const M=[],D=[],E=[];T.forEach((t,i)=>{const v=res[t];if(v==='MISSING')M.push(i);else if(v.startsWith('DIS:'))D.push(i);else if(v==='ERR'||v==='?')E.push(i)});
+document.getElementById('o').textContent='FINI M'+M.length+' D'+D.length+' E'+E.length+'\nM:'+M.join(',')+'\nD:'+D.join(',')+'\nE:'+E.join(',');})();
 </script></body></html>
