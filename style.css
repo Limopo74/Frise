@@ -482,3 +482,9 @@ body.vertical #theme-actif { left: calc(50% + 30px); }
 .per-trait { position: relative; width: 96px; height: 10px; flex: none; }
 .per-trait i { position: absolute; top: 4px; height: 2px; border-radius: 1px; }
 .per-trait i.fen { top: 0; height: 10px; border-radius: 0; background: var(--encre); opacity: .1; }
+
+/* Bout du zoom : le bouton pâlit, et tremble si on insiste */
+#zoom button.au-bout { opacity: .4; box-shadow: none; }
+#zoom button.secoue { animation: secoue .32s ease-out; }
+@keyframes secoue { 20% { transform: translateX(-3px); } 45% { transform: translateX(3px); } 70% { transform: translateX(-2px); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { #zoom button.secoue { animation: none; } }

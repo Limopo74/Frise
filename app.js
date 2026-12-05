@@ -55,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.12 du 5 décembre 2026';
+const VERSION_APPLI = '3.13 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -306,8 +306,9 @@ const centreAxe = () => MARGE + longueurUtile() / 2;
 const X = (an) => MARGE + (an - (vue.c - vue.s / 2)) / vue.s * longueurUtile();
 const anA = (px) => vue.c - vue.s / 2 + (px - MARGE) / longueurUtile() * vue.s;
 
+const ZOOM_MIN = 0.6, ZOOM_MAX = 130000;
 function borner() {
-  vue.s = Math.max(0.6, Math.min(130000, vue.s));
+  vue.s = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, vue.s));
   // La frise s'arrête à la fin de l'année en cours : rien à montrer au-delà
   vue.c = Math.max(MIN_AN, Math.min(ANNEE_EN_COURS + 1 - vue.s / 2, vue.c));
   vue.oy = Math.max(0, Math.min(oyMax, vue.oy));
@@ -381,7 +382,102 @@ function graduations() {
 
 function dessiner(maintenant) {
   dessinerFrise(maintenant);
+  dessinerBords(maintenant || performance.now());
   apresDessin();
+}
+
+/* ---------- Bords : on voit quand on ne peut pas aller plus loin ---------- */
+
+// Moment où chaque bord a été atteint : passé, aujourd'hui, première et dernière famille
+const butees = { passe: -1e9, present: -1e9, haut: -1e9, bas: -1e9 };
+const DUREE_BUTEE = 450;
+let zoneBords = null, barreJusqua = 0, oyVu = 0;
+function buter(cote) { butees[cote] = performance.now(); demanderDessin(); }
+// Comme borner(), mais un bord s'éclaire si le déplacement voulait aller au-delà
+// (seuils en pixels, pour qu'un doigt qui tremble n'allume rien)
+function bornerEnSignalant(seuilAxe, seuilTravers) {
+  const c = vue.c, oy = vue.oy;
+  borner();
+  const px = (vue.c - c) / vue.s * longueurUtile();
+  if (px > seuilAxe) buter('passe'); else if (px < -seuilAxe) buter('present');
+  if (oyMax > 0) { if (oy - vue.oy > seuilTravers) buter('bas'); else if (vue.oy - oy > seuilTravers) buter('haut'); }
+  return { axe: Math.abs(px) > 0.01, travers: Math.abs(oy - vue.oy) > 0.01 };
+}
+// Rectangle du bord et sens du dégradé (du bord vers l'intérieur)
+function rectBord(cote, z, L) {
+  const fin = MARGE + longueurUtile();
+  if (!z.vertical) return {
+    passe: [0, z.h, L, z.b - z.h, 0, 0, L, 0],
+    present: [fin - L, z.h, L, z.b - z.h, fin, 0, fin - L, 0],
+    haut: [0, z.h, fin, L, 0, z.h, 0, z.h + L],
+    bas: [0, z.b - L, fin, L, 0, z.b, 0, z.b - L],
+  }[cote];
+  return {
+    passe: [z.g, 0, z.d - z.g, L, 0, 0, 0, L],
+    present: [z.g, fin - L, z.d - z.g, L, 0, fin, 0, fin - L],
+    haut: [z.g, 0, L, fin, z.g, 0, z.g + L, 0],
+    bas: [z.d - L, 0, L, fin, z.d, 0, z.d - L, 0],
+  }[cote];
+}
+// Barre de position entre les familles : où l'on est, sur quelle longueur
+function rectBarre(z) {
+  if (!z || oyMax <= 0) return null;
+  const long = z.vertical ? z.d - z.g : z.b - z.h;
+  const pouce = Math.max(28, long * long / (long + oyMax));
+  const pos = (long - pouce) * Math.min(1, vue.oy / oyMax);
+  return z.vertical ? { x: z.g + pos, y: 3, w: pouce, h: 3 } : { x: W - 6, y: z.h + pos, w: 3, h: pouce };
+}
+function dessinerBords(t) {
+  const z = zoneBords;
+  if (!z) return;
+  let encore = false;
+  ctx.save();
+  for (const cote in butees) {
+    const age = t - butees[cote];
+    if (age < 0 || age > DUREE_BUTEE) continue;
+    encore = true;
+    const a = 1 - age / DUREE_BUTEE;
+    const [x, y, w, h, ex, ey, ix, iy] = rectBord(cote, z, 26);
+    const g = ctx.createLinearGradient(ex, ey, ix, iy);
+    g.addColorStop(0, couleurs.encre); g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g; ctx.globalAlpha = 0.2 * a;
+    ctx.fillRect(x, y, w, h);
+    // Trait net sur le bord même
+    ctx.globalAlpha = 0.55 * a; ctx.fillStyle = couleurs.encre;
+    const [lx, ly, lw, lh] = rectBord(cote, z, 2);
+    ctx.fillRect(lx, ly, lw, lh);
+  }
+  // La barre apparaît quand on passe d'une famille à l'autre, puis s'efface
+  if (vue.oy !== oyVu) { oyVu = vue.oy; barreJusqua = t + 1200; }
+  const r = t < barreJusqua && rectBarre(z);
+  if (r) {
+    ctx.globalAlpha = 0.45 * Math.min(1, (barreJusqua - t) / 300);
+    ctx.fillStyle = couleurs.encre;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(r.x, r.y, r.w, r.h, 1.5); else ctx.rect(r.x, r.y, r.w, r.h);
+    ctx.fill();
+    encore = true;
+  }
+  ctx.restore();
+  if (encore) demanderDessin();
+}
+// Toucher la barre pendant qu'elle est visible ramène à la première famille
+function toucheBarre(x, y) {
+  const z = zoneBords;
+  if (!z || performance.now() > barreJusqua - 150 || performance.now() - elanVu < 200 || !rectBarre(z)) return false;
+  return z.vertical ? y < 26 && x > z.g && x < z.d : x > W - 28 && y > z.h && y < z.b;
+}
+let animHaut = 0;
+function remonter() {
+  cancelAnimationFrame(animHaut);
+  const oy0 = vue.oy, t0 = performance.now();
+  const pas = (m) => {
+    const k = Math.min(1, (m - t0) / 320);
+    vue.oy = oy0 * Math.pow(1 - k, 3);
+    dessiner(m);
+    if (k < 1) animHaut = requestAnimationFrame(pas); else memoriserVue();
+  };
+  animHaut = requestAnimationFrame(pas);
 }
 function dessinerFrise(maintenant) {
   dessinPrevu = false;
@@ -526,6 +622,7 @@ function dessinerFrise(maintenant) {
   dessinerLiens(hautZone, basRuban);
   oyMax = Math.max(0, (y + vue.oy) - basCouloirs + 10);
   if (vue.oy > oyMax) { vue.oy = oyMax; demanderDessin(); }
+  zoneBords = { vertical: false, h: hautZone, b: basCouloirs };
 
   // Bande de votre vie, épinglée en haut
   if (naissance != null) {
@@ -1037,6 +1134,7 @@ function dessinerVertical(naissance) {
   ctx.restore();
   oyMax = Math.max(0, (x + vue.oy) - droite + 10);
   if (vue.oy > oyMax) { vue.oy = oyMax; demanderDessin(); }
+  zoneBords = { vertical: true, g: gauche, d: droite };
 
   // Bande de votre vie, épinglée à droite
   if (naissance != null) {
@@ -1154,6 +1252,7 @@ function zoomerEn(px, facteur) {
 }
 
 toile.addEventListener('pointerdown', (e) => {
+  if (pointeurs.size === 0 && toucheBarre(e.clientX / ECH, (e.clientY - toileHaut) / ECH)) { e.preventDefault(); remonter(); return; }
   if (pointeurs.size === 0) arretElan = performance.now() - elanVu < 100;
   cancelAnimationFrame(animElan);
   if (typeof animZoom !== 'undefined') cancelAnimationFrame(animZoom);
@@ -1197,7 +1296,7 @@ toile.addEventListener('pointermove', (e) => {
     vue.c = geste.c0 - dAxe / longueurUtile() * vue.s;
     if (geste.ruban) vue.oyV = Math.max(0, Math.min(oyVMax, geste.oyV0 - dTravers));
     else vue.oy = geste.oy0 - dTravers;
-    borner();
+    bornerEnSignalant(8, 20);
     demanderDessin();
   } else if (geste.mode === 'poignee' && pointeurs.size === 1) {
     const dy = ((e.clientY - toileHaut) / ECH) - geste.y0;
@@ -1210,6 +1309,7 @@ toile.addEventListener('pointermove', (e) => {
     const [a, b] = [...pointeurs.values()];
     const mid = VERTICAL ? (a.y + b.y) / 2 : (a.x + b.x) / 2;
     vue.s = geste.s0 * geste.d0 / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y));
+    if (!geste.auBout && (vue.s < ZOOM_MIN * 0.8 || vue.s > ZOOM_MAX * 1.25)) { geste.auBout = true; zoomAuBout(vue.s < ZOOM_MIN); }
     borner();
     vue.c = geste.ym - (mid - MARGE) / longueurUtile() * vue.s + vue.s / 2;
     borner();
@@ -1269,7 +1369,8 @@ function elan(vx, vy) {
     vue.c -= vx * dt / longueurUtile() * vue.s;
     const oyAvant = vue.oy;
     vue.oy -= vy * dt;
-    borner();
+    const bout = bornerEnSignalant(Math.abs(vx) > 0.3 ? 0.5 : 1e9, Math.abs(vy) > 0.3 ? 0.5 : 1e9);
+    if (bout.axe) vx = 0;
     if (vue.oy === oyAvant) vy = 0;
     if (Math.abs(vy) > 0.05) montrerNoms();
     const freinage = Math.pow(0.94, dt / 16);
@@ -2358,10 +2459,10 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') { fermerFeuille(); basculerRecherche(false); }
   const temps = VERTICAL ? { ArrowUp: -1, ArrowDown: 1 } : { ArrowLeft: -1, ArrowRight: 1 };
   const travers = VERTICAL ? { ArrowLeft: -1, ArrowRight: 1 } : { ArrowUp: -1, ArrowDown: 1 };
-  if (temps[e.key]) { vue.c += temps[e.key] * vue.s * 0.15; borner(); demanderDessin(); memoriserVue(); }
-  if (travers[e.key]) { vue.oy += travers[e.key] * 60; borner(); montrerNoms(); demanderDessin(); }
-  if (e.key === '+' || e.key === '=') zoomerEn(centreAxe(), 0.6);
-  if (e.key === '-') zoomerEn(centreAxe(), 1.6);
+  if (temps[e.key]) { vue.c += temps[e.key] * vue.s * 0.15; bornerEnSignalant(1, 1); demanderDessin(); memoriserVue(); }
+  if (travers[e.key]) { vue.oy += travers[e.key] * 60; bornerEnSignalant(1, 1); montrerNoms(); demanderDessin(); }
+  if (e.key === '+' || e.key === '=') { if (vue.s <= ZOOM_MIN * 1.01) zoomAuBout(true); else zoomerEn(centreAxe(), 0.6); }
+  if (e.key === '-') { if (vue.s >= ZOOM_MAX / 1.01) zoomAuBout(false); else zoomerEn(centreAxe(), 1.6); }
 });
 
 /* ---------- Frise vide : dire pourquoi et proposer une sortie ---------- */
@@ -2429,6 +2530,7 @@ function majRepere() {
   if (vue.c === repereC && vue.s === repereS) return;
   const premier = repereC === null;
   repereC = vue.c; repereS = vue.s;
+  majBoutonsZoom();
   const debut = anA(MARGE), fin = Math.min(anA(MARGE + longueurUtile()), ANNEE_EN_COURS);
   btAujourdhui.hidden = anA(MARGE + longueurUtile()) >= ANNEE_EN_COURS;
   if (premier || feuilleType || rechercheOuverte || (typeof quiz !== 'undefined' && quiz)) return;
@@ -2440,8 +2542,21 @@ function majRepere() {
   cacherRepereDans(2500);
 }
 // + et − zooment autour du nom choisi, qui reste à sa place
-document.getElementById('bt-plus').onclick = () => zoomerAnime(axeDuChoix(), 0.5, null, null, null, true);
-document.getElementById('bt-moins').onclick = () => zoomerAnime(axeDuChoix(), 2, null, null, null, true);
+var btPlus = document.getElementById('bt-plus'), btMoins = document.getElementById('bt-moins');
+btPlus.onclick = () => { if (vue.s <= ZOOM_MIN * 1.01) zoomAuBout(true); else zoomerAnime(axeDuChoix(), 0.5, null, null, null, true); };
+btMoins.onclick = () => { if (vue.s >= ZOOM_MAX / 1.01) zoomAuBout(false); else zoomerAnime(axeDuChoix(), 2, null, null, null, true); };
+// Au bout du zoom : le bouton pâlit ; si on insiste, il tremble et un message dit pourquoi
+function majBoutonsZoom() {
+  if (!btPlus) return;
+  const auPlusPres = vue.s <= ZOOM_MIN * 1.01, auPlusLoin = vue.s >= ZOOM_MAX / 1.01;
+  btPlus.classList.toggle('au-bout', auPlusPres); btPlus.setAttribute('aria-disabled', auPlusPres);
+  btMoins.classList.toggle('au-bout', auPlusLoin); btMoins.setAttribute('aria-disabled', auPlusLoin);
+}
+function zoomAuBout(plus) {
+  const bt = plus ? btPlus : btMoins;
+  bt.classList.remove('secoue'); void bt.offsetWidth; bt.classList.add('secoue');
+  message(plus ? 'Zoom au plus près : le mois' : 'Toute la frise est affichée');
+}
 // Le calendrier reste, même sans les boutons + et −
 function appliquerBoutonsZoom() { document.body.classList.toggle('sans-zoom', !!reglages.sansBoutonsZoom); }
 appliquerBoutonsZoom();
