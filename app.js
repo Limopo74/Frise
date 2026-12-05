@@ -24,6 +24,18 @@ const THEMES = [
   { id: 'croyances', nom: 'Croyances', rubs: ['Grandes religions', 'Cathédrales et édifices religieux', 'Dérives sectaires', 'Fêtes et traditions', 'Mythes et épopées'] },
   { id: 'communication', nom: 'Communication', rubs: ['Grands journaux', 'Télécommunications', 'Informatique', 'Grands discours'] },
   { id: 'sante', nom: 'Santé', rubs: ['Grandes épidémies', 'Médecine', 'Hygiène', 'Alimentation'] },
+  // Croisements : des personnes et ce qu'elles ont fait, reliés par les liens des fiches
+  { id: 'archi', nom: 'Architectes et bâtiments', rubs: ['Architectes', 'Monuments et chantiers', 'Cathédrales et édifices religieux', "Courants d'architecture"] },
+  { id: 'peinture', nom: 'Peintres et courants', rubs: ['Peintres', 'Courants de peinture', "Chefs-d'œuvre de la peinture"] },
+  { id: 'mode', nom: 'Stylistes et mode', rubs: ['Stylistes', 'Courants de mode'] },
+  { id: 'musique', nom: 'Musique', rubs: ['Compositeurs', 'Chanteuses et chanteurs', 'Musiciens et groupes', 'Courants musicaux', 'Opéras et ballets', 'Grandes chansons françaises'] },
+  { id: 'livres', nom: 'Écrivains et livres', rubs: ['Écrivains', 'Poètes', 'Grands livres', 'Pièces de théâtre'] },
+  { id: 'bd', nom: 'Dessinateurs et BD', rubs: ['Dessinateurs', 'Bandes dessinées'] },
+  { id: 'inventions', nom: 'Inventeurs et inventions', rubs: ['Inventeurs', 'Ingénieurs', 'Inventions'] },
+  { id: 'savants', nom: 'Savants et découvertes', rubs: ['Savantes et savants', 'Physiciens', 'Physique', 'Chimie', 'Mathématiques', 'Astronomie', 'Biologie et évolution', 'Médecine'] },
+  { id: 'voitures', nom: 'Voitures', rubs: ['Automobile', 'Belles voitures', 'Ingénieurs'] },
+  { id: 'explorations', nom: 'Explorateurs', rubs: ['Explorateurs', 'Aventuriers', 'Conquête spatiale'] },
+  { id: 'proces', nom: 'Procès et accusés', rubs: ['Procès célèbres', 'Écrivains', 'Philosophes', 'Grandes figures politiques', 'Rois, reines et empereurs'] },
 ];
 const themeActif = () => THEMES.find((t) => t.id === donnees.reglages.themeFiches) || null;
 function alphaTheme(f) {
@@ -31,7 +43,7 @@ function alphaTheme(f) {
   return !t || t.rubs.includes(f.r) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.56 du 5 décembre 2026';
+const VERSION_APPLI = '2.57 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -357,6 +369,7 @@ function dessinerFrise(maintenant) {
 
   const grads = graduations();
   dessinerBandesTemps(grads, false, 0, W, hautZone, basZone);
+  dessinerCourants(false, hautZone, basZone);
 
   const choisie = vue.choix ? donnees.fiches.find((f) => f.id === vue.choix) : null;
   let corA = 0, corB = 0;
@@ -473,10 +486,11 @@ function dessinerFrise(maintenant) {
     }
     ctx.globalAlpha = 1;
   }
-  dessinerLiens();
   ctx.restore();
   if (hautVies) dessinerRubanVies(basCouloirs, basRuban, iMin, choisie);
   else zoneVies = null;
+  // Après le ruban, pour relier aussi une vie du ruban à ses œuvres dans les couloirs
+  dessinerLiens(hautZone, basRuban);
   oyMax = Math.max(0, (y + vue.oy) - basCouloirs + 10);
   if (vue.oy > oyMax) { vue.oy = oyMax; demanderDessin(); }
 
@@ -552,12 +566,14 @@ function dessinerRubanVies(haut, bas, iMin, choisie) {
   const nomme = partVies() >= 0.5 && bas - haut - PH >= 150;
   const seuil = nomme ? iMin : Math.max(1, iMin - 1);
   const vus = donnees.fiches.filter((f) => FAM[f.f] && dansRuban(f) && !masquees.has(f.f) && !(f.r && rubMasquees.has(f.r)) &&
-    !(f.p && reglages.sansPersonnages) && (f.i >= seuil || f.id === vue.choix) && X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10 && !(quiz && quiz.cible === f.id));
-  // Les plus importantes d'abord, en haut du ruban
-  const parDate = (p, q) => q.i - p.i || p.a - q.a;
+    !(f.p && reglages.sansPersonnages) && (f.i >= seuil || f.id === vue.choix || liesAuChoix().has(f.id)) && X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10 && !(quiz && quiz.cible === f.id));
+  // La fiche choisie et ses fiches liées en haut du ruban, puis les plus importantes
+  const lies = liesAuChoix();
+  const enAvant = (f) => f.id === vue.choix || lies.has(f.id);
+  const parDate = (p, q) => (q.id === vue.choix) - (p.id === vue.choix) || q.i - p.i || p.a - q.a;
   // Une fiche choisie allume ce qui la traverse
   const ca = choisie ? choisie.a : null, cb = choisie ? (choisie.b != null ? choisie.b : choisie.a) : null;
-  const allume = (f) => ca == null || (f.a <= cb && (f.b != null ? f.b : f.a) >= ca);
+  const allume = (f) => ca == null || lies.has(f.id) || (f.a <= cb && (f.b != null ? f.b : f.a) >= ca);
   const allumes = [];
   ctx.fillStyle = couleurs.fond;
   ctx.fillRect(0, haut, W, bas - haut);
@@ -567,9 +583,11 @@ function dessinerRubanVies(haut, bas, iMin, choisie) {
   const pas = nomme ? 20 : 5;
   const debutContenu = haut + PH + 6;
   let y = debutContenu - vue.oyV;
-  for (const [titre, liste] of [['Vies', vus.filter((f) => f.p).sort(parDate)], ['Longues périodes', vus.filter((f) => !f.p).sort(parDate)]]) {
+  // Les vies et périodes liées à la fiche choisie passent avant les deux groupes
+  const reste = vus.filter((f) => !enAvant(f));
+  for (const [titre, liste] of [['', vus.filter(enAvant).sort(parDate)], ['Vies', reste.filter((f) => f.p).sort(parDate)], ['Longues périodes', reste.filter((f) => !f.p).sort(parDate)]]) {
     if (!liste.length) continue;
-    if (nomme) {
+    if (nomme && titre) {
       ctx.globalAlpha = 1; ctx.fillStyle = couleurs.gris; ctx.font = police(700, 10.5);
       ctx.fillText(titre, 10, y + 10);
       y += 18;
@@ -622,7 +640,7 @@ function dessinerRubanVies(haut, bas, iMin, choisie) {
     ctx.fillStyle = coul;
     if (xb - xa < 3) ctx.fillRect(Math.round(xa) - 1, haut + PH, 2, bas - haut - PH);
     else { ctx.globalAlpha = 0.1; ctx.fillRect(xa, haut + PH, xb - xa, bas - haut - PH); ctx.globalAlpha = 1; }
-    const tete = allumes.slice().sort((p, q) => q.f.i - p.f.i || p.f.a - q.f.a).slice(0, 5);
+    const tete = allumes.slice().sort((p, q) => lies.has(q.f.id) - lies.has(p.f.id) || q.f.i - p.f.i || p.f.a - q.f.a).slice(0, 5);
     // Les boutons de zoom occupent le bord droit : les noms se placent à côté du repère, du côté où ils tiennent
     const large = Math.max(40, ...tete.map(({ f }) => largeurTexte(f.n, police(600, 11.5)))) + 12;
     const droite = Math.max(xb, 0) + 8, gauche = Math.min(xa, W - 62) - 8;
@@ -766,6 +784,9 @@ function attenuation() { return 1; }
 function pictoDe() { return null; }
 function dessinerPicto() {}
 function dessinerLiens() {}
+const SANS_LIENS = new Set();
+function liesAuChoix() { return SANS_LIENS; }
+function dessinerCourants() {}
 function dessinerRepereQuiz() {}
 function blocFicheApprendre() { return ''; }
 function brancherFicheApprendre() {}
@@ -790,7 +811,7 @@ function partVies() { return typeof reglages.partVies === 'number' ? Math.max(0,
 function groupesVisibles(iMin, dansVue) {
   const masquees = new Set(reglages.masquees);
   const rubMasquees = new Set(reglages.rubMasquees);
-  const garde = (f) => FAM[f.f] && !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && !dansRuban(f) && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix) && dansVue(f) && !(quiz && quiz.cible === f.id);
+  const garde = (f) => FAM[f.f] && !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && !dansRuban(f) && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix || liesAuChoix().has(f.id)) && dansVue(f) && !(quiz && quiz.cible === f.id);
   const parDate = (p, q) => p.a - q.a;
   if (reglages.melange) return [{ fam: null, fiches: donnees.fiches.filter(garde).sort(parDate) }];
   return FAMILLES.filter((fam) => !masquees.has(fam.id))
@@ -858,6 +879,7 @@ function dessinerVertical(naissance) {
 
   const grads = graduations();
   dessinerBandesTemps(grads, true, gauche, droite, 0, H);
+  dessinerCourants(true, gauche, droite);
   ctx.fillStyle = couleurs.encre; ctx.globalAlpha = 0.3;
   ctx.fillRect(gauche, Math.round(X(ANNEE_EN_COURS + 1)), droite - gauche, 1);
   ctx.globalAlpha = 1;

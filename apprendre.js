@@ -22,7 +22,12 @@ function aReviser() {
   return donnees.fiches.filter((f) => { const e = etatAppr(f.id); return e.r && (e.p || 0) <= maintenant; });
 }
 function attenuation(f) {
-  return reglages.sansAttenuer || !etatAppr(f.id).k ? 1 : 0.45;
+  const connue = reglages.sansAttenuer || !etatAppr(f.id).k ? 1 : 0.45;
+  // Une fiche choisie qui a des liens : ses fiches liées restent nettes, les autres s'effacent.
+  // Le ruban garde sa propre règle (ce qui traverse l'époque de la fiche choisie).
+  const lies = liesAuChoix();
+  if (!lies.size || f.id === vue.choix || lies.has(f.id) || dansRuban(f)) return connue;
+  return connue * 0.4;
 }
 
 // Petit point sur l'icône quand des révisions attendent
@@ -155,33 +160,103 @@ function dessinerPicto(f, x, base, couleur) {
 /* ---------- Liens entre fiches ---------- */
 
 const TYPES_LIENS = {
+  cree: ['auteur de', 'par'],
+  courant: ['figure de', 'avec'],
   influence: ['a influencé', 'influencé par'],
   maitre: ['maître de', 'élève de'],
   rival: ['rival de', 'rival de'],
   lie: ['lié à', 'lié à'],
 };
 // Liens du catalogue (liens.js, vérifiés un par un) : affichés comme les vôtres, mais on ne peut pas les retirer
-const LIENS_CAT = (typeof LIENS_CATALOGUE !== 'undefined' ? LIENS_CATALOGUE : []).map(([a, b]) => ({ a: 'c' + a, b: 'c' + b, t: 'lie', cat: true }));
+// Type : « auteur de », « figure de » (un courant) ou « lié à » quand il n'est pas précisé
+const LIENS_CAT = new Map();
+for (const [a, b, t] of (typeof LIENS_CATALOGUE !== 'undefined' ? LIENS_CATALOGUE : [])) {
+  const l = { a: 'c' + a, b: 'c' + b, t: t || 'lie', cat: true };
+  for (const id of [l.a, l.b]) {
+    if (!LIENS_CAT.has(id)) LIENS_CAT.set(id, []);
+    LIENS_CAT.get(id).push(l);
+  }
+}
 function liensDe(id) {
   const vos = donnees.liens.filter((l) => l.a === id || l.b === id);
   const deja = (l) => vos.some((v) => (v.a === l.a && v.b === l.b) || (v.a === l.b && v.b === l.a));
-  return vos.concat(LIENS_CAT.filter((l) => (l.a === id || l.b === id) && !deja(l)));
+  return vos.concat((LIENS_CAT.get(id) || []).filter((l) => !deja(l)));
+}
+// Fiches liées à la fiche choisie, recalculées seulement quand le choix ou vos liens changent
+const AUCUN_LIE = new Set();
+let liesCache = { cle: '', lies: AUCUN_LIE };
+function liesAuChoix() {
+  if (!vue.choix || vue.couloir) return AUCUN_LIE;
+  const dernier = donnees.liens[donnees.liens.length - 1];
+  const cle = vue.choix + '|' + donnees.liens.length + '|' + (dernier ? dernier.a + dernier.b : '');
+  if (liesCache.cle !== cle) {
+    liesCache = { cle, lies: new Set(liensDe(vue.choix).map((l) => (l.a === vue.choix ? l.b : l.a))) };
+  }
+  return liesCache.lies;
+}
+
+// Courants de la fiche choisie (elle-même, ou ceux dont elle est une figure) en bandes pâles derrière la frise
+function courantsDuChoix() {
+  if (!vue.choix || vue.couloir) return [];
+  const f = donnees.fiches.find((x) => x.id === vue.choix);
+  if (!f) return [];
+  const ids = /^Courants? /.test(f.r || '') ? [f.id] : [];
+  for (const l of liensDe(f.id)) if (l.t === 'courant' && l.a === f.id) ids.push(l.b);
+  return ids.map((id) => donnees.fiches.find((x) => x.id === id)).filter((c) => c && c.b != null && c.b > c.a).slice(0, 3);
+}
+function dessinerCourants(vertical, debut, fin) {
+  const courants = courantsDuChoix();
+  if (!courants.length) return;
+  const longueur = vertical ? H : W;
+  const pol = police(700, 10.5);
+  ctx.save();
+  ctx.font = pol; ctx.textBaseline = 'alphabetic';
+  courants.forEach((c, k) => {
+    const p0 = Math.max(-2, X(c.a)), p1 = Math.min(longueur + 2, X(c.b));
+    if (p1 <= 0 || p0 >= longueur) return;
+    const coul = FAM[c.f].couleur;
+    ctx.fillStyle = coul; ctx.globalAlpha = 0.07;
+    if (vertical) ctx.fillRect(debut, p0, fin - debut, p1 - p0); else ctx.fillRect(p0, debut, p1 - p0, fin - debut);
+    ctx.globalAlpha = 0.45;
+    if (vertical) { ctx.fillRect(debut, Math.round(p0), fin - debut, 1); ctx.fillRect(debut, Math.round(p1), fin - debut, 1); }
+    else { ctx.fillRect(Math.round(p0), debut, 1, fin - debut); ctx.fillRect(Math.round(p1), debut, 1, fin - debut); }
+    // Le nom du courant, au début de la partie visible de sa bande
+    const nom = couper(c.n, pol, Math.max(0, p1 - Math.max(p0, 0) - 12));
+    if (nom.length < 3) return;
+    const w = largeurTexte(nom, pol);
+    ctx.globalAlpha = 1;
+    let x, y;
+    if (vertical) { y = Math.max(p0, 0) + 16 + k * 18; x = fin - w - 10; }
+    else { x = Math.max(p0, 0) + 6; y = debut + 14 + k * 18; }
+    ctx.fillStyle = couleurs.fond; ctx.fillRect(x - 4, y - 12, w + 8, 16);
+    ctx.fillStyle = coul; ctx.fillText(nom, x, y);
+  });
+  ctx.restore();
 }
 
 // Quand une fiche est choisie, un fil la relie aux fiches liées visibles
-function dessinerLiens() {
+function dessinerLiens(haut, bas) {
   if (!vue.choix) return;
   const liens = liensDe(vue.choix);
   if (!liens.length) return;
   const zone = (id) => zonesTouche.find((z) => z.id === id);
   const depart = zone(vue.choix);
   if (!depart) return;
-  const cx = (z) => z.x + Math.min(z.w, 60) / 2, cy = (z) => z.y + 13;
+  // Les traits fins du ruban sont bas : on vise leur milieu, pas celui d'un nom
+  const cx = (z) => z.x + Math.min(z.w, 60) / 2, cy = (z) => z.y + Math.min(z.h, 26) / 2;
+  // Un fil ne va que vers un nom visible : les fiches sorties de l'écran ou cachées sous le ruban sont ignorées
+  const visible = (z) => {
+    const y = cy(z), x = cx(z);
+    if (x < 0 || x > W || y < (haut != null ? haut : 0) || y > (bas != null ? bas : H)) return false;
+    return z.ruban || !zoneVies || y < zoneVies.haut;
+  };
+  if (!visible(depart)) return;
   ctx.save();
+  if (haut != null) { ctx.beginPath(); ctx.rect(0, haut, W, bas - haut); ctx.clip(); }
   ctx.strokeStyle = couleurs.encre; ctx.globalAlpha = 0.6; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
   for (const l of liens) {
     const autre = zone(l.a === vue.choix ? l.b : l.a);
-    if (!autre) continue;
+    if (!autre || !visible(autre)) continue;
     const x0 = cx(depart), y0 = cy(depart), x1 = cx(autre), y1 = cy(autre);
     ctx.beginPath();
     ctx.moveTo(x0, y0);
@@ -275,7 +350,7 @@ function blocFicheApprendre(f, partie) {
       const autre = donnees.fiches.find((x) => x.id === (l.a === f.id ? l.b : l.a));
       if (!autre) return '';
       const libelle = TYPES_LIENS[l.t] ? TYPES_LIENS[l.t][l.a === f.id ? 0 : 1] : 'lié à';
-      return '<span class="puce lien"><button data-va="' + autre.id + '"><span>' + libelle + '</span> <b>' + echapper(autre.n) + '</b></button>' + (l.cat ? '' : '<button class="retirer" data-retirer="' + donnees.liens.indexOf(l) + '" aria-label="Retirer ce lien">×</button>') + '</span>';
+      return '<span class="puce lien' + (l.cat ? ' fixe' : '') + '"><button data-va="' + autre.id + '"><span>' + libelle + '</span> <b>' + echapper(autre.n) + '</b></button>' + (l.cat ? '' : '<button class="retirer" data-retirer="' + donnees.liens.indexOf(l) + '" aria-label="Retirer ce lien">×</button>') + '</span>';
     }).join('') +
     '<button class="puce ajout" id="fa-lier">Ajouter un lien</button></div>' +
     (memes.length ? '<p class="petit-titre" data-i="horloge">Au même moment</p><div class="puces">' +

@@ -1,35 +1,35 @@
-# Liens vérifiés entre fiches du catalogue : (personne, fiche liée).
+# Liens vérifiés entre fiches du catalogue : (personne, fiche liée) ou (personne, fiche liée, type).
 # Lot 1 (5 décembre 2026) : la fiche liée nomme la personne en toutes lettres comme son auteur, son acteur ou son sujet.
 # Écartés à la vérification : homonymes (Henri III d'Angleterre, Sadi Carnot président, Martin Luther King, Indira Gandhi,
 # Eugène Christophe, Morris Michtom, Auguste Escoffier, Cabaret Voltaire, colonie de Victoria…) et liens sans rapport réel.
 # Ajouter un lot : vérifier chaque paire à la main, puis lancer outils/liens.py.
 
 LIENS = [
-    (4520, 2),  # Carl Benz → Brevet de Carl Benz
+    (4520, 2, 'cree'),  # Carl Benz → Brevet de Carl Benz
     (4525, 6),  # Louis Renault → Louis Renault monte la rue Lepic
-    (4523, 8),  # Henry Ford → Création de Ford Motor Company
-    (4524, 15),  # Ferdinand Porsche → Volkswagen Coccinelle
-    (4535, 19),  # Alec Issigonis → Mini
-    (4528, 34),  # Ettore Bugatti → Bugatti Royale « Coupé Napoléon »
+    (4523, 8, 'cree'),  # Henry Ford → Création de Ford Motor Company
+    (4524, 15, 'cree'),  # Ferdinand Porsche → Volkswagen Coccinelle
+    (4535, 19, 'cree'),  # Alec Issigonis → Mini
+    (4528, 34, 'cree'),  # Ettore Bugatti → Bugatti Royale « Coupé Napoléon »
     (210, 265),  # Mick Jagger → The Rolling Stones
     (214, 269),  # Freddie Mercury → Queen
-    (6413, 340),  # Guillaume le Conquérant → Tour de Londres
-    (6424, 345),  # François Ier → Château de Chambord
-    (6431, 346),  # Henri IV → Pont-Neuf
-    (6433, 348),  # Louis XIV → Château de Versailles
-    (6433, 349),  # Louis XIV → Hôtel des Invalides
-    (102, 350),  # Claude-Nicolas Ledoux → Saline royale d'Arc-et-Senans
-    (4511, 353),  # Ferdinand de Lesseps → Canal de Suez
-    (105, 354),  # Charles Garnier → Opéra Garnier
+    (6413, 340, 'cree'),  # Guillaume le Conquérant → Tour de Londres
+    (6424, 345, 'cree'),  # François Ier → Château de Chambord
+    (6431, 346, 'cree'),  # Henri IV → Pont-Neuf
+    (6433, 348, 'cree'),  # Louis XIV → Château de Versailles
+    (6433, 349, 'cree'),  # Louis XIV → Hôtel des Invalides
+    (102, 350, 'cree'),  # Claude-Nicolas Ledoux → Saline royale d'Arc-et-Senans
+    (4511, 353, 'cree'),  # Ferdinand de Lesseps → Canal de Suez
+    (105, 354, 'cree'),  # Charles Garnier → Opéra Garnier
     (4516, 357),  # Gustave Eiffel → Statue de la Liberté
-    (123, 369),  # Jørn Utzon → Opéra de Sydney
-    (122, 372),  # Ieoh Ming Pei → Pyramide du Louvre
-    (124, 376),  # Frank Gehry → Musée Guggenheim de Bilbao
+    (123, 369, 'cree'),  # Jørn Utzon → Opéra de Sydney
+    (122, 372, 'cree'),  # Ieoh Ming Pei → Pyramide du Louvre
+    (124, 376, 'cree'),  # Frank Gehry → Musée Guggenheim de Bilbao
     (165, 391),  # Claude Monet → Cathédrale Notre-Dame de Rouen
-    (116, 402),  # Le Corbusier → Chapelle Notre-Dame-du-Haut de Ronchamp
+    (116, 402, 'cree'),  # Le Corbusier → Chapelle Notre-Dame-du-Haut de Ronchamp
     (6409, 403),  # Justinien → Sainte-Sophie de Constantinople
-    (140, 422),  # Michel-Ange → Basilique Saint-Pierre de Rome
-    (99, 426),  # Christopher Wren → Cathédrale Saint-Paul de Londres
+    (140, 422, 'cree'),  # Michel-Ange → Basilique Saint-Pierre de Rome
+    (99, 426, 'cree'),  # Christopher Wren → Cathédrale Saint-Paul de Londres
     (436, 498),  # Jesse Owens → Jeux d'été de Berlin 1936
     (438, 500),  # Fanny Blankers-Koen → Jeux d'été de Londres 1948
     (443, 509),  # Jean-Claude Killy → Jeux d'hiver de Grenoble 1968
@@ -50,12 +50,12 @@ LIENS = [
     (585, 607),  # Hayao Miyazaki → Création du studio Ghibli
     (584, 607),  # Isao Takahata → Création du studio Ghibli
     (585, 608),  # Hayao Miyazaki → Mon voisin Totoro
-    (1330, 609),  # Katsuhiro Ōtomo → Akira
+    (1330, 609, 'cree'),  # Katsuhiro Ōtomo → Akira
     (13611, 614),  # Robin Williams → Aladdin (Disney)
     (586, 618),  # Michel Ocelot → Kirikou et la Sorcière
     (587, 621),  # Sylvain Chomet → Les Triplettes de Belleville
-    (1338, 623),  # Marjane Satrapi → Persepolis (film)
-    (4037, 1001),  # Clément Ader → L'Éole de Clément Ader
+    (1338, 623, 'cree'),  # Marjane Satrapi → Persepolis (film)
+    (4037, 1001, 'cree'),  # Clément Ader → L'Éole de Clément Ader
     (5826, 1047),  # Bertrand Piccard → Tour du monde de Solar Impulse 2
     (6319, 663),  # Jean Jaurès → L'Humanité
     (8633, 682),  # Jean-Paul Sartre → Libération
@@ -73,40 +73,40 @@ LIENS = [
     (6134, 722),  # John F. Kennedy → Assassinat de John F. Kennedy
     (585, 1261),  # Hayao Miyazaki → Horus, prince du soleil
     (584, 1261),  # Isao Takahata → Horus, prince du soleil
-    (1324, 1262),  # Gō Nagai → Mazinger Z
-    (1318, 1264),  # Leiji Matsumoto → Yamato, le cuirassé de l'espace
-    (1318, 1266),  # Leiji Matsumoto → Albator, le corsaire de l'espace
+    (1324, 1262, 'cree'),  # Gō Nagai → Mazinger Z
+    (1318, 1264, 'cree'),  # Leiji Matsumoto → Yamato, le cuirassé de l'espace
+    (1318, 1266, 'cree'),  # Leiji Matsumoto → Albator, le corsaire de l'espace
     (585, 1268),  # Hayao Miyazaki → Le Château de Cagliostro
-    (1331, 1271),  # Akira Toriyama → Dragon Ball et Dragon Ball Z
+    (1331, 1271, 'cree'),  # Akira Toriyama → Dragon Ball et Dragon Ball Z
     (584, 1274),  # Isao Takahata → Le Tombeau des lucioles
     (1252, 1277),  # Hideaki Anno → Neon Genesis Evangelion
     (1251, 1278),  # Mamoru Oshii → Ghost in the Shell
-    (1340, 1281),  # Eiichirō Oda → One Piece (série)
+    (1340, 1281, 'cree'),  # Eiichirō Oda → One Piece (série)
     (1254, 1284),  # Mamoru Hosoda → Les Enfants loups, Ame et Yuki
     (1255, 1287),  # Makoto Shinkai → Your Name
     (1254, 1288),  # Mamoru Hosoda → Miraï, ma petite sœur
-    (1293, 1342),  # Rodolphe Töpffer → Histoire de M. Vieux Bois
-    (1296, 1343),  # Wilhelm Busch → Max et Moritz
-    (1297, 1344),  # Christophe → La Famille Fenouillard
+    (1293, 1342, 'cree'),  # Rodolphe Töpffer → Histoire de M. Vieux Bois
+    (1296, 1343, 'cree'),  # Wilhelm Busch → Max et Moritz
+    (1297, 1344, 'cree'),  # Christophe → La Famille Fenouillard
     (577, 1347),  # Winsor McCay → Little Nemo
-    (1300, 1349),  # George Herriman → Krazy Kat
-    (1301, 1350),  # Alain Saint-Ogan → Zig et Puce
-    (1302, 1356),  # Edgar P. Jacobs → Blake et Mortimer
-    (1309, 1357),  # Morris → Lucky Luke
-    (1308, 1358),  # Charles M. Schulz → Peanuts
-    (1320, 1367),  # Jean-Claude Mézières → Valérian et Laureline
-    (1312, 1368),  # Hugo Pratt → Corto Maltese
-    (1319, 1371),  # Moebius → Métal hurlant
-    (1327, 1374),  # Art Spiegelman → Maus
-    (1330, 1376),  # Katsuhiro Ōtomo → Akira (manga)
-    (1332, 1378),  # François Schuiten → Les Cités obscures
-    (1331, 1380),  # Akira Toriyama → Dragon Ball (manga)
-    (1335, 1381),  # Bill Watterson → Calvin et Hobbes
-    (1340, 1384),  # Eiichirō Oda → One Piece (manga)
-    (1338, 1387),  # Marjane Satrapi → Persepolis
-    (1339, 1388),  # Joann Sfar → Le Chat du rabbin
-    (1341, 1390),  # Riad Sattouf → L'Arabe du futur
-    (1341, 1391),  # Riad Sattouf → Les Cahiers d'Esther
+    (1300, 1349, 'cree'),  # George Herriman → Krazy Kat
+    (1301, 1350, 'cree'),  # Alain Saint-Ogan → Zig et Puce
+    (1302, 1356, 'cree'),  # Edgar P. Jacobs → Blake et Mortimer
+    (1309, 1357, 'cree'),  # Morris → Lucky Luke
+    (1308, 1358, 'cree'),  # Charles M. Schulz → Peanuts
+    (1320, 1367, 'cree'),  # Jean-Claude Mézières → Valérian et Laureline
+    (1312, 1368, 'cree'),  # Hugo Pratt → Corto Maltese
+    (1319, 1371, 'cree'),  # Moebius → Métal hurlant
+    (1327, 1374, 'cree'),  # Art Spiegelman → Maus
+    (1330, 1376, 'cree'),  # Katsuhiro Ōtomo → Akira (manga)
+    (1332, 1378, 'cree'),  # François Schuiten → Les Cités obscures
+    (1331, 1380, 'cree'),  # Akira Toriyama → Dragon Ball (manga)
+    (1335, 1381, 'cree'),  # Bill Watterson → Calvin et Hobbes
+    (1340, 1384, 'cree'),  # Eiichirō Oda → One Piece (manga)
+    (1338, 1387, 'cree'),  # Marjane Satrapi → Persepolis
+    (1339, 1388, 'cree'),  # Joann Sfar → Le Chat du rabbin
+    (1341, 1390, 'cree'),  # Riad Sattouf → L'Arabe du futur
+    (1341, 1391, 'cree'),  # Riad Sattouf → Les Cahiers d'Esther
     (6429, 1394),  # Élisabeth Ire → Compagnie anglaise des Indes orientales
     (4349, 1430),  # Bill Gates → Microsoft
     (4348, 1431),  # Steve Jobs → Apple
@@ -127,20 +127,20 @@ LIENS = [
     (6213, 1582),  # Lionel Jospin → 21 avril 2002
     (6144, 1589),  # Donald Trump → Assaut du Capitole
     (6025, 1590),  # Emmanuel Macron → Dissolution de l'Assemblée nationale
-    (4601, 4007),  # Galilée → La lunette astronomique
-    (4029, 4011),  # Benjamin Franklin → Le paratonnerre
-    (4031, 4013),  # Nicolas Appert → La conserve
-    (4035, 4014),  # Louis Braille → L'alphabet braille
-    (4033, 4015),  # Barthélemy Thimonnier → La machine à coudre
-    (4036, 4016),  # Alfred Nobel → La dynamite
-    (4038, 4017),  # Thomas Edison → Le phonographe
-    (4042, 4021),  # Percy Spencer → Le four à micro-ondes
-    (4043, 4022),  # George de Mestral → Le Velcro
-    (4045, 4024),  # Roland Moreno → La carte à puce
-    (116, 4106),  # Le Corbusier → Chaise longue LC4
-    (116, 4107),  # Le Corbusier → Fauteuil Grand Confort LC2
-    (117, 4109),  # Alvar Aalto → Fauteuil Paimio d'Alvar Aalto
-    (120, 4120),  # Eero Saarinen → Chaise et table Tulipe d'Eero Saarinen
+    (4601, 4007, 'cree'),  # Galilée → La lunette astronomique
+    (4029, 4011, 'cree'),  # Benjamin Franklin → Le paratonnerre
+    (4031, 4013, 'cree'),  # Nicolas Appert → La conserve
+    (4035, 4014, 'cree'),  # Louis Braille → L'alphabet braille
+    (4033, 4015, 'cree'),  # Barthélemy Thimonnier → La machine à coudre
+    (4036, 4016, 'cree'),  # Alfred Nobel → La dynamite
+    (4038, 4017, 'cree'),  # Thomas Edison → Le phonographe
+    (4042, 4021, 'cree'),  # Percy Spencer → Le four à micro-ondes
+    (4043, 4022, 'cree'),  # George de Mestral → Le Velcro
+    (4045, 4024, 'cree'),  # Roland Moreno → La carte à puce
+    (116, 4106, 'cree'),  # Le Corbusier → Chaise longue LC4
+    (116, 4107, 'cree'),  # Le Corbusier → Fauteuil Grand Confort LC2
+    (117, 4109, 'cree'),  # Alvar Aalto → Fauteuil Paimio d'Alvar Aalto
+    (120, 4120, 'cree'),  # Eero Saarinen → Chaise et table Tulipe d'Eero Saarinen
     (117, 4210),  # Alvar Aalto → Vase Savoy d'Alvar Aalto
     (4337, 4301),  # Blaise Pascal → La Pascaline
     (4339, 4304),  # Ada Lovelace → Le premier programme, par Ada Lovelace
@@ -152,7 +152,7 @@ LIENS = [
     (4351, 4329),  # Linus Torvalds → Linux
     (4348, 4334),  # Steve Jobs → L'iPhone
     (201, 4411),  # Elvis Presley → BMW 507
-    (4534, 4413),  # Dante Giacosa → Fiat 500
+    (4534, 4413, 'cree'),  # Dante Giacosa → Fiat 500
     (454, 4439),  # Ayrton Senna → Honda NSX
     (4528, 4441),  # Ettore Bugatti → Bugatti EB110
     (4718, 4719),  # Mahomet → L'Hégire
@@ -168,22 +168,22 @@ LIENS = [
     (190, 5011),  # Yves Montand → Le Salaire de la peur
     (8549, 5016),  # Marguerite Duras → Hiroshima mon amour
     (190, 5027),  # Yves Montand → Jean de Florette
-    (7107, 5308),  # Paul Poiret → La fin du corset
-    (7122, 5317),  # Mary Quant → La minijupe et le Swinging London
-    (7128, 5319),  # Yves Saint Laurent → Le smoking pour femme
-    (7132, 5322),  # Vivienne Westwood → Le punk
-    (7134, 5323),  # Rei Kawakubo → Les créateurs japonais à Paris
-    (7136, 5323),  # Yohji Yamamoto → Les créateurs japonais à Paris
-    (7135, 5327),  # Calvin Klein → Le minimalisme des années 1990
+    (7107, 5308, 'courant'),  # Paul Poiret → La fin du corset
+    (7122, 5317, 'courant'),  # Mary Quant → La minijupe et le Swinging London
+    (7128, 5319, 'courant'),  # Yves Saint Laurent → Le smoking pour femme
+    (7132, 5322, 'courant'),  # Vivienne Westwood → Le punk
+    (7134, 5323, 'courant'),  # Rei Kawakubo → Les créateurs japonais à Paris
+    (7136, 5323, 'courant'),  # Yohji Yamamoto → Les créateurs japonais à Paris
+    (7135, 5327, 'courant'),  # Calvin Klein → Le minimalisme des années 1990
     (201, 7221),  # Elvis Presley → Rockabilly
     (215, 7229),  # David Bowie → Glam rock
-    (140, 5409),  # Michel-Ange → La Haute Renaissance
-    (138, 5409),  # Léonard de Vinci → La Haute Renaissance
-    (141, 5409),  # Raphaël → La Haute Renaissance
-    (142, 5411),  # Titien → L'école de Venise
-    (151, 5415),  # Rembrandt → Le Siècle d'or hollandais
-    (111, 5519),  # Frank Lloyd Wright → L'architecture organique
-    (116, 5523),  # Le Corbusier → Le Mouvement moderne
+    (140, 5409, 'courant'),  # Michel-Ange → La Haute Renaissance
+    (138, 5409, 'courant'),  # Léonard de Vinci → La Haute Renaissance
+    (141, 5409, 'courant'),  # Raphaël → La Haute Renaissance
+    (142, 5411, 'courant'),  # Titien → L'école de Venise
+    (151, 5415, 'courant'),  # Rembrandt → Le Siècle d'or hollandais
+    (111, 5519, 'courant'),  # Frank Lloyd Wright → L'architecture organique
+    (116, 5523, 'courant'),  # Le Corbusier → Le Mouvement moderne
     (8602, 5901),  # Socrate → Procès de Socrate
     (6417, 5902),  # Philippe le Bel → Procès des Templiers
     (9215, 5905),  # Thomas More → Procès de Thomas More
@@ -203,9 +203,9 @@ LIENS = [
     (469, 8317),  # Lewis Hamilton → Septième titre de Michael Schumacher
     (463, 8317),  # Michael Schumacher → Septième titre de Michael Schumacher
     (433, 8405),  # Babe Ruth → Yankee Stadium
-    (4530, 8701),  # Robert Goddard → Première fusée à carburant liquide
-    (6308, 8807),  # Olympe de Gouges → Déclaration des droits de la femme
-    (6316, 8814),  # Jules Ferry → École gratuite, obligatoire et laïque
+    (4530, 8701, 'cree'),  # Robert Goddard → Première fusée à carburant liquide
+    (6308, 8807, 'cree'),  # Olympe de Gouges → Déclaration des droits de la femme
+    (6316, 8814, 'cree'),  # Jules Ferry → École gratuite, obligatoire et laïque
     (6321, 9816),  # Lénine → Révolution d'Octobre
     (6340, 9817),  # Fidel Castro → La révolution cubaine
     (11515, 9817),  # Che Guevara → La révolution cubaine
@@ -220,58 +220,58 @@ LIENS = [
     (5707, 10026),  # Zheng He → Dynastie Ming
     (6435, 10033),  # Pierre le Grand → Empire russe
     (6447, 10037),  # Guillaume II → Empire allemand
-    (249, 10113),  # Chuck Berry → Le rock'n'roll
-    (201, 10113),  # Elvis Presley → Le rock'n'roll
-    (209, 10115),  # Johnny Hallyday → Les yé-yé
-    (212, 10115),  # Françoise Hardy → Les yé-yé
-    (198, 10116),  # Ray Charles → La soul
-    (207, 10116),  # Aretha Franklin → La soul
-    (213, 10117),  # Bob Marley → Le reggae
+    (249, 10113, 'courant'),  # Chuck Berry → Le rock'n'roll
+    (201, 10113, 'courant'),  # Elvis Presley → Le rock'n'roll
+    (209, 10115, 'courant'),  # Johnny Hallyday → Les yé-yé
+    (212, 10115, 'courant'),  # Françoise Hardy → Les yé-yé
+    (198, 10116, 'courant'),  # Ray Charles → La soul
+    (207, 10116, 'courant'),  # Aretha Franklin → La soul
+    (213, 10117, 'courant'),  # Bob Marley → Le reggae
     (6402, 10201),  # Ramsès II → Traité de Qadesh
     (6411, 10202),  # Charlemagne → Traité de Verdun
     (6403, 10306),  # Alexandre le Grand → Fondation d'Alexandrie
     (5719, 10316),  # Samuel de Champlain → Fondation de Québec
     (6435, 10319),  # Pierre le Grand → Fondation de Saint-Pétersbourg
     (119, 10326),  # Oscar Niemeyer → Inauguration de Brasília
-    (134, 10501),  # Jan van Eyck → Les Époux Arnolfini
-    (138, 10503),  # Léonard de Vinci → La Cène
-    (137, 10504),  # Jérôme Bosch → Le Jardin des délices
-    (138, 10505),  # Léonard de Vinci → La Joconde
-    (140, 10506),  # Michel-Ange → Le plafond de la chapelle Sixtine
-    (141, 10507),  # Raphaël → L'École d'Athènes
-    (143, 10508),  # Pieter Bruegel l'Ancien → Les Chasseurs dans la neige
-    (151, 10509),  # Rembrandt → La Ronde de nuit
+    (134, 10501, 'cree'),  # Jan van Eyck → Les Époux Arnolfini
+    (138, 10503, 'cree'),  # Léonard de Vinci → La Cène
+    (137, 10504, 'cree'),  # Jérôme Bosch → Le Jardin des délices
+    (138, 10505, 'cree'),  # Léonard de Vinci → La Joconde
+    (140, 10506, 'cree'),  # Michel-Ange → Le plafond de la chapelle Sixtine
+    (141, 10507, 'cree'),  # Raphaël → L'École d'Athènes
+    (143, 10508, 'cree'),  # Pieter Bruegel l'Ancien → Les Chasseurs dans la neige
+    (151, 10509, 'cree'),  # Rembrandt → La Ronde de nuit
     (1292, 10518),  # Hokusai → La Grande Vague de Kanagawa
-    (179, 10534),  # Frida Kahlo → Les Deux Frida
+    (179, 10534, 'cree'),  # Frida Kahlo → Les Deux Frida
     (6439, 10604),  # Catherine II → Musée de l'Ermitage
-    (111, 10614),  # Frank Lloyd Wright → Musée Guggenheim de New York
-    (190, 10805),  # Yves Montand → Les Feuilles mortes
-    (185, 10806),  # Charles Trenet → La Mer
-    (186, 10807),  # Édith Piaf → La Vie en rose
+    (111, 10614, 'cree'),  # Frank Lloyd Wright → Musée Guggenheim de New York
+    (190, 10805, 'cree'),  # Yves Montand → Les Feuilles mortes
+    (185, 10806, 'cree'),  # Charles Trenet → La Mer
+    (186, 10807, 'cree'),  # Édith Piaf → La Vie en rose
     (437, 10808),  # Marcel Cerdan → Hymne à l'amour
-    (196, 10811),  # Jacques Brel → Ne me quitte pas
-    (212, 10813),  # Françoise Hardy → Tous les garçons et les filles
-    (195, 10814),  # Serge Gainsbourg → La Javanaise
+    (196, 10811, 'cree'),  # Jacques Brel → Ne me quitte pas
+    (212, 10813, 'cree'),  # Françoise Hardy → Tous les garçons et les filles
+    (195, 10814, 'cree'),  # Serge Gainsbourg → La Javanaise
     (194, 10814),  # Juliette Gréco → La Javanaise
-    (197, 10815),  # Barbara → Göttingen
-    (193, 10816),  # Charles Aznavour → La Bohème d'Aznavour
-    (203, 10817),  # Claude François → Comme d'habitude
+    (197, 10815, 'cree'),  # Barbara → Göttingen
+    (193, 10816, 'cree'),  # Charles Aznavour → La Bohème d'Aznavour
+    (203, 10817, 'cree'),  # Claude François → Comme d'habitude
     (188, 10817),  # Frank Sinatra → Comme d'habitude
-    (209, 10819),  # Johnny Hallyday → Que je t'aime
-    (197, 10821),  # Barbara → L'Aigle noir
-    (203, 10823),  # Claude François → Alexandrie Alexandra
-    (217, 10825),  # Michel Sardou → Les Lacs du Connemara
+    (209, 10819, 'cree'),  # Johnny Hallyday → Que je t'aime
+    (197, 10821, 'cree'),  # Barbara → L'Aigle noir
+    (203, 10823, 'cree'),  # Claude François → Alexandrie Alexandra
+    (217, 10825, 'cree'),  # Michel Sardou → Les Lacs du Connemara
     (189, 10827),  # Ella Fitzgerald → Ella, elle l'a
-    (232, 10829),  # Stromae → Alors on danse
+    (232, 10829, 'cree'),  # Stromae → Alors on danse
     (8501, 11003),  # Homère → L'Iliade et l'Odyssée
-    (8555, 11126),  # J. K. Rowling → Harry Potter à l'école des sorciers
-    (9103, 11202),  # Boccace → Le Décaméron
-    (8515, 11209),  # Molière → Tartuffe
-    (8616, 11214),  # Voltaire → Candide
-    (8519, 11215),  # Jane Austen → Orgueil et Préjugés
-    (8520, 11217),  # Stendhal → Le Rouge et le Noir
-    (8523, 11221),  # Victor Hugo → Les Misérables
-    (8532, 11224),  # Jules Verne → Vingt Mille Lieues sous les mers
+    (8555, 11126, 'cree'),  # J. K. Rowling → Harry Potter à l'école des sorciers
+    (9103, 11202, 'cree'),  # Boccace → Le Décaméron
+    (8515, 11209, 'cree'),  # Molière → Tartuffe
+    (8616, 11214, 'cree'),  # Voltaire → Candide
+    (8519, 11215, 'cree'),  # Jane Austen → Orgueil et Préjugés
+    (8520, 11217, 'cree'),  # Stendhal → Le Rouge et le Noir
+    (8523, 11221, 'cree'),  # Victor Hugo → Les Misérables
+    (8532, 11224, 'cree'),  # Jules Verne → Vingt Mille Lieues sous les mers
     (6320, 11409),  # Gandhi → La marche du sel
     (6410, 11601),  # Clovis → Baptême de Clovis
     (6424, 11603),  # François Ier → Ordonnance de Villers-Cotterêts
@@ -280,18 +280,18 @@ LIENS = [
     (6443, 11609),  # Charles X → La Restauration
     (6021, 11620),  # François Mitterrand → Première alternance de la Ve République
     (6022, 11621),  # Jacques Chirac → Discours du Vél d'Hiv de Jacques Chirac
-    (8515, 12105),  # Molière → Dom Juan
-    (8515, 12106),  # Molière → Le Misanthrope
-    (8515, 12107),  # Molière → Le Malade imaginaire
+    (8515, 12105, 'cree'),  # Molière → Dom Juan
+    (8515, 12106, 'cree'),  # Molière → Le Misanthrope
+    (8515, 12107, 'cree'),  # Molière → Le Malade imaginaire
     (6440, 12110),  # Louis XVI → Le Mariage de Figaro
-    (8523, 12111),  # Victor Hugo → Hernani et sa « bataille »
-    (8523, 12113),  # Victor Hugo → Ruy Blas
-    (6301, 12301),  # Périclès → Oraison funèbre de Périclès
-    (6302, 12302),  # Cicéron → Première Catilinaire de Cicéron
-    (8523, 12304),  # Victor Hugo → Victor Hugo contre la misère
-    (6320, 12309),  # Gandhi → « Quit India » de Gandhi
+    (8523, 12111, 'cree'),  # Victor Hugo → Hernani et sa « bataille »
+    (8523, 12113, 'cree'),  # Victor Hugo → Ruy Blas
+    (6301, 12301, 'cree'),  # Périclès → Oraison funèbre de Périclès
+    (6302, 12302, 'cree'),  # Cicéron → Première Catilinaire de Cicéron
+    (8523, 12304, 'cree'),  # Victor Hugo → Victor Hugo contre la misère
+    (6320, 12309, 'cree'),  # Gandhi → « Quit India » de Gandhi
     (12706, 12314),  # Jean Moulin → Malraux accueille Jean Moulin au Panthéon
-    (6022, 12317),  # Jacques Chirac → Discours du Vél' d'Hiv de Jacques Chirac
+    (6022, 12317, 'cree'),  # Jacques Chirac → Discours du Vél' d'Hiv de Jacques Chirac
     (459, 12407),  # Michael Jordan → Le sixième titre de Michael Jordan
     (468, 12408),  # Tony Parker → La France championne d'Europe
     (6433, 12501),  # Louis XIV → Académie royale de danse
@@ -328,91 +328,91 @@ LIENS = [
     (6414, 3061),  # Philippe Auguste → Bataille de Bouvines
     (6420, 3063),  # Charles VII → Jeanne d'Arc délivre Orléans
     (6428, 3067),  # Philippe II d'Espagne → Défaite de l'Invincible Armada
-    (7001, 9304),  # Thalès → Théorème de Thalès
-    (7005, 9307),  # Euclide → Les Éléments d'Euclide
-    (4026, 9308),  # Archimède → Archimède encadre π
-    (5202, 9313),  # Brahmagupta → Le zéro comme nombre, en Inde
-    (7010, 9314),  # Al-Khwârizmî → L'algèbre d'Al-Khwârizmî
-    (7012, 9315),  # Fibonacci → Liber abaci de Fibonacci
-    (5205, 9320),  # John Napier → Les logarithmes
+    (7001, 9304, 'cree'),  # Thalès → Théorème de Thalès
+    (7005, 9307, 'cree'),  # Euclide → Les Éléments d'Euclide
+    (4026, 9308, 'cree'),  # Archimède → Archimède encadre π
+    (5202, 9313, 'cree'),  # Brahmagupta → Le zéro comme nombre, en Inde
+    (7010, 9314, 'cree'),  # Al-Khwârizmî → L'algèbre d'Al-Khwârizmî
+    (7012, 9315, 'cree'),  # Fibonacci → Liber abaci de Fibonacci
+    (5205, 9320, 'cree'),  # John Napier → Les logarithmes
     (5228, 9334),  # Sofia Kovalevskaïa → Sofia Kovalevskaïa, docteure
-    (5230, 9335),  # David Hilbert → Les 23 problèmes de Hilbert
-    (4628, 9337),  # Emmy Noether → Théorème de Noether
-    (5238, 9338),  # Kurt Gödel → Théorèmes d'incomplétude de Gödel
-    (5245, 9342),  # Benoît Mandelbrot → Les fractales
-    (5250, 9345),  # Andrew Wiles → Démonstration du théorème de Fermat
-    (5251, 9348),  # Grigori Perelman → Conjecture de Poincaré démontrée
+    (5230, 9335, 'cree'),  # David Hilbert → Les 23 problèmes de Hilbert
+    (4628, 9337, 'cree'),  # Emmy Noether → Théorème de Noether
+    (5238, 9338, 'cree'),  # Kurt Gödel → Théorèmes d'incomplétude de Gödel
+    (5245, 9342, 'cree'),  # Benoît Mandelbrot → Les fractales
+    (5250, 9345, 'cree'),  # Andrew Wiles → Démonstration du théorème de Fermat
+    (5251, 9348, 'cree'),  # Grigori Perelman → Conjecture de Poincaré démontrée
     (5252, 9350),  # Maryam Mirzakhani → Maryam Mirzakhani, médaille Fields
     (7001, 9403),  # Thalès → L'éclipse de Thalès
-    (5201, 9405),  # Hipparque → Hipparque et le catalogue des étoiles
-    (7007, 9406),  # Ptolémée → L'Almageste de Ptolémée
-    (4601, 9414),  # Galilée → Galilée découvre les lunes de Jupiter
-    (5210, 9422),  # Charles Messier → Catalogue de Messier
-    (5212, 9423),  # William Herschel → Découverte d'Uranus
-    (5233, 9431),  # Henrietta Leavitt → Henrietta Leavitt et les céphéides
-    (5235, 9434),  # Cecilia Payne → Cecilia Payne : de quoi sont faites les étoiles
-    (5246, 9442),  # Vera Rubin → Vera Rubin et la matière noire
-    (5248, 9444),  # Michel Mayor → Première exoplanète
+    (5201, 9405, 'cree'),  # Hipparque → Hipparque et le catalogue des étoiles
+    (7007, 9406, 'cree'),  # Ptolémée → L'Almageste de Ptolémée
+    (4601, 9414, 'cree'),  # Galilée → Galilée découvre les lunes de Jupiter
+    (5210, 9422, 'cree'),  # Charles Messier → Catalogue de Messier
+    (5212, 9423, 'cree'),  # William Herschel → Découverte d'Uranus
+    (5233, 9431, 'cree'),  # Henrietta Leavitt → Henrietta Leavitt et les céphéides
+    (5235, 9434, 'cree'),  # Cecilia Payne → Cecilia Payne : de quoi sont faites les étoiles
+    (5246, 9442, 'cree'),  # Vera Rubin → Vera Rubin et la matière noire
+    (5248, 9444, 'cree'),  # Michel Mayor → Première exoplanète
     (7008, 9506),  # Galien → Paracelse et les remèdes chimiques
-    (5207, 9507),  # Robert Boyle → Le Chimiste sceptique de Boyle
-    (4610, 9519),  # Michael Faraday → Découverte du benzène
-    (5218, 9520),  # Friedrich Wöhler → Synthèse de l'urée
-    (4034, 9521),  # Charles Goodyear → Vulcanisation du caoutchouc
-    (4623, 9532),  # Marie Curie → Polonium et radium
-    (5232, 9534),  # Fritz Haber → Synthèse de l'ammoniac
-    (5236, 9540),  # Linus Pauling → La Nature de la liaison chimique
-    (7004, 9701),  # Aristote → Aristote classe les animaux
+    (5207, 9507, 'cree'),  # Robert Boyle → Le Chimiste sceptique de Boyle
+    (4610, 9519, 'cree'),  # Michael Faraday → Découverte du benzène
+    (5218, 9520, 'cree'),  # Friedrich Wöhler → Synthèse de l'urée
+    (4034, 9521, 'cree'),  # Charles Goodyear → Vulcanisation du caoutchouc
+    (4623, 9532, 'cree'),  # Marie Curie → Polonium et radium
+    (5232, 9534, 'cree'),  # Fritz Haber → Synthèse de l'ammoniac
+    (5236, 9540, 'cree'),  # Linus Pauling → La Nature de la liaison chimique
+    (7004, 9701, 'cree'),  # Aristote → Aristote classe les animaux
     (7004, 9702),  # Aristote → Théophraste, père de la botanique
-    (7025, 9711),  # Buffon → Histoire naturelle de Buffon
-    (5229, 9726),  # Santiago Ramón y Cajal → Cajal et les neurones
-    (5237, 9733),  # Barbara McClintock → Barbara McClintock et les gènes sauteurs
-    (7046, 9734),  # Rosalind Franklin → La double hélice de l'ADN
-    (7048, 9735),  # Jane Goodall → Jane Goodall arrive à Gombe
-    (7045, 9738),  # Rachel Carson → Printemps silencieux
-    (7050, 9749),  # Emmanuelle Charpentier → Les ciseaux génétiques CRISPR
-    (7003, 9904),  # Hippocrate → Le serment d'Hippocrate
-    (7011, 9907),  # Avicenne → Le Canon de la médecine d'Avicenne
+    (7025, 9711, 'cree'),  # Buffon → Histoire naturelle de Buffon
+    (5229, 9726, 'cree'),  # Santiago Ramón y Cajal → Cajal et les neurones
+    (5237, 9733, 'cree'),  # Barbara McClintock → Barbara McClintock et les gènes sauteurs
+    (7046, 9734, 'cree'),  # Rosalind Franklin → La double hélice de l'ADN
+    (7048, 9735, 'cree'),  # Jane Goodall → Jane Goodall arrive à Gombe
+    (7045, 9738, 'cree'),  # Rachel Carson → Printemps silencieux
+    (7050, 9749, 'cree'),  # Emmanuelle Charpentier → Les ciseaux génétiques CRISPR
+    (7003, 9904, 'cree'),  # Hippocrate → Le serment d'Hippocrate
+    (7011, 9907, 'cree'),  # Avicenne → Le Canon de la médecine d'Avicenne
     (7008, 9910),  # Galien → La Fabrica de Vésale
-    (7014, 9911),  # Ambroise Paré → Ambroise Paré et la ligature
+    (7014, 9911, 'cree'),  # Ambroise Paré → Ambroise Paré et la ligature
     (5222, 9919),  # Florence Nightingale → Florence Nightingale à Scutari
-    (5244, 9937),  # Christiaan Barnard → Première greffe du cœur
-    (4029, 19008),  # Benjamin Franklin → Carte du Gulf Stream
-    (7025, 19010),  # Buffon → Buffon et l'âge de la Terre
-    (5215, 19014),  # Joseph Fourier → L'effet de serre
+    (5244, 9937, 'cree'),  # Christiaan Barnard → Première greffe du cœur
+    (4029, 19008, 'cree'),  # Benjamin Franklin → Carte du Gulf Stream
+    (7025, 19010, 'cree'),  # Buffon → Buffon et l'âge de la Terre
+    (5215, 19014, 'cree'),  # Joseph Fourier → L'effet de serre
     (6349, 19108),  # Jules César → Le calendrier julien
     (4718, 19111),  # Mahomet → L'Hégire, an 1 musulman
-    (5203, 19112),  # Omar Khayyam → Le calendrier d'Omar Khayyam
+    (5203, 19112, 'cree'),  # Omar Khayyam → Le calendrier d'Omar Khayyam
     (6473, 19120),  # Charles IX → L'année commence le 1er janvier
-    (4601, 19123),  # Galilée → Galilée et le pendule
-    (4509, 19204),  # George Stephenson → Ligne Stockton–Darlington
+    (4601, 19123, 'cree'),  # Galilée → Galilée et le pendule
+    (4509, 19204, 'cree'),  # George Stephenson → Ligne Stockton–Darlington
     (138, 19302),  # Léonard de Vinci → Les machines volantes de Léonard de Vinci
     (5806, 19317),  # Roland Garros → Roland Garros traverse la Méditerranée
-    (4532, 19324),  # Igor Sikorsky → L'hélicoptère de Sikorsky
+    (4532, 19324, 'cree'),  # Igor Sikorsky → L'hélicoptère de Sikorsky
     (5826, 19332),  # Bertrand Piccard → Tour du monde en ballon
-    (4030, 19406),  # James Watt → La machine à vapeur de Watt
-    (4607, 19407),  # Alessandro Volta → La pile de Volta
-    (4610, 19409),  # Michael Faraday → L'induction électromagnétique
-    (4515, 19414),  # Zénobe Gramme → La dynamo de Gramme
-    (4636, 19424),  # Enrico Fermi → Premier réacteur nucléaire
-    (4620, 19516),  # Heinrich Hertz → Les ondes de Hertz
-    (4044, 19527),  # Hedy Lamarr → Le brevet d'Hedy Lamarr
+    (4030, 19406, 'cree'),  # James Watt → La machine à vapeur de Watt
+    (4607, 19407, 'cree'),  # Alessandro Volta → La pile de Volta
+    (4610, 19409, 'cree'),  # Michael Faraday → L'induction électromagnétique
+    (4515, 19414, 'cree'),  # Zénobe Gramme → La dynamo de Gramme
+    (4636, 19424, 'cree'),  # Enrico Fermi → Premier réacteur nucléaire
+    (4620, 19516, 'cree'),  # Heinrich Hertz → Les ondes de Hertz
+    (4044, 19527, 'cree'),  # Hedy Lamarr → Le brevet d'Hedy Lamarr
     (6431, 19615),  # Henri IV → Théâtre d'agriculture d'Olivier de Serres
     (6440, 19618),  # Louis XVI → Parmentier et la pomme de terre
     (6335, 19747),  # Deng Xiaoping → Les terres rares chinoises
     (9224, 19820),  # Adam Smith → La Richesse des nations
-    (4026, 19901),  # Archimède → La poussée d'Archimède
-    (4601, 19904),  # Galilée → Galilée et la chute des corps
-    (4609, 19916),  # Augustin Fresnel → La lentille de Fresnel
-    (4611, 19917),  # Sadi Carnot → Les Réflexions de Sadi Carnot
-    (4617, 19926),  # Wilhelm Röntgen → Les rayons X
-    (4618, 19927),  # Henri Becquerel → La radioactivité
-    (4621, 19929),  # Max Planck → Les quanta de Planck
-    (4624, 19931),  # Ernest Rutherford → Le noyau atomique
-    (4631, 19935),  # Louis de Broglie → Les ondes de matière
-    (4637, 19936),  # Werner Heisenberg → Le principe d'incertitude
+    (4026, 19901, 'cree'),  # Archimède → La poussée d'Archimède
+    (4601, 19904, 'cree'),  # Galilée → Galilée et la chute des corps
+    (4609, 19916, 'cree'),  # Augustin Fresnel → La lentille de Fresnel
+    (4611, 19917, 'cree'),  # Sadi Carnot → Les Réflexions de Sadi Carnot
+    (4617, 19926, 'cree'),  # Wilhelm Röntgen → Les rayons X
+    (4618, 19927, 'cree'),  # Henri Becquerel → La radioactivité
+    (4621, 19929, 'cree'),  # Max Planck → Les quanta de Planck
+    (4624, 19931, 'cree'),  # Ernest Rutherford → Le noyau atomique
+    (4631, 19935, 'cree'),  # Louis de Broglie → Les ondes de matière
+    (4637, 19936, 'cree'),  # Werner Heisenberg → Le principe d'incertitude
     (4623, 19937),  # Marie Curie → Le congrès Solvay de 1927
-    (4634, 19940),  # Frédéric Joliot-Curie → La radioactivité artificielle
-    (4626, 19941),  # Lise Meitner → La fission nucléaire
+    (4634, 19940, 'cree'),  # Frédéric Joliot-Curie → La radioactivité artificielle
+    (4626, 19941, 'cree'),  # Lise Meitner → La fission nucléaire
     (8616, 20016),  # Voltaire → Le café Procope
     (13609, 20042),  # Coluche → Les Restos du cœur
     (5610, 20119),  # Jacob Riis → How the Other Half Lives
@@ -432,4 +432,358 @@ LIENS = [
     (6424, 20511),  # François Ier → Le Collège de France
     (6440, 20606),  # Louis XVI → Turgot supprime les corporations
     (4523, 20623),  # Henry Ford → Les 5 dollars par jour de Ford
+
+    # Lot 2 (5 décembre 2026) : noms cités dans les fiches d'architectes, peintres, musiciens, écrivains, dessinateurs,
+    # inventeurs, savants, stylistes et dans les courants, relus un par un. Troisième valeur : type du lien
+    # (cree : la personne en est l'auteur ; courant : elle en est une figure ; sans type : lié à).
+    # Architectes
+    (84, 336, 'cree'),  # Ictinos → Parthénon
+    (88, 403, 'cree'),  # Isidore de Milet → Sainte-Sophie de Constantinople
+    (98, 348, 'cree'),  # Louis Le Vau → Château de Versailles
+    (100, 348, 'cree'),  # Jules Hardouin-Mansart → Château de Versailles
+    (100, 349, 'cree'),  # Jules Hardouin-Mansart → Hôtel des Invalides
+    (87, 403, 'cree'),  # Anthémius de Tralles → Sainte-Sophie de Constantinople
+    (90, 415, 'cree'),  # Filippo Brunelleschi → Cathédrale de Florence
+    (90, 5508, 'courant'),  # Filippo Brunelleschi → L'architecture de la Renaissance
+    (92, 422, 'cree'),  # Donato Bramante → Basilique Saint-Pierre de Rome
+    (94, 5512, 'courant'),  # Andrea Palladio → Le palladianisme
+    (96, 422, 'cree'),  # Gian Lorenzo Bernini (le Bernin) → Basilique Saint-Pierre de Rome
+    (96, 5510, 'courant'),  # Gian Lorenzo Bernini (le Bernin) → L'architecture baroque
+    (97, 5510, 'courant'),  # Francesco Borromini → L'architecture baroque
+    (104, 386),  # Eugène Viollet-le-Duc → Notre-Dame de Paris (restauration)
+    (104, 5514, 'courant'),  # Eugène Viollet-le-Duc → Le néogothique
+    (107, 428, 'cree'),  # Antoni Gaudí → Sagrada Família
+    (107, 5518, 'courant'),  # Antoni Gaudí → L'Art nouveau
+    (109, 5518, 'courant'),  # Victor Horta → L'Art nouveau
+    (110, 5518, 'courant'),  # Hector Guimard → L'Art nouveau
+    (113, 5520, 'courant'),  # Walter Gropius → Le Bauhaus
+    (114, 4108, 'cree'),  # Ludwig Mies van der Rohe → Fauteuil Barcelona
+    (114, 5523, 'courant'),  # Ludwig Mies van der Rohe → Le Mouvement moderne
+    (124, 5528, 'courant'),  # Frank Gehry → Le déconstructivisme
+    (125, 370, 'cree'),  # Richard Rogers → Centre Pompidou
+    (126, 381, 'cree'),  # Norman Foster → Viaduc de Millau
+    (127, 370, 'cree'),  # Renzo Piano → Centre Pompidou
+    (131, 10617, 'cree'),  # Jean Nouvel → Musée du quai Branly
+    (131, 10619, 'cree'),  # Jean Nouvel → Louvre Abu Dhabi
+    (132, 5528, 'courant'),  # Zaha Hadid → Le déconstructivisme
+    # Aventuriers
+    (5821, 19332),  # Steve Fossett → Tour du monde en ballon
+    # Chanteuses et chanteurs
+    (186, 10808, 'cree'),  # Édith Piaf → Hymne à l'amour
+    (186, 10809, 'cree'),  # Édith Piaf → Sous le ciel de Paris
+    (186, 10812, 'cree'),  # Édith Piaf → Non, je ne regrette rien
+    (195, 10818, 'cree'),  # Serge Gainsbourg → Je t'aime… moi non plus
+    (204, 10113, 'courant'),  # Tina Turner → Le rock'n'roll
+    # Compositeurs
+    (286, 10103, 'cree'),  # Claudio Monteverdi → Naissance de l'opéra : l'Orfeo
+    (287, 10104, 'courant'),  # Jean-Baptiste Lully → La musique baroque
+    (291, 10104, 'courant'),  # Antonio Vivaldi → La musique baroque
+    (292, 10104, 'courant'),  # Jean-Philippe Rameau → La musique baroque
+    (293, 10104, 'courant'),  # Jean-Sébastien Bach → La musique baroque
+    (294, 10104, 'courant'),  # Georg Friedrich Haendel → La musique baroque
+    (297, 10105, 'courant'),  # Joseph Haydn → La musique classique (période)
+    (298, 10105, 'courant'),  # Wolfgang Amadeus Mozart → La musique classique (période)
+    (298, 10701, 'cree'),  # Wolfgang Amadeus Mozart → Les Noces de Figaro
+    (298, 10702, 'cree'),  # Wolfgang Amadeus Mozart → Don Giovanni
+    (298, 10703, 'cree'),  # Wolfgang Amadeus Mozart → La Flûte enchantée
+    (298, 13701),  # Wolfgang Amadeus Mozart → Premier festival de Salzbourg
+    (299, 10105, 'courant'),  # Ludwig van Beethoven → La musique classique (période)
+    (303, 10106, 'courant'),  # Frédéric Chopin → La musique romantique
+    (305, 10106, 'courant'),  # Franz Liszt → La musique romantique
+    (306, 10708, 'cree'),  # Richard Wagner → Tristan et Isolde
+    (307, 10106, 'courant'),  # Giuseppe Verdi → La musique romantique
+    (307, 10706, 'cree'),  # Giuseppe Verdi → Rigoletto
+    (307, 10707, 'cree'),  # Giuseppe Verdi → La Traviata
+    (307, 10709, 'cree'),  # Giuseppe Verdi → Aïda
+    (313, 10710, 'cree'),  # Georges Bizet → Carmen
+    (314, 10712, 'cree'),  # Piotr Ilitch Tchaïkovski → Le Lac des cygnes
+    (314, 10713, 'cree'),  # Piotr Ilitch Tchaïkovski → La Belle au bois dormant
+    (314, 10714, 'cree'),  # Piotr Ilitch Tchaïkovski → Casse-Noisette
+    (318, 10715, 'cree'),  # Giacomo Puccini → La Bohème
+    (318, 10716, 'cree'),  # Giacomo Puccini → Tosca
+    (318, 10718, 'cree'),  # Giacomo Puccini → Madame Butterfly
+    (320, 10107, 'courant'),  # Claude Debussy → L'impressionnisme musical
+    (320, 10717, 'cree'),  # Claude Debussy → Pelléas et Mélisande
+    (323, 10107, 'courant'),  # Maurice Ravel → L'impressionnisme musical
+    (323, 10722, 'cree'),  # Maurice Ravel → Boléro
+    (324, 10720, 'cree'),  # Igor Stravinsky → L'Oiseau de feu
+    (324, 10721, 'cree'),  # Igor Stravinsky → Le Sacre du printemps
+    (326, 10723, 'cree'),  # George Gershwin → Porgy and Bess
+    (330, 10724, 'cree'),  # Leonard Bernstein → West Side Story (comédie musicale)
+    # Danse et chorégraphes
+    (12502, 10712, 'cree'),  # Marius Petipa → Le Lac des cygnes
+    (12502, 10713, 'cree'),  # Marius Petipa → La Belle au bois dormant
+    (12506, 10721, 'cree'),  # Vaslav Nijinski → Le Sacre du printemps
+    (12511, 10722, 'cree'),  # Maurice Béjart → Boléro
+    # Dessinateurs
+    (1299, 1346, 'cree'),  # Joseph Pinchon → Bécassine
+    (1303, 1351, 'cree'),  # Hergé → Tintin
+    (1305, 1354, 'cree'),  # Jijé → Spirou
+    (1310, 1354, 'cree'),  # André Franquin → Spirou
+    (1310, 1359, 'cree'),  # André Franquin → Gaston Lagaffe
+    (1311, 1361, 'cree'),  # Albert Uderzo → Pilote
+    (1311, 1362, 'cree'),  # Albert Uderzo → Astérix
+    (1313, 1360, 'cree'),  # Peyo → Les Schtroumpfs
+    (1315, 1366, 'cree'),  # Quino → Mafalda
+    (1316, 1372, 'cree'),  # Marcel Gotlib → Fluide glacial
+    (1319, 1365, 'cree'),  # Moebius → Blueberry
+    (1323, 1371, 'cree'),  # Philippe Druillet → Métal hurlant
+    (1328, 1370),  # Florence Cestac → Festival d'Angoulême
+    (1337, 1383, 'cree'),  # Zep → Titeuf
+    # Explorateurs
+    (5749, 8707),  # Youri Gagarine → Vostok 1 : Gagarine en orbite
+    # Grandes femmes
+    (10423, 8819),  # Eleanor Roosevelt → Déclaration universelle des droits de l'homme
+    # Grandes figures politiques
+    (6301, 336),  # Périclès → Parthénon
+    (6308, 9809),  # Olympe de Gouges → La Terreur
+    (6309, 10212),  # Talleyrand → Congrès de Vienne
+    (6310, 9809),  # Maximilien de Robespierre → La Terreur
+    (6312, 10212),  # Klemens von Metternich → Congrès de Vienne
+    (6319, 12306, 'cree'),  # Jean Jaurès → Discours à la jeunesse de Jaurès
+    (6322, 5923),  # Léon Blum → Procès de Riom
+    (6323, 12307, 'cree'),  # Winston Churchill → « Du sang, de la peine, des larmes et de la sueur »
+    (6324, 10225),  # Konrad Adenauer → Traité de l'Élysée
+    (6325, 5922),  # Joseph Staline → Procès de Moscou
+    (6325, 10220),  # Joseph Staline → Pacte germano-soviétique
+    (6330, 10220),  # Adolf Hitler → Pacte germano-soviétique
+    (6331, 12311, 'cree'),  # Jawaharlal Nehru → « Rendez-vous avec le destin »
+    (6333, 9818),  # Mao Zedong → La Révolution culturelle
+    (6337, 353),  # Gamal Abdel Nasser → Canal de Suez
+    (6338, 8828),  # Nelson Mandela → Fin de l'apartheid : premières élections libres
+    (6341, 8825, 'cree'),  # Simone Veil → Loi Veil sur l'IVG
+    (6343, 12316),  # Mikhaïl Gorbatchev → « Abattez ce mur ! »
+    # Ingénieurs
+    (4505, 1, 'cree'),  # Nicolas-Joseph Cugnot → Fardier de Cugnot
+    (4507, 19503, 'cree'),  # Claude Chappe → Le télégraphe de Chappe
+    (4509, 19206, 'cree'),  # George Stephenson → Le concours de Rainhill
+    (4513, 355, 'cree'),  # John Augustus Roebling → Pont de Brooklyn
+    (4514, 19222, 'cree'),  # Werner von Siemens → Le premier train électrique
+    (4516, 359, 'cree'),  # Gustave Eiffel → Tour Eiffel
+    (4519, 355),  # Emily Roebling → Pont de Brooklyn
+    (4520, 3),  # Carl Benz → Premier long trajet en voiture : Bertha Benz
+    (4523, 9, 'cree'),  # Henry Ford → Ford T
+    (4526, 14, 'cree'),  # André Citroën → Citroën Traction Avant
+    (4528, 38, 'cree'),  # Ettore Bugatti → Bugatti Type 57SC Atlantic
+    (4528, 4402, 'cree'),  # Ettore Bugatti → Bugatti Type 35
+    (4529, 362, 'cree'),  # Albert Caquot → Christ Rédempteur
+    (4533, 1123, 'cree'),  # Marcel Dassault → Dassault Ouragan
+    (4533, 1128, 'cree'),  # Marcel Dassault → Dassault Mirage III
+    (4533, 1130, 'cree'),  # Marcel Dassault → Dassault Mirage IV
+    (4533, 1139, 'cree'),  # Marcel Dassault → Dassault Super-Étendard
+    (4533, 1141, 'cree'),  # Marcel Dassault → Dassault Mirage 2000
+    (4540, 19323, 'cree'),  # Hans von Ohain → Premier avion à réaction
+    (4544, 381, 'cree'),  # Michel Virlogeux → Viaduc de Millau
+    # Inventeurs
+    (4027, 4005, 'cree'),  # Johannes Gutenberg → L'imprimerie à caractères mobiles
+    (4032, 4012, 'cree'),  # Joseph Marie Jacquard → Le métier à tisser Jacquard
+    (4038, 4018, 'cree'),  # Thomas Edison → L'ampoule électrique
+    (4038, 19416),  # Thomas Edison → Exposition internationale d'électricité
+    (4038, 19417, 'cree'),  # Thomas Edison → Centrale de Pearl Street
+    (4038, 19419),  # Thomas Edison → La centrale du Niagara
+    (4039, 19512, 'cree'),  # Alexander Graham Bell → Le téléphone
+    (4040, 19419),  # Nikola Tesla → La centrale du Niagara
+    (4044, 19540),  # Hedy Lamarr → Le Bluetooth
+    # Peintres
+    (134, 5407, 'courant'),  # Jan van Eyck → Les primitifs flamands
+    (136, 5408, 'courant'),  # Sandro Botticelli → La Renaissance italienne (Quattrocento)
+    (136, 10502, 'cree'),  # Sandro Botticelli → La Naissance de Vénus
+    (139, 5410, 'courant'),  # Albrecht Dürer → La Renaissance du Nord
+    (146, 5413, 'courant'),  # Pierre Paul Rubens → Le baroque
+    (147, 5413, 'courant'),  # Artemisia Gentileschi → Le baroque
+    (149, 5416, 'courant'),  # Nicolas Poussin → Le classicisme français en peinture
+    (150, 10510, 'cree'),  # Diego Velázquez → Les Ménines
+    (152, 5415, 'courant'),  # Johannes Vermeer → Le Siècle d'or hollandais
+    (152, 10511, 'cree'),  # Johannes Vermeer → La Jeune Fille à la perle
+    (153, 5417, 'courant'),  # Antoine Watteau → Le rococo
+    (154, 5417, 'courant'),  # Jean-Honoré Fragonard → Le rococo
+    (155, 10514, 'cree'),  # Francisco de Goya → Tres de mayo
+    (156, 5418, 'courant'),  # Jacques-Louis David → Le néoclassicisme
+    (156, 10512, 'cree'),  # Jacques-Louis David → Le Serment des Horaces
+    (156, 10513, 'cree'),  # Jacques-Louis David → La Mort de Marat
+    (158, 5423),  # William Turner → L'impressionnisme
+    (159, 5418, 'courant'),  # Jean-Auguste-Dominique Ingres → Le néoclassicisme
+    (160, 5419, 'courant'),  # Eugène Delacroix → Le romantisme
+    (160, 10517, 'cree'),  # Eugène Delacroix → La Liberté guidant le peuple
+    (161, 5421, 'courant'),  # Gustave Courbet → Le réalisme
+    (161, 10519, 'cree'),  # Gustave Courbet → Un enterrement à Ornans
+    (162, 5423, 'courant'),  # Édouard Manet → L'impressionnisme
+    (162, 10520, 'cree'),  # Édouard Manet → Le Déjeuner sur l'herbe
+    (162, 10521, 'cree'),  # Édouard Manet → Olympia
+    (163, 5423, 'courant'),  # Edgar Degas → L'impressionnisme
+    (164, 5430),  # Paul Cézanne → Le cubisme
+    (165, 5423, 'courant'),  # Claude Monet → L'impressionnisme
+    (165, 10522, 'cree'),  # Claude Monet → Impression, soleil levant
+    (165, 10529, 'cree'),  # Claude Monet → Les Nymphéas
+    (166, 5423, 'courant'),  # Berthe Morisot → L'impressionnisme
+    (167, 5423, 'courant'),  # Pierre-Auguste Renoir → L'impressionnisme
+    (167, 10523, 'cree'),  # Pierre-Auguste Renoir → Bal du moulin de la Galette
+    (169, 10525, 'cree'),  # Vincent van Gogh → La Nuit étoilée
+    (170, 10528, 'cree'),  # Gustav Klimt → Le Baiser de Klimt
+    (171, 5429, 'courant'),  # Edvard Munch → L'expressionnisme
+    (171, 10526, 'cree'),  # Edvard Munch → Le Cri
+    (173, 5432, 'courant'),  # Wassily Kandinsky → La naissance de l'abstraction
+    (174, 5428, 'courant'),  # Henri Matisse → Le fauvisme
+    (175, 5430, 'courant'),  # Pablo Picasso → Le cubisme
+    (175, 10527, 'cree'),  # Pablo Picasso → Les Demoiselles d'Avignon
+    (175, 10533, 'cree'),  # Pablo Picasso → Guernica
+    (176, 354),  # Marc Chagall → Opéra Garnier
+    (176, 5427, 'courant'),  # Marc Chagall → L'École de Paris
+    (177, 5436, 'courant'),  # René Magritte → Le surréalisme
+    (177, 10531, 'cree'),  # René Magritte → La Trahison des images
+    (178, 5436, 'courant'),  # Salvador Dalí → Le surréalisme
+    (178, 10532, 'cree'),  # Salvador Dalí → La Persistance de la mémoire
+    (180, 5437, 'courant'),  # Jackson Pollock → L'expressionnisme abstrait
+    (182, 5438, 'courant'),  # Andy Warhol → Le pop art
+    (182, 10536, 'cree'),  # Andy Warhol → Marilyn Diptych
+    # Philosophes
+    (8633, 12123, 'cree'),  # Jean-Paul Sartre → Huis clos
+    (8634, 5928),  # Hannah Arendt → Procès Eichmann
+    # Photographes
+    (5606, 5423),  # Nadar → L'impressionnisme
+    # Physiciens
+    (4602, 19004, 'cree'),  # Evangelista Torricelli → Le baromètre de Torricelli
+    (4603, 4008, 'cree'),  # Christian Huygens → L'horloge à pendule
+    (4603, 9415, 'cree'),  # Christian Huygens → Huygens découvre Titan
+    (4603, 19124, 'cree'),  # Christian Huygens → Le spiral réglant
+    (4603, 19909, 'cree'),  # Christian Huygens → Le Traité de la lumière de Huygens
+    (4606, 19911, 'cree'),  # Charles-Augustin Coulomb → La loi de Coulomb
+    (4608, 19915, 'cree'),  # André-Marie Ampère → L'électrodynamique d'Ampère
+    (4612, 19920, 'cree'),  # James Prescott Joule → L'équivalent mécanique de la chaleur
+    (4615, 19923, 'cree'),  # James Clerk Maxwell → Les équations de Maxwell
+    (4616, 19924, 'cree'),  # Ludwig Boltzmann → L'entropie de Boltzmann
+    (4617, 9923, 'cree'),  # Wilhelm Röntgen → Première radiographie
+    (4627, 9330),  # Albert Einstein → Géométries non euclidiennes
+    (4627, 9432),  # Albert Einstein → L'éclipse d'Eddington
+    (4627, 9448),  # Albert Einstein → Premières ondes gravitationnelles
+    (4627, 19925),  # Albert Einstein → L'expérience de Michelson et Morley
+    (4627, 19930, 'cree'),  # Albert Einstein → L'année miraculeuse d'Einstein
+    (4627, 19934, 'cree'),  # Albert Einstein → La relativité générale
+    (4627, 19937),  # Albert Einstein → Le congrès Solvay de 1927
+    (4627, 19946, 'cree'),  # Albert Einstein → Le condensat de Bose-Einstein
+    (4629, 19933, 'cree'),  # Niels Bohr → L'atome de Bohr
+    (4629, 19937),  # Niels Bohr → Le congrès Solvay de 1927
+    (4632, 19946, 'cree'),  # Satyendranath Bose → Le condensat de Bose-Einstein
+    (4633, 19940, 'cree'),  # Irène Joliot-Curie → La radioactivité artificielle
+    (4634, 19424),  # Frédéric Joliot-Curie → Premier réacteur nucléaire
+    (4638, 19928),  # Paul Dirac → L'électron
+    (4638, 19939, 'cree'),  # Paul Dirac → L'antimatière
+    (4645, 19949, 'cree'),  # Peter Higgs → Le boson de Higgs
+    # Premiers ministres français
+    (6215, 12318, 'cree'),  # Dominique de Villepin → Villepin à l'ONU contre la guerre en Irak
+    # Présidents américains
+    (6116, 12305, 'cree'),  # Abraham Lincoln → Discours de Gettysburg
+    (6125, 361),  # Theodore Roosevelt → Canal de Panama
+    (6130, 366),  # Herbert Hoover → Barrage Hoover
+    (6134, 12313, 'cree'),  # John F. Kennedy → « Ich bin ein Berliner »
+    (6138, 10227),  # Jimmy Carter → Accords de Camp David
+    (6139, 12316, 'cree'),  # Ronald Reagan → « Abattez ce mur ! »
+    # Présidents français
+    (6008, 10216),  # Émile Loubet → Entente cordiale
+    (6018, 5924),  # Charles de Gaulle → Procès de Pétain
+    (6018, 10225),  # Charles de Gaulle → Traité de l'Élysée
+    (6018, 12310, 'cree'),  # Charles de Gaulle → Discours de Bayeux
+    (6018, 12315, 'cree'),  # Charles de Gaulle → « Vive le Québec libre ! »
+    (6019, 370),  # Georges Pompidou → Centre Pompidou
+    (6020, 8825),  # Valéry Giscard d'Estaing → Loi Veil sur l'IVG
+    (6021, 10229),  # François Mitterrand → Traité de Maastricht
+    (6024, 10232),  # François Hollande → Accord de Paris sur le climat
+    # Rois, reines et empereurs
+    (6455, 10202),  # Charles le Chauve → Traité de Verdun
+    (6469, 10204),  # Charles VI le Fou → Traité de Troyes
+    # Savantes et savants
+    (5206, 9310),  # Pierre de Fermat → Arithmétique de Diophante
+    (5206, 9322, 'cree'),  # Pierre de Fermat → Le dernier théorème de Fermat
+    (5206, 9323, 'cree'),  # Pierre de Fermat → Naissance du calcul des probabilités
+    (5206, 9345),  # Pierre de Fermat → Démonstration du théorème de Fermat
+    (5207, 19907, 'cree'),  # Robert Boyle → La loi de Boyle
+    (5209, 9408),  # Edmond Halley → La comète de Halley sur la tapisserie de Bayeux
+    (5209, 9421),  # Edmond Halley → Retour de la comète de Halley
+    (5209, 19006, 'cree'),  # Edmond Halley → Carte des vents de Halley
+    (5211, 9328),  # Joseph-Louis Lagrange → Système métrique
+    (5214, 9515, 'cree'),  # John Dalton → Théorie atomique de Dalton
+    (5219, 9349),  # Niels Henrik Abel → Premier prix Abel
+    (5220, 9427, 'cree'),  # Urbain Le Verrier → Découverte de Neptune
+    (5220, 19019, 'cree'),  # Urbain Le Verrier → Le Verrier et le réseau météo
+    (5224, 9332, 'cree'),  # Bernhard Riemann → Hypothèse de Riemann
+    (5226, 9333, 'cree'),  # Georg Cantor → Cantor et les infinis
+    (5227, 9728, 'cree'),  # Ivan Pavlov → Pavlov et le réflexe conditionné
+    (5234, 9336),  # Srinivasa Ramanujan → Ramanujan arrive à Cambridge
+    (5242, 9734, 'cree'),  # Francis Crick → La double hélice de l'ADN
+    (5250, 9322),  # Andrew Wiles → Le dernier théorème de Fermat
+    (7013, 9411, 'cree'),  # Nicolas Copernic → Copernic publie le système héliocentrique
+    (7015, 9910, 'cree'),  # André Vésale → La Fabrica de Vésale
+    (7017, 9346, 'cree'),  # Johannes Kepler → Conjecture de Kepler
+    (7017, 9413, 'cree'),  # Johannes Kepler → Lois de Kepler
+    (7018, 9705, 'cree'),  # William Harvey → Harvey et la circulation du sang
+    (7019, 9321, 'cree'),  # René Descartes → Géométrie analytique
+    (7020, 9709, 'cree'),  # Antoni van Leeuwenhoek → Leeuwenhoek voit les « animalcules »
+    (7021, 4302, 'cree'),  # Gottfried Wilhelm Leibniz → La machine à calculer de Leibniz
+    (7021, 9324, 'cree'),  # Gottfried Wilhelm Leibniz → Calcul infinitésimal
+    (7023, 9325, 'cree'),  # Leonhard Euler → Le symbole π
+    (7023, 9326, 'cree'),  # Leonhard Euler → Les ponts de Königsberg
+    (7023, 9327, 'cree'),  # Leonhard Euler → L'identité d'Euler
+    (7024, 9710, 'cree'),  # Carl von Linné → Systema Naturae de Linné
+    (7026, 9510),  # Antoine Lavoisier → Découverte de l'hydrogène
+    (7026, 9512, 'cree'),  # Antoine Lavoisier → Méthode de nomenclature chimique
+    (7026, 9513, 'cree'),  # Antoine Lavoisier → Traité élémentaire de chimie
+    (7027, 9714, 'cree'),  # Jean-Baptiste de Lamarck → Philosophie zoologique de Lamarck
+    (7030, 9329, 'cree'),  # Carl Friedrich Gauss → Disquisitiones arithmeticae
+    (7033, 9717),  # Charles Darwin → Le voyage du Beagle
+    (7033, 9719),  # Charles Darwin → Darwin et Wallace à la Société linnéenne
+    (7033, 9720, 'cree'),  # Charles Darwin → L'Origine des espèces
+    (7033, 9721),  # Charles Darwin → Découverte de l'archéoptéryx
+    (7033, 9731),  # Charles Darwin → Synthèse moderne de l'évolution
+    (7033, 19015),  # Charles Darwin → Principes de géologie de Lyell
+    (7034, 9331, 'cree'),  # Évariste Galois → La lettre de Galois
+    (7036, 9723, 'cree'),  # Gregor Mendel → Les lois de Mendel
+    (7036, 9727),  # Gregor Mendel → Redécouverte des lois de Mendel
+    (7037, 9523, 'cree'),  # Louis Pasteur → Pasteur et les molécules miroirs
+    (7037, 9722, 'cree'),  # Louis Pasteur → Pasteur et la génération spontanée
+    (7038, 9527, 'cree'),  # Dmitri Mendeleïev → Tableau périodique de Mendeleïev
+    (7042, 19028, 'cree'),  # Alfred Wegener → Wegener présente la dérive des continents
+    (7042, 19043, 'cree'),  # Alfred Wegener → La tectonique des plaques
+    (7044, 8722),  # Edwin Hubble → Lancement du télescope Hubble
+    (7044, 9433, 'cree'),  # Edwin Hubble → Hubble : d'autres galaxies
+    # Sculpteurs
+    (12001, 336, 'cree'),  # Phidias → Parthénon
+    (12010, 5418, 'courant'),  # Antonio Canova → Le néoclassicisme
+    (12012, 354, 'cree'),  # Jean-Baptiste Carpeaux → Opéra Garnier
+    (12013, 357, 'cree'),  # Auguste Bartholdi → Statue de la Liberté
+    (12018, 362, 'cree'),  # Paul Landowski → Christ Rédempteur
+    # Stylistes
+    (7114, 5313, 'courant'),  # Christian Dior → Le New Look de Dior
+    (7119, 5318, 'courant'),  # Pierre Cardin → La mode de l'ère spatiale
+    (7120, 5317, 'courant'),  # André Courrèges → La minijupe et le Swinging London
+    (7120, 5318, 'courant'),  # André Courrèges → La mode de l'ère spatiale
+    (7125, 5318, 'courant'),  # Paco Rabanne → La mode de l'ère spatiale
+    # Écrivains
+    (8506, 11201, 'cree'),  # Dante → La Divine Comédie
+    (8509, 11203, 'cree'),  # François Rabelais → Gargantua
+    (8510, 11204, 'cree'),  # Michel de Montaigne → Les Essais
+    (8511, 11206, 'cree'),  # Miguel de Cervantès → Don Quichotte
+    (8512, 11205, 'cree'),  # William Shakespeare → Hamlet
+    (8512, 12103, 'cree'),  # William Shakespeare → Roméo et Juliette
+    (8513, 11207, 'cree'),  # Pierre Corneille → Le Cid
+    (8514, 11208, 'cree'),  # Jean de La Fontaine → Les Fables de La Fontaine
+    (8517, 11210, 'cree'),  # Jean Racine → Phèdre
+    (8521, 11218, 'cree'),  # Honoré de Balzac → Le Père Goriot
+    (8524, 11219, 'cree'),  # Alexandre Dumas → Les Trois Mousquetaires
+    (8524, 11220, 'cree'),  # Alexandre Dumas → Le Comte de Monte-Cristo
+    (8528, 5914),  # Gustave Flaubert → Procès de Madame Bovary
+    (8529, 5915),  # Charles Baudelaire → Procès des Fleurs du mal
+    (8530, 11223, 'cree'),  # Fiodor Dostoïevski → Crime et Châtiment
+    (8531, 11222, 'cree'),  # Léon Tolstoï → Guerre et Paix
+    (8534, 5917),  # Émile Zola → Procès de Zola
+    (8534, 11225, 'cree'),  # Émile Zola → Germinal
+    (8538, 11228, 'cree'),  # Marcel Proust → À la recherche du temps perdu
+    (8542, 11230, 'cree'),  # Franz Kafka → Le Procès de Kafka
+    (8545, 11233, 'cree'),  # George Orwell → 1984
+    (8548, 11232, 'cree'),  # Albert Camus → L'Étranger
+    (8550, 11235, 'cree'),  # Gabriel García Márquez → Cent ans de solitude
+    (9108, 11101, 'cree'),  # Charles Perrault → Les Contes de Perrault
+    (9119, 11103, 'cree'),  # Hans Christian Andersen → Les Contes d'Andersen
+    (9135, 11229, 'cree'),  # James Joyce → Ulysse de Joyce
+    (9138, 11115, 'cree'),  # J. R. R. Tolkien → Le Hobbit
+    (9138, 11234, 'cree'),  # J. R. R. Tolkien → Le Seigneur des anneaux
 ]
