@@ -55,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.28 du 5 décembre 2026';
+const VERSION_APPLI = '3.29 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -2369,7 +2369,12 @@ function ouvrirFamilles() {
   ouvrirFeuille('familles',
     '<p class="titre-feuille" data-i="couches">Familles affichées</p>' +
     '<div class="resume-selection" id="resume-sel" aria-live="polite">' + resumeFamilles() + '</div>' +
-    '<div class="actions" style="margin:0 0 10px"><button class="bouton discret" id="tout">Tout afficher</button><button class="bouton discret" id="rien">Tout désélectionner</button></div>' +
+    '<p class="petit-titre" data-i="cible" style="margin-top:2px">Thèmes</p>' +
+    '<p class="aide-panneau">Met en avant à travers les familles ; le reste pâlit</p>' +
+    '<div class="sous-categories themes">' +
+    THEMES.filter((t) => !t.fam).map(boutonTheme).join('') +
+    '</div>' +
+    '<div class="actions" style="margin:16px 0 10px"><button class="bouton discret" id="tout">Tout afficher</button><button class="bouton discret" id="rien">Tout désélectionner</button></div>' +
     '<button class="choix-famille seul" id="personnages" aria-pressed="' + !reglages.sansPersonnages + '"><span class="case case-personnes"></span>Personnages <span style="color:var(--gris)">' + donnees.fiches.filter((f) => f.p).length + '</span></button>' +
     '<p class="aide-panneau">Les vies, dans toutes les familles</p>' +
     '<p class="petit-titre" style="margin-top:14px">Familles</p>' +
@@ -2380,11 +2385,6 @@ function ouvrirFamilles() {
       const on = !masquees.has(x.id);
       return '<button class="choix-famille" data-fam="' + x.id + '" aria-pressed="' + on + '"><span class="case" style="border-color:' + x.couleur + ';background:' + (on ? x.couleur : 'transparent') + '"></span>' + echapper(x.nom) + ' <span style="color:var(--gris)">' + nb + '</span></button>';
     }).join('') + '</div>' +
-    '<p class="petit-titre" data-i="cible" style="margin-top:14px">Thèmes</p>' +
-    '<p class="aide-panneau">Met en avant à travers les familles ; le reste pâlit</p>' +
-    '<div class="sous-categories themes">' +
-    THEMES.filter((t) => !t.fam).map(boutonTheme).join('') +
-    '</div>' +
     sousCategories());
   // Rubriques de chaque famille, pour réactiver l'une quand on réactive l'autre
   const rubsDe = new Map(), famDe = new Map();
