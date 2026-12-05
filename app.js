@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.03 du 5 décembre 2026';
+const VERSION_APPLI = '2.04 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1732,6 +1732,17 @@ document.addEventListener('keydown', (e) => {
 const repereEl = document.getElementById('repere');
 const btAujourdhui = document.getElementById('bt-aujourdhui');
 let repereC = null, repereS = null, attenteRepere = 0;
+// Aperçu du temps entier sous la période : une échelle qui resserre le lointain
+// (logarithme des années écoulées, + 100 pour ne pas étirer les dernières décennies)
+const posApercu = (an) => {
+  const loin = Math.log10(ANNEE_EN_COURS + 1 - MIN_AN + 100), pres = Math.log10(100);
+  return Math.max(0, Math.min(1, (loin - Math.log10(Math.max(0, ANNEE_EN_COURS + 1 - an) + 100)) / (loin - pres)));
+};
+repereEl.innerHTML = '<span class="rep-texte"></span><span class="apercu">' +
+  EPOQUES_LARGES.map((e, i) => '<i class="' + (i % 2 ? 'impaire' : '') + '" style="left:' + (posApercu(e.a) * 100).toFixed(2) + '%;width:' + ((posApercu(Math.min(e.b, ANNEE_EN_COURS + 1)) - posApercu(e.a)) * 100).toFixed(2) + '%"></i>').join('') +
+  '<b class="fenetre"></b></span><span class="rep-bornes"><span>−100 000</span><span>0</span><span>aujourd’hui</span></span>';
+repereEl.querySelector('.rep-bornes span:nth-child(2)').style.left = (posApercu(0) * 100).toFixed(2) + '%';
+const repereTexte = repereEl.querySelector('.rep-texte'), repereFenetre = repereEl.querySelector('.fenetre');
 // La période et l'échelle s'affichent un instant chaque fois que la frise bouge
 function majRepere() {
   if (vue.c === repereC && vue.s === repereS) return;
@@ -1740,10 +1751,13 @@ function majRepere() {
   const debut = anA(MARGE), fin = Math.min(anA(MARGE + longueurUtile()), ANNEE_EN_COURS);
   btAujourdhui.hidden = anA(MARGE + longueurUtile()) >= ANNEE_EN_COURS;
   if (premier || feuilleType || rechercheOuverte || (typeof quiz !== 'undefined' && quiz)) return;
-  repereEl.textContent = formatAn(debut) + ' – ' + formatAn(fin) + '   ·   ' + nomNiveau();
+  repereTexte.textContent = formatAn(debut) + ' – ' + formatAn(fin) + '   ·   ' + nomNiveau();
+  const g = posApercu(debut), d = posApercu(fin);
+  repereFenetre.style.left = (g * 100) + '%';
+  repereFenetre.style.width = Math.max(0, (d - g) * 100) + '%';
   repereEl.classList.add('visible');
   clearTimeout(attenteRepere);
-  attenteRepere = setTimeout(() => repereEl.classList.remove('visible'), 1300);
+  attenteRepere = setTimeout(() => repereEl.classList.remove('visible'), 1800);
 }
 document.getElementById('bt-plus').onclick = () => zoomerAnime(centreAxe(), 0.5);
 document.getElementById('bt-moins').onclick = () => zoomerAnime(centreAxe(), 2);

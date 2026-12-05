@@ -352,7 +352,7 @@ body:not(.bas):not(.vertical) #zoom { bottom: calc((40px + 18px + 12px) * var(--
   padding: 6px 14px; border-radius: 16px; background: var(--encre); color: var(--fond);
   font-size: 13px; font-weight: 700; white-space: pre; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none;
 }
-#repere.visible { opacity: .88; transform: translate(-50%, 0); }
+#repere.visible { opacity: .96; transform: translate(-50%, 0); }
 body.bas #repere { top: calc(60px * var(--ech, 1) + env(safe-area-inset-top)); }
 body.vertical #repere { left: calc(50% + 30px); }
 /* Téléphone couché : peu de hauteur, les boutons se mettent en ligne */
@@ -361,3 +361,16 @@ body:not(.bas):not(.vertical) #bt-plus { order: 2; }
 body:not(.bas):not(.vertical) #bt-aujourdhui { margin: 0 6px 0 0; }
 body.sans-zoom #bt-plus, body.sans-zoom #bt-moins { display: none; }
 body.sans-zoom #bt-aujourdhui { margin: 0; }
+
+/* Aperçu du temps entier, sous la période affichée */
+#repere { display: flex; flex-direction: column; align-items: stretch; gap: 5px; width: 250px; padding: 7px 14px 6px; border-radius: 12px; text-align: center; }
+.rep-texte { white-space: pre; }
+.apercu { position: relative; height: 8px; border-radius: 2px; overflow: visible; }
+.apercu i { position: absolute; top: 0; bottom: 0; background: var(--fond); opacity: .28; }
+.apercu i.impaire { opacity: .16; }
+.apercu .fenetre { position: absolute; top: -3px; bottom: -3px; min-width: 4px; margin-left: -2px; border: 2px solid var(--fond); border-radius: 3px; box-sizing: border-box; }
+.rep-bornes { position: relative; height: 12px; font-size: 10px; font-weight: 600; opacity: .7; }
+.rep-bornes span { position: absolute; top: 0; }
+.rep-bornes span:first-child { left: 0; }
+.rep-bornes span:nth-child(2) { transform: translateX(-50%); }
+.rep-bornes span:last-child { right: 0; }
