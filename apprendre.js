@@ -166,6 +166,7 @@ const TYPES_LIENS = {
   episode: ['épisode de', 'comprend'],
   fin: ['met fin à', 'se termine par'],
   debut: ['déclenche', 'déclenchée par'],
+  conserve: ['conservé dans', 'conserve'],
   influence: ['a influencé', 'influencé par'],
   maitre: ['maître de', 'élève de'],
   rival: ['rival de', 'rival de'],

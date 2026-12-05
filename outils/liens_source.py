@@ -954,4 +954,48 @@ LIENS = [
     (1129, 3026, 'lie'),  # McDonnell F-4 Phantom II → Guerre du Viêt Nam
     (1132, 3023, 'lie'),  # Lockheed SR-71 Blackbird → Guerre froide
     (1139, 3030, 'lie'),  # Dassault Super-Étendard → Guerre des Malouines
+    # Lot 5 (5 décembre 2026) : œuvres et musées qui les conservent, bâtisseurs et monuments, jardins, vérifiés à la main.
+    (10505, 10606, 'conserve'),  # La Joconde → Musée du Louvre
+    (10516, 10606, 'conserve'),  # Le Radeau de La Méduse → Musée du Louvre
+    (12010, 10606, 'conserve'),  # Antonio Canova → Musée du Louvre
+    (146, 10606, 'lie'),  # Pierre Paul Rubens → Musée du Louvre
+    (10502, 10605, 'conserve'),  # La Naissance de Vénus → Galerie des Offices
+    (10504, 10608, 'conserve'),  # Le Jardin des délices → Musée du Prado
+    (10510, 10608, 'conserve'),  # Les Ménines → Musée du Prado
+    (10509, 10607, 'conserve'),  # La Ronde de nuit → Rijksmuseum
+    (14013, 10607, 'lie'),  # Rétrospective Vermeer à Amsterdam → Rijksmuseum
+    (4406, 10613, 'lie'),  # Cisitalia 202 → Museum of Modern Art (MoMA)
+    (4426, 10606, 'lie'),  # Range Rover → Musée du Louvre
+    (6414, 10606, 'lie'),  # Philippe Auguste → Musée du Louvre
+    (372, 10606, 'lie'),  # Pyramide du Louvre → Musée du Louvre
+    (10619, 10606, 'lie'),  # Louvre Abu Dhabi → Musée du Louvre
+    (343, 10612, 'lie'),  # Cité interdite → Musée du palais impérial de Pékin
+    (10026, 343, 'lie'),  # Dynastie Ming → Cité interdite
+    (13208, 348, 'lie'),  # André Le Nôtre → Château de Versailles
+    (13208, 13210, 'lie'),  # André Le Nôtre → La fête de Vaux-le-Vicomte
+    (165, 13213, 'cree'),  # Claude Monet → Le jardin de Monet à Giverny
+    (13202, 341, 'lie'),  # Jardins du Generalife → Alhambra de Grenade
+    (351, 6441, 'lie'),  # Arc de Triomphe de l'Étoile → Napoléon Ier
+    (351, 3073, 'lie'),  # Arc de Triomphe de l'Étoile → Bataille d'Austerlitz
+    (6416, 395, 'lie'),  # Saint Louis (Louis IX) → Sainte-Chapelle
+    (360, 551, 'lie'),  # Grand Palais → Exposition universelle de Paris 1900
+    (374, 19244, 'lie'),  # Tunnel sous la Manche → L'Eurostar
+    # Lot 6 (5 décembre 2026) : épidémies reliées à leur découverte, leur remède ou la guerre où elles frappent, vérifiés à la main.
+    (1506, 1527, 'lie'),  # Premier vaccin, par Edward Jenner → Éradication de la variole
+    (1517, 1512, 'lie'),  # Yersin découvre le bacille de la peste → Troisième pandémie de peste
+    (1514, 9927, 'lie'),  # Koch découvre le bacille de la tuberculose → Premier vaccin BCG
+    (1514, 9930, 'lie'),  # Koch découvre le bacille de la tuberculose → La streptomycine
+    (1529, 1528, 'lie'),  # Découverte du VIH → Épidémie de sida
+    (1530, 1528, 'lie'),  # Trithérapies contre le sida → Épidémie de sida
+    (1540, 1539, 'lie'),  # Premiers vaccins à ARN messager → Pandémie de Covid-19
+    (1526, 1536, 'lie'),  # Découverte du virus Ebola → Ebola en Afrique de l'Ouest
+    (1497, 1496, 'lie'),  # Premier lazaret à Venise → Peste noire
+    (9926, 1499, 'lie'),  # Le Salvarsan → Syphilis en Europe
+    (1510, 9921, 'lie'),  # Semmelweis et le lavage des mains → L'antisepsie de Lister
+    (1522, 1527, 'lie'),  # Création de l'OMS → Éradication de la variole
+    (9919, 3015, 'lie'),  # Florence Nightingale à Scutari → Guerre de Crimée
+    (1507, 9810, 'lie'),  # Fièvre jaune à Saint-Domingue → La révolution haïtienne
+    (1520, 3019, 'lie'),  # Typhus en Russie → Guerre civile russe
+    (1519, 3018, 'lie'),  # Grippe espagnole → Première Guerre mondiale
+    (1492, 3002, 'lie'),  # Peste d'Athènes → Guerre du Péloponnèse
 ]
