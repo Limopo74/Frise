@@ -2904,4 +2904,133 @@ LIENS = [
     (21726, 20205, 'lie'),  # Les Trois Ténors → Thermes de Caracalla : premier concert
     (21727, 20028, 'cree'),  # Kellogg → Les corn flakes
     (21728, 20741, 'cree'),  # Hachette → Le Livre de Poche
+    # Lot 17 (5 décembre 2026) : liens des 117 fiches partenaires du troisième lot (savants, inventeurs, entrepreneurs, auteurs)
+    (21737, 9509, 'cree'),  # Joseph Black → Le gaz carbonique
+    (21738, 9517, 'cree'),  # Bernard Courtois → Découverte de l'iode
+    (21739, 9522, 'cree'),  # Justus von Liebig → Liebig et les engrais
+    (21740, 9524, 'cree'),  # William Perkin → La mauvéine, premier colorant de synthèse
+    (21741, 9526, 'cree'),  # August Kekulé → Structure du benzène
+    (21742, 9528, 'cree'),  # Adolf von Baeyer → Synthèse de l'indigo
+    (21743, 9531, 'cree'),  # William Ramsay → Découverte de l'argon
+    (21744, 9531, 'cree'),  # Lord Rayleigh → Découverte de l'argon
+    (21745, 9533, 'cree'),  # Mikhaïl Tswett → La chromatographie
+    (21746, 9537, 'cree'),  # Gilbert Lewis → La liaison chimique par paires d'électrons
+    (21747, 9708, 'cree'),  # Francesco Redi → Redi et les asticots
+    (21748, 9716, 'cree'),  # William Buckland → Premier dinosaure nommé
+    (21749, 9724, 'cree'),  # Ernst Haeckel → Le mot « écologie »
+    (21750, 9725, 'cree'),  # Friedrich Miescher → Découverte de l'ADN
+    (21751, 9732, 'cree'),  # Oswald Avery → L'ADN porte l'hérédité
+    (21752, 9736, 'cree'),  # Marshall Nirenberg → Déchiffrement du code génétique
+    (21753, 9741, 'cree'),  # Frederick Sanger → Séquençage de l'ADN
+    (21754, 9742, 'cree'),  # Kary Mullis → La PCR
+    (21755, 9743, 'cree'),  # Alec Jeffreys → Empreinte génétique
+    (21756, 9914, 'cree'),  # James Lind → Lind et le scorbut
+    (21757, 9915, 'cree'),  # Philippe Pinel → Pinel et les malades mentaux
+    (21758, 9916, 'cree'),  # Friedrich Sertürner → Isolement de la morphine
+    (21759, 9918, 'cree'),  # William Morton → L'anesthésie à l'éther
+    (21760, 9924, 'cree'),  # Karl Landsteiner → Les groupes sanguins
+    (21761, 9925, 'cree'),  # Willem Einthoven → L'électrocardiogramme
+    (21762, 9929, 'cree'),  # Hans Berger → L'électroencéphalogramme
+    (21763, 9932, 'cree'),  # John Gibbon → Machine cœur-poumon
+    (21764, 9938, 'cree'),  # Godfrey Hounsfield → Premier scanner
+    (21765, 9939, 'cree'),  # Bernard Kouchner → Création de Médecins sans frontières
+    (21766, 9942, 'cree'),  # René Frydman → Amandine, premier bébé-éprouvette français
+    (21767, 9942, 'cree'),  # Jacques Testart → Amandine, premier bébé-éprouvette français
+    (21768, 9737, 'lie'),  # Institut Pasteur → L'opéron de Jacob et Monod
+    (21769, 19003, 'cree'),  # Georg Agricola → De re metallica
+    (21770, 19007, 'cree'),  # George Hadley → Hadley explique les alizés
+    (21771, 19011, 'cree'),  # James Hutton → Hutton et le temps profond
+    (21772, 19013, 'cree'),  # William Smith → Première carte géologique d'un pays
+    (21773, 19018, 'cree'),  # Matthew Maury → Maury cartographie les océans
+    (21774, 19023, 'cree'),  # John Milne → Le sismographe de Milne
+    (21775, 19030, 'cree'),  # Charles Richter → Échelle de Richter
+    (21776, 19040, 'cree'),  # Charles Keeling → La courbe de Keeling
+    (21777, 19042, 'cree'),  # Edward Lorenz → L'effet papillon
+    (21778, 19050, 'cree'),  # Paul Crutzen → L'Anthropocène
+    (21779, 19029, 'cree'),  # Charles Fabry → La couche d'ozone
+    (21780, 9404, 'cree'),  # Aristarque de Samos → Aristarque : le Soleil au centre
+    (21781, 9424, 'cree'),  # Giuseppe Piazzi → Découverte de Cérès
+    (21782, 9426, 'cree'),  # Friedrich Bessel → Première distance d'une étoile
+    (21783, 9436, 'cree'),  # Clyde Tombaugh → Découverte de Pluton
+    (21784, 9437, 'cree'),  # Karl Jansky → Naissance de la radioastronomie
+    (21785, 9440, 'cree'),  # Jocelyn Bell → Découverte des pulsars
+    (21786, 9425, 'cree'),  # Jean-Baptiste Biot → Chute de météorites à L'Aigle
+    (21787, 19813, 'cree'),  # Luca Pacioli → La comptabilité en partie double
+    (21788, 9319, 'cree'),  # Robert Recorde → Le signe =
+    (21789, 19305, 'cree'),  # Jacques Charles → Le ballon à hydrogène de Charles
+    (21790, 19306, 'cree'),  # Jean-Pierre Blanchard → La Manche en ballon
+    (21791, 19307, 'cree'),  # André-Jacques Garnerin → Premier saut en parachute
+    (21792, 19309, 'cree'),  # George Cayley → Le planeur de Cayley
+    (21793, 19310, 'cree'),  # Otto Lilienthal → Les planeurs de Lilienthal
+    (21794, 19312, 'cree'),  # Paul Cornu → Premier vol en hélicoptère
+    (21795, 19321, 'cree'),  # Charles Kingsford Smith → Première traversée du Pacifique
+    (21796, 19508, 'cree'),  # Paul Julius Reuter → Les pigeons de Reuter
+    (21797, 19518, 'cree'),  # Almon Strowger → Le téléphone automatique
+    (21798, 19521, 'cree'),  # Reginald Fessenden → Première émission de voix et de musique
+    (21799, 19522, 'cree'),  # Édouard Belin → Le bélinographe
+    (21800, 19723, 'cree'),  # Henry Cort → Le puddlage
+    (21801, 19724, 'cree'),  # Joseph Aspdin → Le ciment Portland
+    (21802, 19729, 'cree'),  # Pierre-Émile Martin → Le four Martin
+    (21803, 19732, 'cree'),  # Sidney Gilchrist Thomas → Le procédé Thomas
+    (21804, 19736, 'cree'),  # Harry Brearley → L'acier inoxydable
+    (21805, 19737, 'cree'),  # Jan Czochralski → Le silicium monocristallin
+    (21806, 4019, 'cree'),  # Leo Baekeland → La bakélite
+    (21807, 4020, 'cree'),  # Gideon Sundback → La fermeture éclair
+    (21808, 4023, 'cree'),  # Theodore Maiman → Le laser
+    (21809, 4010, 'cree'),  # Daniel Gabriel Fahrenheit → Le thermomètre à mercure
+    (21810, 4009, 'cree'),  # Bartolomeo Cristofori → Le piano
+    (21811, 19640, 'cree'),  # Norman Borlaug → La révolution verte en Inde
+    (21812, 19833, 'cree'),  # Charles Ponzi → La pyramide de Ponzi
+    (21813, 19845, 'cree'),  # Muhammad Yunus → La Grameen Bank
+    (21814, 19832, 'cree'),  # Joseph Caillaux → L'impôt sur le revenu en France
+    (21815, 19840, 'cree'),  # Maurice Lauré → La TVA
+    (21816, 1422, 'cree'),  # Ingvar Kamprad → IKEA
+    (21817, 1424, 'lie'),  # Ray Kroc → McDonald's
+    (21818, 1412, 'cree'),  # Eugène Schueller → L'Oréal
+    (21819, 1428, 'cree'),  # Robert Noyce → Intel
+    (21820, 1428, 'cree'),  # Gordon Moore → Intel
+    (21821, 1415, 'cree'),  # Isaac Carasso → Danone
+    (21822, 4127, 'cree'),  # Verner Panton → Chaise Panton
+    (21823, 5305, 'cree'),  # Levi Strauss → Le jean breveté
+    (21824, 5312, 'cree'),  # Louis Réard → Le bikini
+    (21825, 5303, 'courant'),  # George Brummell → Le dandysme
+    (21826, 7208, 'courant'),  # Amelia Bloomer → Mouvement pour la réforme vestimentaire
+    (21827, 19212, 'cree'),  # Thomas Cook → Le premier voyage organisé
+    (21828, 19231, 'cree'),  # Zhan Tianyou → Ligne Pékin–Zhangjiakou
+    (21829, 11107, 'cree'),  # Carlo Collodi → Pinocchio
+    (21830, 11111, 'cree'),  # J. M. Barrie → Peter Pan
+    (21831, 11112, 'cree'),  # Selma Lagerlöf → Le Merveilleux Voyage de Nils Holgersson
+    (21832, 11118, 'cree'),  # Astrid Lindgren → Fifi Brindacier
+    (21833, 11123, 'cree'),  # Roald Dahl → Charlie et la Chocolaterie
+    (21834, 11119, 'cree'),  # C. S. Lewis → Le Lion, la Sorcière blanche et l'Armoire magique
+    (21835, 11116, 'cree'),  # Enid Blyton → Le Club des Cinq
+    (21836, 11114, 'cree'),  # Jean de Brunhoff → Babar
+    (21837, 11122, 'cree'),  # Maurice Sendak → Max et les Maximonstres
+    (21838, 11227, 'cree'),  # Bram Stoker → Dracula
+    (21839, 11212, 'cree'),  # Daniel Defoe → Robinson Crusoé
+    (21840, 11213, 'cree'),  # Jonathan Swift → Les Voyages de Gulliver
+    (21841, 11211, 'cree'),  # Antoine Galland → Les Mille et Une Nuits en français
+    (21842, 12126, 'cree'),  # Arthur Miller → Mort d'un commis voyageur
+    (21843, 12116, 'cree'),  # Alfred Jarry → Ubu roi
+    (21844, 12120, 'lie'),  # Louis Jouvet → Knock
+    (21845, 13702, 'cree'),  # Jean Vilar → Première « Semaine d'art » à Avignon
+    (21846, 485, 'cree'),  # Pierre de Coubertin → Jeux d'été d'Athènes 1896
+    (21847, 16223, 'cree'),  # Henri Desgrange → Premier record de l'heure
+    (21848, 8314, 'cree'),  # Thierry Sabine → Premier Paris-Dakar
+    (21849, 10803, 'cree'),  # Eugène Pottier → L'Internationale
+    (21850, 10803, 'cree'),  # Pierre Degeyter → L'Internationale
+    (21851, 11013, 'cree'),  # Elias Lönnrot → Le Kalevala
+    (21852, 10323, 'cree'),  # Stamford Raffles → Fondation de Singapour
+    (21853, 15615, 'lie'),  # Bernadette Soubirous → Les apparitions de Lourdes
+    (21768, 7037, 'lie'),  # Institut Pasteur → Louis Pasteur : son fondateur
+    (21744, 21743, 'lie'),  # Rayleigh → Ramsay : l'argon découvert ensemble
+    (21834, 9138, 'lie'),  # C. S. Lewis → Tolkien : amis à Oxford
+    (21787, 138, 'lie'),  # Pacioli → Léonard de Vinci : Léonard illustre son livre sur la divine proportion
+    (21846, 16201, 'lie'),  # Coubertin → Premier championnat de France de rugby : il en est l'arbitre
+    (21846, 492, 'lie'),  # Coubertin → Jeux de Paris 1924 : ses derniers Jeux comme président
+    (21849, 1550, 'lie'),  # Eugène Pottier → Commune de Paris : il en est élu
+    (21849, 21850, 'lie'),  # Pottier → Degeyter : paroles et musique de L'Internationale
+    (21819, 21820, 'lie'),  # Noyce → Moore : cofondateurs d'Intel
+    (21767, 21766, 'lie'),  # Testart → Frydman : Amandine
+    (21847, 8103, 'cree'),  # Henri Desgrange → Premier Tour de France
 ]
