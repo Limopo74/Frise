@@ -341,6 +341,8 @@ from lot_sportifs2 import PAYS_SP2  # noqa: E402
 T += PAYS_SP2
 from lot_politiques2 import PAYS_PO2  # noqa: E402
 T += PAYS_PO2
+from lot_religions2 import PAYS_RE2  # noqa: E402
+T += PAYS_RE2
 
 from lot_batisseurs import PAYS_BAT  # noqa: E402
 T += PAYS_BAT
