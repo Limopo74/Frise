@@ -1757,4 +1757,76 @@ LIENS = [
     (4038, 21312, 'rival'),  # Thomas Edison → Le gramophone
     (4516, 548, 'lie'),  # Gustave Eiffel → Exposition universelle de Paris 1889
     (175, 3084, 'lie'),  # Pablo Picasso → Bombardement de Guernica
+    # Lot 4 (5 décembre 2026) : événements dans leur période (régimes, révolutions, guerres, empires),
+    # proposés par la date et le pays, relus un par un. Les simples coïncidences de date sont écartées.
+    (695, 3009, 'episode'),  # Assassinat d'Henri de Guise → Guerres de Religion en France
+    (696, 3009, 'episode'),  # Assassinat d'Henri III → Guerres de Religion en France
+    (701, 9806, 'episode'),  # Assassinat de Marat → La Révolution française
+    (703, 11609, 'episode'),  # Assassinat du duc de Berry → La Restauration
+    (707, 11612, 'episode'),  # Assassinat de Sadi Carnot → La IIIe République
+    (712, 11612, 'episode'),  # Assassinat de Jean Jaurès → La IIIe République
+    (715, 11612, 'episode'),  # Assassinat de Paul Doumer → La IIIe République
+    (718, 11615, 'lie'),  # Assassinat de l'amiral Darlan → Le régime de Vichy
+    (1545, 9806, 'episode'),  # Fuite à Varennes → La Révolution française
+    (1547, 11609, 'episode'),  # Les Cent-Jours → La Restauration
+    (1547, 10034, 'episode'),  # Les Cent-Jours → Premier Empire
+    (1548, 11609, 'fin'),  # Les Trois Glorieuses → La Restauration
+    (1548, 11610, 'lie'),  # Les Trois Glorieuses → La monarchie de Juillet
+    (1549, 11611, 'fin'),  # Coup d'État du 2 décembre 1851 → La IIe République
+    (1549, 10035, 'lie'),  # Coup d'État du 2 décembre 1851 → Second Empire
+    (1550, 11612, 'episode'),  # Commune de Paris → La IIIe République
+    (1551, 11612, 'episode'),  # Crise du 16 mai 1877 → La IIIe République
+    (1552, 11612, 'episode'),  # Crise boulangiste → La IIIe République
+    (1553, 11612, 'episode'),  # Scandale de Panama → La IIIe République
+    (1560, 11612, 'episode'),  # Crise du 6 février 1934 → La IIIe République
+    (1565, 11617, 'fin'),  # Crise de mai 1958 → La IVe République
+    (1577, 3023, 'episode'),  # Putsch de Moscou → Guerre froide
+    (5907, 9803, 'episode'),  # Procès de Charles Ier → La révolution anglaise
+    (5912, 9806, 'episode'),  # Procès de Louis XVI → La Révolution française
+    (5913, 9809, 'episode'),  # Procès de Marie-Antoinette → La Terreur
+    (5927, 3023, 'episode'),  # Affaire Rosenberg → Guerre froide
+    (8805, 9806, 'episode'),  # Abolition des privilèges → La Révolution française
+    (8807, 9806, 'episode'),  # Déclaration des droits de la femme → La Révolution française
+    (8808, 9806, 'episode'),  # Première abolition de l'esclavage en France → La Révolution française
+    (8810, 11611, 'episode'),  # Suffrage universel masculin en France → La IIe République
+    (8811, 11611, 'episode'),  # Abolition définitive de l'esclavage en France → La IIe République
+    (8814, 11612, 'episode'),  # École gratuite, obligatoire et laïque → La IIIe République
+    (10214, 11612, 'episode'),  # Traité de Francfort → La IIIe République
+    (10216, 11612, 'episode'),  # Entente cordiale → La IIIe République
+    (10226, 3023, 'episode'),  # Traité de non-prolifération nucléaire → Guerre froide
+    (11605, 9806, 'episode'),  # Serment du Jeu de paume → La Révolution française
+    (11606, 9806, 'episode'),  # Fête de la Fédération → La Révolution française
+    (11608, 10034, 'episode'),  # Sacre de Napoléon → Premier Empire
+    (6441, 10034, 'cree'),  # Napoléon Ier → Premier Empire
+    (6441, 11608, 'lie'),  # Napoléon Ier → Sacre de Napoléon
+    (3014, 10034, 'lie'),  # Guerres napoléoniennes → Premier Empire
+    (3077, 10035, 'fin'),  # Bataille de Sedan → Second Empire
+    (3077, 11612, 'lie'),  # Bataille de Sedan → La IIIe République
+    (9812, 11610, 'fin'),  # Révolution de février 1848 et Printemps des peuples → La monarchie de Juillet
+    (11613, 11612, 'episode'),  # Loi sur les syndicats → La IIIe République
+    (12304, 11611, 'episode'),  # Victor Hugo contre la misère → La IIe République
+    (12313, 3023, 'episode'),  # « Ich bin ein Berliner » → Guerre froide
+    (12316, 3023, 'episode'),  # « Abattez ce mur ! » → Guerre froide
+    (12902, 9805, 'episode'),  # Révolte des luddites → La révolution industrielle
+    (12903, 9805, 'episode'),  # Massacre de Peterloo → La révolution industrielle
+    (12905, 9805, 'episode'),  # La Charte du peuple → La révolution industrielle
+    (12904, 11610, 'episode'),  # Révolte des canuts → La monarchie de Juillet
+    (13908, 3020, 'episode'),  # La Retirada → Guerre d'Espagne
+    (13911, 3025, 'lie'),  # Rapatriement des pieds-noirs → Guerre d'Algérie
+    (13913, 3035, 'lie'),  # Crise des réfugiés en Europe → Guerre civile syrienne
+    (16313, 3022, 'fin'),  # Conférence de Genève sur l'Indochine → Guerre d'Indochine
+    (16316, 3023, 'episode'),  # Sommet de Genève Reagan-Gorbatchev → Guerre froide
+    (16327, 3032, 'episode'),  # Exode des Albanais du Kosovo → Guerres de Yougoslavie
+    (3096, 11615, 'fin'),  # Libération de Paris → Le régime de Vichy
+    (6444, 11610, 'lie'),  # Louis-Philippe Ier → La monarchie de Juillet
+    (1294, 11610, 'lie'),  # Honoré Daumier → La monarchie de Juillet
+    (10202, 10019, 'fin'),  # Traité de Verdun → Empire carolingien
+    (11602, 10019, 'episode'),  # Serments de Strasbourg → Empire carolingien
+    (705, 10033, 'episode'),  # Assassinat d'Alexandre II de Russie → Empire russe
+    (713, 10033, 'episode'),  # Assassinat de Raspoutine → Empire russe
+    (5915, 10035, 'episode'),  # Procès des Fleurs du mal → Second Empire
+    (14001, 10035, 'episode'),  # Salon des refusés → Second Empire
+    (15803, 10035, 'episode'),  # La France prend la Nouvelle-Calédonie → Second Empire
+    (708, 10038, 'episode'),  # Assassinat d'Élisabeth d’Autriche (Sissi) → Autriche-Hongrie
+    (6001, 10035, 'cree'),  # Louis-Napoléon Bonaparte → Second Empire
 ]
