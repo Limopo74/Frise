@@ -1326,4 +1326,11 @@ LIENS = [
     (116, 21441, 'lie'),  # Le Corbusier → Exposition des arts décoratifs 1925
     (114, 21443, 'lie'),  # Mies van der Rohe → Exposition de Barcelone 1929 (pavillon allemand)
     (1419, 21417, 'lie'),  # Volkswagen → Le scandale du diesel
+    # Montres, ingénieurs et inventeurs (lot 2)
+    (21513, 20222, 'cree'),  # Eugène Belgrand → Les égouts de Belgrand
+    (21514, 20224, 'lie'),  # Joseph Bazalgette → La Grande Puanteur
+    (21520, 19730, 'cree'),  # Joseph Monier → Le béton armé
+    (21521, 4017, 'lie'),  # Charles Cros → Le phonographe
+    (21517, 369, 'lie'),  # Ove Arup → Opéra de Sydney
+    (21517, 370, 'lie'),  # Ove Arup → Centre Pompidou
 ]
