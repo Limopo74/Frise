@@ -141,4 +141,13 @@ REFUSES = [
     (15601, 21425, "Homonyme ou nom cité sans rapport avec la personne"),  # Patrick d'Irlande → Amelia Earhart traverse l'Atlantique seule
     (5718, 21431, "Homonyme ou nom cité sans rapport avec la personne"),  # Henry Hudson → L'amerrissage sur l'Hudson
     (5619, 21508, "Homonyme ou nom cité sans rapport avec la personne"),  # Dorothea Lange → Lange 1
+    # Lot 8
+    (1224, 15528, "Responsabilité non établie : détournement mené par le FLP d'Abou Abbas"),  # Achille Lauro → Arafat
+    (410, 4601, "Légende non établie : l'expérience de Galilée à la tour n'est pas prouvée"),  # Tour de Pise → Galilée
+    (4208, 20726, "La Moka ne fait pas d'expresso : simple parenté de café"),  # Moka → machine à expresso
+    (225, 223, "Même année de naissance seulement"),  # Madonna → Michael Jackson
+    (9545, 9542, "Deux catastrophes chimiques sans rapport entre elles"),  # Bhopal → Seveso
+    (6346, 6333, "Comparaison, pas un lien"),  # Xi Jinping → Mao
+    (20418, 1468, "Coïncidence de date"),  # Monopoly → Grande Dépression
+    (333, 9801, "Fiche carrefour, lien trop vague"),  # Stonehenge → révolution néolithique
 ]

@@ -2379,4 +2379,48 @@ LIENS = [
     (10427, 12718, 'lie'),  # Lucie Aubrac → Raymond Aubrac : époux, résistants ensemble
     (6102, 6106, 'lie'),  # John Adams → John Quincy Adams : père et fils, tous deux présidents
     (12109, 10704, 'influence'),  # Le Barbier de Séville → Le Barbier de Séville : opéra de Rossini tiré de la pièce de Beaumarchais
+    # Lot 8 (5 décembre 2026) : fiches d'importance 3 et plus restées sans lien, vérifiées une à une
+    (9610, 10603, 'conserve'),  # Bronzes du Bénin → British Museum : il en garde environ 900
+    (9610, 10036, 'lie'),  # Bronzes du Bénin → Empire britannique : pillés par l'expédition britannique de 1897
+    (1292, 9614, 'courant'),  # Hokusai → L'estampe ukiyo-e : l'un de ses maîtres
+    (9614, 5423, 'influence'),  # L'estampe ukiyo-e → L'impressionnisme
+    (411, 10020, 'lie'),  # Angkor Vat → Empire khmer : temple bâti par les rois khmers
+    (410, 409, 'lie'),  # Tour de Pise → Cathédrale de Pise : son campanile
+    (4119, 4115, 'lie'),  # Lounge Chair → Chaises en plastique : mêmes créateurs, Charles et Ray Eames
+    (4122, 4123, 'lie'),  # Fauteuil Egg → Fauteuil Swan : dessinés ensemble pour l'hôtel SAS Royal
+    (4212, 20737, 'lie'),  # Stylo Bic Cristal → Le stylo à bille : Marcel Bich rachète le brevet de Biro
+    (4227, 1423, 'lie'),  # Walkman → Sony
+    (5938, 16309, 'lie'),  # Procès du 13 Novembre → L'État islamique : attentats revendiqués par l'EI
+    (183, 21312, 'lie'),  # Enrico Caruso → Le gramophone : ses disques de 1902 lancent le disque de chant
+    (15304, 6337, 'lie'),  # Oum Kalthoum → Nasser : voix officielle du régime, proche du président
+    (200, 15527, 'lie'),  # Nina Simone → Martin Luther King : militante, elle lui dédie Why? en 1968
+    (199, 14426, 'lie'),  # Dalida → Alain Delon : duo Paroles, paroles (1973)
+    (616, 4348, 'lie'),  # Toy Story → Steve Jobs : patron de Pixar, producteur du film
+    (11103, 625, 'influence'),  # Contes d'Andersen → La Reine des neiges : tirée de son conte
+    (641, 12110, 'lie'),  # Le Figaro → Le Mariage de Figaro : nom et devise pris à Beaumarchais
+    (672, 648, 'lie'),  # Le Monde → Le Temps : le remplace, dans ses locaux et sous sa forme
+    (268, 10118, 'courant'),  # Led Zeppelin → Le hard rock
+    (12101, 7041, 'influence'),  # Œdipe roi → Sigmund Freud : le complexe d'Œdipe
+    (1586, 10229, 'lie'),  # Brexit → Traité de Maastricht : sortie de l'Union européenne née du traité
+    (6412, 10019, 'lie'),  # Hugues Capet → Empire carolingien : élu à la mort du dernier Carolingien
+    (6438, 6437, 'rival'),  # Marie-Thérèse d'Autriche → Frédéric II de Prusse : la Silésie
+    (4737, 6316, 'lie'),  # Loi de 1905 → Jules Ferry : après la laïcité de l'école
+    (19115, 19117, 'lie'),  # Premières horloges mécaniques → Horloge du Palais à Paris
+    (9919, 9920, 'influence'),  # Florence Nightingale → Croix-Rouge : Dunant lui rend hommage
+    (19010, 19037, 'lie'),  # Buffon et l'âge de la Terre → L'âge de la Terre de Patterson
+    (26, 8, 'lie'),  # Ford F-Series → Ford Motor Company
+    (1040, 3036, 'lie'),  # Antonov An-225 → Invasion de l'Ukraine : détruit à Hostomel en 2022
+    (1213, 1211, 'rival'),  # SS United States → Queen Mary : lui prend le Ruban bleu en 1952
+    (1220, 1249, 'lie'),  # Mardi Gras (1972) → Carnival Mardi Gras (2021) : Carnival reprend le nom
+    (1221, 1216, 'lie'),  # La croisière s'amuse → Princess Cruises : tournée sur le Pacific Princess
+    (1226, 1219, 'lie'),  # Sovereign of the Seas → Song of Norway : même compagnie, Royal Caribbean
+    (1242, 1227, 'lie'),  # Le Commandant Charcot → Ponant
+    (4409, 53, 'influence'),  # Jaguar Type D → Type E : la Type E en descend
+    (4417, 4450, 'influence'),  # Alpine A110 → Alpine A110 (2017) : la nouvelle reprend l'ancienne
+    (4417, 8306, 'lie'),  # Alpine A110 → Rallye Monte-Carlo : gagné en 1971 et 1973
+    (1400, 1485, 'lie'),  # Lehman Brothers → Crise des subprimes : sa faillite en est le pic
+    (1407, 4203, 'lie'),  # Coca-Cola → Bouteille de Coca-Cola
+    (1407, 20336, 'lie'),  # Coca-Cola → Le Père Noël en rouge
+    (19835, 19836, 'lie'),  # Bretton Woods → FMI et Banque mondiale : créés par les accords
+    (1472, 19835, 'lie'),  # Fin de la convertibilité du dollar → Bretton Woods : fin du système
 ]
