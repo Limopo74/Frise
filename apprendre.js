@@ -53,6 +53,7 @@ const PICTOS = [
   // Vie quotidienne
   [/logement|habitat/i, 'M2 7.5 8 2.5l6 5M3.5 6.5v8h9v-8M6.5 14.5v-4h3v4'],
   [/fête|tradition/i, 'M3 14.5 6.5 4l5.5 5.5L3 14.5ZM9 2.5v1.5M12.5 3.5l-1 1M13.5 6.5H12M10.5 1.5l.5.5'],
+  [/école|enfance|scolaire/i, 'M2.5 3.5h4.5a1 1 0 0 1 1 1v9a1 1 0 0 0-1-1H2.5ZM13.5 3.5H9a1 1 0 0 0-1 1v9a1 1 0 0 1 1-1h4.5Z'],
   [/jouet/i, 'M2.5 2.5h11v11h-11ZM5.5 5.5v.01M10.5 5.5v.01M8 8v.01M5.5 10.5v.01M10.5 10.5v.01'],
   [/hygiène|propreté/i, 'M8 1.5S3.5 7 3.5 10a4.5 4.5 0 0 0 9 0C12.5 7 8 1.5 8 1.5Z'],
   // Sciences
