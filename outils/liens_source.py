@@ -440,11 +440,11 @@ LIENS = [
     (100, 348, 'cree'),  # Jules Hardouin-Mansart → Château de Versailles
     (100, 349, 'cree'),  # Jules Hardouin-Mansart → Hôtel des Invalides
     (87, 403, 'cree'),  # Anthémius de Tralles → Sainte-Sophie de Constantinople
-    (90, 415, 'cree'),  # Filippo Brunelleschi → Cathédrale de Florence
+    (90, 415, 'lie'),  # Filippo Brunelleschi → Cathédrale de Florence
     (90, 5508, 'courant'),  # Filippo Brunelleschi → L'architecture de la Renaissance
     (92, 422, 'cree'),  # Donato Bramante → Basilique Saint-Pierre de Rome
-    (94, 5512, 'courant'),  # Andrea Palladio → Le palladianisme
-    (96, 422, 'cree'),  # Gian Lorenzo Bernini (le Bernin) → Basilique Saint-Pierre de Rome
+    (94, 5512, 'influence'),  # Andrea Palladio → Le palladianisme
+    (96, 422, 'lie'),  # Gian Lorenzo Bernini (le Bernin) → Basilique Saint-Pierre de Rome
     (96, 5510, 'courant'),  # Gian Lorenzo Bernini (le Bernin) → L'architecture baroque
     (97, 5510, 'courant'),  # Francesco Borromini → L'architecture baroque
     (104, 386),  # Eugène Viollet-le-Duc → Notre-Dame de Paris (restauration)
@@ -710,14 +710,14 @@ LIENS = [
     (5250, 9322),  # Andrew Wiles → Le dernier théorème de Fermat
     (7013, 9411, 'cree'),  # Nicolas Copernic → Copernic publie le système héliocentrique
     (7015, 9910, 'cree'),  # André Vésale → La Fabrica de Vésale
-    (7017, 9346, 'cree'),  # Johannes Kepler → Conjecture de Kepler
+    (7017, 9346, 'lie'),  # Johannes Kepler → Conjecture de Kepler
     (7017, 9413, 'cree'),  # Johannes Kepler → Lois de Kepler
     (7018, 9705, 'cree'),  # William Harvey → Harvey et la circulation du sang
     (7019, 9321, 'cree'),  # René Descartes → Géométrie analytique
     (7020, 9709, 'cree'),  # Antoni van Leeuwenhoek → Leeuwenhoek voit les « animalcules »
     (7021, 4302, 'cree'),  # Gottfried Wilhelm Leibniz → La machine à calculer de Leibniz
     (7021, 9324, 'cree'),  # Gottfried Wilhelm Leibniz → Calcul infinitésimal
-    (7023, 9325, 'cree'),  # Leonhard Euler → Le symbole π
+    (7023, 9325, 'lie'),  # Leonhard Euler → Le symbole π
     (7023, 9326, 'cree'),  # Leonhard Euler → Les ponts de Königsberg
     (7023, 9327, 'cree'),  # Leonhard Euler → L'identité d'Euler
     (7024, 9710, 'cree'),  # Carl von Linné → Systema Naturae de Linné
@@ -1123,4 +1123,12 @@ LIENS = [
     (12305, 3076, 'lie'),  # Discours de Gettysburg → Bataille de Gettysburg
     (12305, 3016, 'lie'),  # Discours de Gettysburg → Guerre de Sécession
     (12301, 3002, 'lie'),  # Oraison funèbre de Périclès → Guerre du Péloponnèse
+    # Contrôle d'ensemble (5 décembre 2026) : Brunelleschi, le Bernin, Kepler et Euler passent de « auteur de » à « lié à »
+    # (coupole, colonnade, conjecture démontrée en 1998, symbole π introduit par William Jones) ; Palladio « a influencé » le palladianisme, né après lui.
+    # Lot 10 : indépendance de l'Inde et émeutes de Stonewall (fiche créée, 16022).
+    (6320, 11412, 'lie'),  # Gandhi → Indépendance et partition de l'Inde
+    (6331, 11412, 'lie'),  # Jawaharlal Nehru → Indépendance et partition de l'Inde
+    (12311, 11412, 'lie'),  # « Rendez-vous avec le destin » → Indépendance et partition de l'Inde
+    (12309, 11412, 'lie'),  # « Quit India » de Gandhi → Indépendance et partition de l'Inde
+    (16022, 20345, 'debut'),  # Émeutes de Stonewall → Première marche des fiertés
 ]

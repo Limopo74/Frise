@@ -1379,6 +1379,8 @@ FICHES += LOT_SP2
 # Bâtisseurs des monuments (numéros 16001 et suivants)
 from lot_batisseurs import LOT_BAT  # noqa: E402
 FICHES += LOT_BAT
+from lot_complements import LOT_CPL  # noqa: E402
+FICHES += LOT_CPL
 from lot_photographes2 import LOT_PG2  # noqa: E402
 FICHES += LOT_PG2
 

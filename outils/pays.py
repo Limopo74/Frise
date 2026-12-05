@@ -342,6 +342,8 @@ T += PAYS_SP2
 
 from lot_batisseurs import PAYS_BAT  # noqa: E402
 T += PAYS_BAT
+from lot_complements import PAYS_CPL  # noqa: E402
+T += PAYS_CPL
 
 def lire():
     pays = {}
