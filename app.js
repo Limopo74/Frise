@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.21 du 5 décembre 2026';
+const VERSION_APPLI = '2.22 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1649,7 +1649,6 @@ function ouvrirReglages() {
 
     section('frise', 'couches', 'Frise',
       choixSegments('r-melange', 'Familles', [['', 'Séparées'], ['1', 'Mêlées']], reglages.melange ? '1' : '') +
-      '<button class="bouton discret" id="r-familles">Choisir les familles affichées</button>' +
       '<span class="etiquette">Fond</span>' +
       interrupteur('r-bandes', 'Une bande grisée sur deux', !reglages.sansBandes) +
       interrupteur('r-epoques', 'Bande des grandes époques', !reglages.sansEpoques) +
@@ -1721,7 +1720,6 @@ function ouvrirReglages() {
   brancherInterrupteur('r-elan', (on) => { reglages.sansElan = !on; });
   brancherInterrupteur('r-zoom-appui', (on) => { reglages.sansZoomAppui = !on; });
   brancherInterrupteur('r-boutons-zoom', (on) => { reglages.sansBoutonsZoom = !on; appliquerBoutonsZoom(); });
-  document.getElementById('r-familles').onclick = ouvrirFamilles;
   document.getElementById('r-naissance').oninput = (e) => {
     const v = e.target.value.replace(/[^\d]/g, '').slice(0, 4);
     e.target.value = v;
