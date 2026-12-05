@@ -35,8 +35,15 @@ function lireDate(texte) {
   if (!s) return null;
   let vers = false;
   if (/^(vers|v\.|~|env\.?|environ)\s*/.test(s)) { vers = true; s = s.replace(/^(vers|v\.|~|env\.?|environ)\s*/, ''); }
+  // « aujourd'hui » : ce qui dure encore s'arrête à l'année en cours
+  if (/^aujourd['’ ]?hui$/.test(s)) return { a: ANNEE_EN_COURS, texte: 'aujourd’hui', vers: false, ec: true };
+  // Dates écrites en toutes lettres, comme dans les fiches : « 1er octobre 1908 », « mai 1927 »
+  let m = s.match(/^(?:(1er|\d{1,2}) )?([a-zéû.]+) (-?\d{1,6})$/);
+  if (m) {
+    const mo = MOIS.indexOf(m[2]) >= 0 ? MOIS.indexOf(m[2]) : MOIS_COURT.indexOf(m[2]);
+    if (mo >= 0) s = (m[1] ? (m[1] === '1er' ? 1 : +m[1]) + '/' : '') + (mo + 1) + '/' + m[3];
+  }
   s = s.replace(/\s/g, '');
-  let m;
   if ((m = s.match(/^(-?\d{1,6})$/))) {
     const y = +m[1];
     return { a: y, texte: (vers ? 'vers ' : '') + formatAn(y), vers };
@@ -49,7 +56,7 @@ function lireDate(texte) {
   if ((m = s.match(/^(\d{1,2})[/.](\d{1,2})[/.](-?\d{1,6})$/))) {
     const d = +m[1], mo = +m[2], y = +m[3];
     if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
-    return { a: y + (mo - 1) / 12 + (d - 1) / 365, texte: (d === 1 ? '1er' : d) + ' ' + MOIS[mo - 1] + ' ' + formatAn(y), vers };
+    return { a: y + (mo - 1) / 12 + (d - 1) / 365, texte: (vers ? 'vers ' : '') + (d === 1 ? '1er' : d) + ' ' + MOIS[mo - 1] + ' ' + formatAn(y), vers };
   }
   return null;
 }
@@ -1373,7 +1380,7 @@ function ouvrirFormulaire(f) {
     '</select></label>' +
     '<textarea id="f-t" maxlength="600" placeholder="Quelques lignes pour la fiche (facultatif)">' + echapper(etat.t || '') + '</textarea>' +
     '</div>' +
-    '<p class="aide">Dates : 1815, 6/1815, 18/06/1815, −3300 ou « vers 1450 ». Plus l’importance est haute, plus la fiche reste visible quand on dézoome.</p>' +
+    '<p class="aide">Dates : 1815, 6/1815, 18/06/1815, 18 juin 1815, −3300 ou « vers 1450 » ; « aujourd’hui » pour ce qui dure encore. Plus l’importance est haute, plus la fiche reste visible quand on dézoome.</p>' +
     '<div class="actions"><button class="bouton plein" id="f-ok">' + (nouvelle ? 'Ajouter à la frise' : 'Enregistrer') + '</button>' +
     (nouvelle ? '' : '<button class="bouton danger" id="f-suppr">Supprimer</button>') +
     '<span class="erreur" id="f-erreur"></span></div>' +
@@ -1405,11 +1412,13 @@ function ouvrirFormulaire(f) {
     if (db && db.a < da.a) { erreur.textContent = 'La fin doit venir après le début.'; return; }
     const fiche = {
       id: f ? f.id : 'u' + Date.now().toString(36), n, f: etat.f, a: da.a, at: da.texte,
-      b: db ? db.a : null, bt: db ? db.texte : '', i: etat.i,
+      b: db ? db.a : null, bt: db ? db.texte : '', ec: !!(db && db.ec), i: etat.i,
       p: document.getElementById('f-p').checked && !!db, t: document.getElementById('f-t').value.trim(), ex: f ? !!f.ex : false,
     };
     // Une fiche du catalogue modifiée ici n'est plus remplacée par les mises à jour
     if (f && f.k) Object.assign(fiche, { k: f.k, r: f.r, s: f.s || '', perso: true });
+    // La période secondaire d'une fiche (règne, construction…) n'est pas dans le formulaire : on la garde
+    if (f && f.pl) Object.assign(fiche, { pl: f.pl, pa: f.pa, pat: f.pat, pb: f.pb, pbt: f.pbt, pec: !!f.pec });
     // Pays : on garde les pays secondaires du catalogue si le premier n'a pas changé
     const choixPays = document.getElementById('f-pays').value;
     const avant = f ? paysDe(f) : '';
