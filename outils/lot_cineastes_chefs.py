@@ -41,7 +41,6 @@ LOT_CHE = [
     (14311, CHE, 'Turenne', '1611-09-11', '1675-07-27', False, 1, True, 'Maréchal de Louis XIV, tué par un boulet à Salzbach.', 'u:https://fr.wikipedia.org/w/index.php?search=Henri%20de%20La%20Tour%20d%27Auvergne%2C%20vicomte%20de%20Turenne'),
     (14312, CHE, 'Horatio Nelson', '1758-09-29', '1805-10-21', False, 2, True, 'Amiral britannique tué à Trafalgar au moment de sa victoire.', 'u:https://fr.wikipedia.org/w/index.php?search=Horatio%20Nelson'),
     (14313, CHE, 'Duc de Wellington', '1769-05-01', '1852-09-14', False, 2, True, 'Vainqueur de Napoléon à Waterloo, puis Premier ministre britannique.', 'u:https://fr.wikipedia.org/w/index.php?search=Arthur%20Wellesley%20de%20Wellington'),
-    (14314, CHE, 'Shaka Zoulou', '1787', '1828-09-22', True, 1, True, 'Roi qui fait des Zoulous une puissance militaire en Afrique australe ; assassiné par ses demi-frères.', 'u:https://fr.wikipedia.org/w/index.php?search=Shaka'),
     (14315, CHE, 'Ferdinand Foch', '1851-10-02', '1929-03-20', False, 2, True, "Commandant en chef des armées alliées en 1918, il signe l'armistice du 11 novembre à Rethondes.", 'u:https://fr.wikipedia.org/w/index.php?search=Ferdinand%20Foch'),
     (14316, CHE, 'George Patton', '1885-11-11', '1945-12-21', False, 1, True, "Général américain des chars, de la Sicile à la percée d'Avranches.", 'u:https://fr.wikipedia.org/w/index.php?search=George%20Patton'),
     (14317, CHE, 'Jean de Lattre de Tassigny', '1889-02-02', '1952-01-11', False, 1, True, 'Il signe pour la France la capitulation allemande à Berlin en mai 1945.', 'u:https://fr.wikipedia.org/w/index.php?search=Jean%20de%20Lattre%20de%20Tassigny'),
@@ -54,5 +53,5 @@ LOT_CHE = [
 NOUVELLES_FAMILLES_CCG = {CIN: 'let', CHE: 'con'}
 
 PAYS_CCG = """
-14201 FR|14202 FR|14203 FR,US|14204 US|14205 DE,US|14206 US|14207 FR|14208 RU|14209 GB,US|14210 JP|14211 FR|14212 FR|14213 JP|14214 US|14215 SE|14216 IT|14217 IN|14218 FR,BE|14219 US,GB|14220 FR,CH|14221 FR|14222 RU|14301 CN|14302 TN,IT|14303 IT,TN|14304 IT|14305 FR|14306 HU,FR,IT|14307 EG,SY,IL|14308 FR|14309 UZ,IR,IN|14310 JP|14311 FR,DE|14312 GB|14313 GB,BE|14314 ZA|14315 FR|14316 US|14317 FR,DE|14318 DE,LY,EG|14319 RU|14320 FR,LY|14321 VN|
+14201 FR|14202 FR|14203 FR,US|14204 US|14205 DE,US|14206 US|14207 FR|14208 RU|14209 GB,US|14210 JP|14211 FR|14212 FR|14213 JP|14214 US|14215 SE|14216 IT|14217 IN|14218 FR,BE|14219 US,GB|14220 FR,CH|14221 FR|14222 RU|14301 CN|14302 TN,IT|14303 IT,TN|14304 IT|14305 FR|14306 HU,FR,IT|14307 EG,SY,IL|14308 FR|14309 UZ,IR,IN|14310 JP|14311 FR,DE|14312 GB|14313 GB,BE|14315 FR|14316 US|14317 FR,DE|14318 DE,LY,EG|14319 RU|14320 FR,LY|14321 VN|
 """
