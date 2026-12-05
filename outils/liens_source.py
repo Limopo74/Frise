@@ -2179,4 +2179,205 @@ LIENS = [
     (20535, 20546, 'influence'),  # Déclaration de Genève des droits de l'enfant → Convention internationale des droits de l'enfant
     (8820, 20539, 'lie'),  # Rosa Parks refuse de céder sa place → Brown contre Board of Education
     (20819, 20820, 'lie'),  # La SPA → La loi Grammont
+    # Lot 7 (5 décembre 2026) : fiches d'importance 3 et plus restées sans lien (monuments, musique, cinéma, presse,
+    # politique, sciences, transports, entreprises, jeux). Relu : liens faibles écartés, sens des liens vérifié.
+    (85, 5503, 'courant'),  # Vitruve → L'architecture romaine : De architectura, traité de l'architecture romaine
+    (1353, 1307, 'lie'),  # Superman → Jack Kirby
+    (396, 5507, 'lie'),  # Abbaye du Mont-Saint-Michel → Le gothique : la Merveille, chef-d'œuvre gothique de l'abbaye
+    (387, 5507, 'courant'),  # Cathédrale Notre-Dame de Chartres → Le gothique
+    (389, 5507, 'courant'),  # Cathédrale Notre-Dame de Reims → Le gothique
+    (414, 5507, 'courant'),  # Cathédrale de Cologne → Le gothique
+    (392, 5507, 'courant'),  # Cathédrale Notre-Dame de Strasbourg → Le gothique
+    (418, 5507, 'courant'),  # Cathédrale de Milan → Le gothique
+    (389, 11601, 'lie'),  # Cathédrale Notre-Dame de Reims → Baptême de Clovis : Reims, ville du baptême de Clovis et du sacre des rois
+    (5502, 5503, 'influence'),  # L'architecture grecque classique → L'architecture romaine
+    (365, 5522, 'courant'),  # Empire State Building → L'Art déco
+    (5309, 7109, 'lie'),  # Les Années folles et la garçonne → Coco Chanel : Chanel habille la garçonne
+    (4103, 113, 'lie'),  # Fauteuil Wassily de Marcel Breuer → Walter Gropius : Breuer élève puis maître au Bauhaus de Gropius
+    (344, 10028, 'lie'),  # Machu Picchu → Empire inca
+    (4543, 382, 'influence'),  # Fazlur Rahman Khan → Burj Khalifa : structure en tube conçue d'après les travaux de Khan
+    (5628, 5627, 'lie'),  # Robert Doisneau → Willy Ronis : photographes humanistes de Paris
+    (12004, 12005, 'maitre'),  # Lorenzo Ghiberti → Donatello : Donatello apprenti dans l'atelier de Ghiberti
+    (12014, 12019, 'influence'),  # Auguste Rodin → Constantin Brâncuși : Brâncuși passe un mois chez Rodin et le quitte
+    (5817, 5825, 'lie'),  # Éric Tabarly → Florence Arthaud
+    (5820, 7447, 'lie'),  # Reinhold Messner → Edmund Hillary : Everest sans oxygène (1978), vingt-cinq ans après Hillary
+    (187, 10110, 'courant'),  # Billie Holiday → Le jazz
+    (233, 10110, 'courant'),  # Sidney Bechet → Le jazz
+    (234, 10110, 'courant'),  # Duke Ellington → Le jazz
+    (245, 10109, 'courant'),  # B.B. King → Le blues
+    (10109, 256, 'influence'),  # Le blues → Eric Clapton : Clapton, guitariste du blues anglais
+    (235, 187, 'influence'),  # Louis Armstrong → Billie Holiday : Billie Holiday s'inspire du phrasé d'Armstrong
+    (191, 196, 'lie'),  # Georges Brassens → Jacques Brel : entretien radio avec Brel et Ferré (1969)
+    (224, 223, 'rival'),  # Prince → Michael Jackson
+    (227, 228, 'rival'),  # Whitney Houston → Céline Dion
+    (221, 228, 'lie'),  # Jean-Jacques Goldman → Céline Dion : Goldman écrit D'eux pour Céline Dion (1995)
+    (206, 219, 'influence'),  # Bob Dylan → Bruce Springsteen : Springsteen, présenté comme le « nouveau Dylan »
+    (216, 214, 'lie'),  # Elton John → Freddie Mercury
+    (220, 223, 'lie'),  # Stevie Wonder → Michael Jackson
+    (223, 230, 'influence'),  # Michael Jackson → Beyoncé
+    (301, 10106, 'courant'),  # Hector Berlioz → La musique romantique
+    (309, 10035, 'lie'),  # Jacques Offenbach → Second Empire : opérettes du Second Empire
+    (310, 10038, 'lie'),  # Johann Strauss II (fils) → Autriche-Hongrie : valses de la Vienne impériale
+    (325, 328, 'lie'),  # Sergueï Prokofiev → Dmitri Chostakovitch : condamnés ensemble par le décret Jdanov (1948)
+    (10121, 5325, 'lie'),  # Naissance du hip-hop → La mode hip-hop
+    (579, 591, 'cree'),  # Walt Disney → Steamboat Willie
+    (615, 13014, 'lie'),  # Le Roi lion → Le Roi lion (comédie musicale)
+    (1279, 20444, 'lie'),  # Pokémon (série) → Pokémon Rouge et Vert
+    (5103, 10110, 'lie'),  # Le Chanteur de jazz → Le jazz
+    (5108, 3016, 'lie'),  # Autant en emporte le vent → Guerre de Sécession
+    (5121, 5126, 'lie'),  # Les Dents de la mer → E.T. l'extra-terrestre : deux films de Steven Spielberg
+    (5124, 6139, 'lie'),  # La Guerre des étoiles → Ronald Reagan : l'Initiative de défense stratégique surnommée « guerre des étoiles »
+    (5137, 5133, 'lie'),  # Avatar → Titanic : deux films de James Cameron
+    (10801, 9806, 'episode'),  # La Marseillaise → La Révolution française
+    (642, 649, 'influence'),  # La Presse de Girardin → Le Petit Journal
+    (645, 654, 'rival'),  # The New York Times → The Washington Post
+    (667, 3018, 'lie'),  # Le Canard enchaîné → Première Guerre mondiale : né en 1915 contre la censure de guerre
+    (4903, 4901, 'lie'),  # James Bond 007 contre Dr No → Ian Fleming
+    (4905, 4901, 'lie'),  # Goldfinger → Ian Fleming
+    (4923, 4902, 'lie'),  # Casino Royale → Casino Royale, premier roman de James Bond
+    (4925, 4923, 'lie'),  # Skyfall → Casino Royale
+    (239, 243, 'lie'),  # Yehudi Menuhin → Ravi Shankar : disques West Meets East
+    (258, 281, 'influence'),  # Jean-Michel Jarre → Daft Punk
+    (263, 10122, 'courant'),  # Bee Gees → Le disco
+    (273, 13711, 'lie'),  # U2 → Live Aid
+    (275, 13711, 'lie'),  # Dire Straits → Live Aid
+    (281, 10126, 'courant'),  # Daft Punk → La house et la techno
+    (11001, 10302, 'lie'),  # L'Épopée de Gilgamesh → Uruk
+    (1575, 6335, 'lie'),  # Manifestations de Tian'anmen → Deng Xiaoping
+    (8818, 6018, 'lie'),  # Vote des femmes en France → Charles de Gaulle : ordonnance du gouvernement provisoire de De Gaulle
+    (6336, 3022, 'lie'),  # Pierre Mendès France → Guerre d'Indochine : accords de Genève négociés par Mendès France
+    (6348, 3036, 'lie'),  # Volodymyr Zelensky → Invasion de l'Ukraine par la Russie
+    (10221, 6131, 'lie'),  # Charte des Nations unies → Franklin D. Roosevelt
+    (6208, 6021, 'rival'),  # Michel Rocard → François Mitterrand
+    (6107, 13905, 'lie'),  # Andrew Jackson → La Piste des Larmes : Indian Removal Act signé par Jackson (1830)
+    (6118, 3016, 'lie'),  # Ulysses S. Grant → Guerre de Sécession
+    (6133, 3095, 'lie'),  # Dwight D. Eisenhower → Débarquement de Normandie
+    (6135, 8822, 'lie'),  # Lyndon B. Johnson → Le Civil Rights Act
+    (6135, 3026, 'lie'),  # Lyndon B. Johnson → Guerre du Viêt Nam
+    (6140, 3031, 'lie'),  # George H. W. Bush → Guerre du Golfe
+    (6140, 6142, 'lie'),  # George H. W. Bush → George W. Bush : père et fils
+    (6002, 1550, 'lie'),  # Adolphe Thiers → Commune de Paris
+    (6010, 7040, 'lie'),  # Raymond Poincaré → Henri Poincaré : cousins
+    (6023, 6022, 'lie'),  # Nicolas Sarkozy → Jacques Chirac
+    (6430, 10030, 'lie'),  # Akbar → Empire moghol
+    (6446, 10038, 'cree'),  # François-Joseph Ier → Autriche-Hongrie
+    (6446, 708, 'lie'),  # François-Joseph Ier → Assassinat d'Élisabeth d’Autriche (Sissi)
+    (20405, 20407, 'influence'),  # Le chaturanga → La dame aux échecs : le chaturanga, ancêtre des échecs
+    (20428, 20432, 'lie'),  # Pong → L'Atari 2600
+    (20434, 20433, 'lie'),  # Pac-Man → Space Invaders
+    (20438, 20441, 'lie'),  # Tetris → La Game Boy
+    (20439, 20441, 'lie'),  # Super Mario Bros. → La Game Boy
+    (20423, 20431, 'rival'),  # La brique Lego → Les Playmobil
+    (8919, 8924, 'lie'),  # Tsunami de l'océan Indien → Séisme, tsunami et accident de Fukushima
+    (6441, 11607, 'cree'),  # Napoléon Ier → Le Code civil
+    (11304, 8809, 'lie'),  # La traite atlantique → Abolition de la traite par le Royaume-Uni
+    (11304, 11303, 'lie'),  # La traite atlantique → Royaume du Kongo
+    (11315, 11312, 'lie'),  # L'année de l'Afrique → Léopold Sédar Senghor
+    (11417, 3026, 'lie'),  # Le régime des Khmers rouges → Guerre du Viêt Nam
+    (16304, 3018, 'episode'),  # Génocide des Arméniens → Première Guerre mondiale
+    (9435, 9433, 'lie'),  # Lemaître : l'Univers en expansion → Hubble : d'autres galaxies
+    (9435, 9438, 'lie'),  # Lemaître : l'Univers en expansion → Le mot « Big Bang »
+    (9439, 9438, 'lie'),  # Le fond diffus cosmologique → Le mot « Big Bang »
+    (9745, 9746, 'lie'),  # Naissance de la brebis Dolly → Séquençage du génome humain
+    (9511, 7026, 'lie'),  # Découverte de l'oxygène → Antoine Lavoisier : Lavoisier nomme et explique l'oxygène
+    (1500, 10027, 'lie'),  # Variole au Mexique → Empire aztèque
+    (1504, 1496, 'lie'),  # Peste de Marseille → Peste noire
+    (4310, 4341, 'lie'),  # Présentation de l'ENIAC → John von Neumann
+    (19101, 19108, 'influence'),  # Calendrier égyptien de 365 jours → Le calendrier julien
+    (19110, 4710, 'lie'),  # L'ère chrétienne → Jésus de Nazareth
+    (19127, 5723, 'lie'),  # Le chronomètre H4 de Harrison → James Cook : Cook emporte une copie du H4 à son deuxième voyage
+    (19134, 19133, 'lie'),  # Conférence internationale du méridien → L'heure normale en Amérique du Nord
+    (19143, 19147, 'lie'),  # L'horloge atomique → Le GPS
+    (9931, 12705, 'lie'),  # Création de la Sécurité sociale → Fondation du Conseil national de la Résistance : programme du CNR
+    (9941, 9745, 'lie'),  # Louise Brown, premier bébé-éprouvette → Naissance de la brebis Dolly
+    (4642, 4639, 'lie'),  # Richard Feynman → Robert Oppenheimer : Feynman au projet Manhattan
+    (4627, 4647, 'influence'),  # Albert Einstein → Stephen Hawking
+    (19913, 4609, 'lie'),  # Les fentes de Young → Augustin Fresnel : théorie ondulatoire de la lumière
+    (4613, 19922, 'cree'),  # Léon Foucault → Le pendule de Foucault
+    (19942, 4639, 'lie'),  # Essai Trinity → Robert Oppenheimer
+    (19021, 19039, 'lie'),  # L'expédition du Challenger → Carte des fonds de l'Atlantique
+    (491, 492, 'lie'),  # Jeux d'hiver de Chamonix 1924 → Jeux d'été de Paris 1924
+    (478, 538, 'lie'),  # Teddy Riner → Jeux d'été de Paris 2024
+    (8310, 15403, 'lie'),  # Premier Grand Prix de Formule 1 → Juan Manuel Fangio
+    (19638, 10224, 'lie'),  # Politique agricole commune → Traités de Rome
+    (4, 12, 'lie'),  # Certificat de capacité à Paris → Naissance du permis de conduire
+    (1408, 5, 'cree'),  # Michelin → L'Éclair, première voiture sur pneus
+    (11, 12, 'lie'),  # Premier Code de la route → Naissance du permis de conduire
+    (17, 16, 'lie'),  # Citroën DS → Citroën 2 CV
+    (4425, 17, 'lie'),  # Citroën SM → Citroën DS
+    (18, 20, 'lie'),  # Ceinture à trois points (Volvo) → Ceinture obligatoire et 100 km/h sur route en France
+    (27, 1420, 'lie'),  # Toyota Corolla → Toyota
+    (24, 1420, 'lie'),  # Toyota Prius, première hybride de série → Toyota
+    (29, 27, 'rival'),  # Honda Civic → Toyota Corolla
+    (31, 15, 'lie'),  # Volkswagen Golf → Volkswagen Coccinelle
+    (32, 1440, 'lie'),  # Tesla Model Y, n° 1 mondial → Tesla
+    (25, 32, 'lie'),  # L'UE vote la fin des voitures thermiques neuves en 2035 → Tesla Model Y, n° 1 mondial
+    (19303, 19304, 'lie'),  # Première montgolfière → Premier vol humain
+    (1003, 1002, 'rival'),  # Le 14-bis de Santos-Dumont → Premier vol des frères Wright
+    (1004, 1001, 'lie'),  # Blériot traverse la Manche → L'Éole de Clément Ader
+    (1012, 1007, 'lie'),  # Création d'Air France → Lignes Latécoère, futur Aéropostale
+    (1020, 1035, 'lie'),  # Sud-Aviation Caravelle → Naissance d'Airbus
+    (1035, 1036, 'cree'),  # Naissance d'Airbus → Airbus A300
+    (1039, 1028, 'rival'),  # Airbus A320 → Boeing 737
+    (1043, 1031, 'rival'),  # Airbus A380 → Boeing 747
+    (1044, 1045, 'rival'),  # Boeing 787 Dreamliner → Airbus A350
+    (1042, 1414, 'lie'),  # Boeing 777 → Boeing
+    (1120, 19326, 'lie'),  # Bell X-1 passe le mur du son → Une femme passe le mur du son
+    (1135, 1140, 'rival'),  # McDonnell Douglas F-15 Eagle → Soukhoï Su-27
+    (1137, 1127, 'rival'),  # General Dynamics F-16 → MiG-21
+    (1142, 3031, 'lie'),  # Lockheed F-117 Nighthawk → Guerre du Golfe
+    (1146, 1147, 'lie'),  # Lockheed Martin F-22 Raptor → Lockheed Martin F-35
+    (1134, 1135, 'rival'),  # Grumman F-14 Tomcat → McDonnell Douglas F-15 Eagle
+    (1143, 1145, 'rival'),  # Dassault Rafale → Eurofighter Typhoon
+    (1124, 3026, 'lie'),  # Boeing B-52 Stratofortress → Guerre du Viêt Nam
+    (1133, 3030, 'lie'),  # Hawker Siddeley Harrier → Guerre des Malouines
+    (1204, 3018, 'lie'),  # Lusitania → Première Guerre mondiale
+    (1210, 1211, 'rival'),  # Normandie → Queen Mary
+    (1215, 1222, 'lie'),  # Paquebot France (1962) → Le France devient le Norway
+    (1218, 1232, 'lie'),  # Queen Elizabeth 2 → Queen Mary 2
+    (1236, 1207, 'lie'),  # Naufrage du Costa Concordia → Naufrage du Titanic
+    (1240, 1539, 'lie'),  # Diamond Princess en quarantaine → Pandémie de Covid-19
+    (1241, 1539, 'lie'),  # Arrêt mondial des croisières → Pandémie de Covid-19
+    (1234, 1245, 'lie'),  # Oasis of the Seas → Icon of the Seas
+    (47, 4418, 'lie'),  # Mercedes-Benz 300 SL « papillon » → Mercedes-Benz SL « Pagode »
+    (64, 4407, 'lie'),  # Porsche 911 → Porsche 356
+    (68, 77, 'lie'),  # Lamborghini Miura → Lamborghini Countach
+    (4436, 4434, 'lie'),  # Ferrari F40 → Ferrari Testarossa
+    (4442, 4446, 'rival'),  # McLaren F1 → Bugatti Veyron
+    (4509, 19207, 'cree'),  # George Stephenson → Ligne Liverpool–Manchester
+    (19217, 19228, 'influence'),  # Le métro de Londres → Le métro de Paris
+    (19219, 19226, 'lie'),  # Premier chemin de fer transcontinental → Le Canadien Pacifique achevé
+    (19225, 8543, 'lie'),  # L'Orient-Express → Agatha Christie : Le Crime de l'Orient-Express (1934)
+    (19227, 10033, 'lie'),  # Le Transsibérien → Empire russe
+    (4521, 19228, 'cree'),  # Fulgence Bienvenüe → Le métro de Paris
+    (19239, 19242, 'rival'),  # Le Shinkansen → Le TGV
+    (540, 6445, 'lie'),  # Great Exhibition de Londres 1851 → Victoria
+    (562, 12315, 'lie'),  # Expo 67 de Montréal → « Vive le Québec libre ! »
+    (1395, 1394, 'rival'),  # Compagnie néerlandaise des Indes orientales → Compagnie anglaise des Indes orientales
+    (1418, 11706, 'lie'),  # Saudi Aramco → Découverte du pétrole en Arabie saoudite
+    (1420, 20634, 'lie'),  # Toyota → Le système de production Toyota
+    (1421, 1431, 'rival'),  # Samsung → Apple
+    (1425, 1436, 'rival'),  # Walmart → Amazon
+    (1433, 7114, 'lie'),  # LVMH → Christian Dior
+    (1434, 1435, 'lie'),  # TSMC → Nvidia
+    (1437, 1441, 'rival'),  # Google → Facebook (Meta)
+    (4502, 6433, 'lie'),  # Vauban → Louis XIV
+    (19809, 10021, 'lie'),  # Premiers billets de banque → Dynastie Song
+    (19834, 1468, 'lie'),  # La Théorie générale de Keynes → Grande Dépression
+    (19706, 19708, 'lie'),  # Âge du bronze en Europe → Âge du fer en Europe
+    (19713, 339, 'lie'),  # Le béton romain → Panthéon de Rome
+    (19719, 9805, 'lie'),  # La fonte au coke → La révolution industrielle
+    (19725, 19726, 'lie'),  # La ruée vers l'or en Californie → La ruée vers l'or en Australie
+    (19727, 9805, 'lie'),  # Le procédé Bessemer → La révolution industrielle
+    (19413, 1406, 'lie'),  # Le puits de Drake → Standard Oil
+    (3099, 19942, 'lie'),  # Bombardements atomiques de Hiroshima et Nagasaki → Essai Trinity
+    (19311, 19322, 'lie'),  # Premier Zeppelin → Catastrophe du Hindenburg : premier dirigeable Zeppelin, dont descend le Hindenburg
+    (19140, 4832, 'lie'),  # L'horloge à quartz → Seiko Astron, première montre à quartz
+    (270, 13704, 'lie'),  # ABBA → Premier concours de l'Eurovision : ABBA gagne l'Eurovision 1974 avec Waterloo
+    (8, 4419, 'lie'),  # Création de Ford Motor Company → Ford Mustang
+    (208, 7148, 'lie'),  # Paul McCartney → Stella McCartney : père et fille
+    (10427, 12718, 'lie'),  # Lucie Aubrac → Raymond Aubrac : époux, résistants ensemble
+    (6102, 6106, 'lie'),  # John Adams → John Quincy Adams : père et fils, tous deux présidents
+    (12109, 10704, 'influence'),  # Le Barbier de Séville → Le Barbier de Séville : opéra de Rossini tiré de la pièce de Beaumarchais
+    (14501, 11207, 'influence'),  # Le Cid → Le Cid : la pièce de Corneille tirée de la légende du Cid
 ]
