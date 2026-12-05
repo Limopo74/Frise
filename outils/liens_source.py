@@ -1061,4 +1061,66 @@ LIENS = [
     (14608, 422, 'lie'),  # Jules II → Basilique Saint-Pierre de Rome
     (14610, 6327, 'lie'),  # Accords du Latran → Benito Mussolini
     (14605, 3006, 'lie'),  # Innocent III → Croisades
+    # Lot 9 (5 décembre 2026) : journaux, télécommunications, informatique et grands discours, vérifiés à la main.
+    (628, 6349, 'lie'),  # Acta diurna → Jules César
+    (6304, 630, 'lie'),  # Cardinal de Richelieu → La Gazette de Renaudot
+    (638, 701, 'lie'),  # L'Ami du peuple → Assassinat de Marat
+    (660, 661, 'lie'),  # L'Aurore → « J’accuse…! » de Zola
+    (8534, 661, 'cree'),  # Émile Zola → « J’accuse…! » de Zola
+    (661, 1554, 'lie'),  # « J’accuse…! » de Zola → Affaire Dreyfus
+    (661, 5917, 'lie'),  # « J’accuse…! » de Zola → Procès de Zola
+    (6318, 660, 'lie'),  # Georges Clemenceau → L'Aurore
+    (662, 8103, 'lie'),  # L'Auto → Premier Tour de France
+    (662, 8105, 'lie'),  # L'Auto → Le premier maillot jaune
+    (681, 654, 'lie'),  # Affaire du Watergate → The Washington Post
+    (681, 6136, 'lie'),  # Affaire du Watergate → Richard Nixon
+    (679, 685, 'lie'),  # Charlie Hebdo → Attentat contre Charlie Hebdo
+    (19509, 19511, 'lie'),  # Câble sous la Manche → Câble transatlantique
+    (19516, 19520, 'lie'),  # Les ondes de Hertz → Marconi traverse l'Atlantique
+    (19517, 19520, 'lie'),  # Le cohéreur de Branly → Marconi traverse l'Atlantique
+    (19519, 19520, 'lie'),  # La radio de Popov → Marconi traverse l'Atlantique
+    (19523, 1207, 'lie'),  # Le SOS du Titanic → Naufrage du Titanic
+    (19525, 359, 'lie'),  # Radio Tour Eiffel → Tour Eiffel
+    (19529, 19531, 'lie'),  # Telstar → Early Bird
+    (19533, 19534, 'lie'),  # Premier appel avec un portable → Premier réseau de téléphones mobiles
+    (19536, 19537, 'lie'),  # Premier appel GSM → Itinéris, le portable en France
+    (19542, 19546, 'lie'),  # La 3G → La 4G
+    (19546, 19549, 'lie'),  # La 4G → La 5G
+    (19547, 4324, 'fin'),  # Fin du Minitel → Le Minitel
+    (19548, 19504, 'fin'),  # Fin du télégramme en France → Le télégraphe électrique anglais
+    (19545, 4330, 'lie'),  # WhatsApp → Premier SMS
+    (19541, 19550, 'lie'),  # Les téléphones satellites Iridium → Starlink
+    (19528, 19535, 'lie'),  # Câble téléphonique TAT-1 → Câble en fibre optique TAT-8
+    (19532, 19535, 'lie'),  # La fibre optique → Câble en fibre optique TAT-8
+    (4330, 19536, 'lie'),  # Premier SMS → Premier appel GSM
+    (4338, 4303, 'cree'),  # Charles Babbage → La machine analytique de Babbage
+    (4339, 4303, 'lie'),  # Ada Lovelace → La machine analytique de Babbage
+    (4304, 4303, 'lie'),  # Le premier programme, par Ada Lovelace → La machine analytique de Babbage
+    (4342, 4312, 'lie'),  # Grace Hopper → UNIVAC I
+    (4346, 4325, 'lie'),  # Louis Pouzin → Internet adopte TCP/IP
+    (4347, 8713, 'lie'),  # Margaret Hamilton → Apollo 11 : premiers pas sur la Lune
+    (4348, 4322, 'lie'),  # Steve Jobs → L'Apple II
+    (4348, 4326, 'lie'),  # Steve Jobs → Le Macintosh
+    (4348, 4333, 'lie'),  # Steve Jobs → L'iPod
+    (4349, 4327, 'lie'),  # Bill Gates → Windows 1.0
+    (4328, 4325, 'lie'),  # Le World Wide Web → Internet adopte TCP/IP
+    (4317, 4325, 'lie'),  # Premier message sur ARPANET → Internet adopte TCP/IP
+    (4318, 4317, 'lie'),  # Le courriel et l'arobase → Premier message sur ARPANET
+    (4311, 4314, 'lie'),  # Le transistor → Le circuit intégré
+    (4314, 4319, 'lie'),  # Le circuit intégré → Le microprocesseur Intel 4004
+    (4331, 4335, 'lie'),  # Deep Blue bat Kasparov → AlphaGo bat Lee Sedol
+    (4335, 4336, 'lie'),  # AlphaGo bat Lee Sedol → ChatGPT
+    (4306, 1413, 'lie'),  # Les cartes perforées de Hollerith → IBM
+    (4323, 1413, 'lie'),  # L'IBM PC → IBM
+    (12303, 3006, 'debut'),  # Appel d'Urbain II à Clermont → Croisades
+    (12303, 3060, 'lie'),  # Appel d'Urbain II à Clermont → Prise de Jérusalem par les croisés
+    (12308, 3091, 'lie'),  # Discours de l'infamie → Attaque de Pearl Harbor
+    (12308, 6131, 'lie'),  # Discours de l'infamie → Franklin D. Roosevelt
+    (12312, 720, 'lie'),  # Discours de Lumumba à l'indépendance → Assassinat de Patrice Lumumba
+    (12316, 1576, 'lie'),  # « Abattez ce mur ! » → Chute du mur de Berlin
+    (12318, 3034, 'lie'),  # Villepin à l'ONU contre la guerre en Irak → Guerre d'Irak
+    (10438, 12319, 'lie'),  # Malala Yousafzai → Malala à l'ONU
+    (12305, 3076, 'lie'),  # Discours de Gettysburg → Bataille de Gettysburg
+    (12305, 3016, 'lie'),  # Discours de Gettysburg → Guerre de Sécession
+    (12301, 3002, 'lie'),  # Oraison funèbre de Périclès → Guerre du Péloponnèse
 ]
