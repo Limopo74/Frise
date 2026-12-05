@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.99 du 5 décembre 2026';
+const VERSION_APPLI = '2.00 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -819,6 +819,7 @@ function zoomerEn(px, facteur) {
 }
 
 toile.addEventListener('pointerdown', (e) => {
+  if (pointeurs.size === 0) arretElan = performance.now() - elanVu < 100;
   cancelAnimationFrame(animElan);
   if (typeof animZoom !== 'undefined') cancelAnimationFrame(animZoom);
   if (typeof animVisee !== 'undefined') cancelAnimationFrame(animVisee);
@@ -889,7 +890,7 @@ function finPointeur(e) {
     memoriserVue();
     return;
   }
-  if (!aBouge && !appuiLongFait && e.type === 'pointerup') appui((e.clientX / ECH), ((e.clientY - toileHaut) / ECH), e.pointerType);
+  if (!aBouge && !appuiLongFait && !arretElan && e.type === 'pointerup') appui((e.clientX / ECH), ((e.clientY - toileHaut) / ECH), e.pointerType);
   appuiLongFait = false;
   memoriserVue();
 }
@@ -897,9 +898,12 @@ toile.addEventListener('pointerup', finPointeur);
 toile.addEventListener('pointercancel', finPointeur);
 
 // vx : vitesse le long du temps, vy : vitesse en travers (entre les familles)
+// Moment du dernier pas de l'élan : un appui qui arrête la frise n'est pas un appui sur la frise
+let elanVu = 0, arretElan = false;
 function elan(vx, vy) {
   let avant = performance.now();
   const pas = (maintenant) => {
+    elanVu = performance.now();
     const dt = Math.min(40, maintenant - avant); avant = maintenant;
     vue.c -= vx * dt / longueurUtile() * vue.s;
     const oyAvant = vue.oy;
@@ -915,6 +919,11 @@ function elan(vx, vy) {
   };
   animElan = requestAnimationFrame(pas);
 }
+
+// Les appuis zooment jusqu'à cinq ans environ, pas plus : les mois ne s'atteignent qu'en pinçant
+// ou avec +, pour ne pas s'y retrouver par des appuis répétés sans le vouloir
+const PLANCHER_APPUI = 5;
+function zoomParAppui() { return Math.max(Math.min(vue.s, PLANCHER_APPUI), vue.s * 0.4); }
 
 // Zoom en douceur : px est la position sur l'axe du temps qui reste sous le doigt
 let animZoom = 0;
@@ -957,7 +966,7 @@ function appuiSurLeTemps(x, y) {
       return true;
     }
   }
-  if (dansAnnees) { zoomerAnime(axe, 0.4); return true; }
+  if (dansAnnees) { zoomerAnime(axe, 1, zoomParAppui()); return true; }
   return false;
 }
 
@@ -997,7 +1006,7 @@ function appui(x, y, type) {
   }
   if (type !== 'mouse' && maintenant - dernierAppui.t < 320 && Math.hypot(x - dernierAppui.x, y - dernierAppui.y) < 40) {
     dernierAppui.t = 0;
-    zoomerAnime(VERTICAL ? y : x, 0.4);
+    zoomerAnime(VERTICAL ? y : x, 1, zoomParAppui());
     return;
   }
   dernierAppui = { t: maintenant, x, y, id: null };
@@ -1005,7 +1014,11 @@ function appui(x, y, type) {
   else if (vue.choix && feuilleType !== 'fiche') { vue.choix = null; demanderDessin(); }
 }
 
-toile.addEventListener('dblclick', (e) => zoomerEn(VERTICAL ? ((e.clientY - toileHaut) / ECH) : (e.clientX / ECH), 0.4));
+// Le double appui au doigt est déjà traité dans appui() : sur téléphone, le navigateur envoie aussi
+// un « dblclick », qui zoomait une deuxième fois (et zoomait en ouvrant une fiche d'un double appui)
+let dernierPointeur = 'mouse';
+toile.addEventListener('pointerdown', (e) => { dernierPointeur = e.pointerType; });
+toile.addEventListener('dblclick', (e) => dernierPointeur === 'mouse' && zoomerEn(VERTICAL ? ((e.clientY - toileHaut) / ECH) : (e.clientX / ECH), 0.4));
 
 toile.addEventListener('wheel', (e) => {
   e.preventDefault();
