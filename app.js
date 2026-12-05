@@ -56,7 +56,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.41 du 5 décembre 2026';
+const VERSION_APPLI = '3.42 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -685,7 +685,7 @@ function basculerEpingle(id) {
   return true;
 }
 // Noms des familles dessinés (pastilles) : un appui long y épingle ou libère la famille
-let zonesNomsFam = [], zonesPoints = [];
+let zonesNomsFam = [], zonesPoints = [], zonesVides = [];
 
 function dessinerFrise(maintenant) {
   dessinPrevu = false;
@@ -735,6 +735,7 @@ function dessinerFrise(maintenant) {
   placesFiches = new Map();
   zonesNomsFam = [];
   zonesPoints = [];
+  zonesVides = [];
   const style = reglages.etiquette || 'trait';
   const pad = style === 'trait' ? 0 : 6;
   // Range les fiches d'une famille en lignes sans chevauchement, à partir de y ;
@@ -924,6 +925,16 @@ function dessinerFrise(maintenant) {
       ctx.save();
       ctx.beginPath(); ctx.rect(0, haut, W, g.h - 2); ctx.clip();
       poserFamille(g.fiches, haut + 24, haut, haut + g.h - 2, 'entier', limite);
+      // Rien à montrer : la bande dit pourquoi, au lieu de rester vide
+      if (!g.n) {
+        const rubs = rubsDeFamille(g.fam.id);
+        const cachees = rubs.some((r) => rubMasquees.has(r));
+        const txt = cachees ? 'Sous-catégories masquées · toucher pour les afficher' : 'Rien à cette époque';
+        ctx.font = police(500, 12);
+        ctx.fillStyle = couleurs.gris;
+        ctx.fillText(txt, 19, haut + 36);
+        if (cachees) zonesVides.push({ id: g.fam.id, x: 0, y: haut + 20, w: largeurTexte(txt, police(500, 12)) + 38, h: 24 });
+      }
       ctx.restore();
       haut += g.h;
     }
@@ -1291,6 +1302,17 @@ function dansRuban(f) { return rubanActif() && (f.p || estLongue(f)); }
 function partVies() { return typeof reglages.partVies === 'number' ? Math.max(0, Math.min(0.85, reglages.partVies)) : 0.3; }
 
 // Fiches à dessiner : une liste par famille, ou une seule liste si les familles sont mêlées
+// Sous-catégories d'une famille, d'après ses fiches
+function rubsDeFamille(id) {
+  return [...new Set(donnees.fiches.filter((f) => f.f === id && f.r).map((f) => f.r))];
+}
+// Réaffiche les sous-catégories masquées d'une famille épinglée restée vide
+function afficherRubsDe(id) {
+  const rubs = new Set(rubsDeFamille(id));
+  reglages.rubMasquees = reglages.rubMasquees.filter((r) => !rubs.has(r));
+  sauvegarder(); demanderDessin();
+  message(FAM[id].nom + ' : sous-catégories affichées');
+}
 function groupesVisibles(iMin, dansVue) {
   const masquees = new Set(reglages.masquees);
   const rubMasquees = new Set(reglages.rubMasquees);
@@ -1900,6 +1922,9 @@ function appui(x, y, type) {
   if (appuiJeu(x, y)) return;
   if (!modeLiens && appuiRail(x, y)) { dernierAppui.t = 0; return; }
   if (appuiSurLeTemps(x, y)) { dernierAppui.t = 0; return; }
+  // Bande épinglée vide : un appui réaffiche ses sous-catégories
+  const vide = !modeLiens && zonesVides.find((q) => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h);
+  if (vide) { dernierAppui.t = 0; afficherRubsDe(vide.id); return; }
   const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
   const zone = dansFrise && zoneSous(x, y);
   const maintenant = performance.now();
