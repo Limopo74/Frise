@@ -43,7 +43,7 @@ function alphaTheme(f) {
   return !t || t.rubs.includes(f.r) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.97 du 5 décembre 2026';
+const VERSION_APPLI = '2.98 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -609,7 +609,8 @@ function dessinerRubanVies(haut, bas, iMin, choisie) {
         if (tx + tw + dw > W - 6) tx = Math.max(6, W - 6 - tw - dw);
         debut = Math.min(xs, tx); fin = Math.max(xe, tx + tw + dw + 8);
       }
-      let r = lignes.findIndex((e) => e + (nomme ? 6 : 3) < debut);
+      // Avec les noms, une vie par ligne pour lire de haut en bas ; en traits fins, on remplit les lignes
+      let r = nomme ? -1 : lignes.findIndex((e) => e + 3 < debut);
       if (r < 0) { lignes.push(fin); r = lignes.length - 1; } else lignes[r] = fin;
       const yy = y + r * pas;
       if (yy < haut + PH - pas || yy > bas + 2) continue;
