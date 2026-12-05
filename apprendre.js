@@ -369,11 +369,13 @@ const PAUSE_LIEN = 2400;
 function entrerLiens(f) {
   const autres = liensOrdonnes(f.id).map((o) => o.autre);
   if (!autres.length) return;
+  const avantLiens = { c: vue.c, s: vue.s, oy: vue.oy };
   const ordre = autres.slice().sort((p, q) => p.a - q.a || q.i - p.i).map((o) => o.id);
   fermerFeuille();
   modeLiens = { id: f.id, ids: new Set(ordre), ordre, i: -1, joue: false, tm: 0 };
   vue.choix = f.id; vue.couloir = false; vue.oy = 0;
   document.body.classList.add('mode-liens');
+  modeLiens.avant = avantLiens;
   barreLiens.hidden = false;
   majBarreLiens();
   synchroRetour();
@@ -392,7 +394,10 @@ function cadrerLiens() {
 function quitterLiens() {
   if (!modeLiens) return;
   clearTimeout(modeLiens.tm);
+  const avant = modeLiens.avant;
   modeLiens = null;
+  // En sortant, la flèche Revenir ramène où l'on était avant les liens
+  proposerRetour(avant);
   document.body.classList.remove('mode-liens');
   barreLiens.hidden = true;
   vue.oy = 0;

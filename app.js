@@ -56,7 +56,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.36 du 5 décembre 2026';
+const VERSION_APPLI = '3.37 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -242,6 +242,11 @@ let zonesTouche = [];
 // Place de chaque nom posé dans les couloirs, même hors de l'écran (frise couchée) : sert à y faire défiler
 let placesFiches = new Map();
 let dessinPrevu = false;
+// Mode Liens (apprendre.js) : { id, ids, ordre, i, joue } quand la frise ne montre qu'une fiche et ses liens
+let modeLiens = null;
+// Actions sous le nom choisi, et flèche Revenir (plus bas, avant le guide)
+const actionsNom = document.getElementById('actions-nom'), btRevenir = document.getElementById('bt-revenir');
+let actionsId = null, actionsVue = '', retourVue = null, attenteRevenir = 0;
 
 function lireCouleurs() {
   const st = getComputedStyle(document.documentElement);
@@ -387,6 +392,7 @@ function graduations() {
 }
 
 function dessiner(maintenant) {
+  if (actionsId && (cleVue() !== actionsVue || vue.choix !== actionsId || feuilleType || modeLiens)) cacherActionsNom();
   dessinerFrise(maintenant);
   dessinerBords(maintenant || performance.now());
   dessinerEclat(maintenant || performance.now());
@@ -613,7 +619,8 @@ function cadrerSelection() {
   allerVers(c, s, montrerTheme);
   return true;
 }
-function allerVers(c1, s1, apres) {
+function allerVers(c1, s1, apres, sansRetour) {
+  if (!sansRetour) noterSaut(c1, s1);
   cancelAnimationFrame(animCadre); cancelAnimationFrame(animZoom);
   ancre = null;
   const s0 = vue.s, c0 = vue.c, t0 = performance.now();
@@ -1254,8 +1261,6 @@ function dessinerEpoques(vertical, debut, ep) {
 
 // Fonctions d'apprentissage : remplacées par apprendre.js une fois chargé
 let quiz = null;
-// Mode Liens (apprendre.js) : { id, ids, ordre, i, joue } quand la frise ne montre qu'une fiche et ses liens
-let modeLiens = null;
 const LARGEUR_PICTO = 15;
 function attenuation() { return 1; }
 function pictoDe() { return null; }
@@ -1745,6 +1750,7 @@ function zoomerAnime(px, facteur, versS, versC, travers, preferChoix) {
   poserAncre(px, travers != null ? travers : milieuTravers(), preferChoix);
   const ym = anA(px), s0 = vue.s, c0 = vue.c, t0 = performance.now();
   const s1 = Math.max(0.6, versS || vue.s * facteur);
+  if (versC != null) noterSaut(versC, s1);
   const pas = (m) => {
     const k = Math.min(1, (m - t0) / 260), e = 1 - Math.pow(1 - k, 3);
     vue.s = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * e);
@@ -1911,6 +1917,7 @@ function appui(x, y, type) {
       dernierAppui = { t: 0, x, y, id: null };
     } else {
       vue.choix = zone.id; vue.couloir = false; demanderDessin();
+      montrerActionsNom(zone);
       dernierAppui = { t: maintenant, x, y, id: zone.id };
     }
     return;
@@ -2240,6 +2247,7 @@ function viserFiche(f, voyage) {
   // En vertical, le temps descend : la période doit tenir dans la partie visible au-dessus de la fiche
   if (VERTICAL && duree > 0.5) s1 = Math.max(s1, duree * longueurUtile() / Math.max(80, basVisible - 50));
   const c0 = vue.c, s0 = vue.s, t0 = performance.now();
+  noterSaut((A + B) / 2, s1);
   const cible = (s) => {
     if (!VERTICAL) return (A + B) / 2;
     // Frise verticale : le milieu de la période au milieu de la partie visible
@@ -3042,12 +3050,69 @@ function appliquerBoutonsZoom() { document.body.classList.toggle('sans-zoom', !!
 appliquerBoutonsZoom();
 btAujourdhui.onclick = () => zoomerAnime(centreAxe(), 1, vue.s, ANNEE_EN_COURS - vue.s * 0.3);
 
+/* ---------- Actions sur un nom choisi : un appui les montre sous le nom ---------- */
+
+// Fiche, zoom sur sa période, liens : ce que les gestes font déjà, mais visible pour qui ne les connaît pas
+const cleVue = () => vue.c + '|' + vue.s + '|' + vue.oy + '|' + vue.oyV;
+function montrerActionsNom(z) {
+  const f = donnees.fiches.find((x) => x.id === z.id);
+  if (!f || modeLiens) return;
+  const n = typeof liensOrdonnes === 'function' ? liensOrdonnes(f.id).length : 0;
+  const bl = document.getElementById('an-liens');
+  bl.hidden = !n;
+  bl.querySelector('span').textContent = n;
+  actionsNom.hidden = false;
+  const r = toile.getBoundingClientRect();
+  const wb = actionsNom.offsetWidth, hb = actionsNom.offsetHeight;
+  // Sous le nom ; s'il n'y a pas la place (ruban, fiche ouverte, bas de l'écran), au-dessus
+  const basLibre = r.top + Math.min(H - BANDE - BAS, basFeuille(), zoneVies && !z.ruban ? zoneVies.haut : Infinity) * ECH;
+  let top = r.top + (z.y + z.h + 2) * ECH;
+  if (top + hb > basLibre - 4) top = r.top + (z.y - 2) * ECH - hb;
+  const left = Math.max(8, Math.min(innerWidth - wb - 8, r.left + z.x * ECH));
+  actionsNom.style.left = left + 'px';
+  actionsNom.style.top = Math.max(r.top + 4, top) + 'px';
+  actionsId = f.id;
+  actionsVue = cleVue();
+}
+function cacherActionsNom() { actionsNom.hidden = true; actionsId = null; }
+const ficheDesActions = () => donnees.fiches.find((x) => x.id === actionsId);
+document.getElementById('an-fiche').onclick = () => { const f = ficheDesActions(); cacherActionsNom(); if (f) ouvrirFiche(f.id); };
+document.getElementById('an-zoom').onclick = () => {
+  const f = ficheDesActions(); cacherActionsNom();
+  if (f) { vue.choix = f.id; vue.couloir = false; viserFiche(f); }
+};
+document.getElementById('an-liens').onclick = () => { const f = ficheDesActions(); cacherActionsNom(); if (f) entrerLiens(f); };
+
+/* ---------- Revenir : après un grand saut, une flèche ramène à la vue d'avant pendant quelques secondes ---------- */
+
+const DUREE_REVENIR = 12000;
+function proposerRetour(av) {
+  if (!av) return;
+  retourVue = av;
+  btRevenir.hidden = false;
+  clearTimeout(attenteRevenir);
+  attenteRevenir = setTimeout(cacherRevenir, DUREE_REVENIR);
+}
+function cacherRevenir() { clearTimeout(attenteRevenir); retourVue = null; btRevenir.hidden = true; }
+// Un saut compte quand on change franchement d'époque ou d'échelle ; les petits zooms et glissements n'en sont pas
+function noterSaut(c1, s1) {
+  if (modeLiens) return;
+  const loin = Math.abs(c1 - vue.c) > vue.s * 0.75 || Math.abs(Math.log(s1 / vue.s)) > Math.log(3);
+  if (loin) proposerRetour({ c: vue.c, s: vue.s, oy: vue.oy });
+}
+btRevenir.onclick = () => {
+  const av = retourVue;
+  if (!av) return;
+  cacherRevenir();
+  allerVers(av.c, av.s, () => { vue.oy = av.oy; borner(); demanderDessin(); }, true);
+};
+
 /* ---------- Guide des gestes, à la première ouverture ---------- */
 
 const ETAPES_GUIDE = [
   ['deplacer', 'Se déplacer', 'Glissez la frise le long des années pour changer d’époque, et en travers pour passer d’une famille à l’autre.', 'Pincez ou touchez deux fois pour zoomer. Les boutons + et − font la même chose.'],
-  ['cible', 'Les noms', 'Un appui souligne un nom. Deux appuis ouvrent sa fiche. Un appui long zoome sur sa période.', 'Touchez une date sur la bande des années pour zoomer sur ce moment.'],
-  ['retour', 'Revenir', 'Le bouton Retour du téléphone ferme la fiche ou ramène à la fiche d’avant. La flèche en haut de la fiche fait la même chose.', 'Quand vous êtes loin, le calendrier à côté de + et − ramène à aujourd’hui. Ce guide reste dans les réglages.'],
+  ['cible', 'Les noms', 'Un appui sur un nom montre ce qu’on peut faire : ouvrir sa fiche, zoomer sur sa période, voir ses liens. Deux appuis ouvrent directement sa fiche.', 'Touchez une date sur la bande des années pour zoomer sur ce moment.'],
+  ['retour', 'Revenir', 'Le bouton Retour du téléphone ferme la fiche ou ramène à la fiche d’avant. La flèche en haut de la fiche fait la même chose.', 'Après un grand saut, une flèche à droite ramène à la vue d’avant. Quand vous êtes loin, le calendrier ramène à aujourd’hui. Ce guide reste dans les réglages.'],
 ];
 function ouvrirGuide(etape) {
   reglages.guideVu = true; sauvegarder();
@@ -3072,7 +3137,7 @@ const RUBRIQUES_AIDE = [
     'Touchez une date sur la bande des années pour zoomer sur ce moment. Le calendrier, à côté de + et −, ramène à aujourd’hui.',
     'Un bord qui s’éclaire veut dire qu’on ne peut pas aller plus loin.']],
   ['cible', 'Les noms et les fiches', 'Un appui, deux appuis, appui long', [
-    'Un appui souligne un nom : ses fiches liées restent nettes, le reste pâlit, et un fil les relie. Deux appuis ouvrent sa fiche. Un appui long zoome sur sa période.',
+    'Un appui souligne un nom et montre en dessous : Fiche, Zoomer, Liens. Ses fiches liées restent nettes, le reste pâlit, et un fil les relie. Deux appuis ouvrent sa fiche. Un appui long zoome sur sa période.',
     'La fiche montre les dates, le texte, la source, les liens et qui vivait au même moment. « Voir son époque » referme la fiche et place la frise sur elle.',
     'Toucher un lien fait voyager la frise jusqu’à la fiche liée. Un appui arrête le trajet.',
     'Le bouton Retour du téléphone, ou la flèche en haut de la fiche, ramène à la fiche d’avant.']],

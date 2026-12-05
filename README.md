@@ -4,7 +4,8 @@ Une frise chronologique sans début ni fin, qui se parcourt comme une carte.
 
 - Glisser dans tous les sens pour voyager dans le temps et entre les familles.
 - Pincer ou toucher deux fois pour zoomer, du mois jusqu’à 100 000 ans.
-- Toucher un nom pour ouvrir sa fiche et voir qui vivait au même moment.
+- Toucher un nom montre en dessous ce qu'on peut faire : « Fiche », « Zoomer » sur sa période, « Liens » (le mode Liens). Deux appuis ouvrent directement la fiche.
+- Après un grand saut (recherche, liens, zoom fort, aujourd'hui), une flèche apparaît quelques secondes à droite et ramène à la vue d'avant.
 - Sous les années, la bande du temps nomme la décennie (« années 20 »), le siècle (« XVIIe s. ») ou le millénaire. Un appui long sur une date ouvre le résumé de cette période : les événements les plus importants, les longues périodes en cours et les personnes qui vivaient alors, avec un bouton pour zoomer dessus et un autre pour parcourir tous ses événements.
 - Une fiche ouverte depuis la recherche affiche « ‹ 2 / 12 › » : les flèches, ou un glissement à gauche ou à droite sur la fiche, passent au résultat suivant ou précédent.
 - Temps en bas, les personnes et tout ce qui dure 30 ans ou plus (empires, courants, guerres longues…) sont rangés dans un ruban au-dessus des années (sauf les entreprises, les journaux, les bandes dessinées, les groupes de musique et les modèles de voitures, qui restent dans leur famille), en traits fins de la couleur de leur famille. Toucher un événement allume les vies qui le traversent ; quand une fiche est ouverte, le ruban se place au-dessus d'elle. Tirer la poignée du ruban, ou la toucher, fait passer des traits aux noms. Réglage : Frise › « Vies et longues périodes dans un ruban ».

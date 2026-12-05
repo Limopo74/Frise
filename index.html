@@ -44,6 +44,9 @@
 <div id="quiz" role="dialog" aria-live="polite" hidden></div>
 
 <div id="zoom">
+  <button id="bt-revenir" aria-label="Revenir à la vue d’avant" hidden>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10h-11M9 5.5 4.5 10 9 14.5"/></svg>
+  </button>
   <button id="bt-aujourdhui" aria-label="Revenir à aujourd’hui" hidden>
     <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="12" rx="1.5"/><path d="M3.5 8.5h13M7 2.5v3M13 2.5v3"/><circle cx="10" cy="12.5" r="1"/></svg>
   </button>
@@ -55,6 +58,11 @@
   </button>
 </div>
 <div id="repere" aria-hidden="true"></div>
+<div id="actions-nom" role="group" aria-label="Nom choisi" hidden>
+  <button id="an-fiche">Fiche</button>
+  <button id="an-zoom">Zoomer</button>
+  <button id="an-liens">Liens <span></span></button>
+</div>
 <button id="theme-actif" hidden><span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg></button>
 <div id="vide" role="status" hidden></div>
 
