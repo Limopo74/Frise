@@ -5190,6 +5190,7 @@ CORRECTIONS = {
 "21503": "en:Ingersoll Watch Company",
 "21506": "International Watch Company",
 "21507": "Rolex",
-"21510": "Garmin"
+"21510": "Garmin",
+"1509": "Deuxième pandémie de choléra"
 }
 CORRECTIONS = {int(k): v for k, v in CORRECTIONS.items()}

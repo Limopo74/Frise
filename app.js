@@ -56,8 +56,8 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.50 du 5 décembre 2026';
-const MIN_AN = -100000, MAX_AN = 2100;
+const VERSION_APPLI = '3.51 du 5 décembre 2026';
+const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 const ANNEE_EN_COURS = new Date().getFullYear();
@@ -138,7 +138,13 @@ function charger() {
     const brut = localStorage.getItem(CLE);
     if (brut) {
       const d = JSON.parse(brut);
-      if (Array.isArray(d.fiches)) return d;
+      if (d && Array.isArray(d.fiches)) {
+        // Réglages ou vue absents (ancienne version, enregistrement coupé) : valeurs de départ
+        if (!d.reglages || typeof d.reglages !== 'object') d.reglages = {};
+        if (!Array.isArray(d.reglages.masquees)) d.reglages.masquees = [];
+        if (!d.vue || typeof d.vue !== 'object' || !isFinite(d.vue.c) || !(d.vue.s > 0)) d.vue = { c: 1560, s: 300, oy: 0 };
+        return d;
+      }
     }
   } catch (err) { /* stockage indisponible ou abîmé : on repart du catalogue */ }
   return {
@@ -728,7 +734,6 @@ function dessinerFrise(maintenant) {
   const part = basRuban < basZone && niveauFeuille !== 'reduit' ? Math.max(0.6, partVies()) : partVies();
   const hautVies = rubanActif() ? Math.max(POIGNEE_VIES, Math.round((basRuban - hautZone) * part)) : 0;
   const basCouloirs = basRuban - hautVies;
-  const masquees = new Set(reglages.masquees);
   const rubMasquees = new Set(reglages.rubMasquees);
   zonesTouche = [];
   placesFiches = new Map();
@@ -1434,8 +1439,6 @@ function dessinerVertical(naissance) {
   }
 
   const iMin = importanceMini();
-  const masquees = new Set(reglages.masquees);
-  const rubMasquees = new Set(reglages.rubMasquees);
   zonesTouche = [];
   const nomsFamilles = [];
   let x = gauche + 14 - vue.oy;
@@ -2173,6 +2176,11 @@ feuille.addEventListener('click', (e) => {
   poserNiveau('moyen');
 }, true);
 
+// Nom du site d'une source (« fr.wikipedia.org »), ou rien si l'adresse n'est pas valable
+function hoteSource(s) {
+  if (!/^https:\/\//.test(s || '')) return '';
+  try { return new URL(s).hostname.replace(/^www\./i, ''); } catch (err) { return ''; }
+}
 const echapper = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---------- Fiche ---------- */
@@ -2220,7 +2228,7 @@ function ouvrirFiche(id, retour, dansSerie) {
       ' <span class="age-vie">' + (f.pec ? 'depuis ' : '') + texteDuree(f.pa, f.pb, auJour(f.pat) && auJour(f.pbt), f.pat, f.pbt) + '</span></div>' : '') +
     (f.t ? '<p class="texte">' + echapper(f.t) + '</p>' : '') +
     '<p class="source">' +
-    (/^https:\/\//.test(f.s || '') ? '<a href="' + echapper(f.s) + '" target="_blank" rel="noopener">Source : ' + echapper(new URL(f.s).hostname.replace(/^www\./i, '')) + '</a> · ' : '') +
+    (hoteSource(f.s) ? '<a href="' + echapper(f.s) + '" target="_blank" rel="noopener">Source : ' + echapper(hoteSource(f.s)) + '</a> · ' : '') +
     '<a href="https://fr.wikipedia.org/w/index.php?go=Go&amp;search=' + encodeURIComponent(f.n) + '" target="_blank" rel="noopener">Wikipédia</a></p>' +
     (age ? '<div class="age">' + age + '</div>' : '') +
     '<div class="actions"><button class="bouton plein" id="voir-epoque">Voir son époque</button>' +
@@ -2932,7 +2940,7 @@ async function actualiser() {
   let reseau = false;
   try {
     // On retélécharge chaque fichier depuis le site, sans passer par le cache du navigateur
-    const fichiers = ['./', 'index.html', 'style.css', 'app.js', 'apprendre.js', 'catalogue.js', 'pays.js', 'liens.js', 'sw.js', 'manifest.webmanifest'];
+    const fichiers = ['./', 'index.html', 'style.css', 'icones.css', 'app.js', 'apprendre.js', 'catalogue.js', 'pays.js', 'liens.js', 'sw.js', 'manifest.webmanifest'];
     const reponses = await Promise.all(fichiers.map((f) => fetch(f, { cache: 'reload' }).catch(() => null)));
     reseau = reponses.every((r) => r && r.ok);
     // Sans réseau, on garde l'appli en mémoire telle quelle
@@ -2952,7 +2960,7 @@ async function actualiser() {
 
 async function exporter() {
   const images = typeof toutesLesImages === 'function' ? await toutesLesImages() : {};
-  const contenuFichier = JSON.stringify({ application: 'Frise du temps', version: 2, exporte: new Date().toISOString(), fiches: donnees.fiches, reglages,
+  const contenuFichier = JSON.stringify({ application: 'Frise du temps', version: 2, exporte: new Date().toISOString(), fiches: donnees.fiches.filter((f) => !f.k || f.perso), reglages,
     apprentissage: donnees.appr || {}, liens: donnees.liens || [], supprimees: donnees.supprimees || [], images }, null, 1);
   const lien = document.createElement('a');
   lien.href = URL.createObjectURL(new Blob([contenuFichier], { type: 'application/json' }));
@@ -2969,17 +2977,19 @@ function importer(fichier) {
     try {
       const d = JSON.parse(lecteur.result);
       if (!Array.isArray(d.fiches)) throw new Error('format');
-      const valides = d.fiches.filter((f) => f && typeof f.n === 'string' && typeof f.a === 'number' && FAM[f.f] && f.i >= 1 && f.i <= 5);
+      // Les fiches du catalogue non modifiées (anciennes sauvegardes) sont déjà dans l'appli, à jour
+      const valides = d.fiches.filter((f) => f && typeof f.n === 'string' && typeof f.a === 'number' && isFinite(f.a) && FAM[f.f] && f.i >= 1 && f.i <= 5 &&
+        !(typeof f.k === 'number' && !f.perso));
       const existants = new Set(donnees.fiches.map((f) => f.id));
       let ajoutees = 0;
       for (const f of valides) {
         const propre = { id: String(f.id || 'u' + Math.random().toString(36).slice(2)), n: f.n.slice(0, 60), f: f.f, a: f.a, at: String(f.at || formatAn(f.a)),
-          b: typeof f.b === 'number' ? f.b : null, bt: String(f.bt || ''), i: Math.round(f.i), p: !!f.p, t: String(f.t || '').slice(0, 600), ex: !!f.ex };
+          b: typeof f.b === 'number' && f.b >= f.a ? f.b : null, bt: String(f.bt || ''), i: Math.round(f.i), p: !!f.p, t: String(f.t || '').slice(0, 600), ex: !!f.ex };
         if (typeof f.r === 'string') propre.r = f.r.slice(0, 60);
         if (typeof f.pays === 'string' && /^([A-Z]{2})(,[A-Z]{2})*$|^$/.test(f.pays)) propre.pays = f.pays;
         if (typeof f.s === 'string' && /^https:\/\//.test(f.s)) propre.s = f.s;
         if (typeof f.k === 'number') propre.k = f.k;
-        if (f.ec) propre.ec = true;
+        if (f.ec) { propre.ec = true; propre.b = ANNEE_EN_COURS; }
         if (f.perso) propre.perso = true;
         // Période secondaire (règne, construction…)
         if (typeof f.pl === 'string' && typeof f.pa === 'number' && typeof f.pb === 'number') {
@@ -3012,7 +3022,7 @@ function importer(fichier) {
         }
       }
       sauvegarder(); largeurs.clear(); demanderDessin(); ouvrirReglages();
-      message(valides.length + ' fiches importées, dont ' + ajoutees + ' nouvelles');
+      message(valides.length ? valides.length + (valides.length > 1 ? ' fiches importées, dont ' : ' fiche importée, dont ') + ajoutees + (ajoutees > 1 ? ' nouvelles' : ' nouvelle') : 'Sauvegarde importée');
     } catch (err) {
       message('Ce fichier n’est pas une sauvegarde de la frise.');
     }

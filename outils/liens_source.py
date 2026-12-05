@@ -657,10 +657,10 @@ LIENS = [
     (4627, 19930, 'cree'),  # Albert Einstein → L'année miraculeuse d'Einstein
     (4627, 19934, 'cree'),  # Albert Einstein → La relativité générale
     (4627, 19937),  # Albert Einstein → Le congrès Solvay de 1927
-    (4627, 19946, 'cree'),  # Albert Einstein → Le condensat de Bose-Einstein
+    (4627, 19946, 'influence'),  # Prédit en 1924-1925, obtenu en 1995 : Albert Einstein → Le condensat de Bose-Einstein
     (4629, 19933, 'cree'),  # Niels Bohr → L'atome de Bohr
     (4629, 19937),  # Niels Bohr → Le congrès Solvay de 1927
-    (4632, 19946, 'cree'),  # Satyendranath Bose → Le condensat de Bose-Einstein
+    (4632, 19946, 'influence'),  # Prédit en 1924-1925, obtenu en 1995 : Satyendranath Bose → Le condensat de Bose-Einstein
     (4633, 19940, 'cree'),  # Irène Joliot-Curie → La radioactivité artificielle
     (4634, 19424),  # Frédéric Joliot-Curie → Premier réacteur nucléaire
     (4638, 19928),  # Paul Dirac → L'électron
@@ -739,7 +739,7 @@ LIENS = [
     (7037, 9722, 'cree'),  # Louis Pasteur → Pasteur et la génération spontanée
     (7038, 9527, 'cree'),  # Dmitri Mendeleïev → Tableau périodique de Mendeleïev
     (7042, 19028, 'cree'),  # Alfred Wegener → Wegener présente la dérive des continents
-    (7042, 19043, 'cree'),  # Alfred Wegener → La tectonique des plaques
+    (7042, 19043, 'influence'),  # Dérive des continents (1912), théorie des plaques en 1968 : Alfred Wegener → La tectonique des plaques
     (7044, 8722),  # Edwin Hubble → Lancement du télescope Hubble
     (7044, 9433, 'cree'),  # Edwin Hubble → Hubble : d'autres galaxies
     # Sculpteurs
@@ -1087,7 +1087,7 @@ LIENS = [
     (19542, 19546, 'lie'),  # La 3G → La 4G
     (19546, 19549, 'lie'),  # La 4G → La 5G
     (19547, 4324, 'fin'),  # Fin du Minitel → Le Minitel
-    (19548, 19504, 'fin'),  # Fin du télégramme en France → Le télégraphe électrique anglais
+    (19548, 19504, 'lie'),  # Fin du télégramme en France → Le télégraphe électrique anglais (invention ponctuelle : pas « met fin à »)
     (19545, 4330, 'lie'),  # WhatsApp → Premier SMS
     (19541, 19550, 'lie'),  # Les téléphones satellites Iridium → Starlink
     (19528, 19535, 'lie'),  # Câble téléphonique TAT-1 → Câble en fibre optique TAT-8
@@ -1182,7 +1182,7 @@ LIENS = [
     (15332, 10827, 'lie'),  # France Gall → Ella, elle l'a
     (14901, 11108, 'cree'),  # Robert Louis Stevenson → L'Île au trésor
     (14904, 11109, 'cree'),  # Rudyard Kipling → Le Livre de la jungle
-    (14501, 11207, 'lie'),  # Le Cid → Le Cid
+    (14501, 11207, 'lie'),  # Le Cid Campeador → Le Cid (Corneille)
     (15221, 12121, 'cree'),  # Kurt Weill → L'Opéra de quat'sous
     (14417, 12125, 'lie'),  # Marlon Brando → Un tramway nommé Désir
     (15421, 12409, 'lie'),  # Kareem Abdul-Jabbar → LeBron James dépasse Kareem Abdul-Jabbar

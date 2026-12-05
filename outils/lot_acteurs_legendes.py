@@ -33,7 +33,7 @@ LOT_ACT = [
 ]
 
 LOT_LEG = [
-    (14501, LEG, 'Le Cid', '1043', '1099-07-10', True, 2, True, 'Chevalier castillan devenu seigneur de Valence ; sa légende inspire un poème épique puis Corneille.', 'u:https://fr.wikipedia.org/w/index.php?search=Le%20Cid'),
+    (14501, LEG, 'Le Cid Campeador', '1043', '1099-07-10', True, 2, True, 'Rodrigo Díaz de Vivar, chevalier castillan devenu seigneur de Valence ; sa légende inspire un poème épique puis Corneille. Naissance vers 1043.', 'u:https://fr.wikipedia.org/wiki/Rodrigo_D%C3%ADaz_de_Vivar'),
     (14502, LEG, 'La légende de Guillaume Tell', '1307', None, True, 2, False, "L'arbalétrier qui tire une pomme sur la tête de son fils : héros suisse dont l'existence n'est pas prouvée.", 'u:https://fr.wikipedia.org/w/index.php?search=Guillaume%20Tell'),
     (14503, LEG, 'Première mention de Robin des Bois', '1377', None, True, 2, False, 'Un personnage de Pierre le Laboureur connaît « les rimes de Robin Hood » : la légende circule déjà.', 'u:https://fr.wikipedia.org/w/index.php?search=Robin%20des%20Bois'),
     (14504, LEG, 'Le livre populaire de Faust', '1587', None, False, 1, False, 'Un Faust réel avait vécu au début du siècle ; ce livre raconte son pacte avec le diable.', 'u:https://fr.wikipedia.org/w/index.php?search=Faust'),

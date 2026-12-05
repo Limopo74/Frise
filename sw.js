@@ -1,5 +1,5 @@
 // Garde l'application disponible sans réseau. Changer VERSION à chaque mise à jour.
-const VERSION = 'frise-3-50';
+const VERSION = 'frise-3-51';
 const FICHIERS = ['./', 'index.html', 'style.css', 'icones.css', 'app.js', 'apprendre.js', 'catalogue.js', 'pays.js', 'liens.js', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -16,9 +16,12 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(
     // « no-cache » : le téléphone redemande toujours au site si le fichier a changé
     fetch(e.request, { cache: 'no-cache' }).then((rep) => {
-      const copie = rep.clone();
-      caches.open(VERSION).then((c) => c.put(e.request, copie));
+      // Une page d'erreur du site ne remplace jamais la bonne copie gardée
+      if (rep.ok) {
+        const copie = rep.clone();
+        caches.open(VERSION).then((c) => c.put(e.request, copie));
+      }
       return rep;
-    }).catch(() => caches.match(e.request).then((r) => r || caches.match('index.html')))
+    }).catch(() => caches.match(e.request).then((r) => r || (e.request.mode === 'navigate' ? caches.match('index.html') : Response.error())))
   );
 });

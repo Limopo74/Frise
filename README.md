@@ -4,7 +4,7 @@ Une frise chronologique sans début ni fin, qui se parcourt comme une carte.
 
 - Glisser dans tous les sens pour voyager dans le temps et entre les familles.
 - Pincer ou toucher deux fois pour zoomer, du mois jusqu’à 100 000 ans.
-- Toucher un nom montre en dessous ce qu'on peut faire : « Fiche », « Zoomer » sur sa période, « Liens » (le mode Liens). Deux appuis ouvrent directement la fiche.
+- Toucher un nom ouvre sa fiche ; un appui long zoome sur sa période. Le mode Liens se lance depuis la fiche. Deux appuis ailleurs zooment.
 - Après un grand saut (recherche, liens, zoom fort, aujourd'hui), une flèche apparaît quelques secondes à droite et ramène à la vue d'avant.
 - Sous les années, la bande du temps nomme la décennie (« années 20 »), le siècle (« XVIIe s. ») ou le millénaire. Un appui long sur une date ouvre le résumé de cette période : les événements les plus importants, les longues périodes en cours et les personnes qui vivaient alors, avec un bouton pour zoomer dessus et un autre pour parcourir tous ses événements.
 - Une fiche ouverte depuis la recherche affiche « ‹ 2 / 12 › » : les flèches, ou un glissement à gauche ou à droite sur la fiche, passent au résultat suivant ou précédent.
