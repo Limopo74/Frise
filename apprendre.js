@@ -56,6 +56,7 @@ const PICTOS = [
   [/métal|métaux|matériau/i, 'M1.5 12.5 3.5 8h9l2 4.5ZM4.8 8l1.4-3.5h3.6L11.2 8'],
   [/montre|horlog|mesure du temps|calendrier/i, 'M8 4.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7ZM6 5V1.5h4V5M6 11v3.5h4V11M8 6.5V8l1 .8'],
   // Vie quotidienne
+  [/animaux|animal/i, 'M4 6.5v.01M6.5 4v.01M9.5 4v.01M12 6.5v.01M8 8c-2.5 0-4 3-4 4.5S6 14 8 13s4 1 4-.5S10.5 8 8 8Z'],
   [/logement|habitat/i, 'M2 7.5 8 2.5l6 5M3.5 6.5v8h9v-8M6.5 14.5v-4h3v4'],
   [/fête|tradition/i, 'M3 14.5 6.5 4l5.5 5.5L3 14.5ZM9 2.5v1.5M12.5 3.5l-1 1M13.5 6.5H12M10.5 1.5l.5.5'],
   [/école|enfance|scolaire/i, 'M2.5 3.5h4.5a1 1 0 0 1 1 1v9a1 1 0 0 0-1-1H2.5ZM13.5 3.5H9a1 1 0 0 0-1 1v9a1 1 0 0 1 1-1h4.5Z'],

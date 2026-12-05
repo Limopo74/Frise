@@ -206,9 +206,13 @@ T = """
 20714 US|20715 US|20716 US|20717 US|20718 US|20719 US|20720 US|20721 FR|20722 US|20723 US|20724 US|20725 GB|20726 IT
 20727 US|20728 US|20729 DE|20730 US|20731 US|20732 US|20733 US|20734 US|20735 FR|20736 US|20737 HU|20738 US|20739 US
 20740 US|20741 FR|20742 FR|20743 US|20744 US|20745 SE|20746 US|20747 DE|20748 US|20749 IL|20750 US
+20801 DE|20802 TR|20803 TR|20804 CY|20805 EG|20806 PE|20807 PE|20808 EG|20809 TH|20810 EG|20811 IT|20812 CN|20813 FR
+20814 FR|20815 FR|20816 FR|20817 CH|20818 GB|20819 FR|20820 FR|20821 GB|20822 GB|20823 GB|20824 GB|20825 GB|20826 GB
+20827 GB|20828 FR|20829 BE|20830 DE|20831 US|20832 FR|20833 FR|20834 US|20835 SY|20836 JP|20837 US|20838 US|20839 US
+20840 US|20841 FR|20842 FR|20843 FR|20844 FR|20845 KR|20846 JP|20847 FR|20848 FR|20849 FR|20850 GB
 """
 
-NOMS = {
+NOMS = {'CY': 'Chypre', 
  'AE': 'Émirats arabes unis', 'AF': 'Afghanistan', 'AR': 'Argentine', 'AT': 'Autriche', 'AU': 'Australie', 'BA': 'Bosnie-Herzégovine',
  'BD': 'Bangladesh', 'BE': 'Belgique', 'BF': 'Burkina Faso', 'BR': 'Brésil', 'BY': 'Biélorussie', 'CA': 'Canada', 'MT': 'Malte', 'AM': 'Arménie', 'GA': 'Gabon', 'SI': 'Slovénie', 'KW': 'Koweït', 'NC': 'Nouvelle-Calédonie', 'PF': 'Polynésie française', 'LT': 'Lituanie', 'EE': 'Estonie', 'LV': 'Lettonie', 'BJ': 'Bénin', 'NI': 'Nicaragua', 'SV': 'Salvador', 'LR': 'Liberia', 'MM': 'Birmanie', 'AO': 'Angola', 'GT': 'Guatemala', 'PS': 'Palestine', 'SG': 'Singapour', 'MN': 'Mongolie', 'NE': 'Niger', 'ET': 'Éthiopie', 'GH': 'Ghana', 'LK': 'Sri Lanka', 'PH': 'Philippines', 'LY': 'Libye', 'CO': 'Colombie', 'NG': 'Nigeria', 'MC': 'Monaco', 'SN': 'Sénégal', 'BH': 'Bahreïn', 'KP': 'Corée du Nord', 'UY': 'Uruguay', 'QA': 'Qatar', 'LU': 'Luxembourg', 'IS': 'Islande', 'NP': 'Népal', 'IQ': 'Irak', 'NZ': 'Nouvelle-Zélande', 'CD': 'Congo (RDC)',
  'CH': 'Suisse', 'CI': 'Côte d’Ivoire', 'CL': 'Chili', 'CN': 'Chine', 'CZ': 'Tchéquie', 'DE': 'Allemagne', 'DK': 'Danemark',
