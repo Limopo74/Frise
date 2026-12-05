@@ -52,7 +52,7 @@ LOT_GC = [
     (1481, GC, 'Crise russe', '1998-08-17', None, False, 1, False, "La Russie dévalue le rouble et cesse de payer sa dette.", wp('Crise financière russe de 1998')),
     (1482, GC, 'Éclatement de la bulle Internet', '2000-03-10', '2002-10', False, 2, False, "Les actions des jeunes entreprises du Web s'effondrent ; le Nasdaq perd près de 80 %.", wp('Bulle Internet')),
     (1483, GC, 'Crise argentine', '2001-12', '2002', False, 1, False, "Comptes bancaires gelés, émeutes, défaut de paiement : l'Argentine s'effondre.", wp('Crise économique argentine')),
-    (1484, GC, 'Hyperinflation au Zimbabwe', '2007', '2009', False, 1, False, "La banque centrale imprime un billet de 100 000 milliards de dollars zimbabwéens.", wp('Hyperinflation au Zimbabwe')),
+    (1484, GC, 'Hyperinflation au Zimbabwe', '2007', '2009', False, 1, False, "Les prix s'envolent ; en 2009, la banque centrale imprime un billet de 100 000 milliards de dollars zimbabwéens.", wp('Hyperinflation au Zimbabwe')),
     (1485, GC, 'Crise des subprimes', '2007-08-09', '2009', False, 3, False, "Des crédits immobiliers américains trop risqués font tomber les banques ; la pire crise depuis 1929.", wp('Crise des subprimes')),
     (1486, GC, 'Crise de la dette grecque', '2009-10', '2018-08-20', False, 2, False, "La Grèce cache l'ampleur de son déficit ; trois plans d'aide européens et des années d'austérité.", wp('Crise de la dette publique grecque')),
     (1487, GC, 'Hyperinflation au Venezuela', '2016', '2021', False, 1, False, "Après la chute du pétrole, les prix explosent ; des millions de Vénézuéliens émigrent.", wp('Crise au Venezuela hyperinflation')),

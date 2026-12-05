@@ -32,7 +32,7 @@ LOT_AS = [
     (9418, AS, 'Vitesse de la lumière', '1676', None, False, 2, False, "Ole Rømer, à Paris, observe les retards des lunes de Jupiter : la lumière ne voyage pas instantanément.", wp('Ole Christensen Rømer')),
     (9419, AS, 'Newton et la gravitation universelle', '1687-07-05', None, False, 4, False, "Dans les Principia, la même force fait tomber la pomme et tourner la Lune.", wp('Philosophiæ naturalis principia mathematica')),
     (9420, AS, 'Jantar Mantar de Jaipur', '1734', None, False, 1, False, "Observatoire de pierre aux instruments géants du maharaja Jai Singh II, en Inde.", wp('Jantar Mantar (Jaipur)')),
-    (9421, AS, 'Retour de la comète de Halley', '1759', None, False, 2, False, "Elle revient comme Halley l'avait calculé, seize ans après sa mort : la gravitation de Newton est confirmée.", wp('Comète de Halley')),
+    (9421, AS, 'Retour de la comète de Halley', '1759', None, False, 2, False, "Elle revient comme Halley l'avait calculé, dix-sept ans après sa mort : la gravitation de Newton est confirmée.", wp('Comète de Halley')),
     (9422, AS, 'Catalogue de Messier', '1774', None, False, 1, False, "Charles Messier recense les objets flous du ciel pour ne pas les confondre avec des comètes.", wp('Catalogue de Messier')),
     (9423, AS, "Découverte d'Uranus", '1781-03-13', None, False, 2, False, "William Herschel trouve la première planète inconnue des Anciens.", wp('Uranus (planète)')),
     (9424, AS, 'Découverte de Cérès', '1801-01-01', None, False, 1, False, "Giuseppe Piazzi découvre le premier astéroïde, entre Mars et Jupiter.", wp('(1) Cérès')),

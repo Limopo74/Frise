@@ -849,7 +849,7 @@ FICHES += [
     (503, JO, "Jeux d'hiver de Cortina d'Ampezzo 1956", '1956-01-26', '1956-02-05', False, 1, False, "Premiers Jeux d'hiver télévisés.", 'jo_liste'),
     (504, JO, "Jeux d'été de Melbourne 1956", '1956-11-22', '1956-12-08', False, 1, False, "Premiers Jeux de l'hémisphère sud ; équitation courue à Stockholm.", 'jo_liste'),
     (505, JO, "Jeux d'hiver de Squaw Valley 1960", '1960-02-18', '1960-02-28', False, 1, False, 'Premiers résultats calculés par ordinateur.', 'jo_liste'),
-    (506, JO, "Jeux d'été de Rome 1960", '1960-08-27', '1960-09-11', False, 1, False, 'Abebe Bikila gagne le marathon pieds nus.', 'jo_liste'),
+    (506, JO, "Jeux d'été de Rome 1960", '1960-08-25', '1960-09-11', False, 1, False, 'Abebe Bikila gagne le marathon pieds nus.', 'jo_liste'),
     (507, JO, "Jeux d'hiver d'Innsbruck 1964", '1964-01-29', '1964-02-09', False, 1, False, 'Luge au programme pour la première fois.', 'jo_liste'),
     (508, JO, "Jeux d'été de Tokyo 1964", '1964-10-10', '1964-10-24', False, 2, False, 'Premiers Jeux en Asie.', 'jo_liste'),
     (509, JO, "Jeux d'hiver de Grenoble 1968", '1968-02-06', '1968-02-18', False, 2, False, 'Triplé de Jean-Claude Killy en ski alpin.', 'jo_liste'),

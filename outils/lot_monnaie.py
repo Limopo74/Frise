@@ -36,7 +36,7 @@ LOT_MO = [
     (19822, MO, "L'accord de Buttonwood", '1792-05-17', None, False, 2, False, "Sous un platane de Wall Street, 24 courtiers fondent ce qui deviendra la Bourse de New York.", wp('New York Stock Exchange')),
     (19823, MO, 'Création de la Banque de France', '1800-01-18', None, False, 2, False, "Voulue par Bonaparte pour remettre de l'ordre dans la monnaie après la Révolution.", wp('Banque de France')),
     (19824, MO, 'Le franc germinal', '1803-03-28', None, False, 2, False, "Un franc vaut 5 grammes d'argent : sa valeur reste stable plus d'un siècle.", wp('Franc germinal')),
-    (19825, MO, "La caisse d'épargne de Paris", '1818-05-22', None, False, 1, False, "Pour que les ouvriers mettent de côté ; le livret A naîtra en 1845.", wp("Caisse d'épargne")),
+    (19825, MO, "La caisse d'épargne de Paris", '1818-05-22', None, False, 1, False, "Pour que les ouvriers mettent de côté ; son livret d'épargne est l'ancêtre du livret A.", wp("Caisse d'épargne")),
     (19826, MO, "L'étalon-or britannique", '1821', None, False, 2, False, "La livre sterling est convertible en or ; le monde entier suivra au XIXe siècle.", wp('Étalon-or')),
     (19827, MO, "L'Union latine", '1865-12-23', None, False, 1, False, "France, Belgique, Italie et Suisse frappent des pièces de même valeur, ancêtre lointain de l'euro.", wp('Union latine')),
     (19828, MO, 'Le Capital de Marx', '1867-09-14', None, False, 3, False, "Premier livre de sa critique du capitalisme et de l'exploitation des ouvriers.", wp('Le Capital')),
