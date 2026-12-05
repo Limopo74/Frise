@@ -3,7 +3,7 @@ ESP = 'Espions et affaires d\'espionnage'
 MIG = 'Grandes migrations et exodes'
 
 LOT_ESP = [
-    (13801, ESP, 'Charles Schulmeister', '1770-08-05', '1853-05-08', False, 1, True, 'Contrebandier alsacien devenu le grand espion de Napoléon ; il trompe les Autrichiens avant la victoire d'Ulm en 1805.', 'u:https://fr.wikipedia.org/w/index.php?search=Charles-Louis%20Schulmeister'),
+    (13801, ESP, 'Charles Schulmeister', '1770-08-05', '1853-05-08', False, 1, True, "Contrebandier alsacien devenu le grand espion de Napoléon ; il trompe les Autrichiens avant la victoire d'Ulm en 1805.", 'u:https://fr.wikipedia.org/w/index.php?search=Charles-Louis%20Schulmeister'),
     (13802, ESP, 'Richard Sorge', '1895-10-04', '1944-11-07', False, 2, True, "Espion soviétique à Tokyo ; il annonce à Staline l'attaque allemande de 1941, sans être cru. Pendu par les Japonais.", 'u:https://fr.wikipedia.org/w/index.php?search=Richard%20Sorge'),
     (13803, ESP, 'Virginia Hall', '1906-04-06', '1982-07-08', False, 1, True, 'Agente américaine des services secrets britanniques en France occupée, malgré une jambe de bois.', 'u:https://fr.wikipedia.org/w/index.php?search=Virginia%20Hall'),
     (13804, ESP, 'Juan Pujol, dit Garbo', '1912-02-14', '1988-10-10', False, 1, True, 'Agent double espagnol qui fait croire aux Allemands que le Débarquement aura lieu dans le Pas-de-Calais.', 'u:https://fr.wikipedia.org/w/index.php?search=Juan%20Pujol%20Garc%C3%ADa'),
