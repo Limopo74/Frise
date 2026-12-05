@@ -1026,4 +1026,39 @@ LIENS = [
     (16019, 377, 'cree'),  # César Pelli → Tours Petronas
     (16020, 10615, 'cree'),  # Gae Aulenti → Musée d'Orsay
     (16021, 373, 'cree'),  # Johan Otto von Spreckelsen → Grande Arche de la Défense
+    # Lot 8 (5 décembre 2026) : religions, fêtes et papes reliés entre eux et à leurs lieux, vérifiés à la main.
+    (16002, 4703, 'lie'),  # Nabuchodonosor II → Destruction du Temple de Jérusalem par Babylone
+    (4703, 4707, 'lie'),  # Destruction du Temple de Jérusalem par Babylone → Second Temple de Jérusalem
+    (4706, 4709, 'lie'),  # Bouddha → Ashoka diffuse le bouddhisme
+    (4706, 4717, 'lie'),  # Bouddha → Le bouddhisme arrive au Japon
+    (4706, 407, 'lie'),  # Bouddha → Borobudur
+    (4710, 4711, 'lie'),  # Jésus de Nazareth → Paul de Tarse
+    (4710, 20307, 'lie'),  # Jésus de Nazareth → Noël le 25 décembre
+    (4710, 20306, 'lie'),  # Jésus de Nazareth → La date de Pâques
+    (4713, 20306, 'lie'),  # Concile de Nicée → La date de Pâques
+    (4718, 4720, 'lie'),  # Mahomet → Le Coran mis par écrit sous Othman
+    (4729, 4730, 'lie'),  # Martin Luther → Jean Calvin
+    (4728, 4732, 'lie'),  # Les 95 thèses de Luther → Concile de Trente
+    (14611, 4740, 'lie'),  # Jean XXIII → Concile Vatican II
+    (4727, 424, 'lie'),  # Guru Nanak, fondateur du sikhisme → Temple d'or d'Amritsar
+    (20304, 4707, 'lie'),  # Hanoukka → Second Temple de Jérusalem
+    (20315, 20307, 'lie'),  # Le sapin de Noël → Noël le 25 décembre
+    (20323, 20307, 'lie'),  # Première carte de Noël → Noël le 25 décembre
+    (20332, 20307, 'lie'),  # Le calendrier de l'Avent → Noël le 25 décembre
+    (20321, 20336, 'lie'),  # Le Père Noël en traîneau → Le Père Noël en rouge de Coca-Cola
+    (20327, 20306, 'lie'),  # Les œufs de Pâques en chocolat → La date de Pâques
+    (20328, 9807, 'lie'),  # Le 14 Juillet, fête nationale → Prise de la Bastille
+    (20329, 20316, 'lie'),  # Le 1er Mai → Le muguet du 1er mai
+    (20350, 8813, 'lie'),  # Juneteenth, fête fédérale → Abolition de l'esclavage aux États-Unis
+    (20350, 3016, 'lie'),  # Juneteenth, fête fédérale → Guerre de Sécession
+    (20318, 20342, 'lie'),  # Le premier Thanksgiving → Le Black Friday
+    (14601, 4710, 'lie'),  # Martyre de l'apôtre Pierre → Jésus de Nazareth
+    (14601, 6407, 'lie'),  # Martyre de l'apôtre Pierre → Néron
+    (14602, 14306, 'lie'),  # Léon le Grand face à Attila → Attila
+    (14606, 342, 'lie'),  # La papauté d'Avignon → Palais des papes d'Avignon
+    (14606, 14607, 'lie'),  # La papauté d'Avignon → Grand Schisme d'Occident
+    (14608, 10506, 'lie'),  # Jules II → Le plafond de la chapelle Sixtine
+    (14608, 422, 'lie'),  # Jules II → Basilique Saint-Pierre de Rome
+    (14610, 6327, 'lie'),  # Accords du Latran → Benito Mussolini
+    (14605, 3006, 'lie'),  # Innocent III → Croisades
 ]
