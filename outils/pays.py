@@ -287,6 +287,8 @@ from lot_poetes_pirates import PAYS_PRP  # noqa: E402
 T += PAYS_PRP
 from lot_mouvements_musicals import PAYS_MCA  # noqa: E402
 T += PAYS_MCA
+from lot_jardins_prix import PAYS_JPN  # noqa: E402
+T += PAYS_JPN
 
 def lire():
     pays = {}
