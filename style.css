@@ -120,6 +120,11 @@ body.en-route #voile.ouvert { opacity: 0; }
 #feuille.fenetre #poignee { display: none; }
 #feuille.fenetre #fermer { top: 12px; right: 12px; }
 #feuille.fenetre #contenu { min-height: 0; scroll-padding-top: 52px; }
+/* Trois niveaux : grand (presque tout l'écran), moyen, réduit (la ligne du titre seule) */
+#feuille.grand:not(.fenetre) { height: calc(100dvh - 64px * var(--ech, 1) - env(safe-area-inset-top)); max-height: none; }
+#feuille.reduit.ouvert { transform: translateY(calc(100% - 62px)); box-shadow: 0 -4px 14px rgba(0, 0, 0, .16); }
+#feuille.reduit #contenu { overflow: hidden; }
+#feuille.reduit #contenu * { cursor: pointer; }
 #poignee { height: 24px; flex: none; display: flex; align-items: center; justify-content: center; touch-action: none; cursor: grab; }
 #poignee span { width: 42px; height: 4px; border-radius: 2px; background: var(--gris); opacity: .5; }
 #fermer {

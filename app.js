@@ -56,7 +56,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.44 du 5 décembre 2026';
+const VERSION_APPLI = '3.45 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -726,7 +726,7 @@ function dessinerFrise(maintenant) {
   // Une fiche ouverte monte du bas : le ruban se pose au-dessus d'elle, pour garder les vies en vue
   const basRuban = Math.max(hautZone + 140, Math.min(basZone, basFeuille(), basBarreLiens()));
   // Au-dessus d'une feuille, la place est comptée : le ruban en prend au moins les trois cinquièmes
-  const part = basRuban < basZone ? Math.max(0.6, partVies()) : partVies();
+  const part = basRuban < basZone && niveauFeuille !== 'reduit' ? Math.max(0.6, partVies()) : partVies();
   const hautVies = rubanActif() ? Math.max(POIGNEE_VIES, Math.round((basRuban - hautZone) * part)) : 0;
   const basCouloirs = basRuban - hautVies;
   const masquees = new Set(reglages.masquees);
@@ -1299,6 +1299,18 @@ const HORS_RUBAN = new Set(['Grandes entreprises', 'Grands journaux', 'Bandes de
 function estLongue(f) { return !f.p && f.b != null && f.b - f.a >= DUREE_LONGUE && !HORS_RUBAN.has(f.r); }
 function dansRuban(f) { return rubanActif() && (f.p || estLongue(f)); }
 // Part de la hauteur donnée au ruban ; une très petite part ne laisse que la poignée
+const NIVEAUX_VIES = [0, 0.3, 0.7];
+// Le ruban glisse jusqu'à son niveau
+function caleVies(cible) {
+  const p0 = partVies(), t0 = performance.now();
+  const pas = (m) => {
+    const k = Math.min(1, (m - t0) / 180), e = 1 - Math.pow(1 - k, 3);
+    reglages.partVies = p0 + (cible - p0) * e;
+    dessiner(m);
+    if (k < 1) requestAnimationFrame(pas); else { reglages.partVies = cible; sauvegarder(); demanderDessin(); }
+  };
+  requestAnimationFrame(pas);
+}
 function partVies() { return typeof reglages.partVies === 'number' ? Math.max(0, Math.min(0.85, reglages.partVies)) : 0.3; }
 
 // Fiches à dessiner : une liste par famille, ou une seule liste si les familles sont mêlées
@@ -1645,7 +1657,7 @@ toile.addEventListener('pointerdown', (e) => {
     geste = { mode: 'glisse', x0: (e.clientX / ECH), y0: yP, c0: vue.c, oy0: vue.oy };
     // Ruban : la poignée change sa hauteur, le reste le fait défiler sans bouger les familles
     if (dansZoneVies(yP)) {
-      if (yP < zoneVies.haut + zoneVies.ph) geste = { mode: 'poignee', y0: yP, part0: partVies(), total: H - BANDE - BAS - HAUT_VIE - (reglages.sansEpoques ? 0 : HAUT_EPOQUES) };
+      if (yP < zoneVies.haut + zoneVies.ph) geste = { mode: 'poignee', y0: yP, t0: performance.now(), part0: partVies(), suivi: [], total: H - BANDE - BAS - HAUT_VIE - (reglages.sansEpoques ? 0 : HAUT_EPOQUES) };
       else { geste.ruban = true; geste.oyV0 = vue.oyV; }
     }
     trace = [{ t: performance.now(), x: (e.clientX / ECH), y: ((e.clientY - toileHaut) / ECH) }];
@@ -1682,6 +1694,7 @@ toile.addEventListener('pointermove', (e) => {
     aBouge = true;
     clearTimeout(minuterieLong);
     reglages.partVies = Math.max(0, Math.min(0.85, geste.part0 - dy / Math.max(100, geste.total)));
+    geste.suivi.push({ t: performance.now(), y: dy }); if (geste.suivi.length > 6) geste.suivi.shift();
     demanderDessin();
   } else if (pointeurs.size >= 2 && geste.mode === 'pince') {
     const [a, b] = [...pointeurs.values()];
@@ -1704,9 +1717,19 @@ function finPointeur(e) {
   if (geste && geste.mode === 'poignee' && pointeurs.size === 1) {
     pointeurs.delete(e.pointerId);
     // Un appui sur la poignée : traits fins ou noms
-    if (!aBouge && e.type === 'pointerup') reglages.partVies = partVies() >= 0.5 ? 0.3 : 0.7;
+    let cible;
+    if (!aBouge) cible = e.type === 'pointerup' ? (partVies() >= 0.5 ? 0.3 : 0.7) : partVies();
+    else {
+      // Trois niveaux : poignée seule, traits fins, noms. Un geste vif passe au suivant, sinon le plus proche.
+      const s = geste.suivi, a = s[0], b = s[s.length - 1];
+      const v = s.length > 1 && b.t > a.t ? (b.y - a.y) / (b.t - a.t) : 0;
+      const depart = NIVEAUX_VIES.reduce((m, n) => Math.abs(n - geste.part0) < Math.abs(m - geste.part0) ? n : m);
+      const i = NIVEAUX_VIES.indexOf(depart);
+      if (Math.abs(v) > 0.5) cible = NIVEAUX_VIES[Math.max(0, Math.min(NIVEAUX_VIES.length - 1, i + (v > 0 ? -1 : 1)))];
+      else cible = NIVEAUX_VIES.reduce((m, n) => Math.abs(n - partVies()) < Math.abs(m - partVies()) ? n : m);
+    }
     geste = null; aBouge = false;
-    sauvegarder(); demanderDessin();
+    caleVies(cible);
     return;
   }
   pointeurs.delete(e.pointerId);
@@ -1989,6 +2012,10 @@ const feuille = document.getElementById('feuille');
 const contenu = document.getElementById('contenu');
 const voile = document.getElementById('voile');
 let feuilleType = null;
+// Niveau de la feuille du bas (voir la poignée plus bas)
+const NIVEAUX = ['grand', 'moyen', 'reduit'];
+const HAUT_REDUIT = 62;
+let niveauFeuille = 'moyen', hautMoyen = 300;
 
 // Les réglages s'ouvrent dans une fenêtre au centre ; le reste monte du bas
 let feuilleOuverteA = 0;
@@ -2009,6 +2036,8 @@ function ouvrirFeuille(type, html) {
   const quitteFamilles = feuilleType === 'familles' && type !== 'familles';
   // Le panneau des familles redessiné sur lui-même garde sa position
   const garder = type === 'familles' && feuilleType === 'familles' ? contenu.scrollTop : 0;
+  // Une autre feuille, ou une feuille réduite qui reçoit du nouveau : niveau moyen
+  if (fenetre || type !== feuilleType || niveauFeuille === 'reduit') poserNiveau('moyen');
   feuilleType = type;
   if (quitteFamilles) apresPanneauFamilles();
   contenu.innerHTML = html;
@@ -2016,7 +2045,7 @@ function ouvrirFeuille(type, html) {
   void feuille.offsetHeight;
   feuille.classList.add('ouvert'); feuille.setAttribute('aria-hidden', 'false');
   suivreFeuille();
-  voile.classList.add('ouvert');
+  voile.classList.toggle('ouvert', niveauFeuille !== 'reduit');
   synchroRetour();
 }
 // Saisie en cours : le premier geste de fermeture prévient, le second abandonne la fiche
@@ -2041,7 +2070,7 @@ function fermerFeuille() {
   feuille.classList.remove('ouvert'); feuille.setAttribute('aria-hidden', 'true');
   voile.classList.remove('ouvert');
   feuille.style.transform = '';
-  suivreFeuille();
+  poserNiveau('moyen');
 }
 // Bouton Retour du téléphone : il ferme ce qui est ouvert, ou revient à la fiche d'avant,
 // au lieu de quitter l'appli. Une seule entrée d'historique tant que quelque chose est ouvert ;
@@ -2078,25 +2107,68 @@ voile.addEventListener('click', () => {
 });
 document.getElementById('fermer').addEventListener('click', fermerSiPossible);
 
-// Faire glisser la poignée vers le bas ferme la feuille
+// Trois niveaux pour la feuille du bas : grand, moyen, réduit (la ligne du titre seule, la frise reste utilisable).
+// On tire la poignée : elle se cale sur le niveau le plus proche ; un geste vif passe au niveau suivant.
+// Sous le niveau réduit, la feuille se ferme. Un appui sur la poignée : moyen ↔ grand ; sur une feuille réduite : moyen.
+function hautGrand() { return feuille.classList.contains('grand') ? feuille.offsetHeight : Math.round(innerHeight * 0.88); }
+function poserNiveau(n) {
+  if (feuille.classList.contains('fenetre')) n = 'moyen';
+  if (niveauFeuille === 'moyen' && n !== 'moyen' && feuille.classList.contains('ouvert')) hautMoyen = feuille.offsetHeight;
+  niveauFeuille = n;
+  feuille.classList.toggle('grand', n === 'grand');
+  feuille.classList.toggle('reduit', n === 'reduit');
+  // Réduite, la feuille laisse la frise libre : pas de voile
+  if (feuilleType) voile.classList.toggle('ouvert', n !== 'reduit');
+  suivreFeuille();
+}
 const poignee = document.getElementById('poignee');
-let yPoignee = null;
-poignee.addEventListener('pointerdown', (e) => { yPoignee = e.clientY; poignee.setPointerCapture(e.pointerId); feuille.classList.add('glisse'); });
+let tirage = null;
+poignee.addEventListener('pointerdown', (e) => {
+  if (feuille.classList.contains('fenetre')) return;
+  if (niveauFeuille === 'moyen') hautMoyen = feuille.offsetHeight;
+  const h = feuille.offsetHeight;
+  tirage = { y0: e.clientY, h, vu0: niveauFeuille === 'reduit' ? HAUT_REDUIT : h, trace: [{ t: performance.now(), y: e.clientY }] };
+  poignee.setPointerCapture(e.pointerId); feuille.classList.add('glisse');
+});
 poignee.addEventListener('pointermove', (e) => {
-  if (yPoignee == null) return;
-  feuille.style.transform = 'translateY(' + Math.max(0, e.clientY - yPoignee) + 'px)';
+  if (!tirage) return;
+  const dy = e.clientY - tirage.y0;
+  tirage.trace.push({ t: performance.now(), y: e.clientY }); if (tirage.trace.length > 6) tirage.trace.shift();
+  const vu = Math.max(0, tirage.vu0 - dy);
+  // Plus haut que la feuille elle-même : on l'allonge ; plus bas : on la fait descendre
+  if (vu > tirage.h && niveauFeuille !== 'grand') { feuille.style.height = Math.min(hautGrand(), vu) + 'px'; feuille.style.maxHeight = 'none'; feuille.style.transform = 'translateY(0)'; }
+  else { feuille.style.height = ''; feuille.style.maxHeight = ''; feuille.style.transform = 'translateY(' + Math.max(0, tirage.h - vu) + 'px)'; }
   demanderDessin();
 });
 function finPoignee(e) {
-  if (yPoignee == null) return;
-  const dy = e.clientY - yPoignee;
-  yPoignee = null;
+  if (!tirage) return;
+  const t = tirage; tirage = null;
+  const dy = e.clientY - t.y0;
+  const a = t.trace[0], b = t.trace[t.trace.length - 1];
+  const vitesse = b.t - a.t > 0 ? (b.y - a.y) / (b.t - a.t) : 0;
   feuille.classList.remove('glisse');
-  feuille.style.transform = '';
-  if (dy > 60) fermerSiPossible();
+  feuille.style.transform = ''; feuille.style.height = ''; feuille.style.maxHeight = '';
+  const i = NIVEAUX.indexOf(niveauFeuille);
+  let cible;
+  if (Math.abs(dy) < 8) cible = niveauFeuille === 'moyen' ? 'grand' : 'moyen';
+  else if (Math.abs(vitesse) > 0.6) cible = vitesse > 0 ? NIVEAUX[i + 1] || 'ferme' : NIVEAUX[Math.max(0, i - 1)];
+  else {
+    // Le niveau le plus proche de la hauteur laissée visible
+    const vu = t.vu0 - dy;
+    const hauteurs = { grand: hautGrand(), moyen: hautMoyen, reduit: HAUT_REDUIT, ferme: 0 };
+    cible = Object.keys(hauteurs).reduce((m, k) => Math.abs(hauteurs[k] - vu) < Math.abs(hauteurs[m] - vu) ? k : m, 'moyen');
+  }
+  if (cible === 'ferme') { fermerSiPossible(); return; }
+  poserNiveau(cible);
 }
 poignee.addEventListener('pointerup', finPoignee);
 poignee.addEventListener('pointercancel', finPoignee);
+// Feuille réduite : un appui n'importe où dessus (sauf ×) la remonte, sans déclencher ce qu'il y a dessous
+feuille.addEventListener('click', (e) => {
+  if (niveauFeuille !== 'reduit' || e.target.closest('#fermer') || e.target.closest('#poignee')) return;
+  e.preventDefault(); e.stopPropagation();
+  poserNiveau('moyen');
+}, true);
 
 const echapper = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -2267,7 +2339,7 @@ function viserFiche(f, voyage) {
   // Une durée remplit environ les deux tiers de l'écran ; un événement : une trentaine d'années autour
   let s1 = Math.max(1.5, duree > 0.5 ? duree * 1.5 : Math.min(vue.s, 30));
   // Partie de l'écran encore visible au-dessus de la fiche
-  const hautFeuille = feuille.classList.contains('ouvert') ? feuille.offsetHeight / ECH : 0;
+  const hautFeuille = feuille.classList.contains('ouvert') ? (niveauFeuille === 'reduit' ? HAUT_REDUIT : feuille.offsetHeight) / ECH : 0;
   const basVisible = Math.max(H * 0.35, H - hautFeuille);
   // En vertical, le temps descend : la période doit tenir dans la partie visible au-dessus de la fiche
   if (VERTICAL && duree > 0.5) s1 = Math.max(s1, duree * longueurUtile() / Math.max(80, basVisible - 50));
@@ -3178,14 +3250,15 @@ const RUBRIQUES_AIDE = [
     'Un appui souligne un nom et montre en dessous : Fiche, Zoomer, Liens. Ses fiches liées restent nettes, le reste pâlit, et un fil les relie. Deux appuis ouvrent sa fiche. Un appui long zoome sur sa période.',
     'La fiche montre les dates, le texte, la source, les liens et qui vivait au même moment. « Voir son époque » referme la fiche et place la frise sur elle.',
     'Toucher un lien fait voyager la frise jusqu’à la fiche liée. Un appui arrête le trajet.',
-    'Le bouton Retour du téléphone, ou la flèche en haut de la fiche, ramène à la fiche d’avant.']],
+    'Le bouton Retour du téléphone, ou la flèche en haut de la fiche, ramène à la fiche d’avant.',
+    'Une fiche ou un panneau qui monte du bas a trois hauteurs : tirez sa poignée vers le haut pour l’agrandir, vers le bas pour ne garder que son titre et retrouver la frise. Touchez le titre pour la faire remonter ; tirez encore vers le bas pour la fermer.']],
   ['horloge', 'Se repérer dans le temps', 'Bande des années, période affichée, résumé', [
     'Sous les années, la bande du temps nomme la décennie, le siècle ou le millénaire.',
     'En bas à gauche, la période affichée reste écrite. Touchez-la pour voir sa place dans le temps entier et choisir une autre époque.',
     'Un appui long sur une date ouvre le résumé de la période : les grands événements, les longues périodes en cours et les personnes qui vivaient alors.']],
   ['personnes', 'Le ruban des vies', 'Personnes et longues périodes au-dessus des années', [
     'Temps en bas, les personnes et ce qui dure 30 ans ou plus (empires, courants, guerres longues) sont rangés en traits fins au-dessus des années, par date de naissance.',
-    'Tirez la poignée du ruban, ou touchez-la, pour passer des traits aux noms.',
+    'Tirez la poignée du ruban : il se cale sur trois hauteurs, poignée seule, traits fins ou noms. Un appui passe des traits aux noms.',
     'Toucher un événement allume les vies qui le traversent.',
     'Les entreprises, journaux, BD, groupes et modèles de voitures restent dans leur famille. Réglages › Frise pour retirer le ruban.']],
   ['couches', 'Les familles', 'Rail de gauche, filtres, épingles', [
