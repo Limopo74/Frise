@@ -543,3 +543,10 @@ body.mode-liens #zoom, body.mode-liens #theme-actif { display: none; }
 @media (prefers-reduced-motion: reduce) { #actions-nom { animation: none; } }
 #bt-revenir { margin-bottom: 6px; }
 body:not(.bas):not(.vertical) #bt-revenir { margin: 0 6px 0 0; }
+
+/* Noms sous les icônes (premières ouvertures, ou réglage « Toujours ») */
+#icones .libelle { display: none; }
+body.libelles #icones button { flex-direction: column; gap: 2px; }
+body.libelles #icones .libelle { display: block; font-size: 10px; line-height: 12px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
+body.libelles #icones svg { width: 19px; height: 19px; }
+body.libelles:not(.bas):not(.vertical) #icones button { width: 58px; }

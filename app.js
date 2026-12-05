@@ -56,7 +56,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.38 du 5 décembre 2026';
+const VERSION_APPLI = '3.39 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -2689,6 +2689,7 @@ function ouvrirReglages() {
       choixSegments('r-theme', 'Apparence', [['', 'Auto'], ['clair', 'Clair'], ['sombre', 'Sombre']], reglages.theme || '') +
       choixSegments('r-sens', 'Sens de la frise', [['auto', 'Auto'], ['bas', 'Temps en bas'], ['vertical', 'Temps qui descend'], ['horizontal', 'Téléphone couché']], reglages.sens) +
       '<p class="aide">« Auto » garde le temps en bas, téléphone droit ou couché. « Temps qui descend » range les années de haut en bas, à gauche.</p>' +
+      choixSegments('r-libelles', 'Noms sous les icônes', [['', 'Au début'], ['oui', 'Toujours'], ['non', 'Jamais']], reglages.libelles || '') +
       choixSegments('r-taille', 'Taille du texte', [['petit', 'Petit'], ['normal', 'Normal'], ['grand', 'Grand']], reglages.taille || 'normal')) +
 
     section('frise', 'couches', 'Frise',
@@ -2758,6 +2759,7 @@ function ouvrirReglages() {
 
   brancherSegments('r-theme', (v) => { reglages.theme = v; appliquerTheme(); lireCouleurs(); });
   brancherSegments('r-sens', (v) => { reglages.sens = v; vue.oy = 0; appliquerSens(); borner(); memoriserVue(); });
+  brancherSegments('r-libelles', (v) => { reglages.libelles = v; appliquerLibelles(); });
   brancherSegments('r-taille', (v) => { reglages.taille = v; largeurs.clear(); coupes.clear(); redimensionner(); });
   brancherSegments('r-densite', (v) => { reglages.densite = v; });
   brancherSegments('r-melange', (v) => { reglages.melange = v === '1'; vue.oy = 0; });
@@ -2814,6 +2816,7 @@ function ouvrirReglages() {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
     Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: false, masquees: [], rubMasquees: [], sansPersonnages: false, sansRuban: false, partVies: 0.3, epinglees: [] });
     delete reglages.themeFiches; majTheme();
+    delete reglages.libelles; appliquerLibelles();
     vue.oy = 0;
     appliquerTheme(); lireCouleurs(); largeurs.clear(); coupes.clear(); redimensionner(); borner(); appliquerBoutonsZoom();
     sauvegarder(); ouvrirReglages();
@@ -3048,6 +3051,16 @@ function zoomAuBout(plus) {
 // Le calendrier reste, même sans les boutons + et −
 function appliquerBoutonsZoom() { document.body.classList.toggle('sans-zoom', !!reglages.sansBoutonsZoom); }
 appliquerBoutonsZoom();
+// Noms sous les icônes du haut : pendant les 5 premières ouvertures, puis les icônes seules (réglable)
+reglages.ouvertures = (reglages.ouvertures || 0) + 1;
+sauvegarder();
+function appliquerLibelles() {
+  const oui = reglages.libelles === 'oui' || (reglages.libelles !== 'non' && reglages.ouvertures <= 5);
+  if (document.body.classList.contains('libelles') === oui) return;
+  document.body.classList.toggle('libelles', oui);
+  appliquerSens();
+}
+appliquerLibelles();
 btAujourdhui.onclick = () => zoomerAnime(centreAxe(), 1, vue.s, ANNEE_EN_COURS - vue.s * 0.3);
 
 /* ---------- Actions sur un nom choisi : un appui les montre sous le nom ---------- */
