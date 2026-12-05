@@ -848,4 +848,21 @@ LIENS = [
     (3111, 3036, 'episode'),  # Siège de Marioupol → Invasion de l'Ukraine par la Russie
     (3112, 3037, 'debut'),  # Attaque du Hamas contre Israël → Guerre Israël-Hamas
     (3113, 3039, 'episode'),  # Mémorandum d'entente États-Unis-Iran → Guerre d'Iran de 2026
+    # Lot 3 (5 décembre 2026) : huit guerres créées (3040 à 3047) pour rattacher les batailles qui n'en avaient pas, et leurs chefs.
+    (3051, 3040, 'episode'),  # Bataille de Qadesh → Guerre entre l'Égypte et les Hittites
+    (10201, 3040, 'fin'),  # Traité de Qadesh → Guerre entre l'Égypte et les Hittites
+    (6402, 3040, 'lie'),  # Ramsès II → Guerre entre l'Égypte et les Hittites
+    (3058, 3041, 'episode'),  # Bataille de Poitiers (732) → Invasion omeyyade en Gaule
+    (6488, 3041, 'lie'),  # Charles Martel → Invasion omeyyade en Gaule
+    (6453, 3041, 'lie'),  # Pépin le Bref → Invasion omeyyade en Gaule
+    (3059, 3042, 'episode'),  # Bataille de Hastings → Conquête normande de l'Angleterre
+    (6413, 3042, 'lie'),  # Guillaume le Conquérant → Conquête normande de l'Angleterre
+    (3061, 3043, 'episode'),  # Bataille de Bouvines → Guerre franco-anglaise de 1202-1214
+    (6414, 3043, 'lie'),  # Philippe Auguste → Guerre franco-anglaise de 1202-1214
+    (3065, 3044, 'episode'),  # Bataille de Lépante → Guerre de Chypre
+    (3067, 3045, 'episode'),  # Défaite de l'Invincible Armada → Guerre anglo-espagnole (1585-1604)
+    (6429, 3045, 'lie'),  # Élisabeth Ire → Guerre anglo-espagnole (1585-1604)
+    (6428, 3045, 'lie'),  # Philippe II d'Espagne → Guerre anglo-espagnole (1585-1604)
+    (3069, 3046, 'episode'),  # Bataille de Vienne → Grande guerre turque
+    (3071, 3047, 'episode'),  # Bataille de Valmy → Guerres de la Révolution française
 ]

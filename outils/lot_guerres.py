@@ -50,6 +50,15 @@ LOT_GU = [
     (3037, GU, 'Guerre Israël-Hamas', '2023-10-07', '2025-10-10', False, 3, False, "Après l'attaque du Hamas, Israël mène deux ans de guerre dans la bande de Gaza, ravagée. Un cessez-le-feu fragile entre en vigueur en octobre 2025.", wp('Guerre Israël-Hamas')),
     (3038, GU, 'Guerre des douze jours', '2025-06-13', '2025-06-24', False, 2, False, "Israël bombarde les sites nucléaires et militaires de l'Iran, qui riposte par des missiles ; les États-Unis frappent aussi. Cessez-le-feu annoncé par Donald Trump.", wp('Guerre des douze jours')),
     (3039, GU, "Guerre d'Iran de 2026", '2026-02-28', 'en cours', False, 3, False, "Les États-Unis et Israël frappent l'Iran ; le guide suprême Ali Khamenei est tué. L'Iran bloque le détroit d'Ormuz, provoquant un choc pétrolier. Toujours en cours fin 2026.", wp("Guerre d'Iran de 2026")),
+    # Guerres ajoutées pour rattacher des batailles qui n'en avaient pas (5 décembre 2026)
+    (3040, GU, "Guerre entre l'Égypte et les Hittites", '-1290', '-1259', True, 2, False, "L'Égypte de Séthi Ier puis de Ramsès II dispute la Syrie à l'empire hittite. Après la bataille de Qadesh, les deux rois signent la paix vers -1259.", 'u:https://fr.wikipedia.org/w/index.php?search=Trait%C3%A9%20de%20Qadesh'),
+    (3041, GU, 'Invasion omeyyade en Gaule', '719', '759', False, 2, False, "Venues d'Espagne, les armées omeyyades prennent Narbonne en 719 et lancent des raids jusqu'à la Loire. Les Francs reprennent Narbonne en 759.", 'u:https://fr.wikipedia.org/w/index.php?search=Invasion%20omeyyade%20en%20France'),
+    (3042, GU, "Conquête normande de l'Angleterre", '1066', '1071', False, 3, False, "Guillaume, duc de Normandie, gagne à Hastings puis soumet le pays révolte après révolte, jusqu'à l'île d'Ely en 1071.", 'u:https://fr.wikipedia.org/w/index.php?search=Conqu%C3%AAte%20normande%20de%20l%27Angleterre'),
+    (3043, GU, 'Guerre franco-anglaise de 1202-1214', '1202', '1214', False, 2, False, 'Philippe Auguste confisque les fiefs français de Jean sans Terre et prend la Normandie. Jean et ses alliés sont battus à Bouvines en 1214.', 'u:https://fr.wikipedia.org/w/index.php?search=Bataille%20de%20Bouvines'),
+    (3044, GU, 'Guerre de Chypre', '1570', '1573', False, 2, False, "Les Ottomans prennent Chypre à Venise. Malgré la victoire chrétienne de Lépante, Venise cède l'île à la paix de 1573.", 'u:https://fr.wikipedia.org/w/index.php?search=Guerre%20de%20Chypre%201570'),
+    (3045, GU, 'Guerre anglo-espagnole (1585-1604)', '1585', '1604', False, 2, False, "Conflit jamais déclaré entre l'Angleterre d'Élisabeth Ire et l'Espagne de Philippe II. L'échec de l'Armada en 1588 en est l'épisode le plus célèbre ; la paix est signée à Londres en 1604.", 'u:https://fr.wikipedia.org/w/index.php?search=Guerre%20anglo-espagnole%201585-1604'),
+    (3046, GU, 'Grande guerre turque', '1683', '1699', False, 2, False, "Après l'échec du siège de Vienne, la Sainte Ligue repousse les Ottomans. Au traité de Karlowitz, ils perdent la Hongrie : leur premier grand recul en Europe.", 'u:https://fr.wikipedia.org/w/index.php?search=Grande%20guerre%20turque'),
+    (3047, GU, 'Guerres de la Révolution française', '1792', '1802', False, 3, False, "La France révolutionnaire affronte les monarchies d'Europe, de Valmy à la paix d'Amiens en 1802. Les guerres napoléoniennes prennent la suite.", 'u:https://fr.wikipedia.org/w/index.php?search=Guerres%20de%20la%20R%C3%A9volution%20fran%C3%A7aise'),
 ]
 
 LOT_EV = [
@@ -124,6 +133,7 @@ PAYS_GU = """
 3065 GR|3066 FR|3067 ES,GB|3068 DE|3069 AT|3070 US|3071 FR|3072 ES|3073 CZ|3074 BY|3075 BE|3076 US|3077 FR
 3079 FR|3080 FR|3081 FR|3082 FR|3083 FR|3084 ES|3085 PL|3086 FR|3087 FR,GB|3088 GB|3089 RU|3090 RU|3091 US|3092 US
 3093 RU|3094 EG|3095 FR|3096 FR|3097 PL|3098 DE|3099 JP|3100 JP|3102 VN|3104 FR,DZ|3105 VN|3106 VN
+3040 EG,TR|3041 FR,ES|3042 GB,FR|3043 FR,GB|3044 IT,TR|3045 GB,ES|3046 AT,TR,PL|3047 FR
 3108 BA|3109 BA|3110 US|3111 UA|3112 IL|3038 IL,IR|3039 IR,US,IL|3113 IR,US
 """
 
