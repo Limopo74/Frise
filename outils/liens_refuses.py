@@ -165,4 +165,6 @@ REFUSES = [
     (20830, 3018, "Fiche carrefour déjà chargée"),  # Chiens guides → Première Guerre mondiale
     (8904, 9806, "Hypothèse discutée : le Laki et la Révolution française"),  # Laki → Révolution française
     (4435, 4524, "Ferdinand Porsche mort en 1951, sans rôle dans la 959"),  # Porsche 959 → Ferdinand Porsche
+    (15005, 5909, "Implication de Mme de Montespan non établie"),  # Montespan → Affaire des poisons
+    (14114, 10316, "Lien trop vague : un hôtel de 1893 et la fondation de la ville"),  # Château Frontenac → Fondation de Québec
 ]

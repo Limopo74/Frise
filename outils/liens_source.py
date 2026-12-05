@@ -3478,4 +3478,82 @@ LIENS = [
     (251, 293, 'lie'),  # Glenn Gould → Jean-Sébastien Bach
     (250, 1576, 'lie'),  # Mstislav Rostropovitch → Chute du mur de Berlin
     (257, 10119, 'lie'),  # Carlos Santana → Festival de Woodstock
+    # Lot 22 (5 décembre 2026) : liens seuls entre fiches existantes (mode, favorites, Premiers ministres, mouvements sociaux, chemin de fer, châteaux, arts du monde)
+    (6428, 20908, 'lie'),  # Philippe II d'Espagne → Le noir de la cour d'Espagne : la mode du noir naît sous son règne
+    (15006, 5301, 'lie'),  # Madame de Pompadour → La robe à la française : elle lance la robe à la française
+    (20914, 9806, 'episode'),  # Les sans-culottes → La Révolution française
+    (7203, 5302, 'lie'),  # Incroyables et Merveilleuses → Le style Directoire et Empire
+    (7206, 5419, 'lie'),  # Mode romantique → Le romantisme : la mode suit le romantisme
+    (7102, 5304, 'courant'),  # Charles Frederick Worth → La crinoline
+    (7102, 5306, 'courant'),  # Charles Frederick Worth → La tournure
+    (5304, 10035, 'lie'),  # La crinoline → Second Empire : mode du Second Empire
+    (9614, 20917, 'influence'),  # L'estampe ukiyo-e → Le japonisme dans la mode
+    (7210, 8537, 'lie'),  # Mode esthétique → Oscar Wilde : Wilde, figure du mouvement esthétique
+    (5307, 5308, 'lie'),  # La Belle Époque et le corset en S → La fin du corset : le corset en S précède sa disparition
+    (7106, 5310, 'courant'),  # Madeleine Vionnet → La coupe en biais des années 1930 : elle invente la coupe en biais
+    (5314, 10113, 'lie'),  # Les Teddy boys → Le rock'n'roll
+    (7222, 10113, 'lie'),  # Blousons noirs → Le rock'n'roll
+    (7119, 5315, 'courant'),  # Pierre Cardin → L'essor du prêt-à-porter
+    (7128, 5315, 'courant'),  # Yves Saint Laurent → L'essor du prêt-à-porter : Saint Laurent Rive Gauche
+    (5316, 4211, 'lie'),  # Les mods → Vespa : les mods roulent en scooter
+    (5320, 10119, 'lie'),  # La mode hippie → Festival de Woodstock
+    (20922, 348, 'lie'),  # La bataille de Versailles → Château de Versailles : défilé au château
+    (20922, 7128, 'lie'),  # La bataille de Versailles → Yves Saint Laurent : Saint Laurent y défile
+    (7232, 276, 'lie'),  # Gothique → The Cure
+    (215, 7233, 'influence'),  # David Bowie → New Romantics
+    (7131, 7234, 'courant'),  # Ralph Lauren → Preppy
+    (7126, 5324, 'courant'),  # Giorgio Armani → Les épaulettes et le power dressing
+    (7135, 7242, 'courant'),  # Calvin Klein → Heroin chic : ses publicités lancent la mode
+    (5328, 5329, 'lie'),  # La mode éphémère (fast fashion) → Effondrement du Rana Plaza
+    (5329, 20923, 'lie'),  # Effondrement du Rana Plaza → Fashion Revolution : le mouvement naît un an après
+    (20924, 5328, 'lie'),  # La seconde main en ligne → La mode éphémère (fast fashion) : alternative à la mode éphémère
+    (7149, 5330, 'courant'),  # Virgil Abloh → Le streetwear de luxe
+    (15001, 6420, 'lie'),  # Agnès Sorel → Charles VII : sa favorite
+    (15003, 6431, 'lie'),  # Gabrielle d'Estrées → Henri IV : sa favorite
+    (15005, 6433, 'lie'),  # Madame de Montespan → Louis XIV : sa favorite
+    (15007, 6436, 'lie'),  # Madame du Barry → Louis XV : sa dernière favorite
+    (15007, 9809, 'lie'),  # Madame du Barry → La Terreur : guillotinée en 1793
+    (15008, 9809, 'lie'),  # Madame Roland → La Terreur : guillotinée en 1793
+    (15009, 9112, 'lie'),  # Juliette Récamier → Chateaubriand : ami de son salon
+    (13609, 13612, 'lie'),  # Coluche → Thierry Le Luron : leur faux mariage de 1985
+    (9608, 10021, 'lie'),  # Le Jour de Qingming au bord de la rivière → Dynastie Song : rouleau de l'époque Song
+    (9607, 10021, 'lie'),  # Fan Kuan → Dynastie Song : peintre de l'époque Song
+    (9630, 530, 'lie'),  # Ai Weiwei → Jeux d'été de Pékin 2008 : conseiller pour le stade Nid d'oiseau
+    (14106, 11227, 'lie'),  # Château de Bran → Dracula : château associé à Dracula, sans preuve historique
+    (14104, 3006, 'lie'),  # Krak des Chevaliers → Croisades : forteresse des croisés
+    (6202, 6018, 'lie'),  # Maurice Couve de Murville → Charles de Gaulle : son Premier ministre
+    (6203, 6019, 'lie'),  # Jacques Chaban-Delmas → Georges Pompidou : son Premier ministre
+    (6205, 6020, 'lie'),  # Raymond Barre → Valéry Giscard d'Estaing : son Premier ministre
+    (6210, 6021, 'lie'),  # Pierre Bérégovoy → François Mitterrand : son Premier ministre
+    (6211, 6021, 'lie'),  # Édouard Balladur → François Mitterrand : cohabitation
+    (6209, 6021, 'lie'),  # Édith Cresson → François Mitterrand : son Premier ministre
+    (6207, 6021, 'lie'),  # Laurent Fabius → François Mitterrand : son Premier ministre
+    (6214, 6022, 'lie'),  # Jean-Pierre Raffarin → Jacques Chirac : son Premier ministre
+    (6217, 8831, 'lie'),  # Jean-Marc Ayrault → Mariage pour tous en France : loi votée sous son gouvernement
+    (6224, 1586, 'lie'),  # Michel Barnier → Brexit : négociateur européen
+    (6216, 6023, 'lie'),  # François Fillon → Nicolas Sarkozy : son Premier ministre
+    (6222, 20650, 'lie'),  # Élisabeth Borne → La retraite à 64 ans : réforme de son gouvernement
+    (6218, 20647, 'lie'),  # Manuel Valls → La loi travail : loi de son gouvernement
+    (6219, 6024, 'lie'),  # Bernard Cazeneuve → François Hollande : son dernier Premier ministre
+    (6221, 1539, 'lie'),  # Jean Castex → Pandémie de Covid-19 : chargé du déconfinement
+    (6223, 6025, 'lie'),  # Gabriel Attal → Emmanuel Macron : son Premier ministre
+    (6226, 6025, 'lie'),  # Sébastien Lecornu → Emmanuel Macron : son Premier ministre
+    (6225, 6025, 'lie'),  # François Bayrou → Emmanuel Macron : son Premier ministre
+    (12906, 20329, 'lie'),  # Émeute de Haymarket → Le 1er Mai : le 1er Mai commémore Haymarket
+    (12908, 20329, 'lie'),  # Fusillade de Fourmies → Le 1er Mai : fusillade d'un défilé du 1er Mai
+    (12910, 12911, 'lie'),  # Fondation de la CGT → Charte d'Amiens : la CGT adopte la Charte
+    (12915, 4835, 'lie'),  # Les Lip relancent la production → Le conflit Lip : même conflit
+    (12920, 12921, 'lie'),  # Mouvement des Indignés → Occupy Wall Street : mouvements frères
+    (12907, 20711, 'lie'),  # Grève des allumettières de Londres → Les allumettes : le phosphore des allumettes
+    (19221, 19234, 'lie'),  # Compagnie des wagons-lits → Le Train bleu : le Train bleu de la Compagnie des wagons-lits
+    (19236, 11614, 'lie'),  # Création de la SNCF → Le Front populaire : décidée sous le Front populaire
+    (19238, 19242, 'lie'),  # Record du monde à 331 km/h → Le TGV : record qui prépare la grande vitesse
+    (19247, 19242, 'lie'),  # Record du monde à 574,8 km/h → Le TGV : rame TGV
+    (19224, 19249, 'lie'),  # Tunnel ferroviaire du Saint-Gothard → Tunnel de base du Saint-Gothard : deux tunnels du Saint-Gothard
+    (19216, 361, 'lie'),  # Chemin de fer de Panama → Canal de Panama : chemin de fer puis canal
+    (19220, 11404, 'lie'),  # Premier train au Japon → Restauration Meiji : train de l'ère Meiji
+    (19250, 19242, 'lie'),  # Concurrence sur les TGV → Le TGV
+    (19243, 19242, 'lie'),  # L'AVE espagnol → Le TGV : technologie du TGV
+    (19210, 4509, 'lie'),  # Nuremberg–Fürth → George Stephenson : locomotive Adler construite chez Stephenson
+    (19209, 4509, 'lie'),  # Bruxelles–Malines → George Stephenson : locomotives Stephenson
 ]
