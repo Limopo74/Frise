@@ -55,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.21 du 5 décembre 2026';
+const VERSION_APPLI = '3.22 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -559,6 +559,96 @@ function familleSeule(id) {
   }
   vue.oy = 0;
   sauvegarder(); demanderDessin();
+  // Une famille seule : la frise montre sa période ; tout revoir : on retrouve la vue d'avant
+  if (actuelle === id) { if (vueAvantSeule) allerVers(vueAvantSeule.c, vueAvantSeule.s); vueAvantSeule = null; }
+  else { const avant = { c: vue.c, s: vue.s }; if (cadrerSelection() && !actuelle) vueAvantSeule = avant; }
+}
+
+/* ---------- Cadrage : après un choix de familles, la frise montre la période des fiches gardées ---------- */
+
+let vueAvantSeule = null, animCadre = 0;
+// Fiches gardées par les filtres, toutes importances et toutes dates
+function fichesSelection() {
+  const masquees = new Set(reglages.masquees), rubMasquees = new Set(reglages.rubMasquees);
+  const t = themeActif();
+  return donnees.fiches.filter((f) => FAM[f.f] && !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && !(f.r && rubMasquees.has(f.r)) && (!t || dansTheme(t, f)));
+}
+// Période où se trouvent 80 % des fiches : quelques fiches très anciennes n'écrasent pas le reste
+function periodeSelection(liste) {
+  if (!liste.length) return null;
+  const debuts = liste.map((f) => f.a).sort((p, q) => p - q);
+  const fins = liste.map((f) => f.b != null ? f.b : f.a).sort((p, q) => p - q);
+  const n = liste.length, coupe = n >= 10 ? Math.floor(n * 0.1) : 0;
+  const debut = debuts[coupe], fin = Math.min(fins[n - 1 - coupe], ANNEE_EN_COURS + 1);
+  return fin > debut ? { debut, fin } : { debut: debut - 5, fin: debut + 5 };
+}
+// Renvoie vrai si la frise a bougé
+function cadrerSelection() {
+  const liste = fichesSelection();
+  const p = periodeSelection(liste);
+  if (!p) return false;
+  const c = (p.debut + p.fin) / 2;
+  let s = Math.max(10, (p.fin - p.debut) * 1.12);
+  // Plus la vue est large, moins on montre de fiches (seules les plus importantes) :
+  // on resserre un peu tant que trop peu de noms apparaîtraient hors du ruban des vies
+  const couloirs = liste.filter((f) => !dansRuban(f));
+  const voulu = Math.min(8, couloirs.length), sVue = vue.s;
+  for (let k = 0; k < 12 && s > 10; k++) {
+    vue.s = s;
+    const iMin = importanceMini();
+    const n = couloirs.filter((f) => f.i >= iMin && f.a >= c - s / 2 && f.a <= c + s / 2).length;
+    if (n >= voulu) break;
+    s *= 0.8;
+  }
+  vue.s = sVue;
+  // Déjà bien cadré : la plupart des fiches à l'écran, sans être perdues dans une vue trop large
+  const g = vue.c - vue.s / 2, d = vue.c + vue.s / 2;
+  const aLEcran = liste.filter((f) => f.a >= g && f.a <= d).length;
+  if (aLEcran >= liste.length * 0.7 && vue.s <= s * 2) { montrerTheme(); return false; }
+  allerVers(c, s, montrerTheme);
+  return true;
+}
+function allerVers(c1, s1, apres) {
+  cancelAnimationFrame(animCadre); cancelAnimationFrame(animZoom);
+  ancre = null;
+  const s0 = vue.s, c0 = vue.c, t0 = performance.now();
+  const duree = mouvementReduit.matches ? 0 : 420;
+  const pas = (m) => {
+    const k = duree ? Math.min(1, (m - t0) / duree) : 1, e = 1 - Math.pow(1 - k, 3);
+    vue.s = Math.exp(Math.log(s0) + (Math.log(Math.max(0.6, s1)) - Math.log(s0)) * e);
+    vue.c = c0 + (c1 - c0) * e;
+    borner();
+    dessiner(m);
+    if (k < 1) animCadre = requestAnimationFrame(pas); else { if (apres) apres(); memoriserVue(); }
+  };
+  animCadre = requestAnimationFrame(pas);
+}
+// Un thème pâlit le reste sans le masquer : si aucune de ses fiches n'est à l'écran, on descend jusqu'à la première
+function montrerTheme() {
+  const t = themeActif();
+  if (!t || VERTICAL) return;
+  const parId = new Map(donnees.fiches.map((f) => [f.id, f]));
+  const visible = () => zonesTouche.some((z) => !z.ruban && z.x + z.w > 0 && z.x < W && z.y + z.h > HAUT_VIE && z.y < H - BANDE - BAS - 20 && parId.has(z.id) && dansTheme(t, parId.get(z.id)));
+  const depart = vue.oy;
+  dessiner(performance.now());
+  for (let oy = 0; !visible(); oy += H / 3) {
+    if (oy > oyMax) { vue.oy = depart; break; }
+    vue.oy = oy; borner(); dessiner(performance.now());
+  }
+  demanderDessin();
+}
+// Panneau des familles : on retient le choix à l'ouverture, on cadre une seule fois à la fermeture
+const signatureFiltres = () => JSON.stringify([reglages.masquees.slice().sort(), reglages.rubMasquees.slice().sort(), !!reglages.sansPersonnages, reglages.themeFiches || '']);
+let filtresALOuverture = null;
+function apresPanneauFamilles() {
+  const avant = filtresALOuverture;
+  filtresALOuverture = null;
+  if (avant == null || avant === signatureFiltres()) return;
+  // Tout réaffiché, sans thème : rien à cadrer
+  if (!reglages.masquees.length && !reglages.rubMasquees.length && !reglages.sansPersonnages && !themeActif()) return;
+  vueAvantSeule = null;
+  if (!themeActif()) vue.oy = 0;
+  cadrerSelection();
 }
 
 /* ---------- Familles épinglées : gardées au-dessus du ruban, quoi qu'on fasse défiler ---------- */
@@ -1807,7 +1897,10 @@ function ouvrirFeuille(type, html) {
     void feuille.offsetHeight;
     feuille.classList.remove('glisse');
   }
+  if (type === 'familles' && feuilleType !== 'familles') filtresALOuverture = signatureFiltres();
+  const quitteFamilles = feuilleType === 'familles' && type !== 'familles';
   feuilleType = type;
+  if (quitteFamilles) apresPanneauFamilles();
   contenu.innerHTML = html;
   contenu.scrollTop = 0;
   void feuille.offsetHeight;
@@ -1829,7 +1922,9 @@ function fermerSiPossible() {
 }
 function fermerFeuille() {
   finTrajet(false);
+  const quitteFamilles = feuilleType === 'familles';
   feuilleType = null;
+  if (quitteFamilles) apresPanneauFamilles();
   pileFiches.length = 0;
   serie = null;
   synchroRetour();
@@ -2317,7 +2412,7 @@ function choisirTheme(t) {
     reglages.masquees = reglages.masquees.filter((id) => !fams.has(id));
   } else delete reglages.themeFiches;
   sauvegarder(); majTheme(); demanderDessin();
-  if (t) amenerTheme(t);
+  if (t && feuilleType !== 'familles') amenerTheme(t);
 }
 // Si aucune fiche du thème n'est à l'écran, la frise glisse jusqu'à la plus importante de l'époque affichée
 function amenerTheme(t) {
