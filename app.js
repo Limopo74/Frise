@@ -56,7 +56,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.56 du 5 décembre 2026';
+const VERSION_APPLI = '3.57 du 5 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -157,6 +157,8 @@ function charger() {
 let donnees = charger();
 if (!donnees.reglages.rubMasquees) donnees.reglages.rubMasquees = [];
 if (!Array.isArray(donnees.reglages.epinglees)) donnees.reglages.epinglees = [];
+// Le ruban des vies s'ouvre réduit à sa poignée : la frise garde sa place, on le tire pour lire les vies
+donnees.reglages.partVies = 0;
 // Les fiches d'exemple de la première version sont retirées : il ne reste que le catalogue et vos fiches
 donnees.fiches = donnees.fiches.filter((f) => !(f.ex && !f.k && /^ex\d/.test(String(f.id))));
 
@@ -1315,7 +1317,7 @@ function caleVies(cible) {
   };
   requestAnimationFrame(pas);
 }
-function partVies() { return typeof reglages.partVies === 'number' ? Math.max(0, Math.min(0.85, reglages.partVies)) : 0.3; }
+function partVies() { return typeof reglages.partVies === 'number' ? Math.max(0, Math.min(0.85, reglages.partVies)) : 0; }
 
 // Fiches à dessiner : une liste par famille, ou une seule liste si les familles sont mêlées
 // Sous-catégories d'une famille, d'après ses fiches
@@ -2922,7 +2924,7 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: false, masquees: [], rubMasquees: [], sansPersonnages: false, sansRuban: false, partVies: 0.3, epinglees: [] });
+    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: false, masquees: [], rubMasquees: [], sansPersonnages: false, sansRuban: false, partVies: 0, epinglees: [] });
     delete reglages.themeFiches; majTheme();
     delete reglages.libelles; appliquerLibelles();
     vue.oy = 0;
