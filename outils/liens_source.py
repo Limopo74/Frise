@@ -1205,4 +1205,8 @@ LIENS = [
     (15526, 8826, 'lie'),  # Robert Badinter → Abolition de la peine de mort en France
     (15530, 9820, 'lie'),  # Václav Havel → La révolution de Velours
     (15532, 11910, 'lie'),  # Lech Wałęsa → Solidarność
+    (15609, 5903, 'lie'),  # Jeanne d'Arc → Procès de Jeanne d'Arc
+    (15609, 5904, 'lie'),  # Jeanne d'Arc → Procès de Gilles de Rais
+    (15609, 10204, 'lie'),  # Jeanne d'Arc → Traité de Troyes
+    (15609, 3063, 'lie'),  # Jeanne d'Arc → Jeanne d'Arc délivre Orléans
 ]
