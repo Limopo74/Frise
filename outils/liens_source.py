@@ -786,4 +786,66 @@ LIENS = [
     (9135, 11229, 'cree'),  # James Joyce → Ulysse de Joyce
     (9138, 11115, 'cree'),  # J. R. R. Tolkien → Le Hobbit
     (9138, 11234, 'cree'),  # J. R. R. Tolkien → Le Seigneur des anneaux
+    # Lot 2 (5 décembre 2026) : batailles, traités et grands moments rattachés à leur guerre, vérifiés à la main
+    # (épisode de, met fin à, déclenche). Sans guerre dans la frise, pas de lien : Qadesh, Poitiers, Hastings, Bouvines, Lépante, Armada, Vienne, Valmy.
+    (3052, 3001, 'episode'),  # Bataille de Marathon → Guerres médiques
+    (3053, 3001, 'episode'),  # Bataille des Thermopyles → Guerres médiques
+    (3054, 3001, 'episode'),  # Bataille de Salamine → Guerres médiques
+    (3055, 3003, 'episode'),  # Bataille de Gaugamèles → Conquêtes d'Alexandre le Grand
+    (3056, 3004, 'episode'),  # Bataille de Cannes → Guerres puniques
+    (3057, 3005, 'episode'),  # Siège d'Alésia → Guerre des Gaules
+    (3060, 3006, 'episode'),  # Prise de Jérusalem par les croisés → Croisades
+    (3062, 3007, 'episode'),  # Bataille d'Azincourt → Guerre de Cent Ans
+    (3063, 3007, 'episode'),  # Jeanne d'Arc délivre Orléans → Guerre de Cent Ans
+    (10204, 3007, 'episode'),  # Traité de Troyes → Guerre de Cent Ans
+    (3066, 3009, 'episode'),  # Massacre de la Saint-Barthélemy → Guerres de Religion en France
+    (3068, 3010, 'fin'),  # Traités de Westphalie → Guerre de Trente Ans
+    (10208, 3011, 'fin'),  # Traités d'Utrecht → Guerre de Succession d'Espagne
+    (10209, 3012, 'fin'),  # Traité de Paris de 1763 → Guerre de Sept Ans
+    (3070, 3013, 'episode'),  # Siège de Yorktown → Guerre d'indépendance des États-Unis
+    (10210, 3013, 'fin'),  # Traité de Paris de 1783 → Guerre d'indépendance des États-Unis
+    (3072, 3014, 'episode'),  # Bataille de Trafalgar → Guerres napoléoniennes
+    (3073, 3014, 'episode'),  # Bataille d'Austerlitz → Guerres napoléoniennes
+    (3074, 3014, 'episode'),  # Passage de la Bérézina → Guerres napoléoniennes
+    (3075, 3014, 'episode'),  # Bataille de Waterloo → Guerres napoléoniennes
+    (10212, 3014, 'fin'),  # Congrès de Vienne → Guerres napoléoniennes
+    (3076, 3016, 'episode'),  # Bataille de Gettysburg → Guerre de Sécession
+    (3077, 3017, 'episode'),  # Bataille de Sedan → Guerre franco-allemande de 1870
+    (10214, 3017, 'fin'),  # Traité de Francfort → Guerre franco-allemande de 1870
+    (3079, 3018, 'episode'),  # Première bataille de la Marne → Première Guerre mondiale
+    (3080, 3018, 'episode'),  # Bataille de Verdun → Première Guerre mondiale
+    (3081, 3018, 'episode'),  # Bataille de la Somme → Première Guerre mondiale
+    (10217, 3018, 'episode'),  # Traité de Brest-Litovsk → Première Guerre mondiale
+    (3082, 3018, 'fin'),  # Armistice du 11 novembre 1918 → Première Guerre mondiale
+    (3083, 3018, 'fin'),  # Traité de Versailles → Première Guerre mondiale
+    (3084, 3020, 'episode'),  # Bombardement de Guernica → Guerre d'Espagne
+    (10220, 3021, 'lie'),  # Pacte germano-soviétique → Seconde Guerre mondiale
+    (3085, 3021, 'debut'),  # Invasion de la Pologne → Seconde Guerre mondiale
+    (3086, 3021, 'episode'),  # Évacuation de Dunkerque → Seconde Guerre mondiale
+    (3087, 3021, 'episode'),  # Appel du 18 Juin → Seconde Guerre mondiale
+    (3088, 3021, 'episode'),  # Bataille d'Angleterre → Seconde Guerre mondiale
+    (3089, 3021, 'episode'),  # Opération Barbarossa → Seconde Guerre mondiale
+    (3090, 3021, 'episode'),  # Siège de Leningrad → Seconde Guerre mondiale
+    (3091, 3021, 'episode'),  # Attaque de Pearl Harbor → Seconde Guerre mondiale
+    (3092, 3021, 'episode'),  # Bataille de Midway → Seconde Guerre mondiale
+    (3093, 3021, 'episode'),  # Bataille de Stalingrad → Seconde Guerre mondiale
+    (3094, 3021, 'episode'),  # Seconde bataille d'El Alamein → Seconde Guerre mondiale
+    (3095, 3021, 'episode'),  # Débarquement de Normandie → Seconde Guerre mondiale
+    (3096, 3021, 'episode'),  # Libération de Paris → Seconde Guerre mondiale
+    (3097, 3021, 'episode'),  # Libération d'Auschwitz → Seconde Guerre mondiale
+    (3098, 3021, 'fin'),  # Capitulation de l'Allemagne → Seconde Guerre mondiale
+    (3099, 3021, 'episode'),  # Bombardements atomiques de Hiroshima et Nagasaki → Seconde Guerre mondiale
+    (3100, 3021, 'fin'),  # Capitulation du Japon → Seconde Guerre mondiale
+    (3102, 3022, 'fin'),  # Bataille de Diên Biên Phu → Guerre d'Indochine
+    (10222, 3023, 'episode'),  # Traité de l'Atlantique Nord → Guerre froide
+    (3104, 3025, 'fin'),  # Accords d'Évian → Guerre d'Algérie
+    (3105, 3026, 'episode'),  # Offensive du Têt → Guerre du Viêt Nam
+    (3106, 3026, 'fin'),  # Chute de Saïgon → Guerre du Viêt Nam
+    (3108, 3032, 'episode'),  # Siège de Sarajevo → Guerres de Yougoslavie
+    (3109, 3032, 'episode'),  # Massacre de Srebrenica → Guerres de Yougoslavie
+    (10231, 3032, 'fin'),  # Accords de Dayton → Guerres de Yougoslavie
+    (3110, 3033, 'debut'),  # Attentats du 11 septembre 2001 → Guerre d'Afghanistan (2001-2021)
+    (3111, 3036, 'episode'),  # Siège de Marioupol → Invasion de l'Ukraine par la Russie
+    (3112, 3037, 'debut'),  # Attaque du Hamas contre Israël → Guerre Israël-Hamas
+    (3113, 3039, 'episode'),  # Mémorandum d'entente États-Unis-Iran → Guerre d'Iran de 2026
 ]

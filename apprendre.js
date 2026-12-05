@@ -162,13 +162,16 @@ function dessinerPicto(f, x, base, couleur) {
 const TYPES_LIENS = {
   cree: ['auteur de', 'par'],
   courant: ['figure de', 'avec'],
+  episode: ['épisode de', 'comprend'],
+  fin: ['met fin à', 'se termine par'],
+  debut: ['déclenche', 'déclenchée par'],
   influence: ['a influencé', 'influencé par'],
   maitre: ['maître de', 'élève de'],
   rival: ['rival de', 'rival de'],
   lie: ['lié à', 'lié à'],
 };
 // Liens du catalogue (liens.js, vérifiés un par un) : affichés comme les vôtres, mais on ne peut pas les retirer
-// Type : « auteur de », « figure de » (un courant) ou « lié à » quand il n'est pas précisé
+// Type : « auteur de », « figure de » (un courant), « épisode de », « met fin à », « déclenche » (une guerre) ou « lié à » quand il n'est pas précisé
 const LIENS_CAT = new Map();
 for (const [a, b, t] of (typeof LIENS_CATALOGUE !== 'undefined' ? LIENS_CATALOGUE : [])) {
   const l = { a: 'c' + a, b: 'c' + b, t: t || 'lie', cat: true };
