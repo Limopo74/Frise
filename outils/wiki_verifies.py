@@ -5191,6 +5191,15 @@ CORRECTIONS = {
 "21506": "International Watch Company",
 "21507": "Rolex",
 "21510": "Garmin",
-"1509": "Deuxième pandémie de choléra"
+"1509": "Deuxième pandémie de choléra",
+"1513": "en:History of Fiji",
+"1520": "Typhus exanthématique",
+"4129": "Tam Tam",
+"12209": "en:History of rugby union",
+"12304": "Victor Hugo",
+"20208": "Hygiène du corps",
+"20907": "Lansquenet",
+"20922": "en:The Battle of Versailles Fashion Show",
+"21505": "en:Timex Group USA"
 }
 CORRECTIONS = {int(k): v for k, v in CORRECTIONS.items()}
