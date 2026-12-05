@@ -32,7 +32,8 @@ const THEMES = [
   { id: 'peinture', fam: 'art', nom: 'Peintres et courants', rubs: ['Peintres', 'Courants de peinture', "Chefs-d'œuvre de la peinture"] },
   { id: 'mode', fam: 'art', nom: 'Stylistes et mode', rubs: ['Stylistes', 'Courants de mode'] },
   { id: 'bd', fam: 'art', nom: 'Dessinateurs et BD', rubs: ['Dessinateurs', 'Bandes dessinées'] },
-  { id: 'musique', fam: 'let', nom: 'Musique', rubs: ['Compositeurs', 'Chanteuses et chanteurs', 'Musiciens et groupes', 'Courants musicaux', 'Opéras et ballets', 'Grandes chansons françaises'] },
+  { id: 'sculpture', fam: 'art', nom: 'Sculpteurs et sculptures', rubs: ['Sculpteurs', "Chefs-d'œuvre de la sculpture"] },
+  { id: 'musique', fam: 'let', nom: 'Musique', rubs: ['Compositeurs', 'Chanteuses et chanteurs', 'Musiciens et groupes', 'Courants musicaux', 'Opéras et ballets', 'Grandes chansons françaises', 'Grandes chansons du monde'] },
   { id: 'livres', fam: 'let', nom: 'Écrivains et livres', rubs: ['Écrivains', 'Poètes', 'Grands livres', 'Pièces de théâtre'] },
   { id: 'inventions', fam: 'tec', nom: 'Inventeurs et inventions', rubs: ['Inventeurs', 'Ingénieurs', 'Inventions'] },
   { id: 'voitures', fam: 'tec', nom: 'Voitures', rubs: ['Automobile', 'Belles voitures', 'Sports mécaniques'] },
@@ -56,7 +57,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.65 du 5 décembre 2026';
+const VERSION_APPLI = '3.66 du 5 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];

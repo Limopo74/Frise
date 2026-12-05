@@ -3422,4 +3422,60 @@ LIENS = [
     (22148, 22147, 'cree'),  # Sam Altman → OpenAI
     (22147, 1430, 'lie'),  # OpenAI → Microsoft
     (22111, 4348, 'lie'),  # Le Xerox Alto → Steve Jobs
+    # Lot 21 (5 décembre 2026) : sculptures et chansons du monde, nouvelles rubriques
+    (22157, 12002, 'cree'),  # L'Aphrodite de Cnide → Praxitèle
+    (22158, 12003, 'cree'),  # Le retable de Veit Stoss → Veit Stoss
+    (22159, 12007, 'cree'),  # La fontaine des Innocents → Jean Goujon
+    (22160, 140, 'cree'),  # La Pietà de Michel-Ange → Michel-Ange
+    (22160, 422, 'conserve'),  # La Pietà de Michel-Ange → Basilique Saint-Pierre de Rome
+    (22161, 140, 'cree'),  # Le David de Michel-Ange → Michel-Ange
+    (22162, 96, 'cree'),  # L'Extase de sainte Thérèse → Gian Lorenzo Bernini (le Bernin)
+    (22163, 12014, 'cree'),  # Le Penseur → Auguste Rodin
+    (22164, 12017, 'cree'),  # La Valse de Camille Claudel → Camille Claudel
+    (22165, 12014, 'cree'),  # Les Bourgeois de Calais → Auguste Rodin
+    (22166, 12016, 'cree'),  # La Méditerranée de Maillol → Aristide Maillol
+    (22168, 12020, 'cree'),  # The Harp → Augusta Savage
+    (22169, 12024, 'cree'),  # L'Orage de Germaine Richier → Germaine Richier
+    (22170, 12021, 'cree'),  # La Figure couchée de l'Unesco → Henry Moore
+    (22171, 12023, 'cree'),  # L'Homme qui marche → Alberto Giacometti
+    (22172, 12025, 'cree'),  # Single Form → Barbara Hepworth
+    (22173, 12022, 'cree'),  # Flamingo → Alexander Calder
+    (22174, 12026, 'cree'),  # Maman → Louise Bourgeois
+    (22174, 10616, 'lie'),  # Maman → Tate Modern
+    (22175, 12030, 'lie'),  # Ousmane Sow sur le pont des Arts → Ousmane Sow
+    (22176, 10606, 'conserve'),  # La Vénus de Milo → Musée du Louvre
+    (22177, 10606, 'conserve'),  # La Victoire de Samothrace → Musée du Louvre
+    (22178, 483, 'lie'),  # Le Discobole → Jeux antiques d'Olympie
+    (22179, 140, 'lie'),  # Le groupe du Laocoon → Michel-Ange
+    (22180, 10402, 'lie'),  # Le buste de Néfertiti → Néfertiti
+    (22181, 8607, 'lie'),  # La statue équestre de Marc Aurèle → Marc Aurèle
+    (22181, 10601, 'conserve'),  # La statue équestre de Marc Aurèle → Musées du Capitole
+    (22183, 15303, 'lie'),  # Downhearted Blues → Bessie Smith
+    (22184, 15307, 'lie'),  # Mona Lisa → Nat King Cole
+    (22185, 15309, 'lie'),  # Barco Negro → Amália Rodrigues
+    (22186, 15312, 'lie'),  # Aye Mere Watan Ke Logo → Lata Mangeshkar
+    (22187, 15316, 'cree'),  # Folsom Prison Blues → Johnny Cash
+    (22188, 15315, 'cree'),  # A Change Is Gonna Come → Sam Cooke
+    (22188, 8821, 'lie'),  # A Change Is Gonna Come → La marche sur Washington
+    (22189, 15317, 'lie'),  # Pata Pata → Miriam Makeba
+    (22190, 15318, 'cree'),  # Te recuerdo Amanda → Victor Jara
+    (22191, 15319, 'cree'),  # Say It Loud – I'm Black and I'm Proud → James Brown
+    (22192, 15322, 'lie'),  # Gracias a la vida → Mercedes Sosa
+    (22193, 15323, 'cree'),  # Peggy Sue → Buddy Holly
+    (22194, 15326, 'cree'),  # What's Going On → Marvin Gaye
+    (22194, 3026, 'lie'),  # What's Going On → Guerre du Viêt Nam
+    (22195, 15327, 'cree'),  # (Sittin' On) The Dock of the Bay → Otis Redding
+    (22196, 15321, 'cree'),  # Hallelujah → Leonard Cohen
+    (22197, 225, 'lie'),  # Like a Virgin → Madonna
+    (22198, 15328, 'lie'),  # Sodade → Cesária Évora
+    (22199, 229, 'cree'),  # All I Want for Christmas Is You → Mariah Carey
+    (22200, 231, 'cree'),  # Back to Black → Amy Winehouse
+    (22201, 271, 'cree'),  # Highway to Hell → AC/DC
+    (12019, 22167, 'cree'),  # Constantin Brâncuși → La Colonne sans fin
+    (192, 22043, 'lie'),  # Maria Callas → Norma
+    (192, 10716, 'lie'),  # Maria Callas → Tosca
+    (236, 293, 'lie'),  # Pablo Casals → Jean-Sébastien Bach
+    (251, 293, 'lie'),  # Glenn Gould → Jean-Sébastien Bach
+    (250, 1576, 'lie'),  # Mstislav Rostropovitch → Chute du mur de Berlin
+    (257, 10119, 'lie'),  # Carlos Santana → Festival de Woodstock
 ]
