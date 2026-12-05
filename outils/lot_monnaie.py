@@ -49,7 +49,7 @@ LOT_MO = [
     (19835, MO, 'Accords de Bretton Woods', '1944-07-22', None, False, 3, False, "44 pays fixent les monnaies au dollar, lui-même lié à l'or.", wp('Accords de Bretton Woods')),
     (19836, MO, 'Le FMI et la Banque mondiale', '1945-12-27', None, False, 2, False, "Les deux institutions nées à Bretton Woods commencent à fonctionner.", wp('Fonds monétaire international')),
     (19837, MO, 'Le GATT', '1947-10-30', None, False, 1, False, "23 pays signent à Genève un accord pour baisser les droits de douane.", wp('Accord général sur les tarifs douaniers et le commerce')),
-    (19838, MO, 'La première carte de paiement', '1950-02', None, False, 2, False, "Le Diners Club, né d'un dîner oublié sans argent à New York.", wp('Diners Club')),
+    (19838, MO, 'La première carte de paiement', '1950-02', None, False, 2, False, "Le Diners Club naît à New York ; l'histoire du portefeuille oublié au restaurant serait une invention publicitaire.", wp('Diners Club')),
     (19839, MO, 'Le SMIG', '1950-02-11', None, False, 2, False, "La France crée un salaire minimum garanti ; il deviendra le SMIC en 1970.", wp('Salaire minimum interprofessionnel garanti')),
     (19840, MO, 'La TVA', '1954-04-10', None, False, 2, False, "Inventée en France par Maurice Lauré, elle est aujourd'hui utilisée dans plus de 160 pays.", wp('Taxe sur la valeur ajoutée')),
     (19841, MO, 'Le nouveau franc', '1960-01-01', None, False, 2, False, "100 anciens francs valent un nouveau franc ; beaucoup comptent encore en anciens francs.", wp('Nouveau franc')),

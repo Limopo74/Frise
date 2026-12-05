@@ -123,7 +123,7 @@ LOT_BD = [
     (1350, BD, 'Zig et Puce', '1925', None, False, 1, False, "Deux garçons et leur pingouin Alfred, par Alain Saint-Ogan.", wp('Zig et Puce')),
     (1351, BD, 'Tintin', '1929-01-10', '1976', False, 3, False, "Le reporter de Hergé, du Petit Vingtième à Tintin et les Picaros ; plus de 250 millions d'albums vendus.", wp('Les Aventures de Tintin')),
     (1352, BD, 'Le Journal de Mickey', '1934-10-21', 'en cours', False, 2, False, "Hebdomadaire français de bandes dessinées Disney.", wp('Le Journal de Mickey')),
-    (1353, BD, 'Superman', '1938-04-18', 'en cours', False, 3, False, "Premier super-héros, créé par Jerry Siegel et Joe Shuster dans Action Comics n° 1.", wp('Superman')),
+    (1353, BD, 'Superman', '1938-04-18', 'en cours', False, 3, False, "Le super-héros qui lance le genre, créé par Jerry Siegel et Joe Shuster dans Action Comics n° 1.", wp('Superman')),
     (1354, BD, 'Spirou', '1938-04-21', 'en cours', False, 2, False, "Le groom et le journal qui porte son nom, à Marcinelle en Belgique.", wp('Spirou (journal)')),
     (1355, BD, 'Batman', '1939', 'en cours', False, 2, False, "Justicier masqué créé par Bob Kane et Bill Finger dans Detective Comics.", wp('Batman')),
     (1356, BD, 'Blake et Mortimer', '1946-09-26', 'en cours', False, 2, False, "Série d'Edgar P. Jacobs, lancée dans le premier numéro du journal Tintin.", wp('Blake et Mortimer')),

@@ -30,7 +30,7 @@ LOT_AL = [
     (20016, AL, 'Le café Procope', '1686', None, False, 2, False, "Premier grand café de Paris, où viendront Voltaire, Diderot et les révolutionnaires.", wp('Le Procope')),
     (20017, AL, 'Première maison de champagne', '1729-09-01', None, False, 2, False, "Nicolas Ruinart fonde à Reims la première maison consacrée au vin effervescent.", wp('Ruinart')),
     (20018, AL, 'Le sandwich', '1762', None, False, 1, False, "Le comte de Sandwich, dit-on, demande sa viande entre deux tranches pour ne pas quitter la table de jeu.", wp('Sandwich')),
-    (20019, AL, 'Le premier restaurant', '1765', None, False, 2, False, "À Paris, un certain Boulanger sert des bouillons « restaurants » ; le mot désignera bientôt le lieu.", wp('Restaurant')),
+    (20019, AL, 'Le premier restaurant', '1765', None, False, 2, False, "À Paris, Mathurin Roze de Chantoiseau sert des bouillons « restaurants » à des tables séparées ; le Boulanger souvent cité serait une légende.", wp('Restaurant')),
     (20020, AL, 'Les sushis nigiri', '1820', None, True, 1, False, "À Edo, on sert du poisson cru sur une boulette de riz, en fast-food de rue.", wp('Sushi')),
     (20021, AL, 'Physiologie du goût', '1825-12', None, False, 2, False, "Brillat-Savarin : « Dis-moi ce que tu manges, je te dirai ce que tu es. »", wp('Physiologie du goût')),
     (20022, AL, 'La Société végétarienne', '1847-09-30', None, False, 1, False, "Fondée en Angleterre, elle popularise le mot « végétarien ».", wp('Vegetarian Society')),
