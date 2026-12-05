@@ -234,6 +234,8 @@ from lot_oeuvres_musees import PAYS_COB  # noqa: E402
 T += PAYS_COB
 from lot_chansons_series_mythes import PAYS_CSM  # noqa: E402
 T += PAYS_CSM
+from lot_livres import PAYS_LJL  # noqa: E402
+T += PAYS_LJL
 
 def lire():
     pays = {}
