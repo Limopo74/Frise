@@ -471,7 +471,9 @@ body.vertical #theme-actif { left: calc(50% + 30px); }
 .puce-sel { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border: 0; border-radius: 14px; background: var(--doux); color: var(--encre); font-size: 12px; font-weight: 600; }
 .puce-sel i { width: 8px; height: 8px; border-radius: 2px; flex: none; }
 .puce-sel.theme { background: var(--encre); color: var(--fond); min-height: 32px; }
-.puce-sel.theme b { font-weight: 400; font-size: 15px; opacity: .7; }
+.puce-sel b { font-weight: 400; font-size: 15px; opacity: .55; margin-left: 2px; }
+.puce-sel.theme b { opacity: .7; }
+button.puce-sel { cursor: pointer; min-height: 32px; }
 .puce-sel.vide { color: var(--gris); }
 .aide-panneau { font-size: 12px; color: var(--gris); margin: -4px 0 8px; }
 .choix-famille.seul { width: auto; }

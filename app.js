@@ -56,7 +56,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.31 du 5 décembre 2026';
+const VERSION_APPLI = '3.32 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -2479,17 +2479,35 @@ function resumeFamilles() {
   const vues = FAMILLES.filter((x) => !reglages.masquees.includes(x.id));
   if (vues.length === FAMILLES.length) morceaux.push('<span class="puce-sel">Toutes les familles</span>');
   else if (!vues.length) morceaux.push('<span class="puce-sel vide">Aucune famille</span>');
-  else if (vues.length <= 4) vues.forEach((x) => morceaux.push('<span class="puce-sel"><i style="background:' + x.couleur + '"></i>' + echapper(x.nom) + '</span>'));
+  else if (vues.length <= 4) vues.forEach((x) => morceaux.push('<button class="puce-sel" data-sel-fam="' + x.id + '" aria-label="' + echapper(x.nom) + ', toucher pour la masquer"><i style="background:' + x.couleur + '"></i>' + echapper(x.nom) + '<b aria-hidden="true">×</b></button>'));
   else morceaux.push('<span class="puce-sel">' + vues.length + ' familles sur ' + FAMILLES.length + '</span>');
   // Seules comptent les sous-catégories cachées dans une famille affichée
   const cachees = new Set(donnees.fiches.filter((f) => f.r && reglages.rubMasquees.includes(f.r) && !reglages.masquees.includes(f.f)).map((f) => f.r)).size;
-  if (cachees && vues.length) morceaux.push('<span class="puce-sel">' + cachees + ' sous-catégorie' + (cachees > 1 ? 's' : '') + ' masquée' + (cachees > 1 ? 's' : '') + '</span>');
-  if (reglages.sansPersonnages) morceaux.push('<span class="puce-sel">Sans personnages</span>');
+  if (cachees && vues.length) morceaux.push('<button class="puce-sel" id="sel-rubs" aria-label="Toucher pour réafficher les sous-catégories masquées">' + cachees + ' sous-catégorie' + (cachees > 1 ? 's' : '') + ' masquée' + (cachees > 1 ? 's' : '') + '<b aria-hidden="true">×</b></button>');
+  if (reglages.sansPersonnages) morceaux.push('<button class="puce-sel" id="sel-perso" aria-label="Toucher pour réafficher les personnages">Sans personnages<b aria-hidden="true">×</b></button>');
   return morceaux.join('');
 }
 function brancherResume() {
   const b = document.getElementById('sel-theme');
   if (b) b.onclick = () => { choisirTheme(null); ouvrirFamilles(); };
+  // Une famille affichée en haut : un appui sur la pastille la masque
+  document.querySelectorAll('[data-sel-fam]').forEach((x) => {
+    x.onclick = () => {
+      const id = x.dataset.selFam;
+      if (!reglages.masquees.includes(id)) reglages.masquees = reglages.masquees.concat(id);
+      sauvegarder(); demanderDessin(); ouvrirFamilles();
+    };
+  });
+  // Sous-catégories des familles affichées : un appui les réaffiche
+  const r = document.getElementById('sel-rubs');
+  if (r) r.onclick = () => {
+    const fams = new Set(FAMILLES.filter((x) => !reglages.masquees.includes(x.id)).map((x) => x.id));
+    const rubs = new Set(donnees.fiches.filter((f) => f.r && fams.has(f.f)).map((f) => f.r));
+    reglages.rubMasquees = reglages.rubMasquees.filter((x) => !rubs.has(x));
+    sauvegarder(); demanderDessin(); ouvrirFamilles();
+  };
+  const p = document.getElementById('sel-perso');
+  if (p) p.onclick = () => { reglages.sansPersonnages = false; sauvegarder(); demanderDessin(); ouvrirFamilles(); };
 }
 function majResume() {
   const el = document.getElementById('resume-sel');
