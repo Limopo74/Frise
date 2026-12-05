@@ -23,7 +23,7 @@ LOT_EP = [
     (1501, EP, 'Cocoliztli', '1545', '1548', False, 1, False, "Fièvres hémorragiques au Mexique : peut-être 80 % de la population indigène meurt.", wp('Cocoliztli')),
     (1502, EP, 'Peste de Milan', '1629', '1631', False, 1, False, "Environ la moitié de la ville meurt ; Manzoni la raconte dans Les Fiancés.", wp('Peste de Milan 1630')),
     (1503, EP, 'Grande peste de Londres', '1665', '1666', False, 2, False, "Environ 100 000 morts, un quart de la ville, juste avant le grand incendie.", wp('Grande peste de Londres')),
-    (1504, EP, 'Peste de Marseille', '1720', '1722', False, 3, False, "Apportée par le navire Grand-Saint-Antoine ; la moitié des Marseillais meurt. Dernière grande peste en France.", wp('Peste de Marseille (1720)')),
+    (1504, EP, 'Peste de Marseille', '1720', '1722', False, 3, False, "Apportée par le navire Grand-Saint-Antoine ; entre un tiers et la moitié des Marseillais meurent. Dernière grande peste en France.", wp('Peste de Marseille (1720)')),
     (1505, EP, 'Fièvre jaune à Philadelphie', '1793', None, False, 1, False, "Un dixième des habitants de la capitale des États-Unis meurt en trois mois.", wp('Épidémie de fièvre jaune de 1793 à Philadelphie')),
     (1506, EP, 'Premier vaccin, par Edward Jenner', '1796-05-14', None, False, 3, False, "Il inocule la vaccine des vaches à un enfant pour le protéger de la variole : le mot « vaccin » vient de là.", wp('Edward Jenner')),
     (1507, EP, 'Fièvre jaune à Saint-Domingue', '1802', '1803', False, 1, False, "Elle décime l'armée envoyée par Bonaparte et aide Haïti à gagner son indépendance.", wp('Expédition de Saint-Domingue')),
