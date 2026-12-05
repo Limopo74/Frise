@@ -43,7 +43,7 @@ function alphaTheme(f) {
   return !t || t.rubs.includes(f.r) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.93 du 5 décembre 2026';
+const VERSION_APPLI = '2.94 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -567,10 +567,11 @@ function dessinerRubanVies(haut, bas, iMin, choisie) {
   const seuil = nomme ? iMin : Math.max(1, iMin - 1);
   const vus = donnees.fiches.filter((f) => FAM[f.f] && dansRuban(f) && !masquees.has(f.f) && !(f.r && rubMasquees.has(f.r)) &&
     !(f.p && reglages.sansPersonnages) && (f.i >= seuil || f.id === vue.choix || liesAuChoix().has(f.id)) && X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10 && !(quiz && quiz.cible === f.id));
-  // La fiche choisie et ses fiches liées en haut du ruban, puis les plus importantes
+  // La fiche choisie et ses fiches liées en haut du ruban, puis tout le reste par date de naissance :
+  // l'importance décide seulement de qui apparaît
   const lies = liesAuChoix();
   const enAvant = (f) => f.id === vue.choix || lies.has(f.id);
-  const parDate = (p, q) => (q.id === vue.choix) - (p.id === vue.choix) || q.i - p.i || p.a - q.a;
+  const parDate = (p, q) => (q.id === vue.choix) - (p.id === vue.choix) || p.a - q.a || q.i - p.i;
   // Une fiche choisie allume ce qui la traverse
   const ca = choisie ? choisie.a : null, cb = choisie ? (choisie.b != null ? choisie.b : choisie.a) : null;
   const allume = (f) => ca == null || lies.has(f.id) || (f.a <= cb && (f.b != null ? f.b : f.a) >= ca);
