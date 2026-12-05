@@ -175,15 +175,15 @@ function blocFicheApprendre(f, partie) {
   const memes = auMemeMoment(f);
   const liens = liensDe(f.id);
   return '<div id="fa-photo"></div>' +
-    '<p class="petit-titre">Liens</p><div class="puces">' +
+    '<p class="petit-titre" data-i="lien">Liens</p><div class="puces">' +
     liens.map((l) => {
       const autre = donnees.fiches.find((x) => x.id === (l.a === f.id ? l.b : l.a));
       if (!autre) return '';
       const libelle = TYPES_LIENS[l.t] ? TYPES_LIENS[l.t][l.a === f.id ? 0 : 1] : 'lié à';
       return '<span class="puce lien"><button data-va="' + autre.id + '"><span>' + libelle + '</span> <b>' + echapper(autre.n) + '</b></button><button class="retirer" data-retirer="' + donnees.liens.indexOf(l) + '" aria-label="Retirer ce lien">×</button></span>';
     }).join('') +
-    '<button class="puce ajout" id="fa-lier">+ Ajouter un lien</button></div>' +
-    (memes.length ? '<p class="petit-titre">Au même moment</p><div class="puces">' +
+    '<button class="puce ajout" id="fa-lier">Ajouter un lien</button></div>' +
+    (memes.length ? '<p class="petit-titre" data-i="horloge">Au même moment</p><div class="puces">' +
       memes.map((o) => '<button class="puce" data-va="' + o.id + '"><span class="pastille-famille" style="background:' + FAM[o.f].couleur + '"></span><b>' + echapper(o.n) + '</b> <span>' + echapper(o.at || formatAn(o.a)) + '</span></button>').join('') + '</div>' : '');
 }
 
@@ -222,7 +222,7 @@ function brancherFicheApprendre(f) {
 function ouvrirChoixLien(f) {
   let type = 'influence';
   ouvrirFeuille('lien',
-    '<p class="titre-feuille">Relier « ' + echapper(f.n) + ' » à…</p>' +
+    '<p class="titre-feuille" data-i="lien">Relier « ' + echapper(f.n) + ' » à…</p>' +
     '<div class="ligne" id="l-type">' + Object.entries(TYPES_LIENS).map(([k, v], i) =>
       '<button class="segment" data-t="' + k + '" aria-pressed="' + (i === 0) + '">' + v[0][0].toUpperCase() + v[0].slice(1) + '</button>').join('') + '</div>' +
     '<input id="l-champ" class="champ-lien" type="search" placeholder="Nom d’une autre fiche" autocomplete="off">' +
@@ -256,11 +256,11 @@ function ouvrirApprendre() {
   const suivies = Object.values(donnees.appr).filter((e) => e.r).length;
   const connues = Object.values(donnees.appr).filter((e) => e.k).length;
   ouvrirFeuille('apprendre',
-    '<p class="titre-feuille">Apprendre</p><div class="bloc-appr">' +
-    '<section><p class="petit-titre">Révision du jour</p>' +
+    '<p class="titre-feuille" data-i="chapeau">Apprendre</p><div class="bloc-appr">' +
+    '<section><p class="petit-titre" data-i="cartes">Révision du jour</p>' +
     '<p class="aide">' + (dues.length ? dues.length + ' fiche' + (dues.length > 1 ? 's' : '') + ' à revoir aujourd’hui.' : (suivies ? 'Rien à revoir aujourd’hui. Revenez demain.' : 'Touchez « À revoir » dans une fiche pour la faire revenir ici à intervalles de plus en plus longs.')) + '</p>' +
     '<button class="bouton plein" id="a-reviser"' + (dues.length ? '' : ' disabled') + '>Réviser' + (dues.length > 10 ? ' 10 fiches' : '') + '</button></section>' +
-    '<section><p class="petit-titre">Place-la sur la frise</p>' +
+    '<section><p class="petit-titre" data-i="repere">Place-la sur la frise</p>' +
     '<p class="aide">Une fiche est cachée : glissez la frise pour mettre le repère sur sa date. Série de 5.</p>' +
     '<button class="bouton plein" id="a-jeu">Jouer</button></section>' +
     '<p class="aide">' + suivies + ' fiche' + (suivies > 1 ? 's' : '') + ' en révision, ' + connues + ' connue' + (connues > 1 ? 's' : '') + '.</p>' +
@@ -275,7 +275,7 @@ function demarrerRevision(liste) {
   const carte = () => {
     const f = liste[i];
     if (!f) {
-      ouvrirFeuille('revision', '<p class="titre-feuille">Révision terminée</p>' +
+      ouvrirFeuille('revision', '<p class="titre-feuille" data-i="coche">Révision terminée</p>' +
         '<p class="texte">' + liste.length + ' carte' + (liste.length > 1 ? 's' : '') + ' revue' + (liste.length > 1 ? 's' : '') + ', ' + sues + ' sue' + (sues > 1 ? 's' : '') + '. Les fiches sues reviendront plus tard, les autres demain.</p>' +
         '<div class="actions"><button class="bouton plein" id="r-fin">Fermer</button></div>');
       document.getElementById('r-fin').onclick = fermerFeuille;

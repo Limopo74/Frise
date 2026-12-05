@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.93 du 5 décembre 2026';
+const VERSION_APPLI = '1.94 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1123,7 +1123,7 @@ function ouvrirFiche(id) {
     '<button class="bouton discret" id="modifier">Modifier</button></div>' +
     '<div class="ligne actions-appr">' + blocFicheApprendre(f, 'boutons') + '</div>' +
     '</div><div class="droite">' + blocFicheApprendre(f, 'suite') +
-    '<p class="petit-titre">' + (contemporains.length ? (f.b != null ? 'Vivaient en même temps' : 'Vivaient à ce moment') : 'Aucune vie enregistrée à cette époque') + '</p>' +
+    '<p class="petit-titre" data-i="personnes">' + (contemporains.length ? (f.b != null ? 'Vivaient en même temps' : 'Vivaient à ce moment') : 'Aucune vie enregistrée à cette époque') + '</p>' +
     '<div class="puces">' + puces + '</div></div></div>');
   document.getElementById('voir-epoque').onclick = () => { vue.couloir = true; fermerFeuille(); centrerSur(f, false); };
   document.getElementById('modifier').onclick = () => ouvrirFormulaire(f);
@@ -1209,7 +1209,7 @@ function ouvrirFormulaire(f) {
   const etat = f ? { ...f } : { n: '', f: 'rep', at: '', bt: '', i: 3, p: false, t: '' };
   const champsDate = (v) => echapper(v || '');
   ouvrirFeuille('formulaire',
-    '<p class="titre-feuille">' + (nouvelle ? 'Nouvelle fiche' : 'Modifier la fiche') + '</p>' +
+    '<p class="titre-feuille" data-i="' + (nouvelle ? 'plus' : 'crayon') + '">' + (nouvelle ? 'Nouvelle fiche' : 'Modifier la fiche') + '</p>' +
     '<div class="formulaire">' +
     '<label>Titre court<input id="f-n" maxlength="60" value="' + echapper(etat.n) + '" placeholder="Ex. : Naissance de Proust"></label>' +
     '<label>Début<input id="f-a" inputmode="text" value="' + champsDate(etat.at) + '" placeholder="1871 ou 10/07/1871"></label>' +
@@ -1288,14 +1288,15 @@ function ouvrirFormulaire(f) {
 function ouvrirFamilles() {
   const masquees = new Set(reglages.masquees);
   ouvrirFeuille('familles',
-    '<p class="titre-feuille">Familles affichées</p><div class="grille-familles">' +
+    '<p class="titre-feuille" data-i="couches">Familles affichées</p>' +
+    '<div class="actions" style="margin:0 0 10px"><button class="bouton discret" id="tout">Tout afficher</button><button class="bouton discret" id="rien">Tout désélectionner</button></div>' +
+    '<div class="grille-familles">' +
     FAMILLES.map((x) => {
       const nb = donnees.fiches.filter((f) => f.f === x.id).length;
       const on = !masquees.has(x.id);
       return '<button class="choix-famille" data-fam="' + x.id + '" aria-pressed="' + on + '"><span class="case" style="border-color:' + x.couleur + ';background:' + (on ? x.couleur : 'transparent') + '"></span>' + echapper(x.nom) + ' <span style="color:var(--gris)">' + nb + '</span></button>';
     }).join('') + '</div>' +
-    sousCategories() +
-    '<div class="actions"><button class="bouton discret" id="tout">Tout afficher</button><button class="bouton discret" id="rien">Tout désélectionner</button></div>');
+    sousCategories());
   // Rubriques de chaque famille, pour réactiver l'une quand on réactive l'autre
   const rubsDe = new Map(), famDe = new Map();
   for (const f of donnees.fiches) {
@@ -1355,7 +1356,7 @@ function sousCategories() {
   }
   if (!parFamille.size) return '';
   const masquees = new Set(reglages.rubMasquees);
-  return '<p class="petit-titre" style="margin-top:14px">Sous-catégories</p><div class="sous-categories">' +
+  return '<p class="petit-titre" data-i="etiquette" style="margin-top:14px">Sous-catégories</p><div class="sous-categories">' +
     FAMILLES.filter((x) => parFamille.has(x.id)).map((x) =>
       '<div class="groupe-rub"><span class="nom-fam" style="color:' + x.couleur + '">' + echapper(x.nom) + '</span>' +
       [...parFamille.get(x.id)].sort((p, q) => p[0].localeCompare(q[0], 'fr')).map(([r, nb]) =>
@@ -1383,10 +1384,12 @@ function basculerRecherche(ouvrir) {
 champ.addEventListener('input', () => {
   const q = normaliser(champ.value.trim());
   if (!q) { resultats.innerHTML = ''; return; }
-  const trouves = donnees.fiches.filter((f) => normaliser(f.n).includes(q) || normaliser(texteDates(f)).includes(q) || normaliser(f.t || '').includes(q))
-    .sort((p, r) => r.i - p.i).slice(0, 6);
+  // Le nom passe avant les dates et le texte : « louis » montre Louis XIV avant Blériot
+  const rang = (f) => { const n = normaliser(f.n); return n.startsWith(q) ? 0 : n.includes(q) ? 1 : normaliser(texteDates(f)).includes(q) ? 2 : normaliser(f.t || '').includes(q) ? 3 : 9; };
+  const trouves = donnees.fiches.map((f) => [rang(f), f]).filter(([k]) => k < 9)
+    .sort((p, r) => p[0] - r[0] || r[1].i - p[1].i || p[1].a - r[1].a).slice(0, 12).map(([, f]) => f);
   resultats.innerHTML = trouves.length
-    ? trouves.map((f) => '<button data-va="' + f.id + '"><span class="pastille" style="background:' + FAM[f.f].couleur + '"></span><span class="nom">' + echapper(f.n) + '</span><span class="date">' + echapper(texteDates(f)) + '</span></button>').join('')
+    ? trouves.map((f) => '<button data-va="' + f.id + '"><span class="pastille" style="background:' + FAM[f.f].couleur + '"></span><span class="nom">' + echapper(f.n) + '</span><span class="date">' + echapper(f.b != null && f.b !== f.a ? formatAn(f.a) + '–' + (f.ec ? '' : formatAn(f.b)) : formatAn(f.a)) + '</span></button>').join('')
     : '<button disabled><span class="nom" style="font-weight:500">Rien trouvé</span></button>';
   resultats.querySelectorAll('[data-va]').forEach((b) => {
     b.onclick = () => {
@@ -1434,9 +1437,9 @@ function ouvrirReglages() {
   try { taille = (localStorage.getItem(CLE) || '').length; } catch (err) { /* rien */ }
   const ko = Math.max(1, Math.round(taille * 2 / 1024));
   ouvrirFeuille('reglages',
-    '<p class="titre-feuille">Réglages</p><div class="reglages">' +
+    '<p class="titre-feuille" data-i="curseurs">Réglages</p><div class="reglages">' +
 
-    '<section><p class="petit-titre">Affichage</p>' +
+    '<section><p class="petit-titre" data-i="oeil">Affichage</p>' +
     choixSegments('r-theme', 'Apparence', [['', 'Auto'], ['clair', 'Clair'], ['sombre', 'Sombre']], reglages.theme || '') +
     choixSegments('r-sens', 'Frise', [['auto', 'Auto'], ['bas', 'Temps en bas'], ['vertical', 'Temps qui descend'], ['horizontal', 'Téléphone couché']], reglages.sens) +
     '<p class="aide">« Auto » suit le téléphone : le temps est toujours en bas, que le téléphone soit tenu droit ou couché. « Temps qui descend » range les années de haut en bas, sur le côté gauche.</p>' +
@@ -1456,19 +1459,19 @@ function ouvrirReglages() {
     '<button class="bouton discret" id="r-familles">Choisir les familles affichées</button>' +
     '</section>' +
 
-    '<section><p class="petit-titre">Ma vie</p>' +
+    '<section><p class="petit-titre" data-i="personne">Ma vie</p>' +
     '<label class="coche">Année de naissance <input class="champ-court" id="r-naissance" inputmode="numeric" maxlength="4" value="' + echapper(reglages.naissance) + '" placeholder="année"></label>' +
     '<p class="aide">Ajoute une bande de votre vie le long de la frise, et votre âge dans les fiches.</p>' +
     '</section>' +
 
-    '<section><p class="petit-titre">Se déplacer</p>' +
+    '<section><p class="petit-titre" data-i="deplacer">Se déplacer</p>' +
     '<div class="ligne"><button class="bouton discret" id="r-moins">Dézoomer</button><button class="bouton discret" id="r-plus">Zoomer</button><button class="bouton discret" id="r-ajd">Aujourd’hui</button></div>' +
     interrupteur('r-elan', 'La frise continue sur son élan après un glissement', !reglages.sansElan) +
     interrupteur('r-zoom-appui', 'Appui long sur un nom : zoomer sur sa période', !reglages.sansZoomAppui) +
     '<p class="aide">Glisser : voyager. Pincer, toucher deux fois ou toucher une date : zoomer. Toucher une époque : la voir en entier. Un nom : un appui le choisit, deux appuis ouvrent sa fiche, un appui long zoome sur sa période.</p>' +
     '</section>' +
 
-    '<section><p class="petit-titre">Mes fiches</p>' +
+    '<section><p class="petit-titre" data-i="cartes">Mes fiches</p>' +
     '<div class="ligne"><button class="bouton" id="r-export">Exporter mes fiches</button>' +
     '<label class="bouton" style="display:inline-flex;align-items:center">Importer<input type="file" id="r-import" accept=".json,application/json" hidden></label></div>' +
     '<p class="aide">' + nbPerso + ' fiches à vous, ' + nbEx + ' fiches du catalogue, environ ' + ko + ' Ko dans ce téléphone. Rien n’est envoyé ailleurs : exportez de temps en temps pour ne rien perdre.</p>' +
@@ -1477,7 +1480,7 @@ function ouvrirReglages() {
       : '<button class="bouton" id="r-remettre">Remettre les fiches du catalogue</button>') +
     '</section>' +
 
-    '<section><p class="petit-titre">Application</p>' +
+    '<section><p class="petit-titre" data-i="info">Application</p>' +
     '<button class="bouton discret" id="r-defaut">Remettre l’affichage par défaut</button>' +
     '<div class="ligne pied"><button class="bouton discret" id="r-maj">Actualiser l’application</button><span class="aide" style="margin:0">Version ' + VERSION_APPLI + '</span></div>' +
     '</section>' +

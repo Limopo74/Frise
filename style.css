@@ -77,6 +77,7 @@ button { cursor: pointer; }
   position: absolute; left: 0; bottom: 36px; width: min(460px, 100%);
   background: var(--feuille); border-radius: 10px; overflow: hidden;
   box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+  max-height: min(50vh, 400px); overflow-y: auto;
 }
 #resultats:empty { display: none; }
 #resultats button {
@@ -169,6 +170,10 @@ button { cursor: pointer; }
 }
 .formulaire textarea { height: 64px; padding: 8px 10px; resize: none; grid-column: 1 / -1; }
 .formulaire .large { grid-column: 1 / -1; }
+.formulaire > *, .formulaire input, .formulaire select { min-width: 0; }
+.formulaire input, .formulaire select { width: 100%; box-sizing: border-box; }
+.formulaire label.coche { flex-direction: row; align-items: center; gap: 8px; }
+.formulaire label.coche input { width: auto; height: auto; }
 .ligne { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .rond { width: 34px; height: 34px; border: 2px solid transparent; border-radius: 17px; background: none; display: flex; align-items: center; justify-content: center; padding: 0; }
 .rond[aria-pressed="true"] { border-color: var(--encre); }
