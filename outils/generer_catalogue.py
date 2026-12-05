@@ -72,9 +72,12 @@ def main():
             f['s'] = lien_direct(src[2:]) if src.startswith('u:') else S[src]
             if num in WIKI_CORR and f['s'].startswith(RECHERCHE):
                 t = WIKI_CORR[num]
-                lang = 'en' if t.startswith('en:') else 'fr'
-                t = t[3:] if lang == 'en' else t
-                f['s'] = f'https://{lang}.wikipedia.org/wiki/' + quote(t.replace(' ', '_'), safe="_()',-.")
+                if t.startswith('http'):
+                    f['s'] = t
+                else:
+                    lang = 'en' if t.startswith('en:') else 'fr'
+                    t = t[3:] if lang == 'en' else t
+                    f['s'] = f'https://{lang}.wikipedia.org/wiki/' + quote(t.replace(' ', '_'), safe="_()',-.")
         if num in PERIODES:
             lib, d1, d2 = PERIODES[num]
             f['pl'] = lib

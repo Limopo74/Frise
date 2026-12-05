@@ -4543,6 +4543,7 @@ HOMONYMIE = [
 ]
 
 # Article exact choisi à la main, par numéro de fiche, quand la recherche menait à une page d'homonymie ou à rien.
+# Une adresse complète (http…) : autre source sérieuse (vie-publique, Sénat…), faute d'article.
 # « en: » devant un titre : article de Wikipédia en anglais, faute d'article en français.
 # Chaque titre a été vérifié : la page existe et n'est pas une page d'homonymie.
 CORRECTIONS = {
@@ -4618,7 +4619,7 @@ CORRECTIONS = {
 "754": "Heaven's Gate (secte)",
 "758": "Église de scientologie de France",
 "762": "Paul Nthenge Mackenzie",
-"763": "Mission interministérielle de vigilance et de lutte contre les dérives sectaires",
+"763": "https://www.vie-publique.fr/loi/291820-loi-du-10-mai-2024-renforcer-la-lutte-contre-les-derives-sectaires",
 "1005": "Henri Fabre (ingénieur)",
 "1006": "en:St. Petersburg–Tampa Airboat Line",
 "1007": "Compagnie générale aéropostale",
@@ -5103,6 +5104,7 @@ CORRECTIONS = {
 "20220": "Aqueduc de Croton",
 "20221": "Lavoir (bassin public)",
 "20225": "François Merry Delabost",
+"20232": "https://books.openedition.org/enseditions/26205",
 "20234": "Persil (détergent)",
 "20235": "Chloration (désinfection)",
 "20316": "Muguet de mai",
@@ -5154,6 +5156,9 @@ CORRECTIONS = {
 "20834": "Course au sérum de 1925",
 "20838": "Litière",
 "20839": "Discours de Richard Nixon du 23 septembre 1952",
+"20843": "https://www.senat.fr/application-des-lois/pjl97-409.html",
+"20847": "https://www.vie-publique.fr/loi/20704-justice-modernisation-simplification-droit-procedures",
+"20849": "https://www.vie-publique.fr/loi/278249-loi-2021-lutte-contre-la-maltraitance-animale",
 "20908": "en:1550–1600 in European fashion",
 "20912": "Galerie des modes et costumes français",
 "20913": "Marie-Antoinette en gaulle",
