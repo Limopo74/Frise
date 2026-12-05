@@ -23,7 +23,7 @@ LOT_TR = [
     (20609, TR, 'Le livret ouvrier', '1803-04-12', None, False, 1, False, "Chaque ouvrier doit avoir un carnet visé par ses patrons successifs.", wp('Livret ouvrier')),
     (20610, TR, "Les prud'hommes", '1806-03-18', None, False, 1, False, "Créés à Lyon pour régler les conflits entre fabricants et ouvriers de la soie.", wp("Conseil de prud'hommes (France)")),
     (20611, TR, 'Factory Act', '1833', None, False, 1, False, "Le Royaume-Uni crée des inspecteurs pour contrôler le travail dans les filatures.", wp('Factory Acts')),
-    (20612, TR, 'La journée de 10 heures', '1848-03-02', None, False, 1, False, "La IIe République limite le travail à 10 heures par jour à Paris.", wp('Durée du travail en France')),
+    (20612, TR, 'La journée de 10 heures', '1848-03-02', None, False, 1, False, "La IIe République limite le travail à 10 heures par jour à Paris et 11 en province ; la mesure est abrogée dès septembre.", wp('Durée du travail en France')),
     (20613, TR, "L'assurance maladie de Bismarck", '1883-06-15', None, False, 2, False, "L'Allemagne crée la première assurance maladie obligatoire pour les ouvriers.", wp('Otto von Bismarck')),
     (20614, TR, 'La pointeuse', '1888', None, False, 1, False, "Willard Bundy invente l'horloge où l'on enregistre ses heures d'arrivée et de départ.", wp('Pointeuse')),
     (20615, TR, "L'assurance vieillesse allemande", '1889-06-22', None, False, 1, False, "Premières retraites obligatoires, à 70 ans.", wp('Retraite')),
