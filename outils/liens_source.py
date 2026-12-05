@@ -1292,4 +1292,31 @@ LIENS = [
     (1585, 3036, 'lie'),  # Révolution de Maïdan → Invasion de l'Ukraine par la Russie
     (1573, 9819, 'lie'),  # Crise des otages en Iran → La révolution iranienne
     (1581, 6142, 'lie'),  # Élection Bush contre Gore → George W. Bush
+    # Inventions et inventeurs, lot 2
+    (21330, 21301, 'cree'),  # John Kay → La navette volante
+    (21331, 21302, 'cree'),  # James Hargreaves → La spinning jenny
+    (21333, 21303, 'cree'),  # Jouffroy d'Abbans → Le Pyroscaphe
+    (21334, 21304, 'cree'),  # Eli Whitney → L'égreneuse à coton
+    (21336, 21306, 'cree'),  # Karl Drais → La draisienne
+    (21339, 21307, 'cree'),  # Samuel Colt → Le revolver Colt
+    (21342, 21312, 'cree'),  # Emile Berliner → Le gramophone
+    (21341, 21313, 'cree'),  # John Boyd Dunlop → Le pneu de Dunlop
+    (21343, 21314, 'cree'),  # George Eastman → L'appareil Kodak
+    (14202, 21315, 'cree'),  # Louis Lumière → Le cinématographe
+    (21346, 21317, 'cree'),  # John Logie Baird → La télévision de Baird
+    (21348, 21319, 'cree'),  # Chester Carlson → La photocopie
+    (5745, 21320, 'cree'),  # Jacques-Yves Cousteau → Le scaphandre autonome
+    (21349, 21321, 'cree'),  # Edwin Land → Le Polaroid
+    (21350, 21323, 'cree'),  # Shuji Nakamura → La LED bleue
+    (21327, 4002, 'cree'),  # Cai Lun → Le papier
+    (21328, 4005, 'lie'),  # Bi Sheng → L'imprimerie à caractères mobiles
+    (21329, 19114, 'cree'),  # Al-Jazari → L'horloge éléphant
+    (21332, 20605, 'cree'),  # Richard Arkwright → L'usine de Cromford
+    (21335, 19408, 'lie'),  # Philippe Lebon → L'éclairage au gaz
+    (21337, 19507, 'cree'),  # Samuel Morse → Le message de Morse
+    (21338, 20116, 'cree'),  # Elisha Otis → L'ascenseur pour passagers
+    (21340, 20720, 'cree'),  # Josephine Cochrane → Le lave-vaisselle
+    (21344, 19520, 'cree'),  # Guglielmo Marconi → Marconi traverse l'Atlantique
+    (21345, 20727, 'cree'),  # Willis Carrier → La climatisation
+    (21347, 20737, 'cree'),  # László Bíró → Le stylo à bille
 ]
