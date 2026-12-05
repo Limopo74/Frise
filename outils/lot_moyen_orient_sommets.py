@@ -1,0 +1,42 @@
+# Moyen-Orient, sommets, migrations, génocides (lot 115)
+MO2 = 'Histoire du Moyen-Orient'
+SO2 = 'Grands sommets internationaux'
+MI2 = 'Grandes migrations et exodes'
+AF2 = "Histoire de l'Afrique"
+BA2 = 'Batailles et grands événements de guerre'
+
+LOT_MOS = [
+    (16301, MO2, 'Bataille de Tchaldiran', '1514-08-23', None, False, 1, False, "Les Ottomans écrasent l'armée de la Perse séfévide ; la frontière entre les deux empires se dessine pour des siècles.", 'u:https://fr.wikipedia.org/w/index.php?search=Bataille%20de%20Tchaldiran'),
+    (16302, MO2, "Méhémet Ali gouverne l'Égypte", '1805', None, False, 1, False, "Officier ottoman devenu pacha d'Égypte, il modernise le pays et fonde une dynastie qui règne jusqu'en 1952.", 'u:https://fr.wikipedia.org/w/index.php?search=M%C3%A9h%C3%A9met%20Ali'),
+    (16303, MO2, 'Révolution des Jeunes-Turcs', '1908-07', None, False, 1, False, "Des officiers obligent le sultan à rétablir la constitution ; leur parti dirigera l'Empire ottoman pendant la guerre.", 'u:https://fr.wikipedia.org/w/index.php?search=R%C3%A9volution%20des%20Jeunes-Turcs'),
+    (16304, MO2, 'Génocide des Arméniens', '1915-04-24', '1916', False, 3, False, 'Arrestations à Constantinople, puis déportations et massacres : de 600 000 à 1,5 million de morts selon les estimations. La Turquie refuse le terme de génocide.', 'u:https://fr.wikipedia.org/w/index.php?search=G%C3%A9nocide%20arm%C3%A9nien'),
+    (16305, MO2, 'Conférence de San Remo', '1920-04-25', None, False, 1, False, 'Les vainqueurs se partagent les mandats : Syrie et Liban à la France, Palestine et Irak au Royaume-Uni.', 'u:https://fr.wikipedia.org/w/index.php?search=Conf%C3%A9rence%20de%20San%20Remo'),
+    (16306, MO2, 'Proclamation de la République turque', '1923-10-29', None, False, 2, False, "Sur les ruines de l'Empire ottoman, Mustafa Kemal fonde la Turquie moderne, avec Ankara pour capitale.", 'u:https://fr.wikipedia.org/w/index.php?search=R%C3%A9publique%20de%20Turquie'),
+    (16307, MO2, 'Révolution égyptienne de 1952', '1952-07-23', None, False, 1, False, 'Les « Officiers libres » renversent le roi Farouk ; Nasser prend bientôt la tête du pays.', 'u:https://fr.wikipedia.org/w/index.php?search=R%C3%A9volution%20%C3%A9gyptienne%20de%201952'),
+    (16308, MO2, 'Septembre noir', '1970-09', None, False, 1, False, "L'armée jordanienne chasse les combattants palestiniens de l'OLP, qui s'installent au Liban.", 'u:https://fr.wikipedia.org/w/index.php?search=Septembre%20noir%20%28Jordanie%29'),
+    (16309, MO2, "L'État islamique proclame un califat", '2014-06-29', None, False, 2, False, "Le groupe jihadiste contrôle une partie de l'Irak et de la Syrie ; il perd ses derniers territoires en 2019.", 'u:https://fr.wikipedia.org/w/index.php?search=%C3%89tat%20islamique%20%28organisation%29'),
+    (16311, SO2, 'Conférence de Casablanca', '1943-01-14', '1943-01-24', False, 1, False, "Roosevelt et Churchill décident d'exiger la reddition sans condition de l'Allemagne, de l'Italie et du Japon.", 'u:https://fr.wikipedia.org/w/index.php?search=Conf%C3%A9rence%20de%20Casablanca'),
+    (16312, SO2, 'Conférence de Bretton Woods', '1944-07-01', '1944-07-22', False, 2, False, '44 pays fondent le FMI et la Banque mondiale, et lient les monnaies au dollar.', 'u:https://fr.wikipedia.org/w/index.php?search=Accords%20de%20Bretton%20Woods'),
+    (16313, SO2, "Conférence de Genève sur l'Indochine", '1954-04-26', '1954-07-21', False, 1, False, "Les accords mettent fin à la guerre d'Indochine et coupent le Vietnam en deux le long du 17e parallèle.", 'u:https://fr.wikipedia.org/w/index.php?search=Accords%20de%20Gen%C3%A8ve%20%281954%29'),
+    (16314, SO2, 'Conférence de Messine', '1955-06-01', '1955-06-03', False, 1, False, 'Les six pays de la CECA relancent la construction européenne ; elle mène aux traités de Rome.', 'u:https://fr.wikipedia.org/w/index.php?search=Conf%C3%A9rence%20de%20Messine'),
+    (16315, SO2, 'Premier Conseil européen', '1975-03-10', '1975-03-11', False, 1, False, "Les chefs d'État et de gouvernement de la Communauté se réunissent à Dublin, selon un rythme régulier décidé en 1974.", 'u:https://fr.wikipedia.org/w/index.php?search=Conseil%20europ%C3%A9en'),
+    (16316, SO2, 'Sommet de Genève Reagan-Gorbatchev', '1985-11-19', '1985-11-20', False, 1, False, 'Première rencontre des deux dirigeants : le début du dégel de la fin de la guerre froide.', 'u:https://fr.wikipedia.org/w/index.php?search=Sommet%20de%20Gen%C3%A8ve%20%281985%29'),
+    (16317, SO2, 'Premier sommet du G20', '2008-11-15', None, False, 1, False, "À Washington, les vingt grandes économies se réunissent au niveau des chefs d'État face à la crise financière.", 'u:https://fr.wikipedia.org/w/index.php?search=G20'),
+    (16321, MI2, 'Le Grand Trek', '1835', '1846', True, 1, False, "Des milliers de colons boers quittent la colonie britannique du Cap vers l'intérieur de l'Afrique du Sud. Dates approximatives.", 'u:https://fr.wikipedia.org/w/index.php?search=Grand%20Trek'),
+    (16322, MI2, 'Échange de populations entre la Grèce et la Turquie', '1923-01-30', None, False, 2, False, 'Environ 1,2 million de chrétiens orthodoxes et 400 000 musulmans sont forcés de changer de pays.', 'u:https://fr.wikipedia.org/w/index.php?search=%C3%89change%20de%20populations%20entre%20la%20Gr%C3%A8ce%20et%20la%20Turquie'),
+    (16323, MI2, 'Déportation des Tatars de Crimée', '1944-05-18', '1944-05-20', False, 1, False, "Staline fait déporter tout le peuple tatar, environ 190 000 personnes, vers l'Asie centrale ; des dizaines de milliers meurent.", 'u:https://fr.wikipedia.org/w/index.php?search=D%C3%A9portation%20des%20Tatars%20de%20Crim%C3%A9e'),
+    (16324, MI2, "Expulsion des Allemands d'Europe de l'Est", '1945', '1950', False, 2, False, "Environ 12 millions d'Allemands fuient ou sont chassés de Pologne, de Tchécoslovaquie et d'ailleurs ; le nombre de morts est très discuté.", 'u:https://fr.wikipedia.org/w/index.php?search=Expulsion%20des%20Allemands%20d%27Europe%20de%20l%27Est'),
+    (16325, MI2, 'Départ des Juifs des pays arabes', '1948', '1975', True, 1, False, 'Environ 850 000 Juifs quittent le monde arabe, souvent poussés au départ, pour Israël, la France ou ailleurs. Période approximative.', 'u:https://fr.wikipedia.org/w/index.php?search=Exode%20des%20Juifs%20des%20pays%20arabes%20et%20musulmans'),
+    (16326, MI2, "L'exode de Mariel", '1980-04-15', '1980-10-31', False, 1, False, 'Castro ouvre le port de Mariel : environ 125 000 Cubains gagnent la Floride en six mois.', 'u:https://fr.wikipedia.org/w/index.php?search=Exode%20de%20Mariel'),
+    (16327, MI2, 'Exode des Albanais du Kosovo', '1999-03', '1999-06', False, 1, False, "Chassés par les forces serbes, environ 850 000 Albanais fuient vers l'Albanie et la Macédoine pendant les frappes de l'OTAN.", 'u:https://fr.wikipedia.org/w/index.php?search=Guerre%20du%20Kosovo'),
+    (16331, AF2, 'Génocide des Herero et des Nama', '1904', '1908', False, 2, False, "En Namibie, l'armée allemande extermine des dizaines de milliers de Herero et de Nama ; l'Allemagne reconnaît le génocide en 2021.", 'u:https://fr.wikipedia.org/w/index.php?search=G%C3%A9nocide%20des%20H%C3%A9r%C3%A9ros%20et%20des%20Namas'),
+    (16332, BA2, 'Massacre de Nankin', '1937-12-13', '1938-01', False, 2, False, "L'armée japonaise tue et viole en masse dans la capitale chinoise ; le tribunal de Tokyo retient plus de 200 000 morts, chiffre débattu.", 'u:https://fr.wikipedia.org/w/index.php?search=Massacre%20de%20Nankin'),
+    (16333, BA2, 'Conférence de Wannsee', '1942-01-20', None, False, 2, False, "Quinze hauts responsables nazis organisent ensemble l'extermination des Juifs d'Europe, déjà commencée à l'Est.", 'u:https://fr.wikipedia.org/w/index.php?search=Conf%C3%A9rence%20de%20Wannsee'),
+    (16334, BA2, 'La Shoah', '1941', '1945', False, 3, False, "L'Allemagne nazie et ses complices assassinent environ six millions de Juifs, dans des fusillades de masse et des centres de mise à mort.", 'u:https://fr.wikipedia.org/w/index.php?search=Shoah'),
+]
+
+NOUVELLES_FAMILLES_MOS = {MO2: 'rep', SO2: 'pol', MI2: 'rep', AF2: 'rep', BA2: 'con'}
+
+PAYS_MOS = """
+16301 TR,IR|16302 EG|16303 TR|16304 TR,AM,SY|16305 IT,SY,LB,IQ,IL|16306 TR|16307 EG|16308 JO|16309 IQ,SY|16311 MA,US,GB|16312 US|16313 CH,VN,FR|16314 IT|16315 IE|16316 CH,US,RU|16317 US|16321 ZA|16322 GR,TR|16323 UA,UZ|16324 PL,CZ,DE|16325 MA,IQ,EG,IL|16326 CU,US|16327 RS,AL,MK|16331 NA,DE|16332 CN,JP|16333 DE|16334 DE,PL,UA,BY,LT|
+"""
