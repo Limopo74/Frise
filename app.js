@@ -56,7 +56,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.46 du 5 décembre 2026';
+const VERSION_APPLI = '3.47 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -244,9 +244,9 @@ let placesFiches = new Map();
 let dessinPrevu = false;
 // Mode Liens (apprendre.js) : { id, ids, ordre, i, joue } quand la frise ne montre qu'une fiche et ses liens
 let modeLiens = null;
-// Actions sous le nom choisi, et flèche Revenir (plus bas, avant le guide)
-const actionsNom = document.getElementById('actions-nom'), btRevenir = document.getElementById('bt-revenir');
-let actionsId = null, actionsVue = '', retourVue = null, attenteRevenir = 0;
+// Flèche Revenir (plus bas, avant le guide)
+const btRevenir = document.getElementById('bt-revenir');
+let retourVue = null, attenteRevenir = 0;
 
 function lireCouleurs() {
   const st = getComputedStyle(document.documentElement);
@@ -392,7 +392,6 @@ function graduations() {
 }
 
 function dessiner(maintenant) {
-  if (actionsId && (cleVue() !== actionsVue || vue.choix !== actionsId || feuilleType || modeLiens)) cacherActionsNom();
   dessinerFrise(maintenant);
   dessinerBords(maintenant || performance.now());
   dessinerEclat(maintenant || performance.now());
@@ -1644,7 +1643,9 @@ toile.addEventListener('pointerdown', (e) => {
   if (pointeurs.size === 0 && toucheBarre(e.clientX / ECH, (e.clientY - toileHaut) / ECH)) { e.preventDefault(); remonter(); return; }
   if (pointeurs.size === 0) arretElan = performance.now() - elanVu < 100;
   cancelAnimationFrame(animElan);
-  if (typeof animZoom !== 'undefined') cancelAnimationFrame(animZoom);
+  // Le deuxième appui d'un double appui laisse finir le zoom lancé par le premier (sinon il s'arrête à mi-course)
+  const suiteDouble = performance.now() - dernierAppui.t < 320 && Math.hypot(e.clientX / ECH - dernierAppui.x, (e.clientY - toileHaut) / ECH - dernierAppui.y) < 40;
+  if (typeof animZoom !== 'undefined' && !suiteDouble) cancelAnimationFrame(animZoom);
   if (typeof animVisee !== 'undefined') cancelAnimationFrame(animVisee);
   if (typeof finTrajet !== 'undefined') finTrajet(false);
   toile.setPointerCapture(e.pointerId);
@@ -1677,6 +1678,7 @@ toile.addEventListener('pointermove', (e) => {
   if (geste.mode === 'glisse' && pointeurs.size === 1) {
     const dx = (e.clientX / ECH) - geste.x0, dy = ((e.clientY - toileHaut) / ECH) - geste.y0;
     if (!aBouge && Math.abs(dx) + Math.abs(dy) < 6) return;
+    if (!aBouge) cancelAnimationFrame(animZoom);
     aBouge = true;
     clearTimeout(minuterieLong);
     trace.push({ t: performance.now(), x: (e.clientX / ECH), y: ((e.clientY - toileHaut) / ECH) });
@@ -1752,7 +1754,7 @@ function finPointeur(e) {
     memoriserVue();
     return;
   }
-  if (!aBouge && !appuiLongFait && !arretElan && e.type === 'pointerup') appui((e.clientX / ECH), ((e.clientY - toileHaut) / ECH), e.pointerType);
+  if (!aBouge && !appuiLongFait && !arretElan && e.type === 'pointerup') appui((e.clientX / ECH), ((e.clientY - toileHaut) / ECH));
   appuiLongFait = false;
   memoriserVue();
 }
@@ -1941,50 +1943,48 @@ function ouvrirPeriode(axe) {
 }
 
 function appuiJeu() { return false; }
-function appui(x, y, type) {
+// La fiche monte du bas sous le doigt : un deuxième appui rapide ne doit pas toucher ce qu'elle contient
+let feuilleMuetteJusqua = 0;
+['pointerdown', 'pointerup', 'click'].forEach((t) => document.addEventListener(t, (e) => {
+  if (performance.now() < feuilleMuetteJusqua && (feuille.contains(e.target) || voile.contains(e.target))) { e.preventDefault(); e.stopPropagation(); }
+}, true));
+// Règle des appuis, la même partout, au doigt comme à la souris :
+//  - un appui sur un nom ouvre sa fiche (le nom reste souligné avec ses liens quand on la ferme) ;
+//  - deux appuis ailleurs zooment une fois à cet endroit ;
+//  - le deuxième appui d'un double appui ne refait jamais l'action d'un appui simple.
+// Avant, le premier appui choisissait le nom : les noms se réorganisaient autour de lui et le
+// deuxième appui tombait souvent sur un autre nom, sur du vide ou sur la fiche qui montait.
+function appui(x, y) {
   if (appuiJeu(x, y)) return;
-  if (!modeLiens && appuiRail(x, y)) { dernierAppui.t = 0; return; }
-  if (appuiSurLeTemps(x, y)) { dernierAppui.t = 0; return; }
+  const maintenant = performance.now();
+  if (maintenant - dernierAppui.t < 320 && Math.hypot(x - dernierAppui.x, y - dernierAppui.y) < 40) {
+    const zoomer = dernierAppui.zoom;
+    dernierAppui = { t: 0, x, y, zoom: false };
+    if (zoomer) zoomerAnime(VERTICAL ? y : x, 1, zoomParAppui(), null, VERTICAL ? x : y, false);
+    return;
+  }
+  // Un deuxième appui juste après zoomera, sauf si le premier a déjà fait quelque chose
+  dernierAppui = { t: maintenant, x, y, zoom: false };
+  if (!modeLiens && appuiRail(x, y)) return;
+  if (appuiSurLeTemps(x, y)) return;
   // Bande épinglée vide : un appui réaffiche ses sous-catégories
   const vide = !modeLiens && zonesVides.find((q) => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h);
-  if (vide) { dernierAppui.t = 0; afficherRubsDe(vide.id); return; }
+  if (vide) { afficherRubsDe(vide.id); return; }
   const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
   const zone = dansFrise && zoneSous(x, y);
-  const maintenant = performance.now();
   // Ligne des points sans nom : un appui zoome à cet endroit, les noms apparaissent
   const pt = !zone && dansFrise && zonesPoints.find((q) => y >= q.y && y <= q.y + q.h && x >= q.x0 && x <= q.x1);
-  if (pt) { dernierAppui.t = 0; zoomerAnime(x, 1, zoomParAppui(), null, y, false); return; }
-  // Mode Liens : un nom ouvre sa fiche ; ailleurs, seul le double appui (zoom) agit
-  if (modeLiens && zone) { quitterLiens(); allerAFiche(zone.id); return; }
+  if (pt) { zoomerAnime(x, 1, zoomParAppui(), null, y, false); return; }
   if (zone) {
-    // Deux appuis sur le même nom, ou une fiche déjà ouverte : on ouvre sa fiche.
-    // Un seul appui : le nom est choisi (souligné, avec ses liens).
-    const deuxieme = dernierAppui.id === zone.id && maintenant - dernierAppui.t < 360;
-    if (deuxieme || feuilleType === 'fiche') {
-      ouvrirFiche(zone.id);
-      dernierAppui = { t: 0, x, y, id: null };
-    } else {
-      vue.choix = zone.id; vue.couloir = false; demanderDessin();
-      montrerActionsNom(zone);
-      dernierAppui = { t: maintenant, x, y, id: zone.id };
-    }
+    if (modeLiens) { quitterLiens(); allerAFiche(zone.id); return; }
+    ouvrirFiche(zone.id);
+    feuilleMuetteJusqua = maintenant + 400;
     return;
   }
-  if (type !== 'mouse' && maintenant - dernierAppui.t < 320 && Math.hypot(x - dernierAppui.x, y - dernierAppui.y) < 40) {
-    dernierAppui.t = 0;
-    zoomerAnime(VERTICAL ? y : x, 1, zoomParAppui(), null, VERTICAL ? x : y, false);
-    return;
-  }
-  dernierAppui = { t: maintenant, x, y, id: null };
+  dernierAppui.zoom = true;
   if (vue.couloir) { vue.couloir = false; demanderDessin(); }
   else if (vue.choix && feuilleType !== 'fiche' && !modeLiens) { vue.choix = null; demanderDessin(); }
 }
-
-// Le double appui au doigt est déjà traité dans appui() : sur téléphone, le navigateur envoie aussi
-// un « dblclick », qui zoomait une deuxième fois (et zoomait en ouvrant une fiche d'un double appui)
-let dernierPointeur = 'mouse';
-toile.addEventListener('pointerdown', (e) => { dernierPointeur = e.pointerType; });
-toile.addEventListener('dblclick', (e) => dernierPointeur === 'mouse' && zoomerEn(VERTICAL ? ((e.clientY - toileHaut) / ECH) : (e.clientX / ECH), 0.4));
 
 toile.addEventListener('wheel', (e) => {
   e.preventDefault();
@@ -3160,39 +3160,6 @@ function appliquerLibelles() {
 appliquerLibelles();
 btAujourdhui.onclick = () => zoomerAnime(centreAxe(), 1, vue.s, ANNEE_EN_COURS - vue.s * 0.3);
 
-/* ---------- Actions sur un nom choisi : un appui les montre sous le nom ---------- */
-
-// Fiche, zoom sur sa période, liens : ce que les gestes font déjà, mais visible pour qui ne les connaît pas
-const cleVue = () => vue.c + '|' + vue.s + '|' + vue.oy + '|' + vue.oyV;
-function montrerActionsNom(z) {
-  const f = donnees.fiches.find((x) => x.id === z.id);
-  if (!f || modeLiens) return;
-  const n = typeof liensOrdonnes === 'function' ? liensOrdonnes(f.id).length : 0;
-  const bl = document.getElementById('an-liens');
-  bl.hidden = !n;
-  bl.querySelector('span').textContent = n;
-  actionsNom.hidden = false;
-  const r = toile.getBoundingClientRect();
-  const wb = actionsNom.offsetWidth, hb = actionsNom.offsetHeight;
-  // Sous le nom ; s'il n'y a pas la place (ruban, fiche ouverte, bas de l'écran), au-dessus
-  const basLibre = r.top + Math.min(H - BANDE - BAS, basFeuille(), zoneVies && !z.ruban ? zoneVies.haut : Infinity) * ECH;
-  let top = r.top + (z.y + z.h + 2) * ECH;
-  if (top + hb > basLibre - 4) top = r.top + (z.y - 2) * ECH - hb;
-  const left = Math.max(8, Math.min(innerWidth - wb - 8, r.left + z.x * ECH));
-  actionsNom.style.left = left + 'px';
-  actionsNom.style.top = Math.max(r.top + 4, top) + 'px';
-  actionsId = f.id;
-  actionsVue = cleVue();
-}
-function cacherActionsNom() { actionsNom.hidden = true; actionsId = null; }
-const ficheDesActions = () => donnees.fiches.find((x) => x.id === actionsId);
-document.getElementById('an-fiche').onclick = () => { const f = ficheDesActions(); cacherActionsNom(); if (f) ouvrirFiche(f.id); };
-document.getElementById('an-zoom').onclick = () => {
-  const f = ficheDesActions(); cacherActionsNom();
-  if (f) { vue.choix = f.id; vue.couloir = false; viserFiche(f); }
-};
-document.getElementById('an-liens').onclick = () => { const f = ficheDesActions(); cacherActionsNom(); if (f) entrerLiens(f); };
-
 /* ---------- Revenir : après un grand saut, une flèche ramène à la vue d'avant pendant quelques secondes ---------- */
 
 const DUREE_REVENIR = 12000;
@@ -3221,7 +3188,7 @@ btRevenir.onclick = () => {
 
 const ETAPES_GUIDE = [
   ['deplacer', 'Se déplacer', 'Glissez la frise le long des années pour changer d’époque, et en travers pour passer d’une famille à l’autre.', 'Pincez ou touchez deux fois pour zoomer. Les boutons + et − font la même chose.'],
-  ['cible', 'Les noms', 'Un appui sur un nom montre ce qu’on peut faire : ouvrir sa fiche, zoomer sur sa période, voir ses liens. Deux appuis ouvrent directement sa fiche.', 'Touchez une date sur la bande des années pour zoomer sur ce moment.'],
+  ['cible', 'Les noms', 'Un appui sur un nom ouvre sa fiche. Un appui long zoome sur sa période.', 'Touchez une date sur la bande des années pour zoomer sur ce moment.'],
   ['retour', 'Revenir', 'Le bouton Retour du téléphone ferme la fiche ou ramène à la fiche d’avant. La flèche en haut de la fiche fait la même chose.', 'Après un grand saut, une flèche à droite ramène à la vue d’avant. Quand vous êtes loin, le calendrier ramène à aujourd’hui. Ce guide reste dans les réglages.'],
 ];
 function ouvrirGuide(etape) {
@@ -3246,8 +3213,8 @@ const RUBRIQUES_AIDE = [
     'Pincez ou touchez deux fois pour zoomer, du mois jusqu’à 100 000 ans. Les boutons + et − font la même chose ; au bout du zoom, ils pâlissent.',
     'Touchez une date sur la bande des années pour zoomer sur ce moment. Le calendrier, à côté de + et −, ramène à aujourd’hui.',
     'Un bord qui s’éclaire veut dire qu’on ne peut pas aller plus loin.']],
-  ['cible', 'Les noms et les fiches', 'Un appui, deux appuis, appui long', [
-    'Un appui souligne un nom et montre en dessous : Fiche, Zoomer, Liens. Ses fiches liées restent nettes, le reste pâlit, et un fil les relie. Deux appuis ouvrent sa fiche. Un appui long zoome sur sa période.',
+  ['cible', 'Les noms et les fiches', 'Un appui, appui long', [
+    'Un appui sur un nom ouvre sa fiche. Quand on la ferme, le nom reste souligné : ses fiches liées restent nettes, le reste pâlit, et un fil les relie. Un appui long zoome sur sa période.',
     'La fiche montre les dates, le texte, la source, les liens et qui vivait au même moment. « Voir son époque » referme la fiche et place la frise sur elle.',
     'Toucher un lien fait voyager la frise jusqu’à la fiche liée. Un appui arrête le trajet.',
     'Le bouton Retour du téléphone, ou la flèche en haut de la fiche, ramène à la fiche d’avant.',

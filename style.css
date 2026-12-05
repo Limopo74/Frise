@@ -532,20 +532,6 @@ body:not(.bas):not(.vertical) #barre-liens { bottom: calc((40px + 18px + 12px) *
 body.mode-liens #zoom, body.mode-liens #theme-actif { display: none; }
 .puce.voir-liens { background: none; border: 1.5px solid var(--encre); font-weight: 700; }
 
-/* Actions sous un nom choisi */
-#actions-nom {
-  position: fixed; display: flex; padding: 3px; gap: 2px; border-radius: 24px;
-  background: var(--feuille); color: var(--encre); border: 1px solid var(--trait);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, .16); animation: apparait-actions .15s ease-out;
-}
-#actions-nom[hidden] { display: none; }
-#actions-nom button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 20px; background: none; color: inherit; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
-#actions-nom button:active { background: var(--doux); }
-#actions-nom button[hidden] { display: none; }
-#actions-nom button + button { box-shadow: -1px 0 0 var(--trait); }
-#an-liens span { color: var(--gris); font-weight: 600; }
-@keyframes apparait-actions { from { opacity: 0; transform: translateY(-3px); } }
-@media (prefers-reduced-motion: reduce) { #actions-nom { animation: none; } }
 #bt-revenir { margin-bottom: 6px; }
 body:not(.bas):not(.vertical) #bt-revenir { margin: 0 6px 0 0; }
 
