@@ -115,28 +115,37 @@ function depuisCatalogue(c) {
     i: c.i, p: !!c.p, t: c.t || '', s: c.s || '', ex: true,
   };
 }
+// Le téléphone ne garde que vos fiches et les fiches du catalogue que vous avez modifiées :
+// le reste est relu dans catalogue.js à chaque ouverture, ce qui laisse de la place en mémoire.
+function versStockage() {
+  return JSON.stringify({ ...donnees, format: 2, fiches: donnees.fiches.filter((f) => !f.k || f.perso) });
+}
+function ecrire() { donnees.format = 2; localStorage.setItem(CLE, versStockage()); }
 function synchroniserCatalogue() {
-  if (typeof CATALOGUE === 'undefined') return;
+  if (typeof CATALOGUE !== 'undefined' && !donnees.reglages.sansCatalogue) {
+    const remplacees = new Set(CATALOGUE.remplacees || []);
+    const garder = donnees.fiches.filter((f) => (!f.k || f.perso) && !(f.ex && !f.k && remplacees.has(f.n)));
+    const parId = new Map(garder.map((f) => [f.id, f]));
+    const supprimees = new Set(donnees.supprimees || []);
+    const liste = [];
+    for (const c of CATALOGUE.fiches) {
+      const id = 'c' + c.k;
+      if (supprimees.has(id)) continue;
+      // Une fiche modifiée dans le téléphone garde vos modifications
+      const perso = parId.get(id);
+      liste.push(perso || depuisCatalogue(c));
+      if (perso) parId.delete(id);
+    }
+    // Vos fiches, et les fiches modifiées que le catalogue a retirées
+    donnees.fiches = liste.concat(garder.filter((f) => parId.has(f.id)));
+  }
   // Les fiches « en cours » s'arrêtent toujours à l'année actuelle
   for (const f of donnees.fiches) { if (f.ec) f.b = ANNEE_EN_COURS; if (f.pec) f.pb = ANNEE_EN_COURS; }
-  if (donnees.catalogue === CATALOGUE.version || donnees.reglages.sansCatalogue) return;
-  const remplacees = new Set(CATALOGUE.remplacees || []);
-  donnees.fiches = donnees.fiches.filter((f) => !(f.ex && !f.k && remplacees.has(f.n)));
-  const parId = new Map(donnees.fiches.map((f, i) => [f.id, i]));
-  const ids = new Set();
-  const supprimees = new Set(donnees.supprimees || []);
-  for (const c of CATALOGUE.fiches) {
-    const fiche = depuisCatalogue(c);
-    if (supprimees.has(fiche.id)) continue;
-    ids.add(fiche.id);
-    const i = parId.get(fiche.id);
-    if (i == null) donnees.fiches.push(fiche);
-    else if (!donnees.fiches[i].perso) donnees.fiches[i] = fiche;
+  const version = typeof CATALOGUE === 'undefined' ? donnees.catalogue : CATALOGUE.version;
+  if (donnees.catalogue !== version || donnees.format !== 2) {
+    donnees.catalogue = version;
+    try { ecrire(); } catch (err) { /* enregistré plus tard */ }
   }
-  // Une fiche retirée du catalogue disparaît, sauf si elle a été modifiée dans le téléphone
-  donnees.fiches = donnees.fiches.filter((f) => !f.k || ids.has(f.id) || f.perso);
-  donnees.catalogue = CATALOGUE.version;
-  try { localStorage.setItem(CLE, JSON.stringify(donnees)); } catch (err) { /* enregistré plus tard */ }
 }
 synchroniserCatalogue();
 
@@ -151,7 +160,7 @@ let attenteSauvegarde = 0;
 function sauvegarder() {
   clearTimeout(attenteSauvegarde);
   attenteSauvegarde = setTimeout(() => {
-    try { localStorage.setItem(CLE, JSON.stringify(donnees)); }
+    try { ecrire(); }
     catch (err) { message('Enregistrement impossible : la mémoire du navigateur est pleine.'); }
   }, 250);
 }
@@ -1649,7 +1658,7 @@ function ouvrirReglages() {
 async function actualiser() {
   message('Mise à jour…');
   donnees.vue = { c: vue.c, s: vue.s, oy: vue.oy };
-  try { localStorage.setItem(CLE, JSON.stringify(donnees)); } catch (err) { /* rien */ }
+  try { ecrire(); } catch (err) { /* rien */ }
   let reseau = false;
   try {
     // On retélécharge chaque fichier depuis le site, sans passer par le cache du navigateur
@@ -1852,7 +1861,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 if (window.visualViewport) window.visualViewport.addEventListener('resize', redimensionnerBientot);
 if (window.ResizeObserver) { const ro = new ResizeObserver(redimensionnerBientot); ro.observe(toile); ro.observe(iconesEl); }
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { appliquerTheme(); lireCouleurs(); demanderDessin(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { donnees.vue = { c: vue.c, s: vue.s, oy: vue.oy }; try { localStorage.setItem(CLE, JSON.stringify(donnees)); } catch (err) { /* rien */ } } });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { donnees.vue = { c: vue.c, s: vue.s, oy: vue.oy }; try { ecrire(); } catch (err) { /* rien */ } } });
 redimensionner();
 if (!localStorage.getItem(CLE)) sauvegarder();
 // L'appli installée au tout début était bloquée à l'horizontale : on demande au téléphone de la libérer
