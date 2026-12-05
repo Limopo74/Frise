@@ -119,7 +119,7 @@ T = """
 
 NOMS = {
  'AE': 'Émirats arabes unis', 'AF': 'Afghanistan', 'AR': 'Argentine', 'AT': 'Autriche', 'AU': 'Australie', 'BA': 'Bosnie-Herzégovine',
- 'BD': 'Bangladesh', 'BE': 'Belgique', 'BF': 'Burkina Faso', 'BR': 'Brésil', 'BY': 'Biélorussie', 'CA': 'Canada', 'CO': 'Colombie', 'NG': 'Nigeria', 'MC': 'Monaco', 'SN': 'Sénégal', 'BH': 'Bahreïn', 'KP': 'Corée du Nord', 'UY': 'Uruguay', 'QA': 'Qatar', 'LU': 'Luxembourg', 'IS': 'Islande', 'NP': 'Népal', 'IQ': 'Irak', 'NZ': 'Nouvelle-Zélande', 'CD': 'Congo (RDC)',
+ 'BD': 'Bangladesh', 'BE': 'Belgique', 'BF': 'Burkina Faso', 'BR': 'Brésil', 'BY': 'Biélorussie', 'CA': 'Canada', 'LK': 'Sri Lanka', 'PH': 'Philippines', 'LY': 'Libye', 'CO': 'Colombie', 'NG': 'Nigeria', 'MC': 'Monaco', 'SN': 'Sénégal', 'BH': 'Bahreïn', 'KP': 'Corée du Nord', 'UY': 'Uruguay', 'QA': 'Qatar', 'LU': 'Luxembourg', 'IS': 'Islande', 'NP': 'Népal', 'IQ': 'Irak', 'NZ': 'Nouvelle-Zélande', 'CD': 'Congo (RDC)',
  'CH': 'Suisse', 'CI': 'Côte d’Ivoire', 'CL': 'Chili', 'CN': 'Chine', 'CZ': 'Tchéquie', 'DE': 'Allemagne', 'DK': 'Danemark',
  'DZ': 'Algérie', 'EG': 'Égypte', 'ES': 'Espagne', 'FJ': 'Fidji', 'GN': 'Guinée', 'CU': 'Cuba', 'TN': 'Tunisie', 'YE': 'Yémen', 'EU': 'Europe', 'FI': 'Finlande', 'FR': 'France', 'GB': 'Royaume-Uni', 'GR': 'Grèce',
  'GW': 'Guinée-Bissau', 'GY': 'Guyana', 'HT': 'Haïti', 'HU': 'Hongrie', 'ID': 'Indonésie', 'IE': 'Irlande', 'IL': 'Israël', 'IN': 'Inde', 'IR': 'Iran',
@@ -192,6 +192,8 @@ from lot_espace import PAYS_ESP  # noqa: E402
 T += PAYS_ESP
 from lot_droits import PAYS_DRL  # noqa: E402
 T += PAYS_DRL
+from lot_catastrophes import PAYS_CAN  # noqa: E402
+T += PAYS_CAN
 
 def lire():
     pays = {}
