@@ -2423,4 +2423,59 @@ LIENS = [
     (1407, 20336, 'lie'),  # Coca-Cola → Le Père Noël en rouge
     (19835, 19836, 'lie'),  # Bretton Woods → FMI et Banque mondiale : créés par les accords
     (1472, 19835, 'lie'),  # Fin de la convertibilité du dollar → Bretton Woods : fin du système
+    # Lot 9 (5 décembre 2026) : Vie quotidienne, la famille la moins reliée, vérifiée fiche par fiche
+    (20011, 6419, 'lie'),  # Le Viandier de Taillevent → Charles V : écrit par son cuisinier
+    (20023, 541, 'lie'),  # Classement des vins de Bordeaux → Exposition universelle de 1855 : fait pour elle
+    (20025, 6001, 'lie'),  # La margarine → Louis-Napoléon Bonaparte : née d'un concours de Napoléon III
+    (20036, 1404, 'lie'),  # Le Nescafé → Nestlé
+    (20031, 1408, 'lie'),  # Les étoiles Michelin → Michelin
+    (20006, 20014, 'lie'),  # Le cacao en Amérique → Le chocolat en Espagne
+    (20034, 20736, 'lie'),  # Le premier supermarché → Le chariot de supermarché
+    (20811, 8902, 'lie'),  # « Cave canem » à Pompéi → Le Vésuve ensevelit Pompéi
+    (20848, 1539, 'lie'),  # Des chiens détectent le Covid → Pandémie de Covid-19
+    (20310, 10019, 'lie'),  # La Toussaint le 1er novembre → Empire carolingien : date fixée sous Louis le Pieux
+    (20229, 20222, 'lie'),  # Le tout-à-l'égout → Les égouts de Belgrand
+    (1510, 20247, 'influence'),  # Semmelweis et le lavage des mains → Le gel hydroalcoolique : Pittet s'en réclame
+    (20248, 1510, 'lie'),  # Journée mondiale du lavage des mains → Semmelweis et le lavage des mains
+    (20241, 9538, 'lie'),  # La brosse à dents en nylon → Le nylon
+    (20738, 9538, 'lie'),  # Les bas nylon → Le nylon
+    (20205, 20107, 'lie'),  # Les thermes de Caracalla → L'hypocauste : chauffés par le sol
+    (20219, 20522, 'lie'),  # Le rapport de Villermé → Première loi sur le travail des enfants : il la prépare
+    (20442, 1423, 'lie'),  # La PlayStation → Sony
+    (20447, 1409, 'lie'),  # La Wii → Nintendo
+    (20444, 20449, 'lie'),  # Pokémon Rouge et Vert → Pokémon Go
+    (9138, 20430, 'influence'),  # Tolkien → Donjons et Dragons
+    (20446, 636, 'lie'),  # Le sudoku → The Times : il lance la mode en 2004
+    (20114, 6001, 'lie'),  # La cité Napoléon → Louis-Napoléon Bonaparte : il la veut
+    (6431, 20110, 'bati'),  # Henri IV → La place Royale
+    (20120, 20129, 'lie'),  # Loi Siegfried → Les HLM : les HBM deviennent les HLM
+    (20132, 20133, 'lie'),  # L'appel de l'abbé Pierre → La trêve hivernale
+    (20138, 1473, 'lie'),  # Première réglementation thermique → Premier choc pétrolier
+    (20742, 9539, 'lie'),  # La poêle Tefal → Le Téflon
+    (20750, 1436, 'lie'),  # La liseuse Kindle → Amazon
+    (20708, 3047, 'lie'),  # Le crayon Conté → Guerres de la Révolution : privé du graphite anglais
+    (20603, 1496, 'lie'),  # Le Statut des travailleurs anglais → Peste noire
+    (20607, 9806, 'episode'),  # Le décret d'Allarde → La Révolution française
+    (20608, 9806, 'episode'),  # La loi Le Chapelier → La Révolution française
+    (20608, 11613, 'lie'),  # La loi Le Chapelier → Loi sur les syndicats de 1884
+    (20612, 11611, 'episode'),  # La journée de 10 heures → La IIe République
+    (20615, 6314, 'lie'),  # L'assurance vieillesse allemande → Bismarck
+    (20615, 20613, 'lie'),  # L'assurance vieillesse allemande → L'assurance maladie de Bismarck
+    (20618, 19421, 'lie'),  # Le repos du dimanche → Catastrophe de Courrières
+    (20626, 3083, 'lie'),  # L'Organisation internationale du travail → Traité de Versailles : créée par lui
+    (20629, 6131, 'lie'),  # Fair Labor Standards Act → Franklin D. Roosevelt
+    (20640, 6206, 'lie'),  # La cinquième semaine de congés → Pierre Mauroy : ordonnance de son gouvernement
+    (20643, 6213, 'lie'),  # Les 35 heures → Lionel Jospin : loi de son gouvernement
+    (20647, 6024, 'lie'),  # La loi travail → François Hollande
+    (20650, 6025, 'lie'),  # La retraite à 64 ans → Emmanuel Macron
+    (20649, 1539, 'lie'),  # Le télétravail généralisé → Pandémie de Covid-19
+    (20602, 6416, 'lie'),  # Le Livre des métiers → Saint Louis : écrit par son prévôt de Paris
+    (20507, 10312, 'lie'),  # Al-Azhar → Fondation du Caire : fondés ensemble par les Fatimides
+    (20513, 15611, 'lie'),  # Le programme des jésuites → Ignace de Loyola
+    (20528, 11404, 'lie'),  # L'école au Japon → Restauration Meiji
+    (20530, 6316, 'lie'),  # Les écoles maternelles → Jules Ferry
+    (20537, 11614, 'lie'),  # L'école jusqu'à 14 ans → Le Front populaire : loi de Jean Zay
+    (20538, 10221, 'lie'),  # Création de l'Unicef → Charte des Nations unies
+    (20545, 8611, 'lie'),  # Le programme Erasmus → Érasme : porte son nom
+    (20550, 1539, 'lie'),  # Les écoles fermées par le Covid → Pandémie de Covid-19
 ]

@@ -150,4 +150,9 @@ REFUSES = [
     (6346, 6333, "Comparaison, pas un lien"),  # Xi Jinping → Mao
     (20418, 1468, "Coïncidence de date"),  # Monopoly → Grande Dépression
     (333, 9801, "Fiche carrefour, lien trop vague"),  # Stonehenge → révolution néolithique
+    # Lot 9
+    (20303, 20307, "Origine de Noël dans les Saturnales discutée par les historiens"),  # Saturnales → Noël
+    (20841, 8703, "Même thème seulement : deux programmes spatiaux différents"),  # Félicette → Laïka
+    (20429, 3023, "Fiche carrefour déjà chargée"),  # Fischer-Spassky → Guerre froide
+    (20037, 3021, "Fiche carrefour déjà chargée"),  # Tickets de rationnement → Seconde Guerre mondiale
 ]
