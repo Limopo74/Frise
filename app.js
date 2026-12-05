@@ -55,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.08 du 5 décembre 2026';
+const VERSION_APPLI = '3.09 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1754,7 +1754,7 @@ function ouvrirFormulaire(f) {
 /* ---------- Familles affichées ---------- */
 
 function boutonTheme(t) {
-  return '<button class="choix-theme" data-theme="' + t.id + '" aria-pressed="' + (reglages.themeFiches === t.id) + '">' + echapper(t.nom) + ' <span>' + donnees.fiches.filter((f) => dansTheme(t, f)).length + '</span></button>';
+  return '<button class="choix-theme" data-i="cible" data-theme="' + t.id + '" aria-pressed="' + (reglages.themeFiches === t.id) + '">' + echapper(t.nom) + ' <span>' + donnees.fiches.filter((f) => dansTheme(t, f)).length + '</span></button>';
 }
 
 function ouvrirFamilles() {

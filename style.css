@@ -458,6 +458,7 @@ body.vertical #theme-actif { left: calc(50% + 30px); }
 /* Thèmes et regroupements mettent en avant (pastille pleine) ; les sous-catégories affichent ou cachent (contour) */
 .choix-theme { min-height: 40px; padding: 0 13px; border: 0; border-radius: 20px; background: var(--doux); color: var(--encre); font-size: 13px; }
 .choix-theme span { color: var(--gris); }
+.choix-theme[data-i]::before { width: 1em; height: 1em; margin-right: .35em; vertical-align: -.15em; opacity: .7; }
 .choix-theme[aria-pressed="true"] { background: var(--encre); color: var(--fond); }
 .choix-theme[aria-pressed="true"] span { color: inherit; opacity: .7; }
 .aide-panneau { font-size: 12px; color: var(--gris); margin: -4px 0 8px; }
