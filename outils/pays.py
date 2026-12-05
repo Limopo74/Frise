@@ -331,6 +331,8 @@ from lot_papes_sommets import PAYS_PSO  # noqa: E402
 T += PAYS_PSO
 from lot_ecrivains3_favorites import PAYS_EFS  # noqa: E402
 T += PAYS_EFS
+from lot_peintres_compositeurs2 import PAYS_PC2  # noqa: E402
+T += PAYS_PC2
 
 def lire():
     pays = {}
