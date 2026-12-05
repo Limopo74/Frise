@@ -374,6 +374,8 @@ from lot_partenaires2 import PAYS_PAR2  # noqa: E402
 T += PAYS_PAR2
 from lot_partenaires3 import PAYS_PAR3  # noqa: E402
 T += PAYS_PAR3
+from lot_partenaires4 import PAYS_PAR4  # noqa: E402
+T += PAYS_PAR4
 
 def lire():
     pays = {}

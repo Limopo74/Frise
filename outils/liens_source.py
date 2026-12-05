@@ -3033,4 +3033,147 @@ LIENS = [
     (21819, 21820, 'lie'),  # Noyce → Moore : cofondateurs d'Intel
     (21767, 21766, 'lie'),  # Testart → Frydman : Amandine
     (21847, 8103, 'cree'),  # Henri Desgrange → Premier Tour de France
+    # Lot 18 (5 décembre 2026) : liens des 111 fiches partenaires du quatrième lot
+    (21854, 5004, 'cree'),  # Jean Vigo → L'Atalante
+    (21855, 5032, 'cree'),  # Mathieu Kassovitz → La Haine
+    (21856, 5033, 'cree'),  # Francis Veber → Le Dîner de cons
+    (21857, 5033, 'lie'),  # Jacques Villeret → Le Dîner de cons
+    (21858, 5033, 'lie'),  # Thierry Lhermitte → Le Dîner de cons
+    (21858, 5026, 'lie'),  # Thierry Lhermitte → Le père Noël est une ordure
+    (21859, 5035, 'cree'),  # Dany Boon → Bienvenue chez les Ch'tis
+    (21860, 5038, 'cree'),  # Julia Ducournau → Titane
+    (21861, 5039, 'cree'),  # Justine Triet → Anatomie d'une chute
+    (21862, 5025, 'cree'),  # Édouard Molinaro → La Cage aux folles
+    (21863, 5025, 'lie'),  # Michel Serrault → La Cage aux folles
+    (21864, 5024, 'cree'),  # Bertrand Blier → Les Valseuses
+    (21865, 5030, 'cree'),  # Jean-Paul Rappeneau → Cyrano de Bergerac
+    (21866, 5031, 'cree'),  # Jean-Marie Poiré → Les Visiteurs
+    (21866, 5026, 'cree'),  # Jean-Marie Poiré → Le père Noël est une ordure
+    (21867, 5036, 'cree'),  # Olivier Nakache → Intouchables
+    (21868, 5036, 'cree'),  # Éric Toledano → Intouchables
+    (21869, 5009, 'lie'),  # Jean Marais → La Belle et la Bête
+    (21869, 21642, 'lie'),  # Jean Marais → Jean Cocteau
+    (21870, 5118, 'cree'),  # Robert Wise → West Side Story
+    (21870, 13004, 'lie'),  # Robert Wise → La Mélodie du bonheur
+    (21870, 5109, 'lie'),  # Robert Wise → Citizen Kane
+    (21871, 5116, 'cree'),  # William Wyler → Ben-Hur
+    (21872, 5107, 'cree'),  # Victor Fleming → Le Magicien d'Oz
+    (21873, 5130, 'cree'),  # Jonathan Demme → Le Silence des agneaux
+    (21874, 5128, 'cree'),  # Robert Zemeckis → Retour vers le futur
+    (21874, 5132, 'cree'),  # Robert Zemeckis → Forrest Gump
+    (21875, 5105, 'cree'),  # Merian C. Cooper → King Kong
+    (21876, 526, 'lie'),  # Cathy Freeman → Jeux d'été de Sydney 2000
+    (21877, 521, 'lie'),  # Philippe Decouflé → Jeux d'hiver d'Albertville 1992
+    (21878, 13311, 'lie'),  # Stanley Matthews → Premier Ballon d'or
+    (21879, 8112, 'lie'),  # Laurent Fignon → Le Tour à huit secondes
+    (21880, 8208, 'lie'),  # Don Budge → Premier Grand Chelem
+    (21881, 13107, 'lie'),  # Joan Benoit → Premier marathon olympique féminin
+    (21882, 16221, 'lie'),  # Charles Terront → Premier Paris-Brest-Paris
+    (21883, 8414, 'cree'),  # Roger Taillibert → Parc des Princes
+    (21884, 13708, 'cree'),  # Michael Eavis → Premier festival de Glastonbury
+    (21885, 13706, 'cree'),  # Claude Nobs → Premier festival de jazz de Montreux
+    (21886, 13712, 'cree'),  # Louis Foulquier → Premières Francofolies
+    (21887, 10125, 'cree'),  # Jack Lang → Première Fête de la musique
+    (21887, 6021, 'lie'),  # Jack Lang → François Mitterrand
+    (21888, 10125, 'cree'),  # Maurice Fleuret → Première Fête de la musique
+    (21889, 10112, 'cree'),  # Pierre Schaeffer → La musique concrète
+    (21890, 10114, 'courant'),  # Antônio Carlos Jobim → La bossa nova
+    (21891, 13214, 'cree'),  # Joachim Carvallo → Jardins de Villandry
+    (21892, 4218, 'cree'),  # Max Miedinger → Police Helvetica
+    (21893, 4208, 'cree'),  # Alfonso Bialetti → Cafetière Moka Express
+    (21894, 4211, 'cree'),  # Corradino D'Ascanio → Vespa
+    (21895, 4202, 'cree'),  # Karl Elsener → Couteau suisse
+    (21896, 4207, 'cree'),  # George Carwardine → Lampe Anglepoise
+    (21897, 4221, 'cree'),  # Edward Craven Walker → Lampe à lave
+    (21898, 4217, 'cree'),  # Dieter Rams → Électrophone Braun SK 4
+    (21898, 4230, 'cree'),  # Dieter Rams → Calculatrice Braun ET 66
+    (21899, 4225, 'cree'),  # Ettore Sottsass → Machine à écrire Valentine
+    (21900, 4226, 'cree'),  # Richard Sapper → Lampe Tizio
+    (21900, 4222, 'cree'),  # Richard Sapper → Radio Cubo de Brionvega
+    (21900, 4223, 'cree'),  # Richard Sapper → Téléviseur Algol
+    (21900, 4224, 'cree'),  # Richard Sapper → Téléphone Grillo
+    (21901, 4222, 'cree'),  # Marco Zanuso → Radio Cubo de Brionvega
+    (21901, 4223, 'cree'),  # Marco Zanuso → Téléviseur Algol
+    (21901, 4224, 'cree'),  # Marco Zanuso → Téléphone Grillo
+    (21902, 4220, 'cree'),  # Achille Castiglioni → Lampadaire Arco
+    (21903, 4205, 'cree'),  # Poul Henningsen → Lampe PH de Poul Henningsen
+    (21903, 4219, 'cree'),  # Poul Henningsen → Suspension PH Artichoke
+    (21904, 4214, 'cree'),  # Isamu Noguchi → Lampes Akari d'Isamu Noguchi
+    (21905, 4229, 'cree'),  # Michael Graves → Bouilloire 9093 de Michael Graves
+    (21906, 4231, 'cree'),  # Philippe Starck → Presse-agrumes Juicy Salif
+    (21906, 4133, 'cree'),  # Philippe Starck → Chaise Louis Ghost de Philippe Starck
+    (21907, 4204, 'cree'),  # Wilhelm Wagenfeld → Lampe Bauhaus de Wagenfeld
+    (21907, 5520, 'lie'),  # Wilhelm Wagenfeld → Le Bauhaus
+    (21908, 4116, 'cree'),  # Arne Jacobsen → Chaise Fourmi d'Arne Jacobsen
+    (21908, 4118, 'cree'),  # Arne Jacobsen → Chaise Série 7 d'Arne Jacobsen
+    (21908, 4122, 'cree'),  # Arne Jacobsen → Fauteuil Egg d'Arne Jacobsen
+    (21908, 4123, 'cree'),  # Arne Jacobsen → Fauteuil Swan d'Arne Jacobsen
+    (21909, 4115, 'cree'),  # Charles Eames → Chaises en plastique des Eames
+    (21909, 4119, 'cree'),  # Charles Eames → Fauteuil Lounge Chair des Eames
+    (21910, 4101, 'cree'),  # Michael Thonet → Chaise n° 14 de Thonet
+    (21911, 4103, 'cree'),  # Marcel Breuer → Fauteuil Wassily de Marcel Breuer
+    (21911, 4105, 'cree'),  # Marcel Breuer → Chaise Cesca de Marcel Breuer
+    (21911, 5520, 'lie'),  # Marcel Breuer → Le Bauhaus
+    (21912, 4320, 'cree'),  # Dennis Ritchie → Le langage C
+    (21913, 4321, 'cree'),  # François Gernelle → Le Micral N
+    (21914, 1439, 'cree'),  # Jack Ma → Alibaba
+    (21915, 1405, 'cree'),  # Iwasaki Yatarō → Mitsubishi
+    (21916, 4649, 'lie'),  # Gérard Mourou → Donna Strickland
+    (21917, 19903, 'cree'),  # William Gilbert → De Magnete
+    (21918, 9420, 'bati'),  # Jai Singh II → Jantar Mantar de Jaipur
+    (21919, 19121, 'cree'),  # Jean-Baptiste Schwilgué → Horloge astronomique de Strasbourg
+    (21920, 19410, 'cree'),  # Edmond Becquerel → L'effet photovoltaïque
+    (21921, 19619, 'cree'),  # Andrew Meikle → La batteuse de Meikle
+    (21922, 19626, 'cree'),  # John Froelich → Premier tracteur à essence
+    (21923, 19628, 'cree'),  # Jules-Auguste Lemire → Les jardins ouvriers
+    (21924, 19735, 'cree'),  # Fritz Klatte → Le PVC
+    (21925, 19742, 'cree'),  # Otto Bayer → Le polyuréthane
+    (21926, 19743, 'cree'),  # William Kroll → Le titane industriel
+    (21927, 19745, 'cree'),  # Stephanie Kwolek → Le Kevlar
+    (21927, 21616, 'lie'),  # Stephanie Kwolek → DuPont
+    (21928, 20725, 'cree'),  # Hubert Booth → L'aspirateur
+    (21929, 20715, 'cree'),  # Margaret Knight → Le sac en papier à fond plat
+    (21930, 20713, 'cree'),  # Walter Hunt → L'épingle de sûreté
+    (21931, 20719, 'cree'),  # Lewis Waterman → Le stylo-plume
+    (21932, 20711, 'cree'),  # John Walker → Les allumettes
+    (21933, 20231, 'cree'),  # King Camp Gillette → Le rasoir Gillette
+    (21934, 20033, 'cree'),  # Clarence Birdseye → Les surgelés
+    (21935, 20039, 'cree'),  # Momofuku Ando → Les nouilles instantanées
+    (21936, 20025, 'cree'),  # Hippolyte Mège-Mouriès → La margarine
+    (21937, 20026, 'cree'),  # Henry John Heinz → Le ketchup Heinz
+    (21937, 40, 'lie'),  # Henry John Heinz → Phantom Corsair
+    (21938, 20021, 'cree'),  # Jean Anthelme Brillat-Savarin → Physiologie du goût
+    (21939, 20009, 'cree'),  # Lu Yu → Le Classique du thé
+    (21940, 20827, 'cree'),  # Charles Cruft → Crufts
+    (21940, 20824, 'lie'),  # Charles Cruft → Les biscuits pour chiens
+    (21941, 20816, 'cree'),  # Claude Bourgelat → La première école vétérinaire
+    (21942, 20227, 'cree'),  # Eugène Poubelle → Les poubelles
+    (21943, 20218, 'cree'),  # Claude-Philibert de Rambuteau → Les vespasiennes
+    (21944, 20226, 'cree'),  # Richard Wallace → Les fontaines Wallace
+    (21945, 20215, 'cree'),  # Alexander Cummings → Le siphon de Cummings
+    (21946, 20117, 'cree'),  # Jean-Baptiste André Godin → Le familistère de Guise
+    (21947, 20122, 'cree'),  # Ebenezer Howard → La cité-jardin de Letchworth
+    (21948, 20126, 'cree'),  # William Levitt → Levittown
+    (21949, 20137, 'cree'),  # Minoru Yamasaki → Démolition de Pruitt-Igoe
+    (21949, 3110, 'lie'),  # Minoru Yamasaki → Attentats du 11 septembre 2001
+    (21950, 20123, 'cree'),  # Louis Loucheur → Loi Loucheur
+    (21951, 20120, 'cree'),  # Jules Siegfried → Loi Siegfried
+    (21952, 20523, 'cree'),  # Firmin Marbeau → La première crèche
+    (21953, 20521, 'cree'),  # Friedrich Fröbel → Le jardin d'enfants
+    (21954, 20514, 'cree'),  # Jan Amos Comenius → Orbis pictus de Coménius
+    (21955, 20526, 'lie'),  # Julie-Victoire Daubié → La première bachelière
+    (21956, 20532, 'cree'),  # Robert Baden-Powell → Le scoutisme
+    (21957, 20537, 'cree'),  # Jean Zay → L'école jusqu'à 14 ans
+    (21957, 11614, 'lie'),  # Jean Zay → Le Front populaire
+    (21958, 20529, 'cree'),  # Camille Sée → Les lycées de jeunes filles
+    (21959, 20541, 'cree'),  # Philippe Ariès → L'Enfant et la vie familiale
+    (21960, 20520, 'cree'),  # François Guizot → La loi Guizot
+    (21961, 20527, 'cree'),  # Victor Duruy → La loi Duruy
+    (21962, 20531, 'cree'),  # Maria Montessori → La Maison des enfants de Montessori
+    (21963, 20624, 'cree'),  # Henri Fayol → L'administration selon Fayol
+    (21964, 20534, 'cree'),  # Célestin Freinet → L'imprimerie de Freinet
+    (21920, 4618, 'lie'),  # Edmond Becquerel → Henri Becquerel : son fils
+    (21925, 1401, 'lie'),  # Otto Bayer → Bayer : chimiste du groupe, sans lien de famille
+    (21867, 21868, 'lie'),  # Nakache → Toledano : ils réalisent ensemble
+    (21888, 21887, 'lie'),  # Fleuret → Jack Lang : il imagine la fête avec lui
 ]
