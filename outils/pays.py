@@ -368,6 +368,8 @@ from lot_batisseurs import PAYS_BAT  # noqa: E402
 T += PAYS_BAT
 from lot_complements import PAYS_CPL  # noqa: E402
 T += PAYS_CPL
+from lot_partenaires import PAYS_PAR  # noqa: E402
+T += PAYS_PAR
 
 def lire():
     pays = {}

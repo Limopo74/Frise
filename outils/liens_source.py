@@ -2599,4 +2599,31 @@ LIENS = [
     (8406, 500, 'lie'),  # Stade de Wembley → Jeux d'été de Londres 1948 : stade principal
     (16112, 6433, 'lie'),  # L'homme au masque de fer → Louis XIV : prisonnier de son règne
     (16119, 19033, 'lie'),  # Le Suaire de Turin daté → Datation au carbone 14
+    # Lot 13 (5 décembre 2026) : liens des fiches partenaires ajoutées
+    (21601, 12101, 'cree'),  # Sophocle → Œdipe roi
+    (21602, 12109, 'cree'),  # Beaumarchais → Le Barbier de Séville
+    (21602, 12110, 'cree'),  # Beaumarchais → Le Mariage de Figaro
+    (21603, 11104, 'cree'),  # Lewis Carroll → Alice au pays des merveilles
+    (21604, 10927, 'influence'),  # Maurice Leblanc → Lupin : la série reprend son héros
+    (21605, 12128, 'cree'),  # Samuel Beckett → En attendant Godot
+    (21606, 10906, 'influence'),  # Maurice Druon → Les Rois maudits : adaptation de ses romans
+    (21606, 10804, 'cree'),  # Maurice Druon → Le Chant des partisans : il en écrit les paroles avec Kessel
+    (21607, 10921, 'influence'),  # George R. R. Martin → Game of Thrones : adaptation de ses romans
+    (21608, 10901, 'lie'),  # Lucille Ball → I Love Lucy : vedette de la série
+    (21609, 332, 'lie'),  # Sergio Leone → Ennio Morricone : toutes les musiques de ses westerns
+    (21610, 10909, 'cree'),  # David Lynch → Twin Peaks
+    (21610, 13309, 'lie'),  # David Lynch → Festival de Cannes : Palme d'or 1990
+    (21611, 13007, 'cree'),  # Andrew Lloyd Webber → Jesus Christ Superstar
+    (21611, 13012, 'cree'),  # Andrew Lloyd Webber → Cats
+    (21611, 13013, 'cree'),  # Andrew Lloyd Webber → Le Fantôme de l'Opéra
+    (21612, 10913, 'lie'),  # HBO → Les Soprano
+    (21612, 10914, 'lie'),  # HBO → The Wire
+    (21612, 10921, 'lie'),  # HBO → Game of Thrones
+    (21613, 616, 'cree'),  # Pixar → Toy Story
+    (21613, 4348, 'lie'),  # Pixar → Steve Jobs : il rachète le studio en 1986
+    (21614, 10922, 'lie'),  # Netflix → House of Cards
+    (21614, 10925, 'lie'),  # Netflix → Stranger Things
+    (21614, 10926, 'lie'),  # Netflix → La Casa de papel : succès mondial sur la plateforme
+    (21614, 10927, 'lie'),  # Netflix → Lupin
+    (21614, 10928, 'lie'),  # Netflix → Squid Game
 ]
