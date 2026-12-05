@@ -33,7 +33,7 @@ LOT_BAT = [
     (16017, SCU, 'Gutzon Borglum', '1867-03-25', '1941-03-06', False, 1, True, "Sculpteur américain des quatre visages du mont Rushmore ; il meurt avant la fin du chantier.", w('Gutzon Borglum')),
     (16018, ARC, 'William Van Alen', '1883-08-10', '1954-05-24', False, 1, True, "Architecte du Chrysler Building, dont la flèche cachée est hissée en secret pour battre un rival.", w('William Van Alen')),
     (16019, ARC, 'César Pelli', '1926-10-12', '2019-07-19', False, 1, True, "Architecte argentino-américain des tours Petronas de Kuala Lumpur.", w('César Pelli')),
-    (16020, ARC, 'Gae Aulenti', '1927-12-04', '2012-10-31', False, 1, True, "Architecte italienne qui transforme la gare d'Orsay en musée.", w('Gae Aulenti')),
+    (16020, ARC, 'Gae Aulenti', '1927-12-04', '2012-10-31', False, 1, True, "Architecte italienne de l'aménagement intérieur du musée d'Orsay, installé dans l'ancienne gare ; le bâtiment est confié au cabinet ACT.", w('Gae Aulenti')),
     (16021, ARC, 'Johan Otto von Spreckelsen', '1929-05-04', '1987-03-16', False, 1, True, "Architecte danois de la Grande Arche de la Défense, mort avant son achèvement.", w('Johan Otto von Spreckelsen')),
 ]
 

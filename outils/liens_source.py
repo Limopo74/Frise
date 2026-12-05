@@ -1024,7 +1024,7 @@ LIENS = [
     (16017, 363, 'cree'),  # Gutzon Borglum → Mont Rushmore
     (16018, 364, 'cree'),  # William Van Alen → Chrysler Building
     (16019, 377, 'cree'),  # César Pelli → Tours Petronas
-    (16020, 10615, 'cree'),  # Gae Aulenti → Musée d'Orsay
+    (16020, 10615, 'lie'),  # Gae Aulenti → Musée d'Orsay
     (16021, 373, 'cree'),  # Johan Otto von Spreckelsen → Grande Arche de la Défense
     # Lot 8 (5 décembre 2026) : religions, fêtes et papes reliés entre eux et à leurs lieux, vérifiés à la main.
     (16002, 4703, 'lie'),  # Nabuchodonosor II → Destruction du Temple de Jérusalem par Babylone
