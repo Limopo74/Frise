@@ -192,7 +192,7 @@ button { cursor: pointer; }
 .interrupteur b::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 8px; background: #fff; transition: left .2s; }
 .interrupteur[aria-pressed="true"] b { background: #16A34A; }
 .interrupteur[aria-pressed="true"] b::after { left: 19px; }
-.champ-court { width: 90px; height: 36px; border: 0; border-radius: 8px; padding: 0 10px; background: var(--doux); color: var(--encre); font-size: 14px; }
+.champ-court { width: 90px; height: 44px; border: 0; border-radius: 8px; padding: 0 10px; background: var(--doux); color: var(--encre); font-size: 14px; }
 
 #message {
   position: fixed; left: 50%; top: 14px; transform: translate(-50%, -200px);
