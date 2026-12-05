@@ -377,3 +377,5 @@ body.sans-zoom #bt-aujourdhui { margin: 0; }
 #repere.visible .apercu { pointer-events: auto; cursor: pointer; }
 /* Zone à toucher plus haute que la barre elle-même */
 .apercu::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; bottom: -18px; }
+/* Les boutons de zoom passaient devant les résultats de recherche */
+body.recherche-ouverte #zoom { display: none; }

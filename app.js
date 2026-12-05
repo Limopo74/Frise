@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.12 du 5 décembre 2026';
+const VERSION_APPLI = '2.13 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1464,6 +1464,7 @@ function basculerRecherche(ouvrir) {
   rechercheOuverte = ouvrir;
   zoneRecherche.hidden = !ouvrir;
   btRecherche.setAttribute('aria-pressed', String(ouvrir));
+  document.body.classList.toggle('recherche-ouverte', ouvrir);
   champ.value = ''; resultats.innerHTML = '';
   if (ouvrir) { fermerFeuille(); setTimeout(() => champ.focus(), 30); }
   demanderDessin();
