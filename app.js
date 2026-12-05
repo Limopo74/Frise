@@ -55,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.15 du 5 décembre 2026';
+const VERSION_APPLI = '3.16 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -479,6 +479,62 @@ function remonter() {
   };
   animHaut = requestAnimationFrame(pas);
 }
+/* ---------- Rail des familles : où l'on est, et une famille seule d'un appui ---------- */
+
+let zonesRail = null;
+const LARGEUR_RAIL = 22;
+function dessinerRail(sections, courante, haut, bas) {
+  zonesRail = null;
+  const L = bas - haut;
+  if (reglages.melange || L < 150) return;
+  const MINI = 12, GAP = 2;
+  const taille = new Map(sections.map((sc) => [sc.fam.id, sc.bas - sc.haut]));
+  const total = sections.reduce((t, sc) => t + sc.bas - sc.haut, 0) || 1;
+  const libre = L - FAMILLES.length * (MINI + GAP);
+  const masquees = new Set(reglages.masquees);
+  zonesRail = [];
+  let yy = haut;
+  ctx.save();
+  for (const fam of FAMILLES) {
+    const h = MINI + Math.max(0, libre) * (taille.get(fam.id) || 0) / total;
+    const ici = fam === courante, cachee = masquees.has(fam.id);
+    ctx.fillStyle = fam.couleur;
+    ctx.globalAlpha = cachee ? 0.22 : ici ? 1 : 0.7;
+    ctx.fillRect(0, yy + GAP / 2, ici ? 7 : 4, h);
+    zonesRail.push({ id: fam.id, haut: yy, bas: yy + h + GAP });
+    yy += h + GAP;
+  }
+  ctx.restore();
+}
+function appuiRail(x, y) {
+  if (!zonesRail || VERTICAL || x > LARGEUR_RAIL) return false;
+  const z = zonesRail.find((q) => y >= q.haut && y < q.bas);
+  if (!z) return false;
+  familleSeule(z.id);
+  return true;
+}
+// Un appui : cette famille seule. Le même appui encore : on retrouve ce qu'on avait avant.
+function familleSeule(id) {
+  const autres = FAMILLES.filter((f) => f.id !== id).map((f) => f.id);
+  const seuleActuelle = (m) => m.length === FAMILLES.length - 1 ? FAMILLES.find((f) => !m.includes(f.id)).id : null;
+  const actuelle = seuleActuelle(reglages.masquees);
+  if (actuelle === id) {
+    reglages.masquees = (reglages.avantSeule || []).filter((x) => FAM[x]);
+    if (seuleActuelle(reglages.masquees) === id) reglages.masquees = [];
+    delete reglages.avantSeule;
+    message('Toutes les familles');
+  } else {
+    if (!actuelle) reglages.avantSeule = reglages.masquees.slice();
+    reglages.masquees = autres;
+    // Si toutes ses sous-catégories étaient masquées, rien n'apparaîtrait
+    const rubs = new Set(donnees.fiches.filter((f) => f.f === id && f.r).map((f) => f.r));
+    if (rubs.size && [...rubs].every((r) => reglages.rubMasquees.includes(r))) reglages.rubMasquees = reglages.rubMasquees.filter((r) => !rubs.has(r));
+    message(FAM[id].nom + ' seule · touchez encore pour tout revoir');
+  }
+  vue.oy = 0;
+  sauvegarder(); demanderDessin();
+}
+
 function dessinerFrise(maintenant) {
   dessinPrevu = false;
   majRepere();
@@ -525,6 +581,7 @@ function dessinerFrise(maintenant) {
   const rubMasquees = new Set(reglages.rubMasquees);
   zonesTouche = [];
   const nomsFamilles = [];
+  const sections = [];
   let y = hautZone + 24 - vue.oy;
   ctx.save();
   ctx.beginPath(); ctx.rect(0, hautZone, W, basCouloirs - hautZone); ctx.clip();
@@ -533,6 +590,7 @@ function dessinerFrise(maintenant) {
   const pad = style === 'trait' ? 0 : 6;
   for (const { fam, fiches: visibles } of groupesVisibles(iMin, (f) => X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10)) {
     const lignes = [];
+    const yDebut = y;
     if (fam) nomsFamilles.push({ fam, y: y - 18 });
     for (const f of visibles) {
       const coul = FAM[f.f].couleur;
@@ -600,22 +658,38 @@ function dessinerFrise(maintenant) {
     }
     // Une famille sans fiche à ce niveau ne prend presque pas de place
     if (lignes.length) y += lignes.length * 24 + 26; else if (fam) nomsFamilles.pop();
+    if (fam && lignes.length) sections.push({ fam, haut: yDebut - 24, bas: y - 24 });
   }
-  // Noms des familles : visibles en défilant, ou toujours si l'option est choisie
+  // Famille en haut de l'écran : son nom y reste accroché, poussé par la suivante qui arrive
+  const iCourante = sections.reduce((k, sc, i) => (sc.haut <= hautZone + 24 ? i : k), 0);
+  const courante = sections[iCourante] ? sections[iCourante].fam : null;
+  let yAccroche = null;
+  if (courante) {
+    const n = nomsFamilles.find((x) => x.fam === courante);
+    yAccroche = Math.max(hautZone + 4, n ? n.y : hautZone + 4);
+    const suivante = sections[iCourante + 1] && nomsFamilles.find((x) => x.fam === sections[iCourante + 1].fam);
+    if (suivante) yAccroche = Math.min(yAccroche, suivante.y - 20);
+  }
+  const pastille = (fam, yn) => {
+    const w = largeurTexte(fam.nom, police(700, 11)) + 14;
+    ctx.fillStyle = couleurs.fond;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(12, yn, w, 16, 8) : ctx.rect(12, yn, w, 16); ctx.fill();
+    ctx.fillStyle = fam.couleur;
+    ctx.fillText(fam.nom, 19, yn + 12);
+  };
+  ctx.font = police(700, 11);
+  // Noms des autres familles : visibles en défilant, ou toujours si l'option est choisie
   if (vue.alphaNoms > 0.01) {
     ctx.globalAlpha = vue.alphaNoms;
-    ctx.font = police(700, 11);
     for (const { fam, y: yn } of nomsFamilles) {
-      if (yn < hautZone - 16 || yn > basCouloirs) continue;
-      const w = largeurTexte(fam.nom, police(700, 11)) + 14;
-      ctx.fillStyle = couleurs.fond;
-      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(8, yn, w, 16, 8) : ctx.rect(8, yn, w, 16); ctx.fill();
-      ctx.fillStyle = fam.couleur;
-      ctx.fillText(fam.nom, 15, yn + 12);
+      if (fam === courante || yn < hautZone - 16 || yn > basCouloirs) continue;
+      pastille(fam, yn);
     }
     ctx.globalAlpha = 1;
   }
+  if (courante && yAccroche > hautZone - 16) pastille(courante, yAccroche);
   ctx.restore();
+  dessinerRail(sections, courante, hautZone, basCouloirs);
   if (hautVies) dessinerRubanVies(basCouloirs, basRuban, iMin, choisie);
   else zoneVies = null;
   // Après le ruban, pour relier aussi une vie du ruban à ses œuvres dans les couloirs
@@ -679,9 +753,18 @@ function dessinerFrise(maintenant) {
   }
   ctx.textAlign = 'left';
   if (!rechercheOuverte) {
-    ctx.globalAlpha = 0.6;
-    ctx.font = police(700, 10.5);
-    ctx.fillText(nomNiveau(), 10, basBande + 26);
+    // Période affichée, toujours visible ; un appui montre sa place dans le temps entier
+    const periode = formatAn(anA(MARGE)) + '–' + formatAn(Math.min(anA(MARGE + longueurUtile()), ANNEE_EN_COURS));
+    const polP = largeurTexte(periode, police(700, 11)) <= 72 ? police(700, 11) : police(700, 9.5);
+    if (largeurTexte(periode, polP) <= 72) {
+      ctx.font = polP; ctx.globalAlpha = 0.95;
+      ctx.fillText(periode, 10, basBande + 18);
+      ctx.font = police(700, 10); ctx.globalAlpha = 0.55;
+      ctx.fillText(nomNiveau(), 10, basBande + 31);
+    } else {
+      ctx.globalAlpha = 0.6; ctx.font = police(700, 10.5);
+      ctx.fillText(nomNiveau(), 10, basBande + 26);
+    }
     ctx.globalAlpha = 1;
   }
   dessinerRepereQuiz();
@@ -1430,6 +1513,7 @@ function appuiSurLeTemps(x, y) {
       return true;
     }
   }
+  if (dansAnnees && !VERTICAL && x < 84) { montrerRepere(); return true; }
   if (dansAnnees) { zoomerAnime(axe, 1, zoomParAppui()); return true; }
   return false;
 }
@@ -1528,6 +1612,7 @@ function ouvrirPeriode(axe) {
 function appuiJeu() { return false; }
 function appui(x, y, type) {
   if (appuiJeu(x, y)) return;
+  if (appuiRail(x, y)) { dernierAppui.t = 0; return; }
   if (appuiSurLeTemps(x, y)) { dernierAppui.t = 0; return; }
   const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
   const zone = dansFrise && zoneSous(x, y);
@@ -2538,8 +2623,15 @@ function majRepere() {
   const g = posApercu(debut), d = posApercu(fin);
   repereFenetre.style.left = (g * 100) + '%';
   repereFenetre.style.width = Math.max(0, (d - g) * 100) + '%';
+  // La période est écrite dans la bande du temps : l'encadré ne s'ouvre plus à chaque mouvement
+  if (VERTICAL) { repereEl.classList.add('visible'); cacherRepereDans(2500); }
+}
+// Appui sur la période, en bas à gauche : sa place dans le temps entier, à toucher pour changer d'époque
+function montrerRepere() {
+  repereC = undefined; majRepere();
+  repereTexte.innerHTML = '<b>' + formatAn(anA(MARGE)) + ' – ' + formatAn(Math.min(anA(MARGE + longueurUtile()), ANNEE_EN_COURS)) + '</b><span class="rep-niveau">' + nomNiveau() + '</span>';
   repereEl.classList.add('visible');
-  cacherRepereDans(2500);
+  cacherRepereDans(4000);
 }
 // + et − zooment autour du nom choisi, qui reste à sa place
 var btPlus = document.getElementById('bt-plus'), btMoins = document.getElementById('bt-moins');
