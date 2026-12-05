@@ -57,7 +57,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.66 du 5 décembre 2026';
+const VERSION_APPLI = '3.67 du 5 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -402,32 +402,16 @@ function graduations() {
   return liste;
 }
 
-// Raccourci Liens dessiné sur la frise, juste après le nom choisi
-const LARGEUR_RACC = 30;
-const ICONE_LIEN = new Path2D('M8.5 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-1 1M11.5 8.5a3 3 0 0 0-4.2 0l-2.6 2.6a3 3 0 0 0 4.2 4.2l1-1');
-let raccourciDessine = false, nbLiensMemo = { id: null, n: 0, nb: -1 };
+// Nombre de liens du nom choisi (pastille du haut « N liens · Nom »)
+let nbLiensMemo = { id: null, n: 0, nb: -1 };
 function nbLiensChoix() {
   if (!vue.choix || typeof liensOrdonnes !== 'function') return 0;
   const n = (donnees.liens || []).length;
   if (nbLiensMemo.id !== vue.choix || nbLiensMemo.n !== n) nbLiensMemo = { id: vue.choix, n, nb: liensOrdonnes(vue.choix).length };
   return nbLiensMemo.nb;
 }
-function dessinerRaccourciLiens(f, cx, cy, coul) {
-  ctx.save();
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = coul;
-  ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fill();
-  ctx.translate(cx - 7.5, cy - 7.5); ctx.scale(0.75, 0.75);
-  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.stroke(ICONE_LIEN);
-  ctx.restore();
-  raccourciDessine = true;
-  // Placée en tête : touchée avant le nom qu'elle suit
-  zonesTouche.unshift({ x: cx - 15, y: cy - 15, w: 30, h: 30, id: f.id, liens: true });
-}
 
 function dessiner(maintenant) {
-  raccourciDessine = false;
   dessinerFrise(maintenant);
   dessinerBords(maintenant || performance.now());
   dessinerEclat(maintenant || performance.now());
@@ -793,8 +777,6 @@ function dessinerFrise(maintenant) {
       const dv = datesVie(f);
       const dw = dv ? largeurTexte(dv, POLICE_DATES) + 6 : 0;
       const pk = pictoDe(f) ? LARGEUR_PICTO : 0;
-      // Nom choisi qui a des liens : une petite pastille juste après lui lance le mode Liens
-      const racc = f.id === vue.choix && !modeLiens && nbLiensChoix() ? LARGEUR_RACC : 0;
       // Drapeaux seulement quand on est assez près (une vingtaine d'années à l'écran) : sinon ils encombrent
       const dr = vue.s <= 20 || f.id === vue.choix ? drapeauxDe(f) : '';
       const nomAff = dr ? f.n + ' ' + dr : f.n;
@@ -814,7 +796,7 @@ function dessinerFrise(maintenant) {
       // Nom d'une barre qui dépasse à droite : il recule pour rester entier
       if (barre && !dansBarre && xs + tx + tw + dw + 8 > W) tx = Math.max(2, W - 8 - tw - dw) - xs;
       const debutPris = xs + Math.min(0, tx - pad);
-      const fin = xs + Math.max(lb, tx + tw + dw + 10 + pad) + racc;
+      const fin = xs + Math.max(lb, tx + tw + dw + 10 + pad);
       // Première ligne où la place est libre (intervalles déjà pris par ligne)
       // Un nom qui devrait être déplacé loin de sa date (date hors de l'écran) reste un point
       if (limite < Infinity && !barre && (x0 < 0 || x0 > W - RESERVE - MARGE) && f.id !== vue.choix) { points.push(f); continue; }
@@ -857,7 +839,6 @@ function dessinerFrise(maintenant) {
         ctx.fillText(nomAff, tX + pk, base);
         if (dv) { ctx.fillStyle = encreDates; ctx.font = POLICE_DATES; ctx.fillText(dv, tX + tw + 6, base); }
         if (f.id === vue.choix) { ctx.fillStyle = dansBarre ? '#FFFFFF' : coul; ctx.fillRect(tX, base + 2, tw, 2); }
-        if (racc) dessinerRaccourciLiens(f, Math.min(tX + tw + dw + 6 + 12, W - 14), yy + 7, coul);
       }
       ctx.globalAlpha = 1;
       if (dessin) placesFiches.set(f.id, { x: debutPris - 6, y: yy - 4, w: fin - debutPris + 4, h: 26 });
@@ -2039,7 +2020,6 @@ function appui(x, y) {
   if (pt) { zoomerAnime(x, 1, zoomParAppui(), null, y, false); return; }
   if (zone) {
     if (modeLiens) { quitterLiens(); allerAFiche(zone.id); return; }
-    if (zone.liens) { const f = donnees.fiches.find((x) => x.id === zone.id); if (f && typeof entrerLiens === 'function') entrerLiens(f); return; }
     ouvrirFiche(zone.id);
     feuilleMuetteJusqua = maintenant + 400;
     return;
@@ -2723,7 +2703,7 @@ majTheme();
 
 // Raccourcis en haut de la frise, seulement quand ils servent :
 //  - familles filtrées : un appui réaffiche tout (on ne reste pas perdu avec une frise à moitié vide)
-//  - nom choisi qui a des liens : un appui lance le mode Liens sans rouvrir la fiche
+//  - nom choisi qui a des liens : un appui lance le mode Liens (seul accès depuis la frise)
 const filtreEl = document.getElementById('filtre-actif'), liensChoixEl = document.getElementById('liens-choix');
 let signaturePastilles = '';
 function texteFiltre() {
@@ -2737,8 +2717,8 @@ function texteFiltre() {
 }
 function majPastilles() {
   const filtre = themeActif() || modeLiens ? '' : texteFiltre();
-  // La pastille du haut ne sert que si le raccourci n'a pas pu être dessiné à côté du nom (vie du ruban, temps qui descend)
-  const f = vue.choix && !feuilleType && !modeLiens && !raccourciDessine ? donnees.fiches.find((x) => x.id === vue.choix) : null;
+  // Seul accès aux liens depuis la frise : loin des noms, il ne se touche pas par erreur
+  const f = vue.choix && !feuilleType && !modeLiens ? donnees.fiches.find((x) => x.id === vue.choix) : null;
   const nb = f ? nbLiensChoix() : 0;
   const sig = filtre + '|' + (nb ? f.id + ':' + nb : '');
   if (sig === signaturePastilles) return;
