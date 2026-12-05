@@ -25,7 +25,7 @@ LOT_FOO = [
     (8021, FOO, 'Allemagne 7, Brésil 1', '2014-07-08', None, False, 1, False, 'Humiliation du Brésil chez lui, en demi-finale.', 'u:https://fr.wikipedia.org/w/index.php?search=Br%C3%A9sil%20-%20Allemagne%20en%20football%20%282014%29'),
     (8022, FOO, 'La France championne du monde, deuxième étoile', '2018-07-15', None, False, 3, False, '4-2 contre la Croatie à Moscou.', 'u:https://fr.wikipedia.org/w/index.php?search=Coupe%20du%20monde%20de%20football%202018'),
     (8023, FOO, 'La finale de 2022', '2022-12-18', None, False, 2, False, 'Argentine-France, 3-3 et tirs au but ; triplé de Mbappé, sacre de Messi au Qatar.', 'u:https://fr.wikipedia.org/w/index.php?search=Finale%20de%20la%20Coupe%20du%20monde%20de%20football%202022'),
-    (8024, FOO, 'Première Coupe du monde à 48 équipes', '2026-06-11', '2026-07-19', False, 2, False, 'Organisée par les États-Unis, le Canada et le Mexique.', 'u:https://fr.wikipedia.org/w/index.php?search=Coupe%20du%20monde%20de%20football%202026'),
+    (8024, FOO, "Première Coupe du monde à 48 équipes : l'Espagne championne", '2026-06-11', '2026-07-19', False, 2, False, "Organisée par les États-Unis, le Canada et le Mexique ; l'Espagne bat l'Argentine 1-0 après prolongation en finale, près de New York.", 'u:https://fr.wikipedia.org/w/index.php?search=Coupe%20du%20monde%20de%20football%202026'),
 ]
 
 CYC = 'Cyclisme'
