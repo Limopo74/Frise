@@ -162,6 +162,10 @@ T = """
 19616 GB|19617 GB|19618 FR|19619 GB|19620 FR|19621 US|19622 US|19623 PE|19624 US|19625 FR|19626 US|19627 FR|19628 FR
 19629 FR|19630 DE|19631 RU,UA|19632 FR|19633 US|19634 CA|19635 CH|19636 CA|19637 FR|19638 FR|19639 FR|19640 IN|19642 FR
 19643 NL|19644 BE|19645 US|19646 NO|19648 FR|19649 SG|19650 FR
+19701 TR|19703 BG|19704 IQ|19705 IT|19707 TR|19709 GR|19710 CN|19711 NG|19712 IN|19713 IT|19714 IN|19715 CN|19716 SY
+19717 SE|19718 BO|19719 GB|19720 DE|19721 GB|19722 GB|19723 GB|19724 GB|19725 US|19726 AU|19727 GB|19728 GB|19729 FR
+19730 FR|19731 US|19732 GB|19733 CA|19734 DE|19735 DE|19736 GB|19737 PL|19738 DE|19739 US|19740 GB|19741 DE|19742 DE
+19743 LU|19744 GB|19745 US|19746 US|19747 CN|19748 US|19749 FR|19750 KE
 """
 
 NOMS = {
@@ -173,7 +177,7 @@ NOMS = {
  'IT': 'Italie', 'JM': 'Jamaïque', 'JP': 'Japon', 'KE': 'Kenya', 'KH': 'Cambodge', 'KR': 'Corée du Sud', 'LB': 'Liban', 'MA': 'Maroc',
  'ML': 'Mali', 'MX': 'Mexique', 'MY': 'Malaisie', 'NL': 'Pays-Bas', 'NO': 'Norvège', 'PA': 'Panama', 'PE': 'Pérou', 'PK': 'Pakistan',
  'PL': 'Pologne', 'PT': 'Portugal', 'RO': 'Roumanie', 'RS': 'Serbie', 'RU': 'Russie', 'RW': 'Rwanda', 'SA': 'Arabie saoudite',
- 'SE': 'Suède', 'SY': 'Syrie', 'TR': 'Turquie', 'TH': 'Thaïlande', 'TW': 'Taïwan', 'UA': 'Ukraine', 'UG': 'Ouganda', 'TZ': 'Tanzanie', 'HR': 'Croatie', 'WS': 'Samoa', 'AZ': 'Azerbaïdjan', 'KZ': 'Kazakhstan', 'US': 'États-Unis', 'UZ': 'Ouzbékistan', 'VA': 'Vatican', 'VE': 'Venezuela', 'VN': 'Viêt Nam',
+ 'SE': 'Suède', 'SY': 'Syrie', 'TR': 'Turquie', 'TH': 'Thaïlande', 'TW': 'Taïwan', 'UA': 'Ukraine', 'UG': 'Ouganda', 'TZ': 'Tanzanie', 'HR': 'Croatie', 'WS': 'Samoa', 'AZ': 'Azerbaïdjan', 'KZ': 'Kazakhstan', 'BG': 'Bulgarie', 'BO': 'Bolivie', 'US': 'États-Unis', 'UZ': 'Ouzbékistan', 'VA': 'Vatican', 'VE': 'Venezuela', 'VN': 'Viêt Nam',
  'ZA': 'Afrique du Sud', 'ZW': 'Zimbabwe',
 }
 
