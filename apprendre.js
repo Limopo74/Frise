@@ -50,6 +50,9 @@ const PICTOS = [
   [/invent/i, 'M6 12.5h4M6.5 14.5h3M6 12.5c0-2-2.5-3-2.5-6a4.5 4.5 0 0 1 9 0c0 3-2.5 4-2.5 6'],
   [/métal|métaux|matériau/i, 'M1.5 12.5 3.5 8h9l2 4.5ZM4.8 8l1.4-3.5h3.6L11.2 8'],
   [/montre|horlog|mesure du temps|calendrier/i, 'M8 4.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7ZM6 5V1.5h4V5M6 11v3.5h4V11M8 6.5V8l1 .8'],
+  // Vie quotidienne
+  [/logement|habitat/i, 'M2 7.5 8 2.5l6 5M3.5 6.5v8h9v-8M6.5 14.5v-4h3v4'],
+  [/hygiène|propreté/i, 'M8 1.5S3.5 7 3.5 10a4.5 4.5 0 0 0 9 0C12.5 7 8 1.5 8 1.5Z'],
   // Sciences
   [/spatial|espace|astronaut/i, 'M8 1.5c2 1.5 3 4 3 7v3H5v-3c0-3 1-5.5 3-7ZM5 9.5l-2 2.5v1.5h2M11 9.5l2 2.5v1.5h-2M8 5.5v.01M7 13.5v1.5M9 13.5v1.5'],
   [/astronom/i, 'M8 4a4 4 0 1 1 0 8a4 4 0 1 1 0-8ZM3.6 9.6c-2.4 1.9-2 3.2.6 2.8 2-.3 5.2-1.7 7.9-3.9 2.6-2.2 2.8-3.7.3-3.5'],
