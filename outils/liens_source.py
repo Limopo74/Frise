@@ -857,7 +857,7 @@ LIENS = [
     (6453, 3041, 'lie'),  # Pépin le Bref → Invasion omeyyade en Gaule
     (3059, 3042, 'episode'),  # Bataille de Hastings → Conquête normande de l'Angleterre
     (6413, 3042, 'lie'),  # Guillaume le Conquérant → Conquête normande de l'Angleterre
-    (3061, 3043, 'episode'),  # Bataille de Bouvines → Guerre franco-anglaise de 1202-1214
+    (3061, 3043, 'fin'),  # Bataille de Bouvines → Guerre franco-anglaise de 1202-1214
     (6414, 3043, 'lie'),  # Philippe Auguste → Guerre franco-anglaise de 1202-1214
     (3065, 3044, 'episode'),  # Bataille de Lépante → Guerre de Chypre
     (3067, 3045, 'episode'),  # Défaite de l'Invincible Armada → Guerre anglo-espagnole (1585-1604)
@@ -865,4 +865,96 @@ LIENS = [
     (6428, 3045, 'lie'),  # Philippe II d'Espagne → Guerre anglo-espagnole (1585-1604)
     (3069, 3046, 'episode'),  # Bataille de Vienne → Grande guerre turque
     (3071, 3047, 'episode'),  # Bataille de Valmy → Guerres de la Révolution française
+    # Lot 4 (5 décembre 2026) : chefs de guerre, résistants, espions et avions militaires rattachés à leur guerre ou à leur bataille, vérifiés à la main.
+    (14302, 3004, 'lie'),  # Hannibal Barca → Guerres puniques
+    (14302, 3056, 'lie'),  # Hannibal Barca → Bataille de Cannes
+    (14303, 3004, 'lie'),  # Scipion l'Africain → Guerres puniques
+    (14305, 3005, 'lie'),  # Vercingétorix → Guerre des Gaules
+    (14305, 3057, 'lie'),  # Vercingétorix → Siège d'Alésia
+    (14307, 3006, 'lie'),  # Saladin → Croisades
+    (14308, 3007, 'lie'),  # Bertrand du Guesclin → Guerre de Cent Ans
+    (14311, 3010, 'lie'),  # Turenne → Guerre de Trente Ans
+    (14311, 6433, 'lie'),  # Turenne → Louis XIV
+    (14312, 3072, 'lie'),  # Horatio Nelson → Bataille de Trafalgar
+    (14312, 3014, 'lie'),  # Horatio Nelson → Guerres napoléoniennes
+    (14313, 3075, 'lie'),  # Duc de Wellington → Bataille de Waterloo
+    (14313, 3014, 'lie'),  # Duc de Wellington → Guerres napoléoniennes
+    (14315, 3018, 'lie'),  # Ferdinand Foch → Première Guerre mondiale
+    (14315, 3082, 'lie'),  # Ferdinand Foch → Armistice du 11 novembre 1918
+    (14316, 3021, 'lie'),  # George Patton → Seconde Guerre mondiale
+    (14317, 3021, 'lie'),  # Jean de Lattre de Tassigny → Seconde Guerre mondiale
+    (14317, 3098, 'lie'),  # Jean de Lattre de Tassigny → Capitulation de l'Allemagne
+    (14318, 3021, 'lie'),  # Erwin Rommel → Seconde Guerre mondiale
+    (14318, 3094, 'lie'),  # Erwin Rommel → Seconde bataille d'El Alamein
+    (14319, 3021, 'lie'),  # Gueorgui Joukov → Seconde Guerre mondiale
+    (14319, 3093, 'lie'),  # Gueorgui Joukov → Bataille de Stalingrad
+    (14320, 3021, 'lie'),  # Leclerc → Seconde Guerre mondiale
+    (14320, 3096, 'lie'),  # Leclerc → Libération de Paris
+    (14321, 3022, 'lie'),  # Võ Nguyên Giáp → Guerre d'Indochine
+    (14321, 3102, 'lie'),  # Võ Nguyên Giáp → Bataille de Diên Biên Phu
+    (12709, 3021, 'lie'),  # Marc Bloch → Seconde Guerre mondiale
+    (12703, 3021, 'lie'),  # Berty Albrecht → Seconde Guerre mondiale
+    (12706, 3021, 'lie'),  # Jean Moulin → Seconde Guerre mondiale
+    (12714, 3021, 'lie'),  # Witold Pilecki → Seconde Guerre mondiale
+    (12701, 3021, 'lie'),  # Honoré d'Estienne d'Orves → Seconde Guerre mondiale
+    (12708, 3021, 'lie'),  # Pierre Brossolette → Seconde Guerre mondiale
+    (12707, 3021, 'lie'),  # Missak Manouchian → Seconde Guerre mondiale
+    (12717, 3021, 'lie'),  # Henri Rol-Tanguy → Seconde Guerre mondiale
+    (12704, 3021, 'lie'),  # Danielle Casanova → Seconde Guerre mondiale
+    (12715, 3021, 'lie'),  # Marie-Madeleine Fourcade → Seconde Guerre mondiale
+    (12711, 3021, 'lie'),  # Noor Inayat Khan → Seconde Guerre mondiale
+    (12716, 3021, 'lie'),  # Jan Karski → Seconde Guerre mondiale
+    (12718, 3021, 'lie'),  # Raymond Aubrac → Seconde Guerre mondiale
+    (12713, 3021, 'lie'),  # Colonel Fabien → Seconde Guerre mondiale
+    (12719, 3021, 'lie'),  # Daniel Cordier → Seconde Guerre mondiale
+    (12712, 3021, 'lie'),  # Hannah Szenes → Seconde Guerre mondiale
+    (12702, 3021, 'lie'),  # Guy Môquet → Seconde Guerre mondiale
+    (12719, 12706, 'lie'),  # Daniel Cordier → Jean Moulin
+    (12717, 3096, 'lie'),  # Henri Rol-Tanguy → Libération de Paris
+    (12705, 3021, 'episode'),  # Fondation du Conseil national de la Résistance → Seconde Guerre mondiale
+    (12710, 3021, 'episode'),  # Le maquis du Vercors → Seconde Guerre mondiale
+    (13801, 3014, 'lie'),  # Charles Schulmeister → Guerres napoléoniennes
+    (13802, 3089, 'lie'),  # Richard Sorge → Opération Barbarossa
+    (13802, 3021, 'lie'),  # Richard Sorge → Seconde Guerre mondiale
+    (13803, 3021, 'lie'),  # Virginia Hall → Seconde Guerre mondiale
+    (13804, 3095, 'lie'),  # Juan Pujol, dit Garbo → Débarquement de Normandie
+    (13805, 3021, 'episode'),  # Opération Mincemeat → Seconde Guerre mondiale
+    (13806, 3023, 'episode'),  # Fuite de Burgess et Maclean → Guerre froide
+    (13807, 3023, 'episode'),  # Échange de Glienicke → Guerre froide
+    (13808, 3023, 'episode'),  # Kim Philby disparaît à Moscou → Guerre froide
+    (13809, 3023, 'episode'),  # Affaire Farewell → Guerre froide
+    (13810, 3023, 'episode'),  # Exfiltration d'Oleg Gordievski → Guerre froide
+    (13811, 3023, 'lie'),  # Mitrokhine livre les archives du KGB → Guerre froide
+    (1126, 13807, 'lie'),  # Lockheed U-2 → Échange de Glienicke
+    (1101, 3018, 'lie'),  # Fokker Eindecker → Première Guerre mondiale
+    (1102, 3018, 'lie'),  # Breguet 14 → Première Guerre mondiale
+    (1103, 3018, 'lie'),  # Sopwith Camel → Première Guerre mondiale
+    (1104, 3018, 'lie'),  # SPAD S.XIII → Première Guerre mondiale
+    (1105, 3018, 'lie'),  # Fokker Dr.I → Première Guerre mondiale
+    (1106, 3021, 'lie'),  # Gloster Meteor → Seconde Guerre mondiale
+    (1107, 3021, 'lie'),  # Messerschmitt Bf 109 → Seconde Guerre mondiale
+    (1108, 3021, 'lie'),  # Boeing B-17 Flying Fortress → Seconde Guerre mondiale
+    (1109, 3021, 'lie'),  # Junkers Ju 87 Stuka → Seconde Guerre mondiale
+    (1110, 3021, 'lie'),  # Hawker Hurricane → Seconde Guerre mondiale
+    (1111, 3021, 'lie'),  # Supermarine Spitfire → Seconde Guerre mondiale
+    (1112, 3021, 'lie'),  # Dewoitine D.520 → Seconde Guerre mondiale
+    (1113, 3021, 'lie'),  # Lockheed P-38 Lightning → Seconde Guerre mondiale
+    (1114, 3021, 'lie'),  # Mitsubishi A6M Zero → Seconde Guerre mondiale
+    (1115, 3021, 'lie'),  # North American P-51 Mustang → Seconde Guerre mondiale
+    (1116, 3021, 'lie'),  # Avro Lancaster → Seconde Guerre mondiale
+    (1117, 3021, 'lie'),  # Douglas C-47 Dakota → Seconde Guerre mondiale
+    (1118, 3021, 'lie'),  # Messerschmitt Me 262 → Seconde Guerre mondiale
+    (1119, 3021, 'lie'),  # Boeing B-29 Superfortress → Seconde Guerre mondiale
+    (1110, 3088, 'lie'),  # Hawker Hurricane → Bataille d'Angleterre
+    (1111, 3088, 'lie'),  # Supermarine Spitfire → Bataille d'Angleterre
+    (1114, 3091, 'lie'),  # Mitsubishi A6M Zero → Attaque de Pearl Harbor
+    (1117, 3095, 'lie'),  # Douglas C-47 Dakota → Débarquement de Normandie
+    (1119, 3099, 'lie'),  # Boeing B-29 Superfortress → Bombardements atomiques de Hiroshima et Nagasaki
+    (1121, 3024, 'lie'),  # North American F-86 Sabre → Guerre de Corée
+    (1122, 3024, 'lie'),  # Mikoyan-Gourevitch MiG-15 → Guerre de Corée
+    (1126, 3023, 'lie'),  # Lockheed U-2 → Guerre froide
+    (1128, 3027, 'lie'),  # Dassault Mirage III → Guerre des Six Jours
+    (1129, 3026, 'lie'),  # McDonnell F-4 Phantom II → Guerre du Viêt Nam
+    (1132, 3023, 'lie'),  # Lockheed SR-71 Blackbird → Guerre froide
+    (1139, 3030, 'lie'),  # Dassault Super-Étendard → Guerre des Malouines
 ]

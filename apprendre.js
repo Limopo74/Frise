@@ -239,6 +239,13 @@ function dessinerCourants(vertical, debut, fin) {
 }
 
 // Quand une fiche est choisie, un fil la relie aux fiches liées visibles
+// Ordre des liens d'une fiche : les plus importants d'abord ; à égalité, les événements avant les personnes, puis l'ordre du temps
+function liensOrdonnes(id) {
+  return liensDe(id).map((l) => ({ l, autre: donnees.fiches.find((x) => x.id === (l.a === id ? l.b : l.a)) }))
+    .filter((o) => o.autre)
+    .sort((p, q) => q.autre.i - p.autre.i || (p.autre.p ? 1 : 0) - (q.autre.p ? 1 : 0) || p.autre.a - q.autre.a);
+}
+const MAX_FILS = 8;
 function dessinerLiens(haut, bas) {
   if (!vue.choix) return;
   const liens = liensDe(vue.choix);
@@ -258,9 +265,13 @@ function dessinerLiens(haut, bas) {
   ctx.save();
   if (haut != null) { ctx.beginPath(); ctx.rect(0, haut, W, bas - haut); ctx.clip(); }
   ctx.strokeStyle = couleurs.encre; ctx.globalAlpha = 0.6; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]);
-  for (const l of liens) {
+  // Au plus 8 fils, dans l'ordre de la fiche, pour que la frise reste lisible
+  let nb = 0;
+  for (const { l } of liensOrdonnes(vue.choix)) {
+    if (nb >= MAX_FILS) break;
     const autre = zone(l.a === vue.choix ? l.b : l.a);
     if (!autre || !visible(autre)) continue;
+    nb++;
     const x0 = cx(depart), y0 = cy(depart), x1 = cx(autre), y1 = cy(autre);
     ctx.beginPath();
     ctx.moveTo(x0, y0);
@@ -347,21 +358,23 @@ function blocFicheApprendre(f, partie) {
       '<label class="bascule">Image<input type="file" id="fa-image" accept="image/*" hidden></label>';
   }
   const memes = auMemeMoment(f);
-  const liens = liensDe(f.id);
-  return '<div id="fa-photo"></div>' +
-    '<p class="petit-titre" data-i="lien">Liens</p><div class="puces">' +
-    liens.map((l) => {
-      const autre = donnees.fiches.find((x) => x.id === (l.a === f.id ? l.b : l.a));
-      if (!autre) return '';
+  // Liens : les plus importants d'abord ; au-delà de 8, les autres attendent un appui
+  const puces = liensOrdonnes(f.id).map(({ l, autre }) => {
       const libelle = TYPES_LIENS[l.t] ? TYPES_LIENS[l.t][l.a === f.id ? 0 : 1] : 'lié à';
       return '<span class="puce lien' + (l.cat ? ' fixe' : '') + '"><button data-va="' + autre.id + '"><span>' + libelle + '</span> <b>' + echapper(autre.n) + '</b></button>' + (l.cat ? '' : '<button class="retirer" data-retirer="' + donnees.liens.indexOf(l) + '" aria-label="Retirer ce lien">×</button>') + '</span>';
-    }).join('') +
+    });
+  return '<div id="fa-photo"></div>' +
+    '<p class="petit-titre" data-i="lien">Liens' + (puces.length > 8 ? ' <span class="nb-liens">' + puces.length + '</span>' : '') + '</p><div class="puces">' +
+    puces.slice(0, 8).join('') +
+    (puces.length > 8 ? '<span class="liens-suite" hidden>' + puces.slice(8).join('') + '</span><button class="puce ajout" id="fa-plus-liens">Voir les ' + (puces.length - 8) + ' autres</button>' : '') +
     '<button class="puce ajout" id="fa-lier">Ajouter un lien</button></div>' +
     (memes.length ? '<p class="petit-titre" data-i="horloge">Au même moment</p><div class="puces">' +
       memes.map((o) => '<button class="puce" data-va="' + o.id + '"><span class="pastille-famille" style="background:' + FAM[o.f].couleur + '"></span><b>' + echapper(o.n) + '</b> <span>' + echapper(o.at || formatAn(o.a)) + '</span></button>').join('') + '</div>' : '');
 }
 
 function brancherFicheApprendre(f) {
+  const plus = document.getElementById('fa-plus-liens');
+  if (plus) plus.onclick = () => { contenu.querySelector('.liens-suite').hidden = false; plus.remove(); };
   const revoir = document.getElementById('fa-revoir');
   revoir.onclick = () => {
     const on = !etatAppr(f.id).r;
