@@ -55,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.10 du 5 décembre 2026';
+const VERSION_APPLI = '3.11 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -341,6 +341,27 @@ function demanderDessin() {
   requestAnimationFrame(dessiner);
 }
 
+// Siècles et millénaires en chiffres romains, décennies en « années 20 »
+function romain(n) {
+  let r = '';
+  for (const [v, l] of [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]) while (n >= v) { r += l; n -= v; }
+  return r;
+}
+const ordinal = (n) => romain(n) + (n === 1 ? 'er' : 'e');
+// Unité nommée sous une graduation : pas de 10 à 50 ans → la décennie, de 100 à 500 → le siècle…
+const unite = (p) => (p < 10 ? 1 : p < 100 ? 10 : p < 1000 ? 100 : p < 10000 ? 1000 : p);
+// Nom de la tranche qui commence en t et dure p ans (court : pour la bande du temps)
+function nomTranche(t, p, court) {
+  if (p === 10 && t >= 1000) return (court ? 'années ' : 'Années ') + (t >= 1910 && t < 2000 ? t % 100 : t);
+  if (p === 100 || p === 1000) {
+    const rang = t >= 0 ? t / p + 1 : -t / p;
+    // court = 2 : la règle étroite du mode vertical, sans « s. » pour les siècles
+    const mot = p === 100 ? (court === 2 ? '' : court ? ' s.' : ' siècle') : (court ? ' mill.' : ' millénaire');
+    return ordinal(rang) + mot + (t < 0 ? (court ? ' av.' : ' av. J.-C.') : '');
+  }
+  return '';
+}
+
 function graduations() {
   const pas = [1 / 12, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000, 20000, 50000];
   const nbMax = Math.max(4, Math.floor(longueurUtile() / (VERTICAL ? 58 : 95)));
@@ -353,7 +374,7 @@ function graduations() {
       n = m === 0 ? formatAn(Math.round(t)) : MOIS_COURT[m];
     } else n = formatAn(Math.round(t));
     // k sert à alterner les bandes de temps : il ne change pas quand on glisse
-    liste.push({ x: X(t), x2: X(t + p), k: Math.round(t / p), n });
+    liste.push({ x: X(t), x2: X(t + p), k: Math.round(t / p), n, t: Math.round(t * 12) / 12, p, sous: nomTranche(Math.round(t), unite(p), true) });
   }
   return liste;
 }
@@ -535,16 +556,29 @@ function dessinerFrise(maintenant) {
   ctx.fillStyle = couleurs.bandeEncre;
   ctx.font = police(600, 12.5);
   ctx.textAlign = 'center';
+  // Sous les années, le nom de la décennie, du siècle ou du millénaire
+  const avecSous = grads.some((g) => g.sous);
+  const yNom = basBande + (avecSous ? 21 : 27);
   for (const g of grads) {
     if (g.x < 84 || g.x > W - RESERVE - 14) continue;
     if (anneeVisible && Math.abs(g.x - xAnnee) < 44) continue;
     ctx.fillRect(Math.round(g.x), basBande, 1, 8);
-    ctx.fillText(g.n, g.x, basBande + 27);
+    ctx.fillText(g.n, g.x, yNom);
+  }
+  if (avecSous) {
+    ctx.font = police(600, 10);
+    ctx.globalAlpha = 0.55;
+    for (const g of grads) {
+      if (!g.sous || g.x < 84 || g.x > W - RESERVE - 14) continue;
+      if (anneeVisible && Math.abs(g.x - xAnnee) < 44) continue;
+      ctx.fillText(g.sous, g.x, basBande + 33);
+    }
+    ctx.globalAlpha = 1;
   }
   if (anneeVisible && vue.s > 2) {
     ctx.font = police(800, 12.5);
     ctx.fillRect(Math.round(xAnnee), basBande, 1, 8);
-    ctx.fillText(String(ANNEE_EN_COURS), xAnnee, basBande + 27);
+    ctx.fillText(String(ANNEE_EN_COURS), xAnnee, yNom);
   }
   ctx.textAlign = 'left';
   if (!rechercheOuverte) {
@@ -1040,6 +1074,12 @@ function dessinerVertical(naissance) {
     if (anneeVisible && Math.abs(g.x - yAnnee) < 22) continue;
     ctx.fillRect(RUBAN - 7, Math.round(g.x), 7, 1);
     ctx.fillText(g.n, RUBAN - 11, g.x + 4);
+    const sous = g.sous && nomTranche(Math.round(g.t), unite(g.p), 2);
+    if (sous && largeurTexte(sous, police(600, 9)) <= RUBAN - 14) {
+      ctx.font = police(600, 9); ctx.globalAlpha = 0.55;
+      ctx.fillText(sous, RUBAN - 11, g.x + 15);
+      ctx.font = police(600, 11.5); ctx.globalAlpha = 1;
+    }
   }
   if (anneeVisible) {
     ctx.font = police(800, 11.5);
@@ -1296,6 +1336,14 @@ function appuiSurLeTemps(x, y) {
 // Appui long sur un nom : la frise zoome sur sa période
 let minuterieLong = 0, appuiLongFait = false;
 function appuiLong(x, y) {
+  // Sur une date : le résumé de la décennie, du siècle… sous le doigt
+  const dansAnnees = VERTICAL ? x < RUBAN && y < H - hautIcones - 10 : y >= H - BANDE - BAS && y < H - BAS;
+  if (dansAnnees) {
+    appuiLongFait = true;
+    if (navigator.vibrate) navigator.vibrate(12);
+    ouvrirPeriode(VERTICAL ? y : x);
+    return;
+  }
   const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
   const zone = dansFrise && zoneSous(x, y);
   if (!zone || reglages.sansZoomAppui) return;
@@ -1305,6 +1353,75 @@ function appuiLong(x, y) {
   if (navigator.vibrate) navigator.vibrate(12);
   vue.choix = f.id; vue.couloir = false;
   viserFiche(f);
+}
+
+// Résumé d'une période : ce qui s'y passe de plus important et qui vivait alors
+function ouvrirPeriode(axe) {
+  const grads = graduations();
+  if (!grads.length) return;
+  // L'étiquette est centrée sur sa graduation : on prend la plus proche du doigt
+  const g = grads.reduce((m, o) => (Math.abs(o.x - axe) < Math.abs(m.x - axe) ? o : m));
+  let A = Math.round(g.t), p = unite(g.p);
+  if (g.p < 1) A = Math.floor(g.t);
+  const B = A + p, fin = Math.min(B, ANNEE_EN_COURS + 1);
+  if (A > ANNEE_EN_COURS) return;
+  const titre = p === 1 ? formatAn(A) : nomTranche(A, p, false) || formatAn(A) + ' – ' + formatAn(fin - 1);
+  const masquees = new Set(reglages.masquees), rubMasquees = new Set(reglages.rubMasquees);
+  const vue_ = donnees.fiches.filter((f) => FAM[f.f] && !masquees.has(f.f) && !(f.r && rubMasquees.has(f.r)));
+  const parImportance = (x, y) => y.i - x.i || x.a - y.a;
+  const evs = vue_.filter((f) => !f.p && (f.b == null || f.b - f.a < 1) && f.a >= A && f.a < B);
+  const pers = vue_.filter((f) => !f.p && f.b != null && f.b - f.a >= 1 && f.a < B && f.b > A && f.b - f.a <= Math.max(50, p * 5))
+    .sort(parImportance).slice(0, 3).sort((x, y) => x.a - y.a);
+  const vies = vue_.filter((f) => f.p && f.b != null && f.a < B && f.b >= A && !reglages.sansPersonnages)
+    .sort(parImportance).slice(0, 5).sort((x, y) => x.a - y.a);
+  const retenir = evs.slice().sort(parImportance).slice(0, 5).sort((x, y) => x.a - y.a);
+
+  // Époques traversées
+  const epoques = EPOQUES_FINES.filter((e) => e.a < fin && e.b > A).map((e) => e.n);
+  const sousTitre = (p === 1 ? '' : formatAn(A) + ' – ' + formatAn(fin - 1)) + (epoques.length ? (p === 1 ? '' : ' · ') + epoques.slice(0, 3).join(', ') : '');
+
+  // Répartition des événements par famille
+  const parFam = {};
+  evs.forEach((f) => { parFam[f.f] = (parFam[f.f] || 0) + 1; });
+  const fams = FAMILLES.filter((fam) => parFam[fam.id]).sort((x, y) => parFam[y.id] - parFam[x.id]);
+  const barre = fams.map((fam) => '<i style="flex:' + parFam[fam.id] + ';background:' + fam.couleur + '"></i>').join('');
+  const surtout = fams.slice(0, 2).map((fam) => fam.nom.toLowerCase()).join(', ');
+
+  // Petit trait de vie, avec la période grisée par-dessus
+  const largeur = Math.max(160, p * 3), debutEch = A + p / 2 - largeur / 2;
+  const pc = (an) => Math.max(0, Math.min(100, (an - debutEch) / largeur * 100));
+  const trait = (f) => '<span class="per-trait" aria-hidden="true"><i class="fen" style="left:' + pc(A) + '%;width:' + (pc(fin) - pc(A)) + '%"></i>' +
+    '<i style="left:' + pc(f.a) + '%;width:' + Math.max(1.5, pc(f.b) - pc(f.a)) + '%;background:' + FAM[f.f].couleur + '"></i></span>';
+  const infoVie = (f) => {
+    if (p > 20) return formatAn(f.a) + '–' + (f.ec ? '' : formatAn(f.b));
+    if (f.a >= A) return 'naît en ' + formatAn(f.a);
+    if (!f.ec && f.b < B) return '† ' + formatAn(f.b);
+    const a0 = A - Math.floor(f.a), a1 = Math.min(fin - 1, f.ec ? ANNEE_EN_COURS : Math.floor(f.b)) - Math.floor(f.a);
+    return a0 === a1 ? a0 + ' ans' : a0 + '–' + a1 + ' ans';
+  };
+  const ligne = (f, droite, avecTrait) => '<button class="per-ligne" data-va="' + f.id + '">' +
+    (avecTrait ? '' : '<span class="per-an">' + formatAn(f.a) + '</span><span class="pastille" style="background:' + FAM[f.f].couleur + '"></span>') +
+    '<span class="per-nom">' + echapper(f.n) + '</span>' + (droite ? '<span class="per-info">' + droite + '</span>' : '') + (avecTrait ? trait(f) : '') + '</button>';
+
+  ouvrirFeuille('periode', '<div class="periode">' +
+    '<h2>' + echapper(titre) + '</h2>' +
+    (sousTitre ? '<p class="per-sous">' + echapper(sousTitre) + '</p>' : '') +
+    (evs.length ? '<div class="per-barre" aria-hidden="true">' + barre + '</div>' +
+      '<p class="per-compte">' + evs.length + (evs.length > 1 ? ' événements' : ' événement') + (surtout ? ' · surtout ' + echapper(surtout) : '') + '</p>' : '') +
+    (retenir.length ? '<p class="petit-titre">À retenir</p><div class="per-liste">' + retenir.map((f) => ligne(f, '', false)).join('') + '</div>' : '') +
+    (pers.length ? '<p class="petit-titre">Périodes</p><div class="per-liste">' + pers.map((f) => ligne(f, formatAn(f.a) + '–' + (f.ec ? '' : formatAn(f.b)), true)).join('') + '</div>' : '') +
+    (vies.length ? '<p class="petit-titre">Ils vivaient</p><div class="per-liste">' + vies.map((f) => ligne(f, infoVie(f), true)).join('') + '</div>' : '') +
+    (!evs.length && !pers.length && !vies.length ? '<p class="per-sous">Aucune fiche à cette période.</p>' : '') +
+    '<div class="actions"><button class="bouton discret" id="per-zoom">Zoomer sur la période</button>' +
+    (evs.length > 1 ? '<button class="bouton plein" id="per-tout">Tout voir (' + evs.length + ')</button>' : '') + '</div></div>');
+  contenu.querySelectorAll('[data-va]').forEach((b) => { b.onclick = () => allerAFiche(b.dataset.va); });
+  document.getElementById('per-zoom').onclick = () => { fermerFeuille(); zoomerAnime(centreAxe(), 1, (fin - A) * 1.12, (A + fin) / 2); };
+  const tout = document.getElementById('per-tout');
+  if (tout) tout.onclick = () => {
+    const ids = evs.slice().sort((x, y) => x.a - y.a).map((f) => f.id);
+    serie = { ids, i: 0 };
+    allerAFiche(ids[0]);
+  };
 }
 
 function appuiJeu() { return false; }

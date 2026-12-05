@@ -466,3 +466,19 @@ body.vertical #theme-actif { left: calc(50% + 30px); }
 .liens-suite { display: contents; }
 .liens-suite[hidden] { display: none; }
 .nb-liens { color: var(--gris); font-weight: 600; }
+
+/* Résumé d'une période (appui long sur une date) */
+.periode h2 { font-size: 24px; line-height: 1.12; font-weight: 800; letter-spacing: -.01em; margin: 4px 44px 2px 0; }
+.per-sous { margin: 0; font-size: 13.5px; color: var(--gris); }
+.per-barre { display: flex; gap: 1px; height: 6px; border-radius: 3px; overflow: hidden; margin: 14px 0 6px; }
+.per-barre i { display: block; min-width: 2px; }
+.per-compte { margin: 0 0 14px; font-size: 12px; color: var(--gris); }
+.per-liste { display: flex; flex-direction: column; margin-bottom: 14px; }
+.per-ligne { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0; border: 0; border-bottom: 1px solid var(--trait); background: none; color: var(--encre); text-align: left; font-size: 14px; }
+.per-an { width: 40px; flex: none; font-size: 12px; font-weight: 600; color: var(--gris); font-variant-numeric: tabular-nums; }
+.per-ligne .pastille { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.per-nom { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.per-info { flex: none; font-size: 12px; color: var(--gris); font-variant-numeric: tabular-nums; }
+.per-trait { position: relative; width: 96px; height: 10px; flex: none; }
+.per-trait i { position: absolute; top: 4px; height: 2px; border-radius: 1px; }
+.per-trait i.fen { top: 0; height: 10px; border-radius: 0; background: var(--encre); opacity: .1; }
