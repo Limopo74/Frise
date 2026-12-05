@@ -16,7 +16,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.40 du 5 décembre 2026';
+const VERSION_APPLI = '2.41 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -177,7 +177,7 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().
 /* ---------- État de la vue ---------- */
 
 const vue = {
-  c: donnees.vue.c, s: donnees.vue.s, oy: donnees.vue.oy || 0,
+  c: donnees.vue.c, s: donnees.vue.s, oy: donnees.vue.oy || 0, oyV: 0,
   choix: null, couloir: false, alphaNoms: 0, nomsJusqua: 0,
 };
 const reglages = donnees.reglages;
@@ -358,13 +358,15 @@ function dessinerFrise(maintenant) {
 
   // Couloirs des familles : on range les fiches visibles en lignes sans chevauchement
   const iMin = importanceMini();
+  const hautVies = rubanActif() ? Math.max(POIGNEE_VIES, Math.round((basZone - hautZone) * partVies())) : 0;
+  const basCouloirs = basZone - hautVies;
   const masquees = new Set(reglages.masquees);
   const rubMasquees = new Set(reglages.rubMasquees);
   zonesTouche = [];
   const nomsFamilles = [];
   let y = hautZone + 24 - vue.oy;
   ctx.save();
-  ctx.beginPath(); ctx.rect(0, hautZone, W, basZone - hautZone); ctx.clip();
+  ctx.beginPath(); ctx.rect(0, hautZone, W, basCouloirs - hautZone); ctx.clip();
   ctx.textBaseline = 'alphabetic';
   const style = reglages.etiquette || 'trait';
   const pad = style === 'trait' ? 0 : 6;
@@ -403,7 +405,7 @@ function dessinerFrise(maintenant) {
       const yy = y + r * 24;
       const dedans = !vue.couloir || !choisie || ((f.b != null ? f.b : f.a) >= corA && f.a <= corB);
       ctx.globalAlpha = (dedans ? 1 : 0.18) * attenuation(f);
-      if (yy > hautZone - 24 && yy < basZone + 4) {
+      if (yy > hautZone - 24 && yy < basCouloirs + 4) {
         const tX = xs + tx;
         let encreNom = couleurs.encre, encreDates = couleurs.gris, base = yy + 11;
         if (style === 'trait') {
@@ -443,7 +445,7 @@ function dessinerFrise(maintenant) {
     ctx.globalAlpha = vue.alphaNoms;
     ctx.font = police(700, 11);
     for (const { fam, y: yn } of nomsFamilles) {
-      if (yn < hautZone - 16 || yn > basZone) continue;
+      if (yn < hautZone - 16 || yn > basCouloirs) continue;
       const w = largeurTexte(fam.nom, police(700, 11)) + 14;
       ctx.fillStyle = couleurs.fond;
       ctx.beginPath(); ctx.roundRect ? ctx.roundRect(8, yn, w, 16, 8) : ctx.rect(8, yn, w, 16); ctx.fill();
@@ -454,7 +456,9 @@ function dessinerFrise(maintenant) {
   }
   dessinerLiens();
   ctx.restore();
-  oyMax = Math.max(0, (y + vue.oy) - basZone + 10);
+  if (hautVies) dessinerRubanVies(basCouloirs, basZone, iMin, choisie);
+  else zoneVies = null;
+  oyMax = Math.max(0, (y + vue.oy) - basCouloirs + 10);
   if (vue.oy > oyMax) { vue.oy = oyMax; demanderDessin(); }
 
   // Bande de votre vie, épinglée en haut
@@ -506,6 +510,133 @@ function dessinerFrise(maintenant) {
   }
   dessinerRepereQuiz();
 }
+
+// Le ruban : poignée, puis les longues périodes, puis les vies
+function dessinerRubanVies(haut, bas, iMin, choisie) {
+  const PH = POIGNEE_VIES;
+  zoneVies = { haut, bas, ph: PH };
+  const masquees = new Set(reglages.masquees), rubMasquees = new Set(reglages.rubMasquees);
+  // Assez de hauteur : un nom par ligne ; sinon des traits fins, et un cran de plus de fiches
+  const nomme = partVies() >= 0.5 && bas - haut - PH >= 150;
+  const seuil = nomme ? iMin : Math.max(1, iMin - 1);
+  const vus = donnees.fiches.filter((f) => FAM[f.f] && dansRuban(f) && !masquees.has(f.f) && !(f.r && rubMasquees.has(f.r)) &&
+    !(f.p && reglages.sansPersonnages) && (f.i >= seuil || f.id === vue.choix) && X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10 && !(quiz && quiz.cible === f.id));
+  // Les plus importantes d'abord, en haut du ruban
+  const parDate = (p, q) => q.i - p.i || p.a - q.a;
+  // Une fiche choisie allume ce qui la traverse
+  const ca = choisie ? choisie.a : null, cb = choisie ? (choisie.b != null ? choisie.b : choisie.a) : null;
+  const allume = (f) => ca == null || (f.a <= cb && (f.b != null ? f.b : f.a) >= ca);
+  const allumes = [];
+  ctx.fillStyle = couleurs.fond;
+  ctx.fillRect(0, haut, W, bas - haut);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, haut + PH, W, bas - haut - PH); ctx.clip();
+  ctx.textBaseline = 'alphabetic';
+  const pas = nomme ? 20 : 5;
+  const debutContenu = haut + PH + 6;
+  let y = debutContenu - vue.oyV;
+  for (const [titre, liste] of [['Vies', vus.filter((f) => f.p).sort(parDate)], ['Longues périodes', vus.filter((f) => !f.p).sort(parDate)]]) {
+    if (!liste.length) continue;
+    if (nomme) {
+      ctx.globalAlpha = 1; ctx.fillStyle = couleurs.gris; ctx.font = police(700, 10.5);
+      ctx.fillText(titre, 10, y + 10);
+      y += 18;
+    }
+    const lignes = [];
+    for (const f of liste) {
+      const x0 = X(f.a), x1 = X(f.b != null ? f.b : f.a);
+      const xs = Math.max(-4, x0), xe = Math.min(W + 4, Math.max(x1, x0 + 3));
+      let debut = xs, fin = xe, tx = 0, nomAff = '', pol = '', tw = 0, dv = '', dw = 0;
+      if (nomme) {
+        pol = police(f.i >= 5 ? 700 : f.i >= 4 ? 600 : 500, 11.5);
+        const dr = drapeauxDe(f);
+        nomAff = dr ? f.n + ' ' + dr : f.n;
+        tw = largeurTexte(nomAff, pol);
+        dv = datesVie(f); dw = dv ? largeurTexte(dv, POLICE_DATES) + 6 : 0;
+        // Le nom reste à l'écran quand le début du trait en sort
+        tx = Math.max(xs, 6);
+        if (tx + tw + dw > W - 6) tx = Math.max(6, W - 6 - tw - dw);
+        debut = Math.min(xs, tx); fin = Math.max(xe, tx + tw + dw + 8);
+      }
+      let r = lignes.findIndex((e) => e + (nomme ? 6 : 3) < debut);
+      if (r < 0) { lignes.push(fin); r = lignes.length - 1; } else lignes[r] = fin;
+      const yy = y + r * pas;
+      if (yy < haut + PH - pas || yy > bas + 2) continue;
+      const on = allume(f);
+      if (on && ca != null && f.id !== vue.choix) allumes.push({ f, yy });
+      ctx.globalAlpha = (on ? 1 : 0.2) * attenuation(f);
+      ctx.fillStyle = FAM[f.f].couleur;
+      if (nomme) {
+        ctx.fillRect(xs, yy + 14, xe - xs, 2.5);
+        ctx.fillStyle = couleurs.encre; ctx.font = pol;
+        ctx.fillText(nomAff, tx, yy + 11);
+        if (dv) { ctx.fillStyle = couleurs.gris; ctx.font = POLICE_DATES; ctx.fillText(dv, tx + tw + 6, yy + 11); }
+        if (f.id === vue.choix) { ctx.fillStyle = FAM[f.f].couleur; ctx.fillRect(tx, yy + 13, tw, 2); }
+        zonesTouche.push({ x: debut - 4, y: yy - 3, w: fin - debut + 6, h: pas, id: f.id, ruban: true });
+      } else {
+        ctx.fillRect(xs, yy, xe - xs, f.id === vue.choix ? 4 : 3);
+        zonesTouche.push({ x: xs, y: yy - 1, w: xe - xs, h: pas, id: f.id, ruban: true });
+      }
+    }
+    y += lignes.length * pas + (nomme ? 8 : 7);
+  }
+  ctx.globalAlpha = 1;
+  oyVMax = Math.max(0, y + vue.oyV - debutContenu - (bas - debutContenu) + 6);
+  if (vue.oyV > oyVMax) { vue.oyV = oyVMax; demanderDessin(); }
+  // Traits fins et fiche choisie : un repère, et les noms les plus importants de ce qui la traverse
+  if (!nomme && ca != null) {
+    const coul = FAM[choisie.f].couleur;
+    const xa = X(ca), xb = X(cb);
+    ctx.fillStyle = coul;
+    if (xb - xa < 3) ctx.fillRect(Math.round(xa) - 1, haut + PH, 2, bas - haut - PH);
+    else { ctx.globalAlpha = 0.1; ctx.fillRect(xa, haut + PH, xb - xa, bas - haut - PH); ctx.globalAlpha = 1; }
+    const tete = allumes.slice().sort((p, q) => q.f.i - p.f.i || p.f.a - q.f.a).slice(0, 5);
+    const aGauche = xa > W / 2;
+    // Les boutons de zoom occupent le bord droit : les noms restent à leur gauche
+    const xl = aGauche ? Math.min(xa, W - 62) - 8 : Math.max(xb, 0) + 8;
+    ctx.textAlign = aGauche ? 'right' : 'left';
+    ctx.font = police(600, 11.5);
+    let yl = debutContenu + 2;
+    for (const { f } of tete) {
+      const w = largeurTexte(f.n, police(600, 11.5));
+      const g = aGauche ? xl - w - 4 : xl - 4;
+      ctx.fillStyle = couleurs.fond; ctx.fillRect(g, yl - 1, w + 8, 16);
+      ctx.fillStyle = FAM[f.f].couleur; ctx.fillText(f.n, xl, yl + 11);
+      zonesTouche.push({ x: g, y: yl - 1, w: w + 8, h: 16, id: f.id, ruban: true });
+      yl += 16;
+    }
+    if (allumes.length > tete.length) {
+      const t = '+ ' + (allumes.length - tete.length);
+      const w = largeurTexte(t, police(500, 11));
+      ctx.font = police(500, 11);
+      ctx.fillStyle = couleurs.fond; ctx.fillRect(aGauche ? xl - w - 4 : xl - 4, yl - 1, w + 8, 16);
+      ctx.fillStyle = couleurs.gris; ctx.fillText(t, xl, yl + 11);
+    }
+    ctx.textAlign = 'left';
+  }
+  ctx.restore();
+  // Poignée : on la tire pour agrandir le ruban, un appui passe des traits aux noms
+  ctx.fillStyle = couleurs.fond; ctx.fillRect(0, haut, W, PH);
+  ctx.fillStyle = couleurs.encre; ctx.globalAlpha = 0.16; ctx.fillRect(0, haut, W, 1);
+  ctx.globalAlpha = 0.45; ctx.fillStyle = couleurs.gris;
+  rectArrondi(W / 2 - 18, haut + 7, 36, 4, 2);
+  ctx.globalAlpha = 1;
+  ctx.font = police(700, 10.5); ctx.fillStyle = couleurs.gris;
+  ctx.fillText('Vies et périodes · ' + vus.length.toLocaleString('fr-FR'), 10, haut + 21);
+}
+// Zone touchée ; dans le ruban, les traits sont fins : on prend le plus proche
+function zoneSous(x, y) {
+  const z = zonesTouche.find((q) => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h);
+  if (z || !zoneVies || y < zoneVies.haut + zoneVies.ph || y > zoneVies.bas) return z;
+  let mieux = null, d0 = 9;
+  for (const q of zonesTouche) {
+    if (!q.ruban || x < q.x - 8 || x > q.x + q.w + 8) continue;
+    const d = Math.abs(y - (q.y + q.h / 2));
+    if (d < d0) { d0 = d; mieux = q; }
+  }
+  return mieux;
+}
+const dansZoneVies = (y) => !VERTICAL && zoneVies && y >= zoneVies.haut && y <= zoneVies.bas;
 
 // Repères du temps : une bande grisée sur deux et des lignes bien visibles,
 // sans couleur, car les couleurs sont réservées aux familles
@@ -603,11 +734,24 @@ function dessinerRepereQuiz() {}
 function blocFicheApprendre() { return ''; }
 function brancherFicheApprendre() {}
 
+/* ---------- Ruban des vies et des longues périodes ----------
+   Temps en bas : les personnes et ce qui dure 30 ans ou plus quittent les couloirs des familles
+   pour un ruban au-dessus des années, en traits fins de la couleur de leur famille.
+   On le tire par sa poignée : assez haut, les traits deviennent des noms. */
+const DUREE_LONGUE = 30;
+const POIGNEE_VIES = 26;
+let zoneVies = null, oyVMax = 0;
+function rubanActif() { return !VERTICAL && !reglages.sansRuban; }
+function estLongue(f) { return !f.p && f.b != null && f.b - f.a >= DUREE_LONGUE; }
+function dansRuban(f) { return rubanActif() && (f.p || estLongue(f)); }
+// Part de la hauteur donnée au ruban ; une très petite part ne laisse que la poignée
+function partVies() { return typeof reglages.partVies === 'number' ? Math.max(0, Math.min(0.85, reglages.partVies)) : 0.3; }
+
 // Fiches à dessiner : une liste par famille, ou une seule liste si les familles sont mêlées
 function groupesVisibles(iMin, dansVue) {
   const masquees = new Set(reglages.masquees);
   const rubMasquees = new Set(reglages.rubMasquees);
-  const garde = (f) => FAM[f.f] && !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix) && dansVue(f) && !(quiz && quiz.cible === f.id);
+  const garde = (f) => FAM[f.f] && !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && !dansRuban(f) && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix) && dansVue(f) && !(quiz && quiz.cible === f.id);
   const parDate = (p, q) => p.a - q.a;
   if (reglages.melange) return [{ fam: null, fiches: donnees.fiches.filter(garde).sort(parDate) }];
   return FAMILLES.filter((fam) => !masquees.has(fam.id))
@@ -849,6 +993,7 @@ const traversDe = (z) => (VERTICAL ? z.x : z.y);
 function plusProche(axe, travers) {
   let mieux = null, d0 = Infinity;
   for (const z of zonesTouche) {
+    if (z.ruban) continue;
     const a0 = VERTICAL ? z.y : z.x, a1 = a0 + (VERTICAL ? z.h : z.w);
     const t = VERTICAL ? z.x + 20 : z.y + z.h / 2;
     const d = (axe < a0 ? a0 - axe : axe > a1 ? axe - a1 : 0) + Math.abs(t - travers) * 2;
@@ -857,12 +1002,12 @@ function plusProche(axe, travers) {
   return mieux;
 }
 function poserAncre(axe, travers, preferChoix) {
-  const z = (preferChoix && vue.choix && zonesTouche.find((x) => x.id === vue.choix)) || plusProche(axe, travers);
+  const z = (preferChoix && vue.choix && zonesTouche.find((x) => x.id === vue.choix && !x.ruban)) || plusProche(axe, travers);
   ancre = z ? { id: z.id, t: traversDe(z), axe } : null;
 }
 function tenirAncre(maintenant) {
   if (!ancre) return;
-  const z = zonesTouche.find((x) => x.id === ancre.id);
+  const z = zonesTouche.find((x) => x.id === ancre.id && !x.ruban);
   if (!z) {
     // Le nom a disparu en dézoomant : on suit son voisin le plus proche, sans faire sauter la frise
     const autre = plusProche(ancre.axe, ancre.t);
@@ -904,7 +1049,13 @@ toile.addEventListener('pointerdown', (e) => {
   appuiLongFait = false;
   if (pointeurs.size === 1) {
     aBouge = false;
-    geste = { mode: 'glisse', x0: (e.clientX / ECH), y0: ((e.clientY - toileHaut) / ECH), c0: vue.c, oy0: vue.oy };
+    const yP = (e.clientY - toileHaut) / ECH;
+    geste = { mode: 'glisse', x0: (e.clientX / ECH), y0: yP, c0: vue.c, oy0: vue.oy };
+    // Ruban : la poignée change sa hauteur, le reste le fait défiler sans bouger les familles
+    if (dansZoneVies(yP)) {
+      if (yP < zoneVies.haut + zoneVies.ph) geste = { mode: 'poignee', y0: yP, part0: partVies(), total: H - BANDE - BAS - HAUT_VIE - (reglages.sansEpoques ? 0 : HAUT_EPOQUES) };
+      else { geste.ruban = true; geste.oyV0 = vue.oyV; }
+    }
     trace = [{ t: performance.now(), x: (e.clientX / ECH), y: ((e.clientY - toileHaut) / ECH) }];
     const px = e.clientX / ECH, py = (e.clientY - toileHaut) / ECH;
     minuterieLong = setTimeout(() => { if (!aBouge && pointeurs.size === 1) appuiLong(px, py); }, 480);
@@ -929,8 +1080,16 @@ toile.addEventListener('pointermove', (e) => {
     const dAxe = VERTICAL ? dy : dx, dTravers = VERTICAL ? dx : dy;
     if (Math.abs(dTravers) > 3) montrerNoms();
     vue.c = geste.c0 - dAxe / longueurUtile() * vue.s;
-    vue.oy = geste.oy0 - dTravers;
+    if (geste.ruban) vue.oyV = Math.max(0, Math.min(oyVMax, geste.oyV0 - dTravers));
+    else vue.oy = geste.oy0 - dTravers;
     borner();
+    demanderDessin();
+  } else if (geste.mode === 'poignee' && pointeurs.size === 1) {
+    const dy = ((e.clientY - toileHaut) / ECH) - geste.y0;
+    if (!aBouge && Math.abs(dy) < 5) return;
+    aBouge = true;
+    clearTimeout(minuterieLong);
+    reglages.partVies = Math.max(0, Math.min(0.85, geste.part0 - dy / Math.max(100, geste.total)));
     demanderDessin();
   } else if (pointeurs.size >= 2 && geste.mode === 'pince') {
     const [a, b] = [...pointeurs.values()];
@@ -948,6 +1107,15 @@ function finPointeur(e) {
   if (!pointeurs.has(e.pointerId)) return;
   clearTimeout(minuterieLong);
   const etaitGlisse = geste && geste.mode === 'glisse' && pointeurs.size === 1;
+  const surRuban = !!(geste && geste.ruban);
+  if (geste && geste.mode === 'poignee' && pointeurs.size === 1) {
+    pointeurs.delete(e.pointerId);
+    // Un appui sur la poignée : traits fins ou noms
+    if (!aBouge && e.type === 'pointerup') reglages.partVies = partVies() >= 0.5 ? 0.3 : 0.7;
+    geste = null; aBouge = false;
+    sauvegarder(); demanderDessin();
+    return;
+  }
   pointeurs.delete(e.pointerId);
   if (geste && geste.mode === 'pince') ancre = null;
   if (pointeurs.size === 1 && geste && geste.mode === 'pince') {
@@ -963,7 +1131,7 @@ function finPointeur(e) {
     if (trace.length > 1 && maintenant - trace[trace.length - 1].t < 90) {
       const a = trace[0], b = trace[trace.length - 1], dt = Math.max(8, b.t - a.t);
       const vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt;
-      if (reglages.sansElan) { /* pas d'élan */ } else if (VERTICAL) elan(vy, vx); else elan(vx, vy);
+      if (reglages.sansElan) { /* pas d'élan */ } else if (VERTICAL) elan(vy, vx); else elan(vx, surRuban ? 0 : vy);
     }
     memoriserVue();
     return;
@@ -1054,7 +1222,7 @@ function appuiSurLeTemps(x, y) {
 let minuterieLong = 0, appuiLongFait = false;
 function appuiLong(x, y) {
   const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
-  const zone = dansFrise && zonesTouche.find((z) => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);
+  const zone = dansFrise && zoneSous(x, y);
   if (!zone || reglages.sansZoomAppui) return;
   const f = donnees.fiches.find((o) => o.id === zone.id);
   if (!f) return;
@@ -1069,7 +1237,7 @@ function appui(x, y, type) {
   if (appuiJeu(x, y)) return;
   if (appuiSurLeTemps(x, y)) { dernierAppui.t = 0; return; }
   const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
-  const zone = dansFrise && zonesTouche.find((z) => x >= z.x && x <= z.x + z.w && y >= z.y && y <= z.y + z.h);
+  const zone = dansFrise && zoneSous(x, y);
   const maintenant = performance.now();
   if (zone) {
     // Deux appuis sur le même nom, ou une fiche déjà ouverte : on ouvre sa fiche.
@@ -1106,7 +1274,8 @@ toile.addEventListener('wheel', (e) => {
   if (e.ctrlKey) { zoomerEn(VERTICAL ? ((e.clientY - toileHaut) / ECH) : (e.clientX / ECH), Math.exp(e.deltaY * 0.01)); return; }
   const dAxe = VERTICAL ? e.deltaY : e.deltaX, dTravers = VERTICAL ? e.deltaX : e.deltaY;
   vue.c += dAxe / longueurUtile() * vue.s;
-  vue.oy += dTravers;
+  if (dansZoneVies((e.clientY - toileHaut) / ECH)) vue.oyV = Math.max(0, Math.min(oyVMax, vue.oyV + dTravers));
+  else vue.oy += dTravers;
   if (Math.abs(dTravers) > 1) montrerNoms();
   borner();
   demanderDessin();
@@ -1307,6 +1476,8 @@ function centrerSur(f, ajusterZoom) {
   const zone = zonesTouche.find((z) => z.id === f.id);
   if (VERTICAL) {
     if (zone && (zone.x < RUBAN + 4 || zone.x + zone.w > W - HAUT_VIE - 4)) { vue.oy += zone.x - RUBAN - 20; borner(); }
+  } else if (zone && zone.ruban) {
+    if (zone.y < zoneVies.haut + zoneVies.ph || zone.y > zoneVies.bas - 20) vue.oyV = Math.max(0, Math.min(oyVMax, vue.oyV + zone.y - (zoneVies.haut + zoneVies.bas) / 2));
   } else if (zone && (zone.y < HAUT_VIE + 10 || zone.y > H - BANDE - BAS - 40)) { vue.oy += zone.y - (H - BANDE - BAS) / 2; borner(); }
   memoriserVue();
   demanderDessin();
@@ -1345,6 +1516,10 @@ function viserFiche(f) {
     // Puis on fait défiler jusqu'à la ligne ou la colonne de la fiche
     const zone = zonesTouche.find((z) => z.id === f.id);
     if (!zone) { memoriserVue(); return; }
+    if (zone.ruban) {
+      if (zone.y < zoneVies.haut + zoneVies.ph || zone.y > zoneVies.bas - 20) vue.oyV = Math.max(0, Math.min(oyVMax, vue.oyV + zone.y - (zoneVies.haut + zoneVies.bas) / 2));
+      dessiner(performance.now()); memoriserVue(); return;
+    }
     const oy0 = vue.oy;
     const oy1 = VERTICAL
       ? (zone.x < RUBAN + 4 || zone.x + zone.w > W - HAUT_VIE - 4 ? oy0 + zone.x - RUBAN - 30 : oy0)
@@ -1666,7 +1841,9 @@ function ouvrirReglages() {
       '<span class="etiquette">Fond</span>' +
       interrupteur('r-bandes', 'Une bande grisée sur deux', !reglages.sansBandes) +
       interrupteur('r-epoques', 'Bande des grandes époques', !reglages.sansEpoques) +
-      interrupteur('r-noms', 'Noms des familles toujours visibles', reglages.nomsToujours)) +
+      interrupteur('r-noms', 'Noms des familles toujours visibles', reglages.nomsToujours) +
+      interrupteur('r-ruban', 'Vies et longues périodes dans un ruban', !reglages.sansRuban) +
+      '<p class="aide">Temps en bas : les personnes et ce qui dure 30 ans ou plus passent dans un ruban au-dessus des années. Tirez sa poignée pour lire les noms.</p>') +
 
     section('noms', 'etiquette', 'Noms',
       choixSegments('r-densite', 'Noms visibles en dézoomant', [['moins', 'L’essentiel'], ['normal', 'Normal'], ['plus', 'Plus']], reglages.densite || 'normal') +
@@ -1731,6 +1908,7 @@ function ouvrirReglages() {
   brancherInterrupteur('r-drapeaux', (on) => { reglages.sansDrapeaux = !on; coupes.clear(); });
   brancherInterrupteur('r-attenuer', (on) => { reglages.sansAttenuer = !on; });
   brancherInterrupteur('r-noms', (on) => { reglages.nomsToujours = on; });
+  brancherInterrupteur('r-ruban', (on) => { reglages.sansRuban = !on; vue.oy = 0; vue.oyV = 0; });
   brancherInterrupteur('r-elan', (on) => { reglages.sansElan = !on; });
   brancherInterrupteur('r-zoom-appui', (on) => { reglages.sansZoomAppui = !on; });
   brancherInterrupteur('r-boutons-zoom', (on) => { reglages.sansBoutonsZoom = !on; appliquerBoutonsZoom(); });
@@ -1764,7 +1942,7 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: false, masquees: [], rubMasquees: [], sansPersonnages: false });
+    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: false, masquees: [], rubMasquees: [], sansPersonnages: false, sansRuban: false, partVies: 0.3 });
     vue.oy = 0;
     appliquerTheme(); lireCouleurs(); largeurs.clear(); coupes.clear(); redimensionner(); borner(); appliquerBoutonsZoom();
     sauvegarder(); ouvrirReglages();
