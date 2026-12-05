@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '1.97 du 5 décembre 2026';
+const VERSION_APPLI = '1.98 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1538,6 +1538,7 @@ function ouvrirReglages() {
     '<section><p class="petit-titre" data-i="deplacer">Gestes</p>' +
     interrupteur('r-elan', 'La frise continue sur son élan après un glissement', !reglages.sansElan) +
     interrupteur('r-zoom-appui', 'Appui long sur un nom : zoomer sur sa période', !reglages.sansZoomAppui) +
+    interrupteur('r-boutons-zoom', 'Boutons + et − sur la frise', !reglages.sansBoutonsZoom) +
     '</section>' +
 
     '<section><p class="petit-titre" data-i="cartes">Catalogue</p>' +
@@ -1566,6 +1567,7 @@ function ouvrirReglages() {
   brancherInterrupteur('r-noms', (on) => { reglages.nomsToujours = on; });
   brancherInterrupteur('r-elan', (on) => { reglages.sansElan = !on; });
   brancherInterrupteur('r-zoom-appui', (on) => { reglages.sansZoomAppui = !on; });
+  brancherInterrupteur('r-boutons-zoom', (on) => { reglages.sansBoutonsZoom = !on; appliquerBoutonsZoom(); });
   document.getElementById('r-familles').onclick = ouvrirFamilles;
   document.getElementById('r-naissance').oninput = (e) => {
     const v = e.target.value.replace(/[^\d]/g, '').slice(0, 4);
@@ -1596,9 +1598,9 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, nomsToujours: false, masquees: [], rubMasquees: [] });
+    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: false, masquees: [], rubMasquees: [] });
     vue.oy = 0;
-    appliquerTheme(); lireCouleurs(); largeurs.clear(); coupes.clear(); redimensionner(); borner();
+    appliquerTheme(); lireCouleurs(); largeurs.clear(); coupes.clear(); redimensionner(); borner(); appliquerBoutonsZoom();
     sauvegarder(); ouvrirReglages();
     message('Affichage par défaut remis');
   };
@@ -1732,6 +1734,9 @@ function majRepere() {
 }
 document.getElementById('bt-plus').onclick = () => zoomerAnime(centreAxe(), 0.5);
 document.getElementById('bt-moins').onclick = () => zoomerAnime(centreAxe(), 2);
+// Le calendrier reste, même sans les boutons + et −
+function appliquerBoutonsZoom() { document.body.classList.toggle('sans-zoom', !!reglages.sansBoutonsZoom); }
+appliquerBoutonsZoom();
 btAujourdhui.onclick = () => zoomerAnime(centreAxe(), 1, vue.s, ANNEE_EN_COURS - vue.s * 0.3);
 
 /* ---------- Guide des gestes, à la première ouverture ---------- */

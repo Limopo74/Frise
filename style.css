@@ -359,3 +359,5 @@ body.vertical #repere { left: calc(50% + 30px); }
 body:not(.bas):not(.vertical) #zoom { flex-direction: row; align-items: center; }
 body:not(.bas):not(.vertical) #bt-plus { order: 2; }
 body:not(.bas):not(.vertical) #bt-aujourdhui { margin: 0 6px 0 0; }
+body.sans-zoom #bt-plus, body.sans-zoom #bt-moins { display: none; }
+body.sans-zoom #bt-aujourdhui { margin: 0; }
