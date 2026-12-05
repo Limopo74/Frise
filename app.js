@@ -55,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.26 du 5 décembre 2026';
+const VERSION_APPLI = '3.27 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -2339,11 +2339,6 @@ function ouvrirFamilles() {
       const on = !masquees.has(x.id);
       return '<button class="choix-famille" data-fam="' + x.id + '" aria-pressed="' + on + '"><span class="case" style="border-color:' + x.couleur + ';background:' + (on ? x.couleur : 'transparent') + '"></span>' + echapper(x.nom) + ' <span style="color:var(--gris)">' + nb + '</span></button>';
     }).join('') + '</div>' +
-    '<p class="petit-titre" style="margin-top:14px">Épinglées</p>' +
-    '<p class="aide-panneau">Restent au-dessus des vies quand on fait défiler · ' + MAX_EPINGLEES + ' au plus · aussi par appui long sur une famille</p>' +
-    '<div class="sous-categories themes">' +
-    FAMILLES.map((x) => '<button class="choix-rub" data-epingle="' + x.id + '" aria-pressed="' + reglages.epinglees.includes(x.id) + '" style="--c:' + x.couleur + '">' + echapper(x.nom) + '</button>').join('') +
-    '</div>' +
     '<p class="petit-titre" data-i="cible" style="margin-top:14px">Thèmes</p>' +
     '<p class="aide-panneau">Met en avant à travers les familles ; le reste pâlit</p>' +
     '<div class="sous-categories themes">' +
@@ -2391,14 +2386,6 @@ function ouvrirFamilles() {
       sauvegarder(); demanderDessin(); majResume();
     };
   });
-  contenu.querySelectorAll('[data-epingle]').forEach((b) => {
-    b.onclick = () => {
-      if (basculerEpingle(b.dataset.epingle) === false) return;
-      b.setAttribute('aria-pressed', String(reglages.epinglees.includes(b.dataset.epingle)));
-      marquerFam(b.dataset.epingle, !reglages.masquees.includes(b.dataset.epingle));
-      majResume();
-    };
-  });
   // Thème : un seul à la fois ; le choisir réaffiche ses sous-catégories et leurs familles
   contenu.querySelectorAll('[data-theme]').forEach((b) => {
     b.onclick = () => {
@@ -2436,7 +2423,6 @@ function resumeFamilles() {
   const cachees = new Set(donnees.fiches.filter((f) => f.r && reglages.rubMasquees.includes(f.r) && !reglages.masquees.includes(f.f)).map((f) => f.r)).size;
   if (cachees && vues.length) morceaux.push('<span class="puce-sel">' + cachees + ' sous-catégorie' + (cachees > 1 ? 's' : '') + ' masquée' + (cachees > 1 ? 's' : '') + '</span>');
   if (reglages.sansPersonnages) morceaux.push('<span class="puce-sel">Sans personnages</span>');
-  if (reglages.epinglees.length) morceaux.push('<span class="puce-sel">Épinglées : ' + reglages.epinglees.filter((id) => FAM[id]).map((id) => echapper(FAM[id].nom)).join(', ') + '</span>');
   return morceaux.join('');
 }
 function brancherResume() {
@@ -2625,8 +2611,11 @@ function ouvrirReglages() {
       interrupteur('r-noms', 'Noms des familles toujours visibles', reglages.nomsToujours) +
       interrupteur('r-ruban', 'Vies et longues périodes dans un ruban', !reglages.sansRuban) +
       '<p class="aide">Temps en bas : les personnes et ce qui dure 30 ans ou plus passent dans un ruban au-dessus des années. Tirez sa poignée pour lire les noms.</p>' +
-      (reglages.epinglees.length ? '<span class="etiquette">Épinglées</span><p class="aide" style="margin:0">' + reglages.epinglees.filter((x) => FAM[x]).map((x) => echapper(FAM[x].nom)).join(', ') + '</p>' +
-        '<button class="bouton discret" id="r-desepingler">Tout désépingler</button>' : '')) +
+      '<span class="etiquette">Familles épinglées</span>' +
+      '<div class="sous-categories themes">' +
+      FAMILLES.map((x) => '<button class="choix-rub" data-epingle="' + x.id + '" aria-pressed="' + reglages.epinglees.includes(x.id) + '" style="--c:' + x.couleur + '">' + echapper(x.nom) + '</button>').join('') +
+      '</div>' +
+      '<p class="aide">Restent au-dessus des vies quand on fait défiler, ' + MAX_EPINGLEES + ' au plus. Temps en bas et familles séparées seulement. Aussi par appui long sur une famille.</p>') +
 
     section('noms', 'etiquette', 'Noms',
       choixSegments('r-densite', 'Noms visibles en dézoomant', [['moins', 'L’essentiel'], ['normal', 'Normal'], ['plus', 'Plus']], reglages.densite || 'normal') +
@@ -2705,8 +2694,13 @@ function ouvrirReglages() {
   };
   document.getElementById('r-guide').onclick = () => ouvrirGuide(0);
   document.getElementById('r-aide').onclick = () => ouvrirAide();
-  const btDes = document.getElementById('r-desepingler');
-  if (btDes) btDes.onclick = () => { reglages.epinglees = []; sauvegarder(); demanderDessin(); ouvrirReglages(); message('Familles libérées'); };
+  contenu.querySelectorAll('[data-epingle]').forEach((b) => {
+    b.onclick = () => {
+      if (basculerEpingle(b.dataset.epingle) === false) return;
+      b.setAttribute('aria-pressed', String(reglages.epinglees.includes(b.dataset.epingle)));
+      majResumes();
+    };
+  });
   document.getElementById('r-export').onclick = exporter;
   document.getElementById('r-maj').onclick = actualiser;
   document.getElementById('r-import').onchange = (e) => importer(e.target.files[0]);
@@ -3014,7 +3008,7 @@ const RUBRIQUES_AIDE = [
   ['couches', 'Les familles', 'Rail de gauche, filtres, épingles', [
     'À gauche, le rail aux couleurs des familles montre où vous êtes. Touchez une couleur pour n’afficher que cette famille, et la frise se place sur sa période ; touchez-la encore pour retrouver ce que vous aviez avant.',
     'L’icône des familles, en bas, choisit les familles et sous-catégories affichées. « Personnages » masque ou réaffiche d’un coup toutes les personnes.',
-    'Épingler une famille la garde au-dessus des vies quoi qu’on fasse défiler, trois au plus : appui long sur la couleur du rail ou le nom de la famille, ou dans le panneau des familles. Le même geste la libère.',
+    'Épingler une famille la garde au-dessus des vies quoi qu’on fasse défiler, trois au plus : appui long sur la couleur du rail ou le nom de la famille, ou dans Réglages › Frise. Le même geste la libère.',
     'Le rail et les épingles ne servent qu’avec le temps en bas et les familles séparées.']],
   ['lien', 'Thèmes et liens', 'Ce qui traverse les familles', [
     'Un thème (Guerre et paix, Musique, Procès et accusés…) met en avant ses fiches dans toutes les familles ; le reste pâlit sans disparaître, et la frise se place sur sa période. La pastille en haut de l’écran retire le thème.',
