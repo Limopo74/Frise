@@ -405,3 +405,29 @@ body.recherche-ouverte #zoom { display: none; }
 #vide p { margin: 0; font-size: 15px; font-weight: 600; color: var(--gris); }
 #vide .bouton { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body.vertical #vide { left: calc(50% + 30px); }
+
+/* Période affichée : posée sur la barre des icônes (temps en bas) ou sur la bande des années
+   (téléphone couché), pour ne pas cacher la première ligne de la frise */
+#repere { --rep-fg: var(--fond); }
+.apercu i { background: var(--rep-fg); }
+.apercu .fenetre { border-color: var(--rep-fg); }
+body.bas #repere, body:not(.bas):not(.vertical) #repere {
+  --rep-fg: var(--bande-encre);
+  transform: none; border-radius: 0; background: var(--bande); color: var(--bande-encre);
+  flex-direction: row; align-items: center; gap: 14px; padding: 0 14px; z-index: 2; zoom: var(--ech, 1);
+}
+body.bas #repere {
+  left: 0; right: 0; width: auto; top: 0; height: calc(49px + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top); padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right));
+}
+body:not(.bas):not(.vertical) #repere {
+  left: 0; bottom: 0; top: auto; height: var(--bande-h); width: auto; right: calc(220px + env(safe-area-inset-right));
+  padding-left: max(14px, env(safe-area-inset-left));
+}
+body.bas #repere.visible, body:not(.bas):not(.vertical) #repere.visible { transform: none; opacity: 1; }
+body.bas .rep-texte, body:not(.bas):not(.vertical) .rep-texte { flex: none; font-size: 13px; text-align: left; }
+body.bas #repere .rep-droite, body:not(.bas):not(.vertical) #repere .rep-droite { flex: 1; min-width: 0; }
+.rep-droite { display: flex; flex-direction: column; gap: 5px; }
+.rep-niveau::before { content: "  ·  "; white-space: pre; }
+body.bas .rep-niveau, body:not(.bas):not(.vertical) .rep-niveau { display: block; font-size: 11px; font-weight: 600; opacity: .75; }
+body.bas .rep-niveau::before, body:not(.bas):not(.vertical) .rep-niveau::before { content: none; }
