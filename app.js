@@ -15,7 +15,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.09 du 5 décembre 2026';
+const VERSION_APPLI = '2.10 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1749,14 +1749,15 @@ function cacherRepereDans(ms) {
   attenteRepere = setTimeout(() => repereEl.classList.remove('visible'), ms);
 }
 // Toucher l'aperçu montre en entier la grande époque touchée ; l'encadré reste le temps de choisir
-repereEl.addEventListener('pointerdown', (e) => {
+// Seule la barre se touche : ailleurs, l'encadré laisse passer le doigt vers la frise
+repereApercu.addEventListener('pointerdown', (e) => {
   e.preventDefault();
   const r = repereApercu.getBoundingClientRect();
-  if (e.clientY < r.top - 12) { cacherRepereDans(3000); return; }
   const p = Math.max(0, Math.min(0.999, (e.clientX - r.left) / r.width));
   const ep = EPOQUES_LARGES.find((x) => p >= posApercu(x.a) && p < posApercu(Math.min(x.b, ANNEE_EN_COURS + 1))) || EPOQUES_LARGES[EPOQUES_LARGES.length - 1];
   const debut = Math.max(ep.a, MIN_AN), fin = Math.min(ep.b, ANNEE_EN_COURS + 1);
-  zoomerAnime(centreAxe(), 1, (fin - debut) * 1.12, (debut + fin) / 2);
+  // La Préhistoire couvre presque toute la frise : sans plafond, la marge la ferait déborder jusqu'à aujourd'hui
+  zoomerAnime(centreAxe(), 1, Math.min((fin - debut) * 1.12, (ANNEE_EN_COURS + 1 - MIN_AN) * 0.95), (debut + fin) / 2);
   repereEl.classList.add('visible');
   cacherRepereDans(3000);
 });
