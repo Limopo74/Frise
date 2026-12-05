@@ -164,4 +164,5 @@ REFUSES = [
     (16117, 3023, "Fiche carrefour déjà chargée"),  # Roswell → Guerre froide
     (20830, 3018, "Fiche carrefour déjà chargée"),  # Chiens guides → Première Guerre mondiale
     (8904, 9806, "Hypothèse discutée : le Laki et la Révolution française"),  # Laki → Révolution française
+    (4435, 4524, "Ferdinand Porsche mort en 1951, sans rôle dans la 959"),  # Porsche 959 → Ferdinand Porsche
 ]

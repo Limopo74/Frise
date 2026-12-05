@@ -40,10 +40,19 @@ LOT_PAR = [
     (21621, 'Alimentation', 'Paul Bocuse', '1926-02-11', '2018-01-20', False, 2, True, "Chef lyonnais, trois étoiles pendant plus de cinquante ans, figure de la nouvelle cuisine.", wp('Paul Bocuse')),
     (21622, 'Philosophes', 'Rudolf Steiner', '1861-02-27', '1925-03-30', False, 2, True, "Penseur autrichien de l'anthroposophie, à l'origine des écoles Steiner-Waldorf et de la biodynamie.", wp('Rudolf Steiner')),
     (21623, 'Droits et libertés', 'Henry Dunant', '1828-05-08', '1910-10-30', False, 3, True, "Homme d'affaires genevois bouleversé par la bataille de Solférino ; fondateur de la Croix-Rouge, premier prix Nobel de la paix en 1901.", wp('Henry Dunant')),
+    # Troisième série : constructeurs, carrossiers et designers des Belles voitures
+    (21624, 'Belles voitures', 'Enzo Ferrari', '1898-02-18', '1988-08-14', False, 3, True, "Pilote puis patron d'écurie à Modène ; la première voiture à son nom sort en 1947. Il donne le nom de son fils, Dino, à une lignée de modèles.", wp('Enzo Ferrari')),
+    (21625, 'Belles voitures', 'Ferruccio Lamborghini', '1916-04-28', '1993-02-20', False, 2, True, "Fabricant de tracteurs ; selon le récit le plus répété, mal reçu par Enzo Ferrari, il fonde en 1963 sa propre marque de sportives.", wp('Ferruccio Lamborghini')),
+    (21626, 'Belles voitures', 'Carrosserie Bertone', '1912', None, False, 1, False, "Atelier fondé à Turin par Giovanni Bertone ; il forme Giugiaro et Gandini et dessine des voitures pour Alfa Romeo, Lamborghini ou Lancia.", wp('Bertone')),
+    (21627, 'Belles voitures', 'Carrozzeria Touring', '1926', None, False, 1, False, "Carrossier de Milan, inventeur du procédé Superleggera : une fine peau d'aluminium sur un treillis de petits tubes.", wp('Carrozzeria Touring Superleggera')),
+    (21628, 'Belles voitures', 'Pininfarina', '1930-05-22', None, False, 2, False, "Battista « Pinin » Farina fonde son atelier à Turin ; il dessine la plupart des Ferrari pendant plus de cinquante ans.", wp('Pininfarina')),
+    (21629, 'Belles voitures', 'Giorgetto Giugiaro', '1938-08-07', 'en cours', False, 2, True, "Designer italien formé chez Bertone, fondateur d'Italdesign ; on lui doit la Golf, la DeLorean et la Lotus Esprit.", wp('Giorgetto Giugiaro')),
+    (21630, 'Belles voitures', 'Marcello Gandini', '1938-08-26', '2024-03-13', False, 2, True, "Designer de Bertone, maître des formes en coin : Miura, Countach, Stratos.", wp('Marcello Gandini')),
 ]
 
 
 PAYS_PAR = """
 21601 GR|21602 FR|21603 GB|21604 FR|21605 IE|21606 FR|21607 US|21608 US|21609 IT|21610 US|21611 GB|21612 US|21613 US|21614 US
 21615 GR|21616 US|21617 FR|21618 US|21619 US|21620 FR|21621 FR|21622 AT|21623 CH
+21624 IT|21625 IT|21626 IT|21627 IT|21628 IT|21629 IT|21630 IT
 """

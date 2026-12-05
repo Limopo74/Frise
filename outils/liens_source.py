@@ -2649,4 +2649,56 @@ LIENS = [
     (20845, 9745, 'lie'),  # Snuppy, premier chien cloné → La brebis Dolly : même technique
     (20834, 9922, 'lie'),  # Balto et la course du sérum → Sérum contre la diphtérie
     (8913, 11416, 'lie'),  # Cyclone de Bhola → Indépendance du Bangladesh : la colère contre l'aide tardive pèse dans la crise
+    # Lot 15 (5 décembre 2026) : Belles voitures, avec leurs constructeurs, carrossiers et designers
+    (21624, 42, 'lie'),  # Enzo Ferrari → Ferrari 166 Barchetta : l'une des premières voitures de sa marque
+    (21624, 58, 'lie'),  # Enzo Ferrari → Ferrari 250 GTO
+    (21624, 69, 'lie'),  # Enzo Ferrari → Ferrari Dino 206 S : nommée d'après son fils
+    (21624, 4444, 'lie'),  # Enzo Ferrari → Ferrari Enzo : porte son nom
+    (21625, 21624, 'rival'),  # Ferruccio Lamborghini → Enzo Ferrari
+    (21625, 68, 'lie'),  # Ferruccio Lamborghini → Lamborghini Miura
+    (21625, 72, 'lie'),  # Ferruccio Lamborghini → Lamborghini Marzal
+    (21626, 46, 'cree'),  # Carrosserie Bertone → Bertone BAT 5
+    (21626, 67, 'cree'),  # Carrosserie Bertone → Alfa Romeo Canguro
+    (21626, 72, 'cree'),  # Carrosserie Bertone → Lamborghini Marzal
+    (21626, 79, 'cree'),  # Carrosserie Bertone → Lancia Stratos
+    (21627, 36, 'cree'),  # Carrozzeria Touring → Alfa Romeo 8C 2900
+    (21627, 42, 'cree'),  # Carrozzeria Touring → Ferrari 166 Barchetta
+    (21627, 45, 'cree'),  # Carrozzeria Touring → Pegaso Z-102 « Thrill »
+    (21627, 41, 'cree'),  # Carrozzeria Touring → BMW 328 Mille Miglia
+    (21627, 63, 'cree'),  # Carrozzeria Touring → Aston Martin DB5 : carrosserie Superleggera
+    (21628, 4406, 'cree'),  # Pininfarina → Cisitalia 202
+    (21628, 4410, 'cree'),  # Pininfarina → Lancia Aurelia B24 Spider
+    (21628, 59, 'cree'),  # Pininfarina → Ferrari 250 GT Lusso
+    (21628, 66, 'cree'),  # Pininfarina → Ferrari 275 GTB
+    (21628, 73, 'cree'),  # Pininfarina → Ferrari P6
+    (21628, 4422, 'cree'),  # Pininfarina → Ferrari 365 GTB/4 Daytona
+    (21628, 75, 'cree'),  # Pininfarina → Ferrari Dino 246 GT
+    (21629, 21626, 'lie'),  # Giorgetto Giugiaro → Carrosserie Bertone : il y débute
+    (21629, 67, 'cree'),  # Giugiaro → Alfa Romeo Canguro
+    (21629, 4420, 'cree'),  # Giugiaro → Maserati Ghibli
+    (21629, 76, 'cree'),  # Giugiaro → Maserati Boomerang
+    (21629, 4428, 'cree'),  # Giugiaro → Lotus Esprit
+    (21629, 4432, 'cree'),  # Giugiaro → DeLorean DMC-12
+    (21629, 31, 'cree'),  # Giugiaro → Volkswagen Golf
+    (21630, 21626, 'lie'),  # Marcello Gandini → Carrosserie Bertone : il y dessine ses voitures
+    (21630, 68, 'cree'),  # Gandini → Lamborghini Miura
+    (21630, 72, 'cree'),  # Gandini → Lamborghini Marzal
+    (21630, 77, 'cree'),  # Gandini → Lamborghini Countach
+    (21630, 78, 'cree'),  # Gandini → Maserati Khamsin
+    (21630, 79, 'cree'),  # Gandini → Lancia Stratos
+    (21630, 4440, 'cree'),  # Gandini → Lamborghini Diablo
+    (63, 4905, 'lie'),  # Aston Martin DB5 → Goldfinger
+    (4421, 4907, 'lie'),  # Toyota 2000GT → On ne vit que deux fois
+    (4428, 4912, 'lie'),  # Lotus Esprit → L'espion qui m'aimait
+    (4432, 5128, 'lie'),  # DeLorean DMC-12 → Retour vers le futur
+    (65, 8307, 'lie'),  # Ford GT40 → 24 Heures du Mans : quatre victoires de 1966 à 1969
+    (65, 70, 'rival'),  # Ford GT40 → Ferrari 330 P3/4 : leur duel au Mans en 1967
+    (4449, 4446, 'lie'),  # Bugatti Chiron → Bugatti Veyron : elle lui succède
+    (48, 4409, 'lie'),  # Jaguar XKSS → Jaguar Type D : sa version route
+    (69, 75, 'lie'),  # Ferrari Dino 206 S → Dino 246 GT
+    (4447, 1440, 'lie'),  # Tesla Roadster → Tesla
+    (40, 20026, 'lie'),  # Phantom Corsair → Le ketchup Heinz : Rust Heinz, petit-fils du fondateur
+    (79, 8306, 'lie'),  # Lancia Stratos → Rallye Monte-Carlo : quatre victoires
+    (4431, 8306, 'lie'),  # Audi quattro → Rallye Monte-Carlo : victoire en 1984
+    (4430, 8306, 'lie'),  # Renault 5 Turbo → Rallye Monte-Carlo : victoire en 1981
 ]
