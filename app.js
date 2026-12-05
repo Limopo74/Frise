@@ -56,7 +56,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.58 du 5 décembre 2026';
+const VERSION_APPLI = '3.59 du 5 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -149,7 +149,8 @@ function charger() {
   } catch (err) { /* stockage indisponible ou abîmé : on repart du catalogue */ }
   return {
     fiches: [],
-    reglages: { naissance: '', nomsToujours: false, masquees: [], rubMasquees: [] },
+    // Au départ, les noms des familles restent écrits : on apprend vite quelle couleur est quelle famille
+    reglages: { naissance: '', nomsToujours: true, masquees: [], rubMasquees: [] },
     vue: { c: 1560, s: 300, oy: 0 },
   };
 }
@@ -733,7 +734,9 @@ function dessinerFrise(maintenant) {
   // Une fiche ouverte monte du bas : le ruban se pose au-dessus d'elle, pour garder les vies en vue
   const basRuban = Math.max(hautZone + 140, Math.min(basZone, basFeuille(), basBarreLiens()));
   // Au-dessus d'une feuille, la place est comptée : le ruban en prend au moins les trois cinquièmes
-  const part = basRuban < basZone && niveauFeuille !== 'reduit' ? Math.max(0.6, partVies()) : partVies();
+  // Seulement pour ce qui parle de personnes (fiche, résumé d'une période, lien) : le guide, les familles ou Apprendre gardent le ruban tel quel
+  const avecVies = feuilleType === 'fiche' || feuilleType === 'periode' || feuilleType === 'lien';
+  const part = avecVies && basRuban < basZone && niveauFeuille !== 'reduit' ? Math.max(0.6, partVies()) : partVies();
   const hautVies = rubanActif() ? Math.max(POIGNEE_VIES, Math.round((basRuban - hautZone) * part)) : 0;
   const basCouloirs = basRuban - hautVies;
   const rubMasquees = new Set(reglages.rubMasquees);
@@ -2924,9 +2927,10 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: false, masquees: [], rubMasquees: [], sansPersonnages: false, sansRuban: false, partVies: 0, epinglees: [] });
+    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: true, masquees: [], rubMasquees: [], sansPersonnages: false, sansRuban: false, partVies: 0, epinglees: [] });
     delete reglages.themeFiches; majTheme();
-    delete reglages.libelles; appliquerLibelles();
+    // Comme au premier jour : les noms sous les icônes reviennent pour les prochaines ouvertures
+    delete reglages.libelles; reglages.ouvertures = 1; appliquerLibelles();
     vue.oy = 0;
     appliquerTheme(); lireCouleurs(); largeurs.clear(); coupes.clear(); redimensionner(); borner(); appliquerBoutonsZoom();
     sauvegarder(); ouvrirReglages();
@@ -3204,7 +3208,8 @@ btRevenir.onclick = () => {
 const ETAPES_GUIDE = [
   ['deplacer', 'Se déplacer', 'Glissez la frise le long des années pour changer d’époque, et en travers pour passer d’une famille à l’autre.', 'Pincez ou touchez deux fois pour zoomer. Les boutons + et − font la même chose.'],
   ['cible', 'Les noms', 'Un appui sur un nom ouvre sa fiche. Un appui long zoome sur sa période.', 'Touchez une date sur la bande des années pour zoomer sur ce moment.'],
-  ['retour', 'Revenir', 'Le bouton Retour du téléphone ferme la fiche ou ramène à la fiche d’avant. La flèche en haut de la fiche fait la même chose.', 'Après un grand saut, une flèche à droite ramène à la vue d’avant. Quand vous êtes loin, le calendrier ramène à aujourd’hui. Ce guide reste dans les réglages.'],
+  ['couches', 'Les familles', 'Chaque couleur est une famille : Arts, Sciences, Conflits… À gauche, touchez une couleur pour ne voir qu’elle ; touchez-la encore pour tout revoir.', 'Au-dessus des années, « Vies et périodes » range les personnes. Tirez sa poignée vers le haut pour lire leurs noms.'],
+  ['retour', 'Revenir', 'La flèche en haut d’une fiche ramène à la fiche d’avant. Le bouton Retour du téléphone fait la même chose.', 'Après un grand saut, une flèche à droite ramène à la vue d’avant. Quand vous êtes loin, le calendrier ramène à aujourd’hui. Ce guide reste dans les réglages.'],
 ];
 function ouvrirGuide(etape) {
   reglages.guideVu = true; sauvegarder();
@@ -3245,12 +3250,13 @@ const RUBRIQUES_AIDE = [
     'Les entreprises, journaux, BD, groupes et modèles de voitures restent dans leur famille. Réglages › Frise pour retirer le ruban.']],
   ['couches', 'Les familles', 'Rail de gauche, filtres, épingles', [
     'À gauche, le rail aux couleurs des familles montre où vous êtes. Touchez une couleur pour n’afficher que cette famille, et la frise se place sur sa période ; touchez-la encore pour retrouver ce que vous aviez avant.',
-    'L’icône des familles, en bas, choisit les familles et sous-catégories affichées. « Personnages » masque ou réaffiche d’un coup toutes les personnes.',
+    'L’icône Familles choisit les familles et sous-catégories affichées. « Personnages » masque ou réaffiche d’un coup toutes les personnes.',
     'Épingler une famille la garde au-dessus des vies quoi qu’on fasse défiler, trois au plus : appui long sur la couleur du rail ou le nom de la famille, ou dans Réglages › Frise. Le même geste la libère.',
     'Le rail et les épingles ne servent qu’avec le temps en bas et les familles séparées.']],
   ['lien', 'Thèmes et liens', 'Ce qui traverse les familles', [
-    'Un thème (Guerre et paix, Musique, Procès et accusés…) met en avant ses fiches dans toutes les familles ; le reste pâlit sans disparaître, et la frise se place sur sa période. La pastille en haut de l’écran retire le thème.',
+    'Un thème (Guerre et paix, Santé, Procès et accusés…) met en avant ses fiches dans toutes les familles ; le reste pâlit sans disparaître, et la frise se place sur sa période. La pastille en haut de l’écran retire le thème.',
     'Les liens relient une personne à ses œuvres, son courant ou ses inventions. Ils sont dans « Liens » de la fiche ; « Ajouter un lien » crée les vôtres.',
+    '« Voir sur la frise », dans les liens, ne montre plus que la fiche et ses fiches liées, rapprochées. Le bouton lecture les parcourt une à une ; la croix revient à la frise entière.',
     'Le courant d’une personne choisie s’affiche en bande pâle derrière la frise.']],
   ['loupe', 'Rechercher', 'Trouver une fiche et passer à la suivante', [
     'La loupe cherche dans les noms. Une fiche ouverte depuis la recherche affiche « ‹ 2 / 12 › » : les flèches, ou un glissement sur la fiche, passent au résultat suivant.']],
@@ -3259,13 +3265,13 @@ const RUBRIQUES_AIDE = [
     '« Je connais » la marque connue ; les fiches connues pâlissent sur la frise (Réglages › Noms pour l’enlever).',
     '« Place-la sur la frise » cache une fiche : glissez la frise pour mettre le repère sur sa date. Série de 5.']],
   ['plus', 'Mes fiches', 'Ajouter, modifier, sauvegarder', [
-    'Le + en bas ajoute une fiche ; « Modifier » dans une fiche la change. « Image » ajoute une photo, gardée dans le téléphone.',
+    'L’icône Ajouter crée une fiche ; « Modifier » dans une fiche la change. « Image » ajoute une photo, gardée dans le téléphone.',
     'Vos fiches restent dans ce téléphone, rien n’est envoyé. Réglages › Mes fiches › « Exporter » crée une sauvegarde à garder de côté ; « Importer » la remet.',
     'Les fiches du catalogue arrivent avec les mises à jour sans toucher aux vôtres. « Actualiser l’application », en bas des réglages, charge la dernière version.']],
   ['curseurs', 'Les réglages', 'Ce que change chaque section', [
-    'Écran : clair ou sombre, sens de la frise, taille du texte. Frise : familles séparées ou mêlées, fond, époques, ruban. Noms : combien de noms, leur style, années, âge, drapeaux, pictogrammes.',
+    'Écran : clair ou sombre, sens de la frise, noms sous les icônes, taille du texte. Frise : familles séparées ou mêlées, fond, époques, noms des familles, ruban. Noms : combien de noms, leur style, années, âge, drapeaux, pictogrammes.',
     'Gestes : élan, appui long, boutons + et −. Ma vie : votre année de naissance ajoute une bande de votre vie et votre âge dans les fiches.',
-    '« Remettre l’affichage par défaut » ne touche pas à vos fiches.']],
+    '« Remettre l’affichage par défaut » revient aux réglages du premier jour, pensés pour découvrir l’appli, sans toucher à vos fiches.']],
 ];
 let aideOuverte = '';
 function ouvrirAide() {
