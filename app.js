@@ -31,7 +31,7 @@ function alphaTheme(f) {
   return !t || t.rubs.includes(f.r) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.55 du 5 décembre 2026';
+const VERSION_APPLI = '2.56 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -2042,7 +2042,7 @@ async function actualiser() {
   let reseau = false;
   try {
     // On retélécharge chaque fichier depuis le site, sans passer par le cache du navigateur
-    const fichiers = ['./', 'index.html', 'style.css', 'app.js', 'apprendre.js', 'catalogue.js', 'pays.js', 'sw.js', 'manifest.webmanifest'];
+    const fichiers = ['./', 'index.html', 'style.css', 'app.js', 'apprendre.js', 'catalogue.js', 'pays.js', 'liens.js', 'sw.js', 'manifest.webmanifest'];
     const reponses = await Promise.all(fichiers.map((f) => fetch(f, { cache: 'reload' }).catch(() => null)));
     reseau = reponses.every((r) => r && r.ok);
     // Sans réseau, on garde l'appli en mémoire telle quelle

@@ -160,7 +160,13 @@ const TYPES_LIENS = {
   rival: ['rival de', 'rival de'],
   lie: ['lié à', 'lié à'],
 };
-function liensDe(id) { return donnees.liens.filter((l) => l.a === id || l.b === id); }
+// Liens du catalogue (liens.js, vérifiés un par un) : affichés comme les vôtres, mais on ne peut pas les retirer
+const LIENS_CAT = (typeof LIENS_CATALOGUE !== 'undefined' ? LIENS_CATALOGUE : []).map(([a, b]) => ({ a: 'c' + a, b: 'c' + b, t: 'lie', cat: true }));
+function liensDe(id) {
+  const vos = donnees.liens.filter((l) => l.a === id || l.b === id);
+  const deja = (l) => vos.some((v) => (v.a === l.a && v.b === l.b) || (v.a === l.b && v.b === l.a));
+  return vos.concat(LIENS_CAT.filter((l) => (l.a === id || l.b === id) && !deja(l)));
+}
 
 // Quand une fiche est choisie, un fil la relie aux fiches liées visibles
 function dessinerLiens() {
@@ -269,7 +275,7 @@ function blocFicheApprendre(f, partie) {
       const autre = donnees.fiches.find((x) => x.id === (l.a === f.id ? l.b : l.a));
       if (!autre) return '';
       const libelle = TYPES_LIENS[l.t] ? TYPES_LIENS[l.t][l.a === f.id ? 0 : 1] : 'lié à';
-      return '<span class="puce lien"><button data-va="' + autre.id + '"><span>' + libelle + '</span> <b>' + echapper(autre.n) + '</b></button><button class="retirer" data-retirer="' + donnees.liens.indexOf(l) + '" aria-label="Retirer ce lien">×</button></span>';
+      return '<span class="puce lien"><button data-va="' + autre.id + '"><span>' + libelle + '</span> <b>' + echapper(autre.n) + '</b></button>' + (l.cat ? '' : '<button class="retirer" data-retirer="' + donnees.liens.indexOf(l) + '" aria-label="Retirer ce lien">×</button>') + '</span>';
     }).join('') +
     '<button class="puce ajout" id="fa-lier">Ajouter un lien</button></div>' +
     (memes.length ? '<p class="petit-titre" data-i="horloge">Au même moment</p><div class="puces">' +
