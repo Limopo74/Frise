@@ -3307,4 +3307,119 @@ LIENS = [
     (5607, 3016, 'lie'),  # Mathew Brady → Guerre de Sécession
     (15227, 5119, 'lie'),  # Ligeti → 2001, l'Odyssée de l'espace : sa musique dans le film
     (293, 15219, 'influence'),  # Bach → Villa-Lobos : les Bachianas brasileiras
+    # Lot 20 (5 décembre 2026) : Disney et Pixar, informatique, œuvres de Bartók, Ricœur et Habermas
+    (22070, 579, 'lie'),  # Des arbres et des fleurs → Walt Disney
+    (22071, 579, 'lie'),  # Dumbo → Walt Disney
+    (22072, 11104, 'influence'),  # Alice au pays des merveilles (Disney) → Alice au pays des merveilles
+    (22073, 11010, 'influence'),  # Merlin l'Enchanteur → Les romans de la Table ronde
+    (22074, 579, 'lie'),  # Mary Poppins → Walt Disney
+    (22075, 14503, 'influence'),  # Robin des Bois (Disney) → Première mention de Robin des Bois
+    (22078, 10411, 'influence'),  # Pocahontas (Disney) → Pocahontas
+    (22079, 8523, 'influence'),  # Le Bossu de Notre-Dame (Disney) → Victor Hugo
+    (22079, 386, 'lie'),  # Le Bossu de Notre-Dame (Disney) → Notre-Dame de Paris
+    (22086, 625, 'lie'),  # La Reine des neiges II → La Reine des neiges
+    (22087, 599, 'lie'),  # Walt Disney World → Ouverture de Disneyland
+    (22088, 599, 'lie'),  # Tokyo Disneyland → Ouverture de Disneyland
+    (22089, 21614, 'rival'),  # Disney+ → Netflix
+    (22090, 21613, 'cree'),  # Monstres et Cie → Pixar
+    (22091, 21613, 'cree'),  # Les Indestructibles → Pixar
+    (22092, 21613, 'cree'),  # Cars → Pixar
+    (22093, 21613, 'cree'),  # WALL-E → Pixar
+    (22094, 21613, 'cree'),  # Là-haut → Pixar
+    (22094, 13309, 'lie'),  # Là-haut → Premier Festival de Cannes
+    (22095, 21613, 'cree'),  # Vice-versa → Pixar
+    (22096, 21613, 'cree'),  # Coco → Pixar
+    (22096, 20349, 'lie'),  # Coco → Le jour des Morts mexicain
+    (22097, 591, 'cree'),  # Ub Iwerks → Steamboat Willie
+    (22097, 579, 'lie'),  # Ub Iwerks → Walt Disney
+    (22098, 579, 'lie'),  # Roy O. Disney → Walt Disney
+    (22099, 616, 'cree'),  # John Lasseter → Toy Story
+    (22099, 21613, 'lie'),  # John Lasseter → Pixar
+    (22100, 21632, 'lie'),  # Rachat de Lucasfilm par Disney → George Lucas
+    (22100, 5124, 'lie'),  # Rachat de Lucasfilm par Disney → La Guerre des étoiles
+    (22101, 1413, 'cree'),  # Le disque dur IBM 350 → IBM
+    (22105, 4342, 'influence'),  # Le langage COBOL → Grace Hopper
+    (22107, 21912, 'cree'),  # Unix → Dennis Ritchie
+    (22107, 4329, 'influence'),  # Unix → Linux
+    (22110, 1413, 'cree'),  # La disquette → IBM
+    (22111, 4326, 'influence'),  # Le Xerox Alto → Le Macintosh
+    (22113, 4349, 'lie'),  # L'Altair 8800 → Bill Gates
+    (22113, 1430, 'lie'),  # L'Altair 8800 → Microsoft
+    (22116, 4322, 'cree'),  # Steve Wozniak → L'Apple II
+    (22116, 1431, 'cree'),  # Steve Wozniak → Apple
+    (22116, 4348, 'lie'),  # Steve Wozniak → Steve Jobs
+    (22117, 1430, 'cree'),  # Paul Allen → Microsoft
+    (22117, 4349, 'lie'),  # Paul Allen → Bill Gates
+    (22120, 4329, 'influence'),  # Le projet GNU → Linux
+    (22122, 4325, 'cree'),  # Vint Cerf → Internet adopte TCP/IP
+    (22123, 4325, 'cree'),  # Bob Kahn → Internet adopte TCP/IP
+    (22124, 1423, 'lie'),  # Le CD-ROM → Sony
+    (22126, 4325, 'lie'),  # Le ver Morris → Internet adopte TCP/IP
+    (22129, 4328, 'lie'),  # Mosaic → Le World Wide Web
+    (22134, 1437, 'cree'),  # Larry Page → Google
+    (22135, 1437, 'cree'),  # Sergey Brin → Google
+    (22136, 279, 'lie'),  # Napster → Metallica
+    (22138, 4318, 'lie'),  # Le virus ILOVEYOU → Le courriel et l'arobase
+    (22139, 1441, 'cree'),  # Mark Zuckerberg → Facebook (Meta)
+    (22140, 1437, 'lie'),  # YouTube → Google
+    (22141, 1440, 'lie'),  # Twitter → Tesla
+    (22142, 1436, 'cree'),  # Jeff Bezos → Amazon
+    (22142, 20750, 'lie'),  # Jeff Bezos → La liseuse Kindle
+    (22143, 1435, 'cree'),  # Jensen Huang → Nvidia
+    (22144, 1435, 'lie'),  # AlexNet → Nvidia
+    (22146, 4335, 'cree'),  # Demis Hassabis → AlphaGo bat Lee Sedol
+    (22147, 4336, 'cree'),  # OpenAI → ChatGPT
+    (22149, 5243, 'cree'),  # La théorie de l'information → Claude Shannon
+    (22150, 20438, 'cree'),  # Alexeï Pajitnov → Tetris
+    (22151, 20439, 'cree'),  # Shigeru Miyamoto → Super Mario Bros.
+    (22151, 1409, 'lie'),  # Shigeru Miyamoto → Nintendo
+    (22152, 20434, 'cree'),  # Toru Iwatani → Pac-Man
+    (22153, 20433, 'cree'),  # Tomohiro Nishikado → Space Invaders
+    (22154, 15218, 'cree'),  # Le Château de Barbe-Bleue → Béla Bartók
+    (22155, 9245, 'cree'),  # Temps et récit → Paul Ricœur
+    (22156, 9249, 'cree'),  # Théorie de l'agir communicationnel → Jürgen Habermas
+    (22072, 579, 'lie'),  # Alice au pays des merveilles (Disney) → Walt Disney
+    (22098, 22087, 'lie'),  # Roy O. Disney → Walt Disney World
+    (22098, 21679, 'cree'),  # Roy O. Disney → The Walt Disney Company
+    (22099, 22092, 'cree'),  # John Lasseter → Cars
+    (22100, 21679, 'lie'),  # Rachat de Lucasfilm par Disney → The Walt Disney Company
+    (22071, 21679, 'lie'),  # Dumbo → The Walt Disney Company
+    (22073, 21679, 'lie'),  # Merlin l'Enchanteur → The Walt Disney Company
+    (22075, 21679, 'lie'),  # Robin des Bois (Disney) → The Walt Disney Company
+    (22076, 21679, 'lie'),  # Les Aventures de Bernard et Bianca → The Walt Disney Company
+    (22077, 21679, 'lie'),  # Rox et Rouky → The Walt Disney Company
+    (22080, 21679, 'lie'),  # Hercule (Disney) → The Walt Disney Company
+    (22081, 21679, 'lie'),  # Mulan (Disney) → The Walt Disney Company
+    (22082, 21679, 'lie'),  # Tarzan (Disney) → The Walt Disney Company
+    (22083, 21679, 'lie'),  # Lilo et Stitch → The Walt Disney Company
+    (22084, 21679, 'lie'),  # Raiponce → The Walt Disney Company
+    (22085, 21679, 'lie'),  # Vaiana → The Walt Disney Company
+    (22087, 21679, 'lie'),  # Walt Disney World → The Walt Disney Company
+    (22088, 21679, 'lie'),  # Tokyo Disneyland → The Walt Disney Company
+    (22089, 21679, 'lie'),  # Disney+ → The Walt Disney Company
+    (22074, 21679, 'lie'),  # Mary Poppins → The Walt Disney Company
+    (22070, 21679, 'lie'),  # Des arbres et des fleurs → The Walt Disney Company
+    (22103, 22102, 'cree'),  # John McCarthy → La conférence de Dartmouth
+    (22103, 22104, 'cree'),  # John McCarthy → Le langage Lisp
+    (22106, 22113, 'lie'),  # Le langage BASIC → L'Altair 8800
+    (22108, 22107, 'cree'),  # Ken Thompson → Unix
+    (22108, 21912, 'lie'),  # Ken Thompson → Dennis Ritchie
+    (22109, 22111, 'cree'),  # Le Xerox PARC → Le Xerox Alto
+    (22109, 22112, 'cree'),  # Le Xerox PARC → Ethernet
+    (22115, 22114, 'cree'),  # Seymour Cray → Le Cray-1
+    (22118, 22119, 'rival'),  # Le ZX Spectrum → Le Commodore 64
+    (22119, 22125, 'lie'),  # Le Commodore 64 → L'Amiga 1000
+    (22121, 22120, 'cree'),  # Richard Stallman → Le projet GNU
+    (22122, 22123, 'lie'),  # Vint Cerf → Bob Kahn
+    (22128, 22127, 'cree'),  # Guido van Rossum → Le langage Python
+    (22129, 22131, 'influence'),  # Mosaic → Netscape Navigator
+    (22130, 1437, 'rival'),  # Yahoo! → Google
+    (22131, 22133, 'cree'),  # Netscape Navigator → JavaScript
+    (22132, 22133, 'lie'),  # Le langage Java → JavaScript
+    (22134, 22135, 'lie'),  # Larry Page → Sergey Brin
+    (22137, 22105, 'lie'),  # Le bug de l'an 2000 → Le langage COBOL
+    (22145, 22144, 'cree'),  # Geoffrey Hinton → AlexNet
+    (22148, 22147, 'cree'),  # Sam Altman → OpenAI
+    (22147, 1430, 'lie'),  # OpenAI → Microsoft
+    (22111, 4348, 'lie'),  # Le Xerox Alto → Steve Jobs
 ]

@@ -378,6 +378,8 @@ from lot_partenaires4 import PAYS_PAR4  # noqa: E402
 T += PAYS_PAR4
 from lot_oeuvres import PAYS_OEUVRES  # noqa: E402
 T += PAYS_OEUVRES
+from lot_disney_info import PAYS_DISNEY_INFO  # noqa: E402
+T += PAYS_DISNEY_INFO
 
 def lire():
     pays = {}
