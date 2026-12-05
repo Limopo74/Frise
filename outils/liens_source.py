@@ -1131,4 +1131,65 @@ LIENS = [
     (12311, 11412, 'lie'),  # « Rendez-vous avec le destin » → Indépendance et partition de l'Inde
     (12309, 11412, 'lie'),  # « Quit India » de Gandhi → Indépendance et partition de l'Inde
     (16022, 20345, 'debut'),  # Émeutes de Stonewall → Première marche des fiertés
+    # Lot 11 (5 décembre 2026) : noms complets cités dans les fiches ajoutées depuis le lot 1 (cinéastes, acteurs, chanteurs, peintres, sportifs…),
+    # relus un par un ; écartés : homonymes (l'empereur Henri IV à Canossa, etc.) et ceux déjà refusés au lot 1.
+    (15410, 506, 'lie'),  # Abebe Bikila → Jeux d'été de Rome 1960
+    (16010, 698, 'lie'),  # Marie de Médicis → Assassinat de Concini
+    (14418, 4827, 'lie'),  # Paul Newman → Rolex Daytona
+    (14201, 5002, 'cree'),  # Georges Méliès → Le Voyage dans la Lune
+    (14409, 5005, 'lie'),  # Jean Gabin → La Grande Illusion
+    (14207, 5005, 'cree'),  # Jean Renoir → La Grande Illusion
+    (14211, 5006, 'cree'),  # Marcel Carné → Quai des brumes
+    (14409, 5006, 'lie'),  # Jean Gabin → Quai des brumes
+    (14207, 5007, 'cree'),  # Jean Renoir → La Règle du jeu
+    (14211, 5008, 'cree'),  # Marcel Carné → Les Enfants du paradis
+    (14405, 5008, 'lie'),  # Arletty → Les Enfants du paradis
+    (14212, 5010, 'cree'),  # Jacques Tati → Jour de fête
+    (14415, 5012, 'lie'),  # Simone Signoret → Les Diaboliques
+    (14212, 5014, 'cree'),  # Jacques Tati → Mon oncle
+    (14221, 5015, 'cree'),  # François Truffaut → Les Quatre Cents Coups
+    (14425, 5017, 'lie'),  # Jean-Paul Belmondo → À bout de souffle
+    (14220, 5017, 'cree'),  # Jean-Luc Godard → À bout de souffle
+    (14221, 5018, 'cree'),  # François Truffaut → Jules et Jim
+    (14420, 5018, 'lie'),  # Jeanne Moreau → Jules et Jim
+    (14411, 5020, 'lie'),  # Louis de Funès → Le Corniaud
+    (14412, 5020, 'lie'),  # Bourvil → Le Corniaud
+    (14411, 5022, 'lie'),  # Louis de Funès → La Grande Vadrouille
+    (14412, 5022, 'lie'),  # Bourvil → La Grande Vadrouille
+    (14426, 5023, 'lie'),  # Alain Delon → Le Samouraï
+    (14913, 5027, 'lie'),  # Marcel Pagnol → Jean de Florette
+    (14204, 5101, 'cree'),  # D. W. Griffith → Naissance d'une nation
+    (14403, 5102, 'cree'),  # Charlie Chaplin → Le Kid
+    (14214, 5109, 'cree'),  # Orson Welles → Citizen Kane
+    (14406, 5110, 'lie'),  # Humphrey Bogart → Casablanca
+    (14209, 5113, 'cree'),  # Alfred Hitchcock → Fenêtre sur cour
+    (14422, 5113, 'lie'),  # Grace Kelly → Fenêtre sur cour
+    (14419, 5115, 'lie'),  # Marilyn Monroe → Certains l'aiment chaud
+    (14219, 5119, 'cree'),  # Stanley Kubrick → 2001, l'Odyssée de l'espace
+    (14417, 5120, 'lie'),  # Marlon Brando → Le Parrain
+    (15113, 5425, 'courant'),  # Gustave Moreau → Le symbolisme
+    (15419, 8210, 'lie'),  # Billie Jean King → La bataille des sexes
+    (15422, 8313, 'lie'),  # Niki Lauda → Accident de Niki Lauda
+    (15325, 10120, 'courant'),  # Fela Kuti → L'afrobeat
+    (15109, 10515, 'cree'),  # Caspar David Friedrich → Le Voyageur contemplant une mer de nuages
+    (15123, 10535, 'cree'),  # Edward Hopper → Nighthawks
+    (14419, 10536, 'lie'),  # Marilyn Monroe → Marilyn Diptych
+    (15308, 10810, 'cree'),  # Boris Vian → Le Déserteur
+    (15330, 10818, 'lie'),  # Jane Birkin → Je t'aime… moi non plus
+    (15324, 10820, 'lie'),  # Joe Dassin → Aux Champs-Élysées
+    (15333, 10824, 'cree'),  # Michel Berger → Résiste
+    (15332, 10824, 'lie'),  # France Gall → Résiste
+    (15332, 10827, 'lie'),  # France Gall → Ella, elle l'a
+    (14901, 11108, 'cree'),  # Robert Louis Stevenson → L'Île au trésor
+    (14904, 11109, 'cree'),  # Rudyard Kipling → Le Livre de la jungle
+    (14501, 11207, 'lie'),  # Le Cid → Le Cid
+    (15221, 12121, 'cree'),  # Kurt Weill → L'Opéra de quat'sous
+    (14417, 12125, 'lie'),  # Marlon Brando → Un tramway nommé Désir
+    (15421, 12409, 'lie'),  # Kareem Abdul-Jabbar → LeBron James dépasse Kareem Abdul-Jabbar
+    (15333, 13010, 'cree'),  # Michel Berger → Starmania
+    (140, 14608, 'lie'),  # Michel-Ange → Jules II
+    (6020, 14705, 'lie'),  # Valéry Giscard d'Estaing → Premier sommet du G6 à Rambouillet
+    (6433, 20910, 'lie'),  # Louis XIV → La perruque
+    (6433, 20911, 'lie'),  # Louis XIV → La coiffure à la Fontange
+    (14417, 20920, 'lie'),  # Marlon Brando → Le tee-shirt sort des dessous
 ]
