@@ -166,7 +166,7 @@ T = """
 
 NOMS = {
  'AE': 'Émirats arabes unis', 'AF': 'Afghanistan', 'AR': 'Argentine', 'AT': 'Autriche', 'AU': 'Australie', 'BA': 'Bosnie-Herzégovine',
- 'BD': 'Bangladesh', 'BE': 'Belgique', 'BF': 'Burkina Faso', 'BR': 'Brésil', 'BY': 'Biélorussie', 'CA': 'Canada', 'KW': 'Koweït', 'NC': 'Nouvelle-Calédonie', 'PF': 'Polynésie française', 'LT': 'Lituanie', 'EE': 'Estonie', 'LV': 'Lettonie', 'BJ': 'Bénin', 'NI': 'Nicaragua', 'SV': 'Salvador', 'LR': 'Liberia', 'MM': 'Birmanie', 'AO': 'Angola', 'GT': 'Guatemala', 'PS': 'Palestine', 'SG': 'Singapour', 'MN': 'Mongolie', 'NE': 'Niger', 'ET': 'Éthiopie', 'GH': 'Ghana', 'LK': 'Sri Lanka', 'PH': 'Philippines', 'LY': 'Libye', 'CO': 'Colombie', 'NG': 'Nigeria', 'MC': 'Monaco', 'SN': 'Sénégal', 'BH': 'Bahreïn', 'KP': 'Corée du Nord', 'UY': 'Uruguay', 'QA': 'Qatar', 'LU': 'Luxembourg', 'IS': 'Islande', 'NP': 'Népal', 'IQ': 'Irak', 'NZ': 'Nouvelle-Zélande', 'CD': 'Congo (RDC)',
+ 'BD': 'Bangladesh', 'BE': 'Belgique', 'BF': 'Burkina Faso', 'BR': 'Brésil', 'BY': 'Biélorussie', 'CA': 'Canada', 'SI': 'Slovénie', 'KW': 'Koweït', 'NC': 'Nouvelle-Calédonie', 'PF': 'Polynésie française', 'LT': 'Lituanie', 'EE': 'Estonie', 'LV': 'Lettonie', 'BJ': 'Bénin', 'NI': 'Nicaragua', 'SV': 'Salvador', 'LR': 'Liberia', 'MM': 'Birmanie', 'AO': 'Angola', 'GT': 'Guatemala', 'PS': 'Palestine', 'SG': 'Singapour', 'MN': 'Mongolie', 'NE': 'Niger', 'ET': 'Éthiopie', 'GH': 'Ghana', 'LK': 'Sri Lanka', 'PH': 'Philippines', 'LY': 'Libye', 'CO': 'Colombie', 'NG': 'Nigeria', 'MC': 'Monaco', 'SN': 'Sénégal', 'BH': 'Bahreïn', 'KP': 'Corée du Nord', 'UY': 'Uruguay', 'QA': 'Qatar', 'LU': 'Luxembourg', 'IS': 'Islande', 'NP': 'Népal', 'IQ': 'Irak', 'NZ': 'Nouvelle-Zélande', 'CD': 'Congo (RDC)',
  'CH': 'Suisse', 'CI': 'Côte d’Ivoire', 'CL': 'Chili', 'CN': 'Chine', 'CZ': 'Tchéquie', 'DE': 'Allemagne', 'DK': 'Danemark',
  'DZ': 'Algérie', 'EG': 'Égypte', 'ES': 'Espagne', 'FJ': 'Fidji', 'GN': 'Guinée', 'CU': 'Cuba', 'TN': 'Tunisie', 'YE': 'Yémen', 'EU': 'Europe', 'FI': 'Finlande', 'FR': 'France', 'GB': 'Royaume-Uni', 'GR': 'Grèce',
  'GW': 'Guinée-Bissau', 'GY': 'Guyana', 'HT': 'Haïti', 'HU': 'Hongrie', 'ID': 'Indonésie', 'IE': 'Irlande', 'IL': 'Israël', 'IN': 'Inde', 'IR': 'Iran',
@@ -261,6 +261,8 @@ from lot_regions import PAYS_REG  # noqa: E402
 T += PAYS_REG
 from lot_sculpture_theatre import PAYS_STR  # noqa: E402
 T += PAYS_STR
+from lot_discours_danse import PAYS_DBD  # noqa: E402
+T += PAYS_DBD
 
 def lire():
     pays = {}
