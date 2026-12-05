@@ -16,7 +16,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.49 du 5 décembre 2026';
+const VERSION_APPLI = '2.50 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -358,8 +358,12 @@ function dessinerFrise(maintenant) {
 
   // Couloirs des familles : on range les fiches visibles en lignes sans chevauchement
   const iMin = importanceMini();
-  const hautVies = rubanActif() ? Math.max(POIGNEE_VIES, Math.round((basZone - hautZone) * partVies())) : 0;
-  const basCouloirs = basZone - hautVies;
+  // Une fiche ouverte monte du bas : le ruban se pose au-dessus d'elle, pour garder les vies en vue
+  const basRuban = Math.max(hautZone + 140, Math.min(basZone, basFeuille()));
+  // Au-dessus d'une feuille, la place est comptée : le ruban en prend au moins les trois cinquièmes
+  const part = basRuban < basZone ? Math.max(0.6, partVies()) : partVies();
+  const hautVies = rubanActif() ? Math.max(POIGNEE_VIES, Math.round((basRuban - hautZone) * part)) : 0;
+  const basCouloirs = basRuban - hautVies;
   const masquees = new Set(reglages.masquees);
   const rubMasquees = new Set(reglages.rubMasquees);
   zonesTouche = [];
@@ -456,7 +460,7 @@ function dessinerFrise(maintenant) {
   }
   dessinerLiens();
   ctx.restore();
-  if (hautVies) dessinerRubanVies(basCouloirs, basZone, iMin, choisie);
+  if (hautVies) dessinerRubanVies(basCouloirs, basRuban, iMin, choisie);
   else zoneVies = null;
   oyMax = Math.max(0, (y + vue.oy) - basCouloirs + 10);
   if (vue.oy > oyMax) { vue.oy = oyMax; demanderDessin(); }
@@ -509,6 +513,19 @@ function dessinerFrise(maintenant) {
     ctx.globalAlpha = 1;
   }
   dessinerRepereQuiz();
+}
+
+// Haut de la feuille ouverte (fiche, familles…), dans la toile ; sans feuille : tout en bas
+function basFeuille() {
+  const el = document.getElementById('feuille');
+  if (!el || !el.classList.contains('ouvert') || el.classList.contains('fenetre')) return Infinity;
+  return (el.getBoundingClientRect().top - toileHaut) / ECH;
+}
+// Pendant que la feuille monte ou descend, la frise suit
+function suivreFeuille() {
+  const t0 = performance.now();
+  const pas = (m) => { dessiner(m); if (m - t0 < 450) requestAnimationFrame(pas); };
+  requestAnimationFrame(pas);
 }
 
 // Le ruban : poignée, puis les longues périodes, puis les vies
@@ -591,9 +608,13 @@ function dessinerRubanVies(haut, bas, iMin, choisie) {
     if (xb - xa < 3) ctx.fillRect(Math.round(xa) - 1, haut + PH, 2, bas - haut - PH);
     else { ctx.globalAlpha = 0.1; ctx.fillRect(xa, haut + PH, xb - xa, bas - haut - PH); ctx.globalAlpha = 1; }
     const tete = allumes.slice().sort((p, q) => q.f.i - p.f.i || p.f.a - q.f.a).slice(0, 5);
-    const aGauche = xa > W / 2;
-    // Les boutons de zoom occupent le bord droit : les noms restent à leur gauche
-    const xl = aGauche ? Math.min(xa, W - 62) - 8 : Math.max(xb, 0) + 8;
+    // Les boutons de zoom occupent le bord droit : les noms se placent à côté du repère, du côté où ils tiennent
+    const large = Math.max(40, ...tete.map(({ f }) => largeurTexte(f.n, police(600, 11.5)))) + 12;
+    const droite = Math.max(xb, 0) + 8, gauche = Math.min(xa, W - 62) - 8;
+    let aGauche = xa > W / 2, xl = aGauche ? gauche : droite;
+    if (!aGauche && droite + large > W - 62) { aGauche = gauche - large > 0; xl = aGauche ? gauche : 8; }
+    else if (aGauche && gauche - large < 0) { aGauche = droite + large > W - 62; xl = aGauche ? gauche : droite; }
+    if (aGauche && xl - large < 0) { aGauche = false; xl = 8; }
     ctx.textAlign = aGauche ? 'right' : 'left';
     ctx.font = police(600, 11.5);
     let yl = debutContenu + 2;
@@ -1316,6 +1337,7 @@ function ouvrirFeuille(type, html) {
   contenu.scrollTop = 0;
   void feuille.offsetHeight;
   feuille.classList.add('ouvert'); feuille.setAttribute('aria-hidden', 'false');
+  suivreFeuille();
   voile.classList.add('ouvert');
   synchroRetour();
 }
@@ -1337,6 +1359,7 @@ function fermerFeuille() {
   feuille.classList.remove('ouvert'); feuille.setAttribute('aria-hidden', 'true');
   voile.classList.remove('ouvert');
   feuille.style.transform = '';
+  suivreFeuille();
 }
 // Bouton Retour du téléphone : il ferme ce qui est ouvert, ou revient à la fiche d'avant,
 // au lieu de quitter l'appli. Une seule entrée d'historique tant que quelque chose est ouvert ;
@@ -1373,6 +1396,7 @@ poignee.addEventListener('pointerdown', (e) => { yPoignee = e.clientY; poignee.s
 poignee.addEventListener('pointermove', (e) => {
   if (yPoignee == null) return;
   feuille.style.transform = 'translateY(' + Math.max(0, e.clientY - yPoignee) + 'px)';
+  demanderDessin();
 });
 function finPoignee(e) {
   if (yPoignee == null) return;
@@ -1526,7 +1550,7 @@ function viserFiche(f) {
     const oy0 = vue.oy;
     const oy1 = VERTICAL
       ? (zone.x < RUBAN + 4 || zone.x + zone.w > W - HAUT_VIE - 4 ? oy0 + zone.x - RUBAN - 30 : oy0)
-      : oy0 + zone.y - (HAUT_VIE + Math.min(basVisible, H - BANDE - BAS)) / 2 + 12;
+      : oy0 + zone.y - (HAUT_VIE + Math.min(basVisible, H - BANDE - BAS, zoneVies ? zoneVies.haut : Infinity)) / 2 + 12;
     const t1 = performance.now();
     const defile = (m) => {
       const q = Math.min(1, (m - t1) / 220);
