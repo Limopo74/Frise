@@ -55,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.16 du 5 décembre 2026';
+const VERSION_APPLI = '3.17 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -421,7 +421,8 @@ function rectBord(cote, z, L) {
 }
 // Barre de position entre les familles : où l'on est, sur quelle longueur
 function rectBarre(z) {
-  if (!z || oyMax <= 0) return null;
+  // Temps en bas : le rail des familles, à gauche, montre déjà où l'on est
+  if (!z || oyMax <= 0 || !z.vertical) return null;
   const long = z.vertical ? z.d - z.g : z.b - z.h;
   const pouce = Math.max(28, long * long / (long + oyMax));
   const pos = (long - pouce) * Math.min(1, vue.oy / oyMax);
