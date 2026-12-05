@@ -56,7 +56,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.63 du 5 décembre 2026';
+const VERSION_APPLI = '3.64 du 5 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -401,7 +401,32 @@ function graduations() {
   return liste;
 }
 
+// Raccourci Liens dessiné sur la frise, juste après le nom choisi
+const LARGEUR_RACC = 30;
+const ICONE_LIEN = new Path2D('M8.5 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-1 1M11.5 8.5a3 3 0 0 0-4.2 0l-2.6 2.6a3 3 0 0 0 4.2 4.2l1-1');
+let raccourciDessine = false, nbLiensMemo = { id: null, n: 0, nb: -1 };
+function nbLiensChoix() {
+  if (!vue.choix || typeof liensOrdonnes !== 'function') return 0;
+  const n = (donnees.liens || []).length;
+  if (nbLiensMemo.id !== vue.choix || nbLiensMemo.n !== n) nbLiensMemo = { id: vue.choix, n, nb: liensOrdonnes(vue.choix).length };
+  return nbLiensMemo.nb;
+}
+function dessinerRaccourciLiens(f, cx, cy, coul) {
+  ctx.save();
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = coul;
+  ctx.beginPath(); ctx.arc(cx, cy, 11, 0, Math.PI * 2); ctx.fill();
+  ctx.translate(cx - 7.5, cy - 7.5); ctx.scale(0.75, 0.75);
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.stroke(ICONE_LIEN);
+  ctx.restore();
+  raccourciDessine = true;
+  // Placée en tête : touchée avant le nom qu'elle suit
+  zonesTouche.unshift({ x: cx - 15, y: cy - 15, w: 30, h: 30, id: f.id, liens: true });
+}
+
 function dessiner(maintenant) {
+  raccourciDessine = false;
   dessinerFrise(maintenant);
   dessinerBords(maintenant || performance.now());
   dessinerEclat(maintenant || performance.now());
@@ -767,6 +792,8 @@ function dessinerFrise(maintenant) {
       const dv = datesVie(f);
       const dw = dv ? largeurTexte(dv, POLICE_DATES) + 6 : 0;
       const pk = pictoDe(f) ? LARGEUR_PICTO : 0;
+      // Nom choisi qui a des liens : une petite pastille juste après lui lance le mode Liens
+      const racc = f.id === vue.choix && !modeLiens && nbLiensChoix() ? LARGEUR_RACC : 0;
       // Drapeaux seulement quand on est assez près (une vingtaine d'années à l'écran) : sinon ils encombrent
       const dr = vue.s <= 20 || f.id === vue.choix ? drapeauxDe(f) : '';
       const nomAff = dr ? f.n + ' ' + dr : f.n;
@@ -786,7 +813,7 @@ function dessinerFrise(maintenant) {
       // Nom d'une barre qui dépasse à droite : il recule pour rester entier
       if (barre && !dansBarre && xs + tx + tw + dw + 8 > W) tx = Math.max(2, W - 8 - tw - dw) - xs;
       const debutPris = xs + Math.min(0, tx - pad);
-      const fin = xs + Math.max(lb, tx + tw + dw + 10 + pad);
+      const fin = xs + Math.max(lb, tx + tw + dw + 10 + pad) + racc;
       // Première ligne où la place est libre (intervalles déjà pris par ligne)
       // Un nom qui devrait être déplacé loin de sa date (date hors de l'écran) reste un point
       if (limite < Infinity && !barre && (x0 < 0 || x0 > W - RESERVE - MARGE) && f.id !== vue.choix) { points.push(f); continue; }
@@ -829,6 +856,7 @@ function dessinerFrise(maintenant) {
         ctx.fillText(nomAff, tX + pk, base);
         if (dv) { ctx.fillStyle = encreDates; ctx.font = POLICE_DATES; ctx.fillText(dv, tX + tw + 6, base); }
         if (f.id === vue.choix) { ctx.fillStyle = dansBarre ? '#FFFFFF' : coul; ctx.fillRect(tX, base + 2, tw, 2); }
+        if (racc) dessinerRaccourciLiens(f, Math.min(tX + tw + dw + 6 + 12, W - 14), yy + 7, coul);
       }
       ctx.globalAlpha = 1;
       if (dessin) placesFiches.set(f.id, { x: debutPris - 6, y: yy - 4, w: fin - debutPris + 4, h: 26 });
@@ -1176,10 +1204,19 @@ function dessinerRubanVies(haut, bas, iMin, choisie) {
   ctx.fillStyle = couleurs.fond; ctx.fillRect(0, haut, W, PH);
   ctx.fillStyle = couleurs.encre; ctx.globalAlpha = 0.16; ctx.fillRect(0, haut, W, 1);
   ctx.globalAlpha = 0.45; ctx.fillStyle = couleurs.gris;
-  rectArrondi(W / 2 - 18, haut + 7, 36, 4, 2);
+  // La poignée se met au milieu de la place laissée entre le titre et les boutons
+  ctx.font = police(700, 10.5);
+  const titreVies = 'Vies et périodes · ' + vus.length.toLocaleString('fr-FR');
+  const gaucheLibre = 10 + largeurTexte(titreVies, ctx.font) + 8;
+  const boite = document.body.classList.contains('zoom-ruban') ? document.getElementById('zoom').getBoundingClientRect() : null;
+  const droiteLibre = boite && boite.width ? boite.left / ECH - 8 : W;
+  // Pas assez de place (petit écran, tous les boutons) : la poignée se fait plus courte
+  const libre = droiteLibre - gaucheLibre;
+  const lp = Math.max(16, Math.min(36, libre - 8));
+  if (libre >= 20) rectArrondi((gaucheLibre + droiteLibre) / 2 - lp / 2, haut + 7, lp, 4, 2);
   ctx.globalAlpha = 1;
-  ctx.font = police(700, 10.5); ctx.fillStyle = couleurs.gris;
-  ctx.fillText('Vies et périodes · ' + vus.length.toLocaleString('fr-FR'), 10, haut + PH / 2 + 8);
+  ctx.fillStyle = couleurs.gris;
+  ctx.fillText(titreVies, 10, haut + PH / 2 + 8);
   placerBoutonsZoom(haut + PH / 2 + 1);
 }
 // Les boutons se rangent à droite de la ligne « Vies et périodes » : ils ne cachent plus de noms sur la frise
@@ -2001,6 +2038,7 @@ function appui(x, y) {
   if (pt) { zoomerAnime(x, 1, zoomParAppui(), null, y, false); return; }
   if (zone) {
     if (modeLiens) { quitterLiens(); allerAFiche(zone.id); return; }
+    if (zone.liens) { const f = donnees.fiches.find((x) => x.id === zone.id); if (f && typeof entrerLiens === 'function') entrerLiens(f); return; }
     ouvrirFiche(zone.id);
     feuilleMuetteJusqua = maintenant + 400;
     return;
@@ -2682,6 +2720,46 @@ function majTheme() {
 document.getElementById('theme-actif').onclick = () => choisirTheme(null);
 majTheme();
 
+// Raccourcis en haut de la frise, seulement quand ils servent :
+//  - familles filtrées : un appui réaffiche tout (on ne reste pas perdu avec une frise à moitié vide)
+//  - nom choisi qui a des liens : un appui lance le mode Liens sans rouvrir la fiche
+const filtreEl = document.getElementById('filtre-actif'), liensChoixEl = document.getElementById('liens-choix');
+let signaturePastilles = '';
+function texteFiltre() {
+  const vues = FAMILLES.filter((x) => !reglages.masquees.includes(x.id));
+  const morceaux = [];
+  if (vues.length === 1) morceaux.push(vues[0].nom + ' seulement');
+  else if (vues.length < FAMILLES.length) morceaux.push(vues.length + ' familles sur ' + FAMILLES.length);
+  else if (reglages.rubMasquees.length) morceaux.push('Sous-catégories masquées');
+  if (reglages.sansPersonnages) morceaux.push('sans personnages');
+  return morceaux.join(' · ').replace(/^./, (c) => c.toUpperCase());
+}
+function majPastilles() {
+  const filtre = themeActif() || modeLiens ? '' : texteFiltre();
+  // La pastille du haut ne sert que si le raccourci n'a pas pu être dessiné à côté du nom (vie du ruban, temps qui descend)
+  const f = vue.choix && !feuilleType && !modeLiens && !raccourciDessine ? donnees.fiches.find((x) => x.id === vue.choix) : null;
+  const nb = f ? nbLiensChoix() : 0;
+  const sig = filtre + '|' + (nb ? f.id + ':' + nb : '');
+  if (sig === signaturePastilles) return;
+  signaturePastilles = sig;
+  filtreEl.hidden = !filtre;
+  if (filtre) { filtreEl.querySelector('span').textContent = filtre; filtreEl.setAttribute('aria-label', filtre + ', toucher pour tout réafficher'); }
+  liensChoixEl.hidden = !nb;
+  if (nb) {
+    liensChoixEl.querySelector('span').textContent = nb + (nb > 1 ? ' liens' : ' lien') + ' · ' + f.n;
+    liensChoixEl.setAttribute('aria-label', 'Voir sur la frise les ' + nb + ' fiches liées à ' + f.n);
+  }
+}
+filtreEl.onclick = () => {
+  reglages.masquees = []; reglages.rubMasquees = []; reglages.sansPersonnages = false; delete reglages.avantSeule;
+  sauvegarder(); demanderDessin();
+  message('Toutes les familles sont réaffichées');
+};
+liensChoixEl.onclick = () => {
+  const f = donnees.fiches.find((x) => x.id === vue.choix);
+  if (f && typeof entrerLiens === 'function') entrerLiens(f);
+};
+
 // Sous-catégories : les rubriques des fiches, rangées sous leur famille
 function sousCategories() {
   const parFamille = new Map();
@@ -3083,6 +3161,7 @@ document.addEventListener('keydown', (e) => {
 const videEl = document.getElementById('vide');
 let attenteVide = 0;
 function apresDessin() {
+  majPastilles();
   const vide = zonesTouche.length === 0 && !rechercheOuverte && !(typeof quiz !== 'undefined' && quiz);
   if (!vide) { clearTimeout(attenteVide); attenteVide = 0; if (!videEl.hidden) videEl.hidden = true; return; }
   if (!videEl.hidden || attenteVide) return;
@@ -3190,6 +3269,13 @@ function appliquerLibelles() {
   appliquerSens();
 }
 appliquerLibelles();
+// Le résumé de l'époque au centre de l'écran, sans avoir à connaître l'appui long sur une date
+document.getElementById('bt-epoque').onclick = () => {
+  // La tranche (décennie, siècle…) qui contient le milieu de l'écran
+  const an = anA(centreAxe());
+  const g = graduations().find((o) => o.t <= an && an < o.t + o.p);
+  ouvrirPeriode(g ? g.x : centreAxe());
+};
 btAujourdhui.onclick = () => zoomerAnime(centreAxe(), 1, vue.s, ANNEE_EN_COURS - vue.s * 0.3);
 
 /* ---------- Revenir : après un grand saut, une flèche ramène à la vue d'avant pendant quelques secondes ---------- */
@@ -3255,7 +3341,7 @@ const RUBRIQUES_AIDE = [
   ['horloge', 'Se repérer dans le temps', 'Bande des années, période affichée, résumé', [
     'Sous les années, la bande du temps nomme la décennie, le siècle ou le millénaire.',
     'En bas à gauche, la période affichée reste écrite. Touchez-la pour voir sa place dans le temps entier et choisir une autre époque.',
-    'Un appui long sur une date ouvre le résumé de la période : les grands événements, les longues périodes en cours et les personnes qui vivaient alors.']],
+    'Le sablier, à droite de « Vies et périodes », ouvre le résumé de l’époque affichée : les grands événements, les longues périodes en cours et les personnes qui vivaient alors. Un appui long sur une date fait la même chose pour ce moment-là.']],
   ['personnes', 'Le ruban des vies', 'Personnes et longues périodes au-dessus des années', [
     'Temps en bas, les personnes et ce qui dure 30 ans ou plus (empires, courants, guerres longues) sont rangés en traits fins au-dessus des années, par date de naissance.',
     'Tirez la poignée du ruban : il se cale sur trois hauteurs, poignée seule, traits fins ou noms. Un appui passe des traits aux noms.',
@@ -3265,10 +3351,12 @@ const RUBRIQUES_AIDE = [
     'À gauche, le rail aux couleurs des familles montre où vous êtes. Touchez une couleur pour n’afficher que cette famille, et la frise se place sur sa période ; touchez-la encore pour retrouver ce que vous aviez avant.',
     'L’icône Familles choisit les familles et sous-catégories affichées. « Personnages » masque ou réaffiche d’un coup toutes les personnes.',
     'Épingler une famille la garde au-dessus des vies quoi qu’on fasse défiler, trois au plus : appui long sur la couleur du rail ou le nom de la famille, ou dans Réglages › Frise. Le même geste la libère.',
+    'Quand des familles sont cachées, une pastille en haut le rappelle (« Arts seulement ») : la toucher réaffiche tout.',
     'Le rail et les épingles ne servent qu’avec le temps en bas et les familles séparées.']],
   ['lien', 'Thèmes et liens', 'Ce qui traverse les familles', [
     'Un thème (Guerre et paix, Santé, Procès et accusés…) met en avant ses fiches dans toutes les familles ; le reste pâlit sans disparaître, et la frise se place sur sa période. La pastille en haut de l’écran retire le thème.',
     'Les liens relient une personne à ses œuvres, son courant ou ses inventions. Ils sont dans « Liens » de la fiche ; « Ajouter un lien » crée les vôtres.',
+    'Après avoir fermé une fiche qui a des liens, une pastille ronde apparaît juste après son nom : la toucher montre ses liens sur la frise.',
     '« Voir sur la frise », dans les liens, ne montre plus que la fiche et ses fiches liées, rapprochées. Le bouton lecture les parcourt une à une ; la croix revient à la frise entière.',
     'Le courant d’une personne choisie s’affiche en bande pâle derrière la frise.']],
   ['loupe', 'Rechercher', 'Trouver une fiche et passer à la suivante', [

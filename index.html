@@ -52,6 +52,9 @@
   <button id="bt-revenir" aria-label="Revenir à la vue d’avant" hidden>
     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 10h-11M9 5.5 4.5 10 9 14.5"/></svg>
   </button>
+  <button id="bt-epoque" aria-label="Résumé de l’époque affichée">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 3h9M5.5 17h9"/><path d="M6.5 3c0 4 7 4 7 7s-7 3-7 7"/><path d="M13.5 3c0 4-7 4-7 7s7 3 7 7"/></svg>
+  </button>
   <button id="bt-aujourdhui" aria-label="Revenir à aujourd’hui" hidden>
     <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="12" rx="1.5"/><path d="M3.5 8.5h13M7 2.5v3M13 2.5v3"/><circle cx="10" cy="12.5" r="1"/></svg>
   </button>
@@ -63,7 +66,11 @@
   </button>
 </div>
 <div id="repere" aria-hidden="true"></div>
-<button id="theme-actif" hidden><span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg></button>
+<div id="pastilles">
+  <button id="theme-actif" class="pastille" hidden><span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg></button>
+  <button id="filtre-actif" class="pastille" hidden><span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8"/></svg></button>
+  <button id="liens-choix" class="pastille claire" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-1 1"/><path d="M11.5 8.5a3 3 0 0 0-4.2 0l-2.6 2.6a3 3 0 0 0 4.2 4.2l1-1"/></svg><span></span></button>
+</div>
 <div id="vide" role="status" hidden></div>
 
 <div id="voile"></div>

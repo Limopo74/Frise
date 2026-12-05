@@ -459,15 +459,22 @@ body.bas .rep-niveau, body:not(.bas):not(.vertical) .rep-niveau { display: block
 body.bas .rep-niveau::before, body:not(.bas):not(.vertical) .rep-niveau::before { content: none; }
 
 /* Thème choisi : pastille en haut, la toucher le retire */
-#theme-actif {
+/* Pastilles en haut : thème, filtre des familles, liens du nom choisi ; un appui suffit */
+#pastilles {
   position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 3; zoom: var(--ech, 1);
-  display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 14px; border: 0; border-radius: 16px;
-  background: var(--encre); color: var(--fond); font-size: 13px; font-weight: 700;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; max-width: calc(100vw - 80px);
 }
-#theme-actif[hidden] { display: none; }
-#theme-actif svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-body.bas #theme-actif { top: calc(60px + env(safe-area-inset-top)); }
-body.vertical #theme-actif { left: calc(50% + 30px); }
+.pastille {
+  display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px 0 14px; border: 0; border-radius: 16px; pointer-events: auto;
+  background: var(--encre); color: var(--fond); font-size: 13px; font-weight: 700; max-width: 100%;
+}
+.pastille span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pastille[hidden] { display: none; }
+.pastille svg { flex: none; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pastille.claire { padding: 0 14px 0 10px; background: var(--feuille); color: var(--encre); border: 1px solid var(--trait); box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+.pastille.claire svg { width: 16px; height: 16px; stroke-width: 1.8; }
+body.bas #pastilles { top: calc(60px + env(safe-area-inset-top)); }
+body.vertical #pastilles { left: calc(50% + 30px); }
 .sous-categories.themes { flex-direction: row; flex-wrap: wrap; gap: 6px; }
 /* Thèmes et regroupements mettent en avant (pastille pleine) ; les sous-catégories affichent ou cachent (contour) */
 .choix-theme { min-height: 40px; padding: 0 13px; border: 0; border-radius: 20px; background: var(--doux); color: var(--encre); font-size: 13px; }
@@ -535,7 +542,7 @@ body:not(.bas):not(.vertical) #barre-liens { bottom: calc((40px + 18px + 12px) *
 #barre-liens > #bl-texte { flex: 1; width: auto; min-width: 0; background: none; padding: 0 4px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
 #bl-texte b { max-width: 100%; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #bl-texte span { max-width: 100%; font-size: 12px; color: var(--gris); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-body.mode-liens #zoom, body.mode-liens #theme-actif { display: none; }
+body.mode-liens #zoom, body.mode-liens #pastilles { display: none; }
 .puce.voir-liens { background: none; border: 1.5px solid var(--encre); font-weight: 700; }
 
 #bt-revenir { margin-bottom: 6px; }
