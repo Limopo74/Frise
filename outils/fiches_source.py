@@ -702,7 +702,7 @@ FICHES += [
     (419, CE, 'Cathédrale de Séville', '1402', '1507', False, 2, False, 'Plus grande cathédrale gothique du monde, bâtie sur une ancienne mosquée.', 'wp_ce_419'),
     (420, CE, 'Cathédrale de Burgos', '1221', '1567', False, 1, False, 'Gothique espagnol aux flèches ajourées.', 'wp_ce_420'),
     (421, CE, 'Cathédrale de Tolède', '1227', '1493', True, 1, False, "Siège du primat d'Espagne, gothique et baroque.", 'wp_ce_421'),
-    (422, CE, 'Basilique Saint-Pierre de Rome', '1506-04-18', '1626-11-18', False, 3, False, 'Seize papes, Bramante, Michel-Ange et Bernin : cent vingt ans de chantier.', 'wp_ce_422'),
+    (422, CE, 'Basilique Saint-Pierre de Rome', '1506-04-18', '1626-11-18', False, 3, False, 'Vingt papes, Bramante, Michel-Ange et Bernin : cent vingt ans de chantier.', 'wp_ce_422'),
     (423, CE, 'Cathédrale Saint-Basile de Moscou', '1555', '1561', False, 2, False, 'Bulbes colorés sur la place Rouge, voulue par Ivan le Terrible.', 'wp_ce_423'),
     (424, CE, "Temple d'or d'Amritsar", '1581', '1604', True, 2, False, "Lieu saint des sikhs, au milieu d'un bassin.", 'wp_ce_424'),
     (425, CE, 'Mosquée bleue', '1609', '1616', False, 2, False, 'Mosquée du sultan Ahmet Ier à Istanbul, face à Sainte-Sophie.', 'wp_ce_425'),
