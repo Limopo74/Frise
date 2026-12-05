@@ -8,6 +8,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 from fiches_source import FICHES, FAMILLE_DE, REMPLACEES, S  # noqa: E402
 from periodes import PERIODES  # noqa: E402
+from importances import IMPORTANCES  # noqa: E402
 
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
         'septembre', 'octobre', 'novembre', 'décembre']
@@ -38,6 +39,8 @@ def main():
         assert num not in vus, num
         vus.add(num)
         assert rub in FAMILLE_DE, rub
+        # Importance revue à l'échelle de toute l'histoire (outils/importances.py)
+        imp = IMPORTANCES.get(num, (imp,))[0]
         assert 1 <= imp <= 5
         a, at = lire(debut, vers)
         f = {'k': num, 'r': rub, 'f': FAMILLE_DE[rub], 'n': titre, 'a': a, 'at': at, 'i': imp}
@@ -72,6 +75,7 @@ def main():
     with open(chemin, 'w', encoding='utf-8') as fh:
         fh.write(texte)
     assert set(PERIODES) <= vus, set(PERIODES) - vus
+    assert set(IMPORTANCES) <= vus, set(IMPORTANCES) - vus
     print(len(sortie), 'fiches, version', version)
 
 
