@@ -55,7 +55,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.25 du 5 décembre 2026';
+const VERSION_APPLI = '3.26 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1267,8 +1267,23 @@ function nomsPays(f) {
 
 // Pour une personne : années de naissance et de mort, écrites à droite du nom
 const POLICE_DATES = police(500, 11);
+// Seuil de zoom (décennie et plus près) où les dates s'affichent aussi à côté des événements
+const ZOOM_DATES = 200;
+// « 10 janvier 1929 » → « janv. 1929 » ; « 1886 » reste « 1886 »
+function moisAn(txt, y) {
+  const m = /(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) (−?-?[\d\s ]+)/.exec(txt || '');
+  if (m) return MOIS_COURT[MOIS.indexOf(m[1])] + ' ' + formatAn(y);
+  return (/^vers /.test(txt || '') ? 'vers ' : '') + formatAn(y);
+}
 function datesVie(f) {
-  if (reglages.sansDates || !f.p || f.b == null) return '';
+  if (reglages.sansDates) return '';
+  if (!f.p) {
+    if (vue.s > ZOOM_DATES) return '';
+    const d = moisAn(f.at, f.a);
+    if (f.b == null) return d;
+    return d + ' – ' + (f.ec ? '' : moisAn(f.bt, f.b));
+  }
+  if (f.b == null) return '';
   // Une personne encore en vie n'a pas de date de mort : « 1946– »
   const texte = f.ec ? formatAn(f.a) + '–' : formatAn(f.a) + '–' + formatAn(f.b);
   return reglages.ages ? texte + ' · ' + ageDe(f) + ' ans' : texte;
