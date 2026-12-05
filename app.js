@@ -1295,12 +1295,30 @@ function ouvrirFamilles() {
       return '<button class="choix-famille" data-fam="' + x.id + '" aria-pressed="' + on + '"><span class="case" style="border-color:' + x.couleur + ';background:' + (on ? x.couleur : 'transparent') + '"></span>' + echapper(x.nom) + ' <span style="color:var(--gris)">' + nb + '</span></button>';
     }).join('') + '</div>' +
     sousCategories() +
-    '<div class="actions"><button class="bouton discret" id="tout">Tout afficher</button></div>');
+    '<div class="actions"><button class="bouton discret" id="tout">Tout afficher</button><button class="bouton discret" id="rien">Tout désélectionner</button></div>');
+  // Rubriques de chaque famille, pour réactiver l'une quand on réactive l'autre
+  const rubsDe = new Map(), famDe = new Map();
+  for (const f of donnees.fiches) {
+    if (!f.r) continue;
+    if (!rubsDe.has(f.f)) rubsDe.set(f.f, new Set());
+    rubsDe.get(f.f).add(f.r);
+    if (!famDe.has(f.r)) famDe.set(f.r, f.f);
+  }
+  const marquerRub = (r, on) => contenu.querySelectorAll('[data-rub]').forEach((x) => { if (x.dataset.rub === r) x.setAttribute('aria-pressed', String(on)); });
+  const marquerFam = (id, on) => {
+    const b = contenu.querySelector('[data-fam="' + id + '"]');
+    if (!b) return;
+    b.setAttribute('aria-pressed', String(on));
+    b.querySelector('.case').style.background = on ? FAM[id].couleur : 'transparent';
+  };
   contenu.querySelectorAll('[data-rub]').forEach((b) => {
     b.onclick = () => {
       const r = b.dataset.rub, on = b.getAttribute('aria-pressed') === 'true';
       reglages.rubMasquees = on ? reglages.rubMasquees.concat(r) : reglages.rubMasquees.filter((x) => x !== r);
       b.setAttribute('aria-pressed', String(!on));
+      // Réactiver une sous-catégorie réactive aussi sa famille, sinon rien n'apparaît
+      const id = famDe.get(r);
+      if (!on && id && reglages.masquees.includes(id)) { reglages.masquees = reglages.masquees.filter((x) => x !== id); marquerFam(id, true); }
       sauvegarder(); demanderDessin();
     };
   });
@@ -1308,12 +1326,22 @@ function ouvrirFamilles() {
     b.onclick = () => {
       const id = b.dataset.fam, on = b.getAttribute('aria-pressed') === 'true';
       reglages.masquees = on ? reglages.masquees.concat(id) : reglages.masquees.filter((x) => x !== id);
-      b.setAttribute('aria-pressed', String(!on));
-      b.querySelector('.case').style.background = on ? 'transparent' : FAM[id].couleur;
+      marquerFam(id, !on);
+      // Réactiver une famille dont toutes les sous-catégories sont masquées les réactive toutes
+      const rubs = rubsDe.get(id);
+      if (!on && rubs && [...rubs].every((r) => reglages.rubMasquees.includes(r))) {
+        reglages.rubMasquees = reglages.rubMasquees.filter((r) => !rubs.has(r));
+        rubs.forEach((r) => marquerRub(r, true));
+      }
       sauvegarder(); demanderDessin();
     };
   });
   document.getElementById('tout').onclick = () => { reglages.masquees = []; reglages.rubMasquees = []; sauvegarder(); demanderDessin(); ouvrirFamilles(); };
+  document.getElementById('rien').onclick = () => {
+    reglages.masquees = FAMILLES.map((x) => x.id);
+    reglages.rubMasquees = [...famDe.keys()];
+    sauvegarder(); demanderDessin(); ouvrirFamilles();
+  };
 }
 
 // Sous-catégories : les rubriques des fiches, rangées sous leur famille
