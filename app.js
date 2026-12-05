@@ -16,7 +16,7 @@ const FAMILLES = [
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '2.42 du 5 décembre 2026';
+const VERSION_APPLI = '2.43 du 5 décembre 2026';
 const MIN_AN = -100000, MAX_AN = 2100;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -742,7 +742,9 @@ const DUREE_LONGUE = 30;
 const POIGNEE_VIES = 26;
 let zoneVies = null, oyVMax = 0;
 function rubanActif() { return !VERTICAL && !reglages.sansRuban; }
-function estLongue(f) { return !f.p && f.b != null && f.b - f.a >= DUREE_LONGUE; }
+// Entreprises et journaux : des institutions qui durent encore, pas des périodes ; ils restent dans leur famille
+const HORS_RUBAN = new Set(['Grandes entreprises', 'Grands journaux']);
+function estLongue(f) { return !f.p && f.b != null && f.b - f.a >= DUREE_LONGUE && !HORS_RUBAN.has(f.r); }
 function dansRuban(f) { return rubanActif() && (f.p || estLongue(f)); }
 // Part de la hauteur donnée au ruban ; une très petite part ne laisse que la poignée
 function partVies() { return typeof reglages.partVies === 'number' ? Math.max(0, Math.min(0.85, reglages.partVies)) : 0.3; }

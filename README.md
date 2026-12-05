@@ -5,7 +5,7 @@ Une frise chronologique sans début ni fin, qui se parcourt comme une carte.
 - Glisser dans tous les sens pour voyager dans le temps et entre les familles.
 - Pincer ou toucher deux fois pour zoomer, du mois jusqu’à 100 000 ans.
 - Toucher un nom pour ouvrir sa fiche et voir qui vivait au même moment.
-- Temps en bas, les personnes et tout ce qui dure 30 ans ou plus (empires, courants, guerres longues…) sont rangés dans un ruban au-dessus des années, en traits fins de la couleur de leur famille. Toucher un événement allume les vies qui le traversent. Tirer la poignée du ruban, ou la toucher, fait passer des traits aux noms. Réglage : Frise › « Vies et longues périodes dans un ruban ».
+- Temps en bas, les personnes et tout ce qui dure 30 ans ou plus (empires, courants, guerres longues…) sont rangés dans un ruban au-dessus des années (sauf les entreprises et les journaux, qui restent dans leur famille), en traits fins de la couleur de leur famille. Toucher un événement allume les vies qui le traversent. Tirer la poignée du ruban, ou la toucher, fait passer des traits aux noms. Réglage : Frise › « Vies et longues périodes dans un ruban ».
 - Réglages rangés en sections repliables (Écran, Frise, Noms, Gestes, Ma vie, Mes fiches, Application), chacune résumée en une ligne ; « Actualiser l’application » et le numéro de version restent toujours visibles en bas.
 
 Les fiches que vous ajoutez restent dans votre téléphone. Elles ne sont jamais envoyées sur GitHub ni ailleurs. Le bouton « Exporter mes fiches » des réglages crée un fichier de sauvegarde à garder de côté.
