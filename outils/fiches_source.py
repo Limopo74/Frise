@@ -75,7 +75,7 @@ FICHES = [
     (8, A, 'Création de Ford Motor Company', '1903-06-16', None, False, 3, False, "Henry Ford fonde son entreprise à Detroit, après deux tentatives qui ont échoué.", 'hist_t'),
     (9, A, 'Ford T', '1908-10-01', '1927-05-26', False, 5, False, "Première voiture que la classe moyenne peut acheter. Plus de 15 millions d'exemplaires.", 'asme'),
     (10, A, 'Chaîne de montage mobile chez Ford', '1913', None, False, 5, False, "À Highland Park, la voiture avance devant les ouvriers. Le temps de montage chute, le prix aussi. Toute l'industrie va copier la méthode.", 'hist_ch'),
-    (11, A, 'Premier Code de la route', '1921-05-27', None, False, 4, False, "Un décret réunit les règles de circulation. Il inscrit pour la première fois la conduite à droite dans la loi.", 'gend'),
+    (11, A, 'Premier Code de la route', '1921-05-27', None, False, 4, False, "Un décret réunit enfin les règles de circulation : conduite à droite, dépassement par la gauche, priorité à droite. Rouler à droite était déjà imposé à Paris depuis 1804.", 'gend'),
     (12, A, 'Naissance du permis de conduire', '1922-12-31', None, False, 2, False, "Le certificat de capacité devient le permis de conduire, avec plusieurs catégories et un âge minimum de 18 ans pour l'auto.", 'mobclub'),
     (13, A, 'Premier feu rouge à Paris', '1923-05-05', None, False, 2, False, "Posé au croisement des boulevards Saint-Denis et Sébastopol.", 'mobclub'),
     (14, A, 'Citroën Traction Avant', '1934-04-18', '1957', False, 3, False, "Roues avant motrices, caisse d'une seule pièce, freins hydrauliques : la voiture « aux 100 brevets ».", 'traction'),

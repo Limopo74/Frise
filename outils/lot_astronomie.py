@@ -27,7 +27,7 @@ LOT_AS = [
     (9413, AS, 'Lois de Kepler', '1609', None, False, 3, False, "Dans Astronomia nova, les planètes tournent en ellipses, plus vite près du Soleil.", wp('Lois de Kepler')),
     (9414, AS, 'Galilée découvre les lunes de Jupiter', '1610-01-07', None, False, 4, False, "Avec sa lunette, il voit quatre satellites tourner autour de Jupiter : tout ne tourne pas autour de la Terre.", wp('Satellites galiléens')),
     (9415, AS, 'Huygens découvre Titan', '1655-03-25', None, False, 1, False, "Il trouve la plus grosse lune de Saturne et comprend que la planète porte un anneau.", wp('Titan (lune)')),
-    (9416, AS, 'Fondation de l\'Observatoire de Paris', '1667', None, False, 2, False, "Voulu par Colbert, le plus ancien observatoire encore en activité.", wp('Observatoire de Paris')),
+    (9416, AS, 'Fondation de l\'Observatoire de Paris', '1667', None, False, 2, False, "Voulu par Colbert, le plus ancien observatoire encore en activité sur son site d'origine.", wp('Observatoire de Paris')),
     (9417, AS, 'Fondation de l\'Observatoire de Greenwich', '1675', None, False, 2, False, "Créé pour aider les marins à trouver la longitude ; son méridien deviendra la référence mondiale.", wp('Observatoire royal de Greenwich')),
     (9418, AS, 'Vitesse de la lumière', '1676', None, False, 2, False, "Ole Rømer, à Paris, observe les retards des lunes de Jupiter : la lumière ne voyage pas instantanément.", wp('Ole Christensen Rømer')),
     (9419, AS, 'Newton et la gravitation universelle', '1687-07-05', None, False, 4, False, "Dans les Principia, la même force fait tomber la pomme et tourner la Lune.", wp('Philosophiæ naturalis principia mathematica')),
