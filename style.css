@@ -397,6 +397,12 @@ body:not(.bas):not(.vertical) #bt-plus { order: 2; }
 body:not(.bas):not(.vertical) #bt-aujourdhui { margin: 0 6px 0 0; }
 body.sans-zoom #bt-plus, body.sans-zoom #bt-moins { display: none; }
 body.sans-zoom #bt-aujourdhui { margin: 0; }
+/* Avec le ruban des vies : les boutons en ligne à droite de « Vies et périodes », hors de la frise */
+body.zoom-ruban #zoom { bottom: auto; transform: translateY(-50%); flex-direction: row; align-items: center; gap: 8px; }
+body.zoom-ruban #zoom button { width: 34px; height: 34px; border-radius: 17px; box-shadow: none; }
+body.zoom-ruban #zoom svg { width: 18px; height: 18px; }
+body.zoom-ruban #bt-plus { order: 2; }
+body.zoom-ruban #bt-aujourdhui, body.zoom-ruban #bt-revenir { margin: 0 4px 0 0; }
 
 /* Aperçu du temps entier, sous la période affichée */
 #repere { display: flex; flex-direction: column; align-items: stretch; gap: 5px; width: 250px; padding: 7px 14px 6px; border-radius: 12px; text-align: center; }

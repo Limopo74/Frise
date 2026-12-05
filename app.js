@@ -56,7 +56,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.60 du 5 décembre 2026';
+const VERSION_APPLI = '3.61 du 5 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -314,6 +314,7 @@ function redimensionner() {
   const lw = toile.clientWidth || window.innerWidth, lh = toile.clientHeight || window.innerHeight;
   W = lw / ECH; H = lh / ECH;
   toileHaut = toile.getBoundingClientRect().top;
+  yBoutonsZoom = undefined;
   toile.width = Math.round(lw * DPR); toile.height = Math.round(lh * DPR);
   ctx.setTransform(DPR * ECH, 0, 0, DPR * ECH, 0, 0);
   lireCouleurs();
@@ -705,7 +706,7 @@ function dessinerFrise(maintenant) {
 
   const naissance = /^-?\d{1,4}$/.test(reglages.naissance) ? +reglages.naissance : null;
   HAUT_VIE = naissance != null ? 18 : 0;
-  if (VERTICAL) { dessinerVertical(naissance); dessinerRepereQuiz(); return; }
+  if (VERTICAL) { placerBoutonsZoom(null); dessinerVertical(naissance); dessinerRepereQuiz(); return; }
   const EP = reglages.sansEpoques ? 0 : HAUT_EPOQUES;
   const basBande = H - BANDE - BAS, hautZone = HAUT_VIE, basZone = basBande - EP;
 
@@ -959,7 +960,7 @@ function dessinerFrise(maintenant) {
   }
   dessinerRail(sections, courante, hautZone, basDefile);
   if (hautVies) dessinerRubanVies(basCouloirs, basRuban, iMin, choisie);
-  else zoneVies = null;
+  else { zoneVies = null; placerBoutonsZoom(null); }
   // Après le ruban, pour relier aussi une vie du ruban à ses œuvres dans les couloirs
   dessinerLiens(hautZone, basRuban);
   oyMax = Math.max(0, (y + vue.oy) - basDefile + 10);
@@ -1178,7 +1179,18 @@ function dessinerRubanVies(haut, bas, iMin, choisie) {
   rectArrondi(W / 2 - 18, haut + 7, 36, 4, 2);
   ctx.globalAlpha = 1;
   ctx.font = police(700, 10.5); ctx.fillStyle = couleurs.gris;
-  ctx.fillText('Vies et périodes · ' + vus.length.toLocaleString('fr-FR'), 10, haut + 21);
+  ctx.fillText('Vies et périodes · ' + vus.length.toLocaleString('fr-FR'), 10, haut + PH / 2 + 8);
+  placerBoutonsZoom(haut + PH / 2 + 1);
+}
+// Les boutons se rangent à droite de la ligne « Vies et périodes » : ils ne cachent plus de noms sur la frise
+let yBoutonsZoom = null;
+function placerBoutonsZoom(y) {
+  if (y === yBoutonsZoom) return;
+  yBoutonsZoom = y;
+  const zoom = document.getElementById('zoom');
+  document.body.classList.toggle('zoom-ruban', y !== null);
+  // La boîte des boutons est agrandie par « zoom » (taille du texte) : sa position l'est aussi, on la divise d'avance
+  zoom.style.top = y === null ? '' : ((toileHaut + y * ECH) / ECH) + 'px';
 }
 // Zone touchée ; dans le ruban, les traits sont fins : on prend le plus proche
 function zoneSous(x, y) {
@@ -1298,7 +1310,8 @@ function brancherFicheApprendre() {}
    pour un ruban au-dessus des années, en traits fins de la couleur de leur famille.
    On le tire par sa poignée : assez haut, les traits deviennent des noms. */
 const DUREE_LONGUE = 30;
-const POIGNEE_VIES = 26;
+// Assez haute pour porter les boutons calendrier, Revenir, − et +, rangés à sa droite
+const POIGNEE_VIES = 38;
 let zoneVies = null, oyVMax = 0;
 // En mode Liens, tout reste dans les familles : la fiche et ses liens se lisent en noms
 function rubanActif() { return !VERTICAL && !reglages.sansRuban && !modeLiens; }
