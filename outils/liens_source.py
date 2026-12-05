@@ -998,4 +998,6 @@ LIENS = [
     (1520, 3019, 'lie'),  # Typhus en Russie → Guerre civile russe
     (1519, 3018, 'lie'),  # Grippe espagnole → Première Guerre mondiale
     (1492, 3002, 'lie'),  # Peste d'Athènes → Guerre du Péloponnèse
+    (8408, 498, 'lie'),  # Stade olympique de Berlin → Jeux d'été de Berlin 1936
+    (20102, 10301, 'lie'),  # Les maisons rondes de Jéricho → Jéricho
 ]
