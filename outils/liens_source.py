@@ -171,7 +171,7 @@ LIENS = [
     (7107, 5308, 'courant'),  # Paul Poiret → La fin du corset
     (7122, 5317, 'courant'),  # Mary Quant → La minijupe et le Swinging London
     (7128, 5319, 'courant'),  # Yves Saint Laurent → Le smoking pour femme
-    (7132, 5322, 'courant'),  # Vivienne Westwood → Le punk
+    (7132, 10123, 'courant'),  # Vivienne Westwood → Le punk
     (7134, 5323, 'courant'),  # Rei Kawakubo → Les créateurs japonais à Paris
     (7136, 5323, 'courant'),  # Yohji Yamamoto → Les créateurs japonais à Paris
     (7135, 5327, 'courant'),  # Calvin Klein → Le minimalisme des années 1990

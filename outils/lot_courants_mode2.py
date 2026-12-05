@@ -20,7 +20,6 @@ LOT_CM2 = [
     (7220, CM, 'Beatniks', '1950', '1965', True, 1, False, "Cols roulés noirs, bérets et lunettes noires, autour des écrivains de la Beat Generation.", wp('Beatnik')),
     (7221, CM, 'Rockabilly', '1954', '1960', True, 1, False, "Jeans retroussés, blousons de cuir et cheveux gominés, avec Elvis Presley.", wp('Rockabilly')),
     (7222, CM, 'Blousons noirs', '1958', '1965', True, 1, False, "Bandes de jeunes en cuir noir dans les banlieues françaises.", wp('Blousons noirs')),
-    (7224, CM, 'Yéyé', '1960', '1966', True, 1, False, "La mode des jeunes de Salut les copains : robes trapèze, frange, bottes.", wp('Yéyé')),
     (7228, CM, 'Skinheads', '1968', '1972', True, 1, False, "Première vague née chez les jeunes ouvriers anglais : crâne rasé, bretelles, chaussures Dr. Martens.", wp('Skinhead')),
     (7229, CM, 'Glam rock', '1971', '1975', True, 1, False, "Paillettes, maquillage et plateformes, avec David Bowie.", wp('Glam rock')),
     (7232, CM, 'Gothique', '1979', 'en cours', True, 1, False, "Noir, dentelles et maquillage pâle, né avec la musique cold wave.", wp('Mouvement gothique')),
@@ -38,5 +37,5 @@ LOT_CM2 = [
 
 
 PAYS_CM2 = """
-7202 GB|7203 FR|7208 US|7210 GB|7215 US|7220 US|7221 US|7222 FR|7224 FR|7228 GB|7229 GB|7232 GB|7233 GB|7234 US|7243 JP|7245 US|7246 GB|7247 US|7249 US|7250 US
+7202 GB|7203 FR|7208 US|7210 GB|7215 US|7220 US|7221 US|7222 FR|7228 GB|7229 GB|7232 GB|7233 GB|7234 US|7243 JP|7245 US|7246 GB|7247 US|7249 US|7250 US
 """

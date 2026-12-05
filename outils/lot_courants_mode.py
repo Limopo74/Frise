@@ -24,12 +24,9 @@ LOT_CM = [
     (5318, CM, "La mode de l'ère spatiale", '1964', '1970', True, 1, False, 'Courrèges, Cardin, Rabanne : formes géométriques, blanc, argent, matières nouvelles.', 'u:https://fr.wikipedia.org/w/index.php?search=Mode%20de%20l%27%C3%A8re%20spatiale'),
     (5319, CM, 'Le smoking pour femme', '1966', None, False, 2, False, 'Yves Saint Laurent fait du costume masculin un vêtement féminin.', 'u:https://fr.wikipedia.org/w/index.php?search=Le%20Smoking'),
     (5320, CM, 'La mode hippie', '1965', '1975', True, 2, False, 'Fleurs, franges, tissus indiens, cheveux longs.', 'u:https://fr.wikipedia.org/w/index.php?search=Hippie'),
-    (5321, CM, 'Le disco', '1974', '1980', True, 1, False, "Paillettes, lycra et pattes d'éléphant pour les pistes de danse.", 'u:https://fr.wikipedia.org/w/index.php?search=Mode%20disco'),
-    (5322, CM, 'Le punk', '1976', '1980', True, 2, False, 'Épingles à nourrice et cuir déchiré, autour de Vivienne Westwood à Londres.', 'u:https://fr.wikipedia.org/w/index.php?search=Mode%20punk'),
     (5323, CM, 'Les créateurs japonais à Paris', '1981', '1985', True, 1, False, 'Rei Kawakubo et Yohji Yamamoto bousculent la mode avec le noir et les formes asymétriques.', 'u:https://fr.wikipedia.org/w/index.php?search=Mode%20japonaise'),
     (5324, CM, 'Les épaulettes et le power dressing', '1980', '1990', True, 1, False, 'Tailleurs aux épaules larges des femmes qui travaillent.', 'u:https://fr.wikipedia.org/w/index.php?search=Power%20dressing'),
     (5325, CM, 'La mode hip-hop', '1985', '2000', True, 2, False, 'Survêtements, baskets et vêtements amples sortis de la rue new-yorkaise.', 'u:https://fr.wikipedia.org/w/index.php?search=Mode%20hip-hop'),
-    (5326, CM, 'Le grunge', '1990', '1995', True, 1, False, 'Chemises à carreaux et vêtements usés de Seattle.', 'u:https://fr.wikipedia.org/w/index.php?search=Mode%20grunge'),
     (5327, CM, 'Le minimalisme des années 1990', '1990', '2000', True, 1, False, 'Lignes nettes et couleurs neutres (Jil Sander, Helmut Lang, Calvin Klein).', 'u:https://fr.wikipedia.org/w/index.php?search=Minimalisme%20%28mode%29'),
     (5328, CM, 'La mode éphémère (fast fashion)', '2000', 'en cours', True, 2, False, "Collections renouvelées en quelques semaines à bas prix ; critiquée pour ses effets sur l'environnement.", 'u:https://fr.wikipedia.org/w/index.php?search=Mode%20%C3%A9ph%C3%A9m%C3%A8re'),
     (5329, CM, 'Effondrement du Rana Plaza', '2013-04-24', None, False, 2, False, "L'immeuble d'ateliers textiles s'effondre au Bangladesh : plus de 1 100 morts.", 'u:https://fr.wikipedia.org/w/index.php?search=Effondrement%20du%20Rana%20Plaza'),
@@ -37,5 +34,5 @@ LOT_CM = [
 ]
 
 PAYS_CM = """
-5301 FR|5302 FR|5303 GB|5304 FR,GB|5305 US|5306 FR,GB|5307 FR|5308 FR|5309 FR,US|5310 FR|5311 FR|5312 FR|5313 FR|5314 GB|5315 FR|5316 GB|5317 GB,FR|5318 FR|5319 FR|5320 US|5321 US|5322 GB|5323 JP,FR|5324 US|5325 US|5326 US|5327 DE,US|5329 BD
+5301 FR|5302 FR|5303 GB|5304 FR,GB|5305 US|5306 FR,GB|5307 FR|5308 FR|5309 FR,US|5310 FR|5311 FR|5312 FR|5313 FR|5314 GB|5315 FR|5316 GB|5317 GB,FR|5318 FR|5319 FR|5320 US|5323 JP,FR|5324 US|5325 US|5327 DE,US|5329 BD
 """
