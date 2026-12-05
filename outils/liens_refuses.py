@@ -18,4 +18,6 @@ REFUSES = [
     (224, 11117, "Le Petit Prince, pas le chanteur Prince"),
     (6406, 20029, "Auguste Escoffier, pas l'empereur Auguste"),
     (141, 5422, "Les préraphaélites se réclament des peintres d'avant Raphaël : pas de lien réel"),
+    (8532, 16138, "Trophée nommé d'après le roman de Jules Verne : pas de lien avec sa vie"),
+    (462, 16237, "L'agresseur se disait admirateur de Graf : un lien laisserait entendre un rôle qu'elle n'a pas eu"),
 ]

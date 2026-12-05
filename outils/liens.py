@@ -8,7 +8,7 @@ racine = os.path.dirname(ICI)
 texte = open(os.path.join(racine, 'catalogue.js'), encoding='utf-8').read()
 cles = {f['k'] for f in json.loads(texte[texte.index('{'):texte.rindex('}') + 1])['fiches']}
 gardes, vus = [], set()
-TYPES = ('cree', 'bati', 'courant', 'influence', 'maitre', 'episode', 'fin', 'debut', 'conserve', 'lie')
+TYPES = ('cree', 'bati', 'courant', 'influence', 'maitre', 'episode', 'fin', 'debut', 'conserve', 'rival', 'lie')
 for lien in LIENS:
     a, b = lien[0], lien[1]
     t = lien[2] if len(lien) > 2 else 'lie'

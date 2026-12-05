@@ -36,7 +36,7 @@ Plusieurs sessions modifient ce dépôt en même temps. Ces règles évitent qu'
 
 - Source : `outils/liens_source.py`, une ligne par lien `(a, b, type)`, avec un commentaire lisible. `outils/liens.py` produit `liens.js`.
 - Types : `cree` (auteur de), `bati` (a fait bâtir), `courant` (figure de), `influence`, `maitre`, `episode` (épisode de), `fin` (met fin à),
-  `debut` (déclenche), `conserve` (conservé dans), `lie` (lié à). Un nouveau type s'ajoute dans `outils/liens.py` **et** dans `TYPES_LIENS` (`apprendre.js`).
+  `debut` (déclenche), `conserve` (conservé dans), `rival` (rival de), `lie` (lié à). Un nouveau type s'ajoute dans `outils/liens.py` **et** dans `TYPES_LIENS` (`apprendre.js`).
 - `python3 outils/candidats_liens.py` propose des liens (nom complet cité dans une fiche). Rien n'est ajouté tout seul :
   relire chaque proposition. Un refus va dans `outils/liens_refuses.py` avec sa raison, pour ne plus être reproposé.
 - Pas de lien qui laisse entendre une responsabilité non établie (commanditaire d'un assassinat, etc.).

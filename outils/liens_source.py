@@ -1333,4 +1333,290 @@ LIENS = [
     (21521, 4017, 'lie'),  # Charles Cros → Le phonographe
     (21517, 369, 'lie'),  # Ove Arup → Opéra de Sydney
     (21517, 370, 'lie'),  # Ove Arup → Centre Pompidou
+    # Lot 0 (5 décembre 2026) : dernières propositions de candidats_liens.py, relues une par une.
+    (6435, 15905, 'lie'),  # Pierre le Grand → Bataille de Poltava
+    (8502, 16102, 'cree'),  # Virgile → L'Énéide de Virgile
+    (8603, 16111, 'cree'),  # Platon → L'Atlantide de Platon
+    (6401, 16115, 'lie'),  # Toutânkhamon → La malédiction de Toutânkhamon
+    (468, 16128, 'lie'),  # Tony Parker → Tony Parker meilleur joueur des finales
+    (15419, 16233, 'lie'),  # Billie Jean King → Première Fed Cup
+    (15419, 16235, 'lie'),  # Billie Jean King → Naissance de la WTA
+    (453, 16236, 'lie'),  # Yannick Noah → La France gagne la Coupe Davis
+    (6450, 21447, 'lie'),  # Élisabeth II → Expo 88 de Brisbane
+    # Lot 2 (5 décembre 2026) : grands repères (importance 4 et 5) sans lien ou presque. Liens de connaissance vérifiés :
+    # auteur, maître et élève, rivaux, épisodes datés dans leur période. Aucun ajout à la Seconde Guerre mondiale.
+    (5401, 5402, 'lie'),  # Peintures de la grotte Chauvet → Peintures de la grotte de Lascaux
+    (19601, 9801, 'episode'),  # Domestication du blé → La révolution néolithique
+    (19602, 9801, 'episode'),  # Domestication des chèvres et des moutons → La révolution néolithique
+    (19603, 9801, 'episode'),  # Domestication du riz → La révolution néolithique
+    (20103, 9801, 'episode'),  # Çatal Höyük → La révolution néolithique
+    (10301, 9801, 'episode'),  # Jéricho → La révolution néolithique
+    (83, 5501, 'courant'),  # Imhotep → L'architecture de l'Égypte pharaonique
+    (10304, 10007, 'lie'),  # Fondation de Rome → République romaine
+    (10304, 10012, 'lie'),  # Fondation de Rome → Empire romain
+    (19804, 19805, 'lie'),  # Premières pièces de monnaie → Les pièces de Crésus
+    (4705, 10011, 'influence'),  # Confucius → Dynastie Han
+    (6404, 10010, 'cree'),  # Qin Shi Huang → Dynastie Qin
+    (6404, 9603, 'bati'),  # Qin Shi Huang → L'armée de terre cuite
+    (6404, 19808, 'cree'),  # Qin Shi Huang → La monnaie unique de l'empereur Qin
+    (6404, 335, 'lie'),  # Qin Shi Huang → Grande Muraille de Chine
+    (6405, 6349, 'lie'),  # Cléopâtre VII → Jules César
+    (6408, 4712, 'cree'),  # Constantin Ier → Édit de Milan
+    (6408, 10309, 'cree'),  # Constantin Ier → Fondation de Constantinople
+    (6408, 4713, 'lie'),  # Constantin Ier → Concile de Nicée
+    (6409, 10015, 'lie'),  # Justinien → Empire byzantin
+    (10405, 10015, 'lie'),  # Théodora → Empire byzantin
+    (403, 10015, 'lie'),  # Sainte-Sophie de Constantinople → Empire byzantin
+    (5504, 10015, 'courant'),  # L'architecture byzantine → Empire byzantin
+    (5404, 10015, 'courant'),  # L'icône byzantine → Empire byzantin
+    (3064, 10015, 'fin'),  # Prise de Constantinople → Empire byzantin
+    (8801, 8802, 'influence'),  # La Grande Charte (Magna Carta) → L'Habeas Corpus
+    (3043, 8801, 'lie'),  # Guerre franco-anglaise de 1202-1214 → La Grande Charte (Magna Carta)
+    (5705, 10314, 'lie'),  # Marco Polo → Pékin, capitale de Kubilai Khan
+    (6425, 10025, 'lie'),  # Soliman le Magnifique → Empire ottoman
+    (3064, 10025, 'episode'),  # Prise de Constantinople → Empire ottoman
+    (3065, 10025, 'episode'),  # Bataille de Lépante → Empire ottoman
+    (3069, 10025, 'episode'),  # Bataille de Vienne → Empire ottoman
+    (11905, 10025, 'episode'),  # Bataille de Mohács → Empire ottoman
+    (11702, 10025, 'episode'),  # La révolte arabe → Empire ottoman
+    (93, 10025, 'lie'),  # Mimar Sinan → Empire ottoman
+    (6326, 10025, 'lie'),  # Mustafa Kemal Atatürk → Empire ottoman
+    (3064, 403, 'lie'),  # Prise de Constantinople → Sainte-Sophie de Constantinople
+    (5714, 5715, 'lie'),  # Fernand de Magellan → Juan Sebastián Elcano
+    (6426, 6424, 'rival'),  # Charles Quint → François Ier
+    (6426, 4729, 'lie'),  # Charles Quint → Martin Luther
+    (6426, 6425, 'rival'),  # Charles Quint → Soliman le Magnifique
+    (19108, 19122, 'lie'),  # Le calendrier julien → Le calendrier grégorien
+    (19122, 19139, 'lie'),  # Le calendrier grégorien → La Russie adopte le calendrier grégorien
+    (4604, 9419, 'cree'),  # Isaac Newton → Newton et la gravitation universelle
+    (4604, 19908, 'cree'),  # Isaac Newton → Newton décompose la lumière
+    (4604, 7021, 'rival'),  # Isaac Newton → Gottfried Wilhelm Leibniz
+    (4604, 9324, 'lie'),  # Isaac Newton → Calcul infinitésimal
+    (5209, 9419, 'lie'),  # Edmond Halley → Newton et la gravitation universelle
+    (4604, 9802, 'courant'),  # Isaac Newton → La révolution scientifique
+    (9413, 9419, 'influence'),  # Lois de Kepler → Newton et la gravitation universelle
+    (9419, 9421, 'lie'),  # Newton et la gravitation universelle → Retour de la comète de Halley
+    (8618, 8616, 'rival'),  # Jean-Jacques Rousseau → Voltaire
+    (8618, 8619, 'lie'),  # Jean-Jacques Rousseau → Denis Diderot
+    (8618, 9806, 'influence'),  # Jean-Jacques Rousseau → La Révolution française
+    (8620, 8622, 'influence'),  # Emmanuel Kant → Georg Wilhelm Friedrich Hegel
+    (6101, 3013, 'lie'),  # George Washington → Guerre d'indépendance des États-Unis
+    (6101, 3070, 'lie'),  # George Washington → Siège de Yorktown
+    (6101, 10322, 'lie'),  # George Washington → Choix du site de Washington
+    (6103, 8804, 'cree'),  # Thomas Jefferson → Déclaration d'indépendance des États-Unis
+    (6103, 10211, 'lie'),  # Thomas Jefferson → Vente de la Louisiane
+    (6103, 5726, 'lie'),  # Thomas Jefferson → Expédition Lewis et Clark
+    (14504, 8518, 'influence'),  # Le livre populaire de Faust → Johann Wolfgang von Goethe
+    (8518, 308, 'influence'),  # Johann Wolfgang von Goethe → Charles Gounod
+    (8518, 15211, 'influence'),  # Johann Wolfgang von Goethe → Jules Massenet
+    (19406, 9805, 'episode'),  # La machine à vapeur de Watt → La révolution industrielle
+    (4030, 9805, 'courant'),  # James Watt → La révolution industrielle
+    (21332, 9805, 'courant'),  # Richard Arkwright → La révolution industrielle
+    (20605, 9805, 'episode'),  # L'usine de Cromford → La révolution industrielle
+    (4012, 9805, 'episode'),  # Le métier à tisser Jacquard → La révolution industrielle
+    (19203, 9805, 'episode'),  # La locomotive de Trevithick → La révolution industrielle
+    (19204, 9805, 'episode'),  # Ligne Stockton–Darlington → La révolution industrielle
+    (20611, 9805, 'episode'),  # Factory Act → La révolution industrielle
+    (4029, 8804, 'cree'),  # Benjamin Franklin → Déclaration d'indépendance des États-Unis
+    (6102, 8804, 'cree'),  # John Adams → Déclaration d'indépendance des États-Unis
+    (8804, 3013, 'episode'),  # Déclaration d'indépendance des États-Unis → Guerre d'indépendance des États-Unis
+    (11504, 11503, 'lie'),  # Simón Bolívar → José de San Martín
+    (11504, 11507, 'lie'),  # Simón Bolívar → Bataille d'Ayacucho
+    (15504, 8806, 'cree'),  # La Fayette → Déclaration des droits de l'homme et du citoyen
+    (8806, 9806, 'episode'),  # Déclaration des droits de l'homme et du citoyen → La Révolution française
+    (8805, 8806, 'lie'),  # Abolition des privilèges → Déclaration des droits de l'homme et du citoyen
+    (8806, 8819, 'influence'),  # Déclaration des droits de l'homme et du citoyen → Déclaration universelle des droits de l'homme
+    (6314, 10037, 'cree'),  # Otto von Bismarck → Empire allemand
+    (6314, 3017, 'lie'),  # Otto von Bismarck → Guerre franco-allemande de 1870
+    (6314, 6447, 'lie'),  # Otto von Bismarck → Guillaume II
+    (8628, 19828, 'cree'),  # Karl Marx → Le Capital de Marx
+    (8628, 6321, 'influence'),  # Karl Marx → Lénine
+    (7041, 5436, 'influence'),  # Sigmund Freud → Le surréalisme
+    (6127, 3083, 'lie'),  # Woodrow Wilson → Traité de Versailles
+    (6127, 3018, 'lie'),  # Woodrow Wilson → Première Guerre mondiale
+    (6132, 3099, 'lie'),  # Harry S. Truman → Bombardements atomiques de Hiroshima et Nagasaki
+    (6132, 14703, 'lie'),  # Harry S. Truman → Conférence de Potsdam
+    (6132, 10222, 'lie'),  # Harry S. Truman → Traité de l'Atlantique Nord
+    (6132, 3024, 'lie'),  # Harry S. Truman → Guerre de Corée
+    (235, 10110, 'courant'),  # Louis Armstrong → Le jazz
+    (235, 189, 'lie'),  # Louis Armstrong → Ella Fitzgerald
+    (1001, 1002, 'rival'),  # L'Éole de Clément Ader → Premier vol des frères Wright
+    (4523, 10, 'cree'),  # Henry Ford → Chaîne de montage mobile chez Ford
+    (10, 9, 'lie'),  # Chaîne de montage mobile chez Ford → Ford T
+    (10, 20622, 'lie'),  # Chaîne de montage mobile chez Ford → Le taylorisme
+    (6450, 6451, 'lie'),  # Élisabeth II → Charles III
+    (6450, 14102, 'lie'),  # Élisabeth II → Château de Windsor
+    (19318, 1010, 'lie'),  # Alcock et Brown traversent l'Atlantique → Lindbergh traverse l'Atlantique
+    (19320, 1010, 'lie'),  # Disparition de L'Oiseau blanc → Lindbergh traverse l'Atlantique
+    (7043, 1521, 'cree'),  # Alexander Fleming → Fleming découvre la pénicilline
+    (5240, 1521, 'lie'),  # Dorothy Hodgkin → Fleming découvre la pénicilline
+    (5748, 8713, 'lie'),  # Neil Armstrong → Apollo 11 : premiers pas sur la Lune
+    (1117, 1013, 'lie'),  # Douglas C-47 Dakota → Douglas DC-3
+    (1011, 1013, 'rival'),  # Boeing 247 → Douglas DC-3
+    (3097, 16334, 'episode'),  # Libération d'Auschwitz → La Shoah
+    (16333, 16334, 'episode'),  # Conférence de Wannsee → La Shoah
+    (11616, 16334, 'episode'),  # Rafle du Vél d'Hiv → La Shoah
+    (15911, 16334, 'episode'),  # Sauvetage des Juifs du Danemark → La Shoah
+    (10432, 16334, 'lie'),  # Anne Frank → La Shoah
+    (14924, 16334, 'lie'),  # Primo Levi → La Shoah
+    (1374, 16334, 'lie'),  # Maus → La Shoah
+    (5925, 16334, 'lie'),  # Procès de Nuremberg → La Shoah
+    (15513, 11708, 'cree'),  # David Ben Gourion → Création de l'État d'Israël
+    (11707, 11708, 'lie'),  # Plan de partage de la Palestine → Création de l'État d'Israël
+    (11703, 11708, 'lie'),  # Déclaration Balfour → Création de l'État d'Israël
+    (6334, 11708, 'lie'),  # Golda Meir → Création de l'État d'Israël
+    (11708, 3027, 'lie'),  # Création de l'État d'Israël → Guerre des Six Jours
+    (6333, 11413, 'cree'),  # Mao Zedong → Proclamation de la république populaire de Chine
+    (11410, 11413, 'lie'),  # La Longue Marche → Proclamation de la république populaire de Chine
+    (11413, 11415, 'lie'),  # Proclamation de la république populaire de Chine → Le Grand Bond en avant
+    (6345, 3036, 'lie'),  # Vladimir Poutine → Invasion de l'Ukraine par la Russie
+    (6345, 15529, 'lie'),  # Vladimir Poutine → Boris Eltsine
+    (6342, 6347, 'lie'),  # Helmut Kohl → Angela Merkel
+    (6347, 19449, 'lie'),  # Angela Merkel → L'Allemagne sort du nucléaire
+    (10223, 10224, 'lie'),  # Traité de Paris : la CECA → Traités de Rome
+    (16314, 10224, 'lie'),  # Conférence de Messine → Traités de Rome
+    (6328, 10224, 'lie'),  # Robert Schuman → Traités de Rome
+    (6329, 10224, 'lie'),  # Jean Monnet → Traités de Rome
+    (10224, 10229, 'lie'),  # Traités de Rome → Traité de Maastricht
+    (4536, 8702, 'cree'),  # Sergueï Korolev → Spoutnik 1, premier satellite
+    (8702, 8703, 'lie'),  # Spoutnik 1, premier satellite → La chienne Laïka en orbite
+    (8702, 8705, 'lie'),  # Spoutnik 1, premier satellite → Création de la NASA
+    (1019, 1023, 'rival'),  # De Havilland Comet → Boeing 707
+    (1024, 1023, 'rival'),  # Douglas DC-8 → Boeing 707
+    (205, 264, 'lie'),  # John Lennon → The Beatles
+    (208, 264, 'lie'),  # Paul McCartney → The Beatles
+    (243, 264, 'lie'),  # Ravi Shankar → The Beatles
+    (6143, 6145, 'lie'),  # Barack Obama → Joe Biden
+    (6143, 3033, 'lie'),  # Barack Obama → Guerre d'Afghanistan (2001-2021)
+    (1031, 1050, 'lie'),  # Boeing 747 → Livraison du dernier Boeing 747
+    (19328, 1031, 'lie'),  # Catastrophe de Tenerife → Boeing 747
+    (1032, 1033, 'lie'),  # Concorde → Accident du Concorde à Gonesse
+    (1030, 1032, 'rival'),  # Tupolev Tu-144 → Concorde
+    (19436, 8924, 'lie'),  # Catastrophe de Tchernobyl → Séisme, tsunami et accident de Fukushima
+    (19436, 19435, 'lie'),  # Catastrophe de Tchernobyl → Accident de Three Mile Island
+    (19436, 19437, 'lie'),  # Catastrophe de Tchernobyl → L'Italie sort du nucléaire
+    (20601, 334, 'lie'),  # Les bâtisseurs des pyramides → Pyramide de Khéops
+    (334, 10001, 'episode'),  # Pyramide de Khéops → Ancien Empire égyptien
+    (8602, 8603, 'maitre'),  # Socrate → Platon
+    (8603, 7004, 'maitre'),  # Platon → Aristote
+    (6407, 10012, 'lie'),  # Néron → Empire romain
+    (338, 10012, 'lie'),  # Colisée → Empire romain
+    (16004, 10012, 'lie'),  # Hadrien → Empire romain
+    (8607, 10012, 'lie'),  # Marc Aurèle → Empire romain
+    (8902, 10012, 'episode'),  # Le Vésuve ensevelit Pompéi → Empire romain
+    (6475, 6410, 'lie'),  # Childéric Ier → Clovis
+    (4719, 4720, 'lie'),  # L'Hégire → Le Coran mis par écrit sous Othman
+    (6416, 3006, 'lie'),  # Saint Louis (Louis IX) → Croisades
+    (1495, 1496, 'lie'),  # Peste de Justinien → Peste noire
+    (11202, 1496, 'lie'),  # Le Décaméron → Peste noire
+    (5709, 6422, 'lie'),  # Christophe Colomb → Isabelle la Catholique
+    (5709, 19614, 'lie'),  # Christophe Colomb → L'échange colombien
+    (5709, 5711, 'lie'),  # Christophe Colomb → Amerigo Vespucci
+    (7013, 4601, 'influence'),  # Nicolas Copernic → Galilée
+    (7013, 9802, 'courant'),  # Nicolas Copernic → La révolution scientifique
+    (9411, 9802, 'debut'),  # Copernic publie le système héliocentrique → La révolution scientifique
+    (7007, 9411, 'lie'),  # Ptolémée → Copernic publie le système héliocentrique
+    (8511, 3065, 'lie'),  # Miguel de Cervantès → Bataille de Lépante
+    (6473, 3066, 'lie'),  # Charles IX → Massacre de la Saint-Barthélemy
+    (10409, 3066, 'lie'),  # Catherine de Médicis → Massacre de la Saint-Barthélemy
+    (6431, 3066, 'lie'),  # Henri IV → Massacre de la Saint-Barthélemy
+    (6304, 6432, 'lie'),  # Cardinal de Richelieu → Louis XIII
+    (6304, 6305, 'lie'),  # Cardinal de Richelieu → Cardinal Mazarin
+    (6304, 11219, 'lie'),  # Cardinal de Richelieu → Les Trois Mousquetaires
+    (7019, 9802, 'courant'),  # René Descartes → La révolution scientifique
+    (9414, 5906, 'lie'),  # Galilée découvre les lunes de Jupiter → Procès de Galilée
+    (9414, 4007, 'lie'),  # Galilée découvre les lunes de Jupiter → La lunette astronomique
+    (6439, 8619, 'lie'),  # Catherine II → Denis Diderot
+    (6310, 6311, 'rival'),  # Maximilien de Robespierre → Georges Danton
+    (6310, 15505, 'lie'),  # Maximilien de Robespierre → Saint-Just
+    (19405, 19406, 'influence'),  # La machine de Newcomen → La machine à vapeur de Watt
+    (299, 298, 'lie'),  # Ludwig van Beethoven → Wolfgang Amadeus Mozart
+    (297, 299, 'maitre'),  # Joseph Haydn → Ludwig van Beethoven
+    (9807, 11606, 'lie'),  # Prise de la Bastille → Fête de la Fédération
+    (9807, 9806, 'episode'),  # Prise de la Bastille → La Révolution française
+    (303, 8525, 'lie'),  # Frédéric Chopin → George Sand
+    (303, 305, 'lie'),  # Frédéric Chopin → Franz Liszt
+    (306, 10711, 'cree'),  # Richard Wagner → Premier festival de Bayreuth
+    (306, 16016, 'lie'),  # Richard Wagner → Louis II de Bavière
+    (306, 305, 'lie'),  # Richard Wagner → Franz Liszt
+    (6445, 10036, 'lie'),  # Victoria → Empire britannique
+    (6318, 1554, 'lie'),  # Georges Clemenceau → Affaire Dreyfus
+    (6318, 3083, 'lie'),  # Georges Clemenceau → Traité de Versailles
+    (6318, 165, 'lie'),  # Georges Clemenceau → Claude Monet
+    (169, 168, 'lie'),  # Vincent van Gogh → Paul Gauguin
+    (9717, 9720, 'lie'),  # Le voyage du Beagle → L'Origine des espèces
+    (9719, 9720, 'lie'),  # Darwin et Wallace à la Société linnéenne → L'Origine des espèces
+    (19015, 9720, 'influence'),  # Principes de géologie de Lyell → L'Origine des espèces
+    (174, 175, 'rival'),  # Henri Matisse → Pablo Picasso
+    (174, 14004, 'lie'),  # Henri Matisse → La « cage aux fauves » du Salon d'automne
+    (6321, 6325, 'lie'),  # Lénine → Joseph Staline
+    (6321, 15511, 'lie'),  # Lénine → Léon Trotski
+    (6321, 3019, 'lie'),  # Lénine → Guerre civile russe
+    (6321, 10217, 'lie'),  # Lénine → Traité de Brest-Litovsk
+    (6323, 3088, 'lie'),  # Winston Churchill → Bataille d'Angleterre
+    (6323, 14702, 'lie'),  # Winston Churchill → Conférence de Yalta
+    (6323, 14701, 'lie'),  # Winston Churchill → Conférence de Téhéran
+    (6323, 3086, 'lie'),  # Winston Churchill → Évacuation de Dunkerque
+    (4018, 19416, 'lie'),  # L'ampoule électrique → Exposition internationale d'électricité
+    (4018, 1410, 'lie'),  # L'ampoule électrique → General Electric
+    (6131, 10423, 'lie'),  # Franklin D. Roosevelt → Eleanor Roosevelt
+    (6131, 6125, 'lie'),  # Franklin D. Roosevelt → Theodore Roosevelt
+    (6131, 14702, 'lie'),  # Franklin D. Roosevelt → Conférence de Yalta
+    (6131, 3091, 'lie'),  # Franklin D. Roosevelt → Attaque de Pearl Harbor
+    (6327, 6330, 'lie'),  # Benito Mussolini → Adolf Hitler
+    (6327, 3020, 'lie'),  # Benito Mussolini → Guerre d'Espagne
+    (2, 3, 'lie'),  # Brevet de Carl Benz → Premier long trajet en voiture : Bertha Benz
+    (4518, 2, 'rival'),  # Gottlieb Daimler → Brevet de Carl Benz
+    (14403, 5104, 'cree'),  # Charlie Chaplin → Les Lumières de la ville
+    (14403, 5106, 'cree'),  # Charlie Chaplin → Les Temps modernes
+    (1554, 8534, 'lie'),  # Affaire Dreyfus → Émile Zola
+    (1554, 5917, 'lie'),  # Affaire Dreyfus → Procès de Zola
+    (19929, 4629, 'influence'),  # Les quanta de Planck → Niels Bohr
+    (19929, 19933, 'influence'),  # Les quanta de Planck → L'atome de Bohr
+    (19930, 19934, 'lie'),  # L'année miraculeuse d'Einstein → La relativité générale
+    (19925, 19930, 'lie'),  # L'expérience de Michelson et Morley → L'année miraculeuse d'Einstein
+    (9, 28, 'lie'),  # Ford T → La Coccinelle dépasse la Ford T
+    (6139, 6343, 'lie'),  # Ronald Reagan → Mikhaïl Gorbatchev
+    (6139, 14706, 'lie'),  # Ronald Reagan → Sommet de Reykjavik
+    (6139, 16316, 'lie'),  # Ronald Reagan → Sommet de Genève Reagan-Gorbatchev
+    (1207, 5133, 'lie'),  # Naufrage du Titanic → Titanic
+    (1206, 1207, 'lie'),  # Olympic → Naufrage du Titanic
+    (19934, 9432, 'lie'),  # La relativité générale → L'éclipse d'Eddington
+    (19934, 9448, 'lie'),  # La relativité générale → Premières ondes gravitationnelles
+    (19934, 9449, 'lie'),  # La relativité générale → Première image d'un trou noir
+    (9815, 9816, 'lie'),  # Révolution russe de février → Révolution d'Octobre
+    (6448, 9815, 'lie'),  # Nicolas II → Révolution russe de février
+    (15511, 9816, 'lie'),  # Léon Trotski → Révolution d'Octobre
+    (1519, 12617, 'lie'),  # Grippe espagnole → Guillaume Apollinaire
+    (1519, 15127, 'lie'),  # Grippe espagnole → Egon Schiele
+    (6339, 3030, 'lie'),  # Margaret Thatcher → Guerre des Malouines
+    (6339, 6139, 'lie'),  # Margaret Thatcher → Ronald Reagan
+    (6341, 3097, 'lie'),  # Simone Veil → Libération d'Auschwitz
+    (6341, 6020, 'lie'),  # Simone Veil → Valéry Giscard d'Estaing
+    (4536, 5749, 'lie'),  # Sergueï Korolev → Youri Gagarine
+    (4536, 8707, 'cree'),  # Sergueï Korolev → Vostok 1 : Gagarine en orbite
+    (5750, 8707, 'lie'),  # Valentina Terechkova → Vostok 1 : Gagarine en orbite
+    (10533, 3020, 'lie'),  # Guernica → Guerre d'Espagne
+    (5626, 3020, 'lie'),  # Gerda Taro → Guerre d'Espagne
+    (3085, 10220, 'lie'),  # Invasion de la Pologne → Pacte germano-soviétique
+    (3085, 6330, 'lie'),  # Invasion de la Pologne → Adolf Hitler
+    (6018, 3087, 'cree'),  # Charles de Gaulle → Appel du 18 Juin
+    (10429, 6018, 'lie'),  # Geneviève de Gaulle-Anthonioz → Charles de Gaulle
+    (3097, 14924, 'lie'),  # Libération d'Auschwitz → Primo Levi
+    (3100, 3099, 'lie'),  # Capitulation du Japon → Bombardements atomiques de Hiroshima et Nagasaki
+    (3100, 6449, 'lie'),  # Capitulation du Japon → Hirohito
+    (8711, 8713, 'lie'),  # Incendie d'Apollo 1 → Apollo 11 : premiers pas sur la Lune
+    (8712, 8713, 'lie'),  # Apollo 8 fait le tour de la Lune → Apollo 11 : premiers pas sur la Lune
+    (8713, 8714, 'lie'),  # Apollo 11 : premiers pas sur la Lune → Apollo 13
+    (4541, 8713, 'lie'),  # Wernher von Braun → Apollo 11 : premiers pas sur la Lune
+    (8708, 8713, 'lie'),  # Discours de Kennedy sur la Lune → Apollo 11 : premiers pas sur la Lune
+    (8713, 4831, 'lie'),  # Apollo 11 : premiers pas sur la Lune → La Speedmaster sur la Lune
+    (6025, 6220, 'lie'),  # Emmanuel Macron → Édouard Philippe
+    (6025, 1588, 'lie'),  # Emmanuel Macron → Gilets jaunes
+    (3108, 3109, 'lie'),  # Siège de Sarajevo → Massacre de Srebrenica
+    (10231, 3109, 'lie'),  # Accords de Dayton → Massacre de Srebrenica
+    (6327, 11310, 'lie'),  # Benito Mussolini → Hailé Sélassié
+    (6022, 12318, 'lie'),  # Jacques Chirac → Villepin à l'ONU contre la guerre en Irak
+    (9815, 10033, 'fin'),  # Révolution russe de février → Empire russe
+    (150, 175, 'influence'),  # Diego Velázquez → Pablo Picasso
 ]
