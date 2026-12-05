@@ -59,7 +59,6 @@ LOT_TE = [
     (19045, ST, 'Sources hydrothermales', '1977', None, False, 2, False, "Le sous-marin Alvin découvre, au large des Galápagos, une vie foisonnante sans lumière du Soleil.", wp('Source hydrothermale')),
     (19046, ST, 'Un astéroïde a tué les dinosaures', '1980-06-06', None, False, 3, False, "Les Alvarez trouvent une couche riche en iridium : trace d'un impact géant il y a 66 millions d'années.", wp('Extinction Crétacé-Paléogène')),
     (19047, ST, 'Création du GIEC', '1988', None, False, 2, False, "Groupe d'experts de l'ONU chargé de faire le point sur le changement climatique.", wp("Groupe d'experts intergouvernemental sur l'évolution du climat")),
-    (19048, ST, 'Protocole de Kyoto', '1997-12-11', None, False, 2, False, "Premier accord où des pays riches s'engagent à réduire leurs émissions de gaz à effet de serre.", wp('Protocole de Kyoto')),
     (19049, ST, 'Les glaces de Vostok', '1999', None, False, 1, False, "Des carottes de glace de l'Antarctique racontent 420 000 ans de climat.", wp('Carotte de glace de Vostok')),
     (19050, ST, "L'Anthropocène", '2000', None, False, 2, False, "Paul Crutzen propose ce nom pour une époque où l'humanité transforme la planète.", wp('Anthropocène')),
 ]
@@ -70,5 +69,5 @@ PAYS_TE = """
 19001 CN|19002 CN|19003 DE|19004 IT|19005 DK|19006 GB|19007 GB|19008 US|19009 FR|19010 FR|19011 GB|19012 GB|19013 GB
 19014 FR|19015 GB|19016 CH|19017 IT|19018 US|19019 FR|19020 GB|19021 GB|19022 FR|19023 JP|19024 SE|19025 GB|19026 US
 19027 HR|19028 DE|19029 FR|19030 US|19031 DK|19032 RS|19033 US|19034 US|19035 US|19036 US|19037 US|19039 US|19040 US
-19041 US|19042 US|19043 FR|19044 RU|19045 US|19046 US|19047 CH|19048 JP|19049 FR,RU|19050 NL
+19041 US|19042 US|19043 FR|19044 RU|19045 US|19046 US|19047 CH|19049 FR,RU|19050 NL
 """

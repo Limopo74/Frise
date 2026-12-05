@@ -48,7 +48,6 @@ LOT_GE = [
     (1426, GE, 'Premier hypermarché Carrefour', '1963-06-15', None, False, 2, False, "À Sainte-Geneviève-des-Bois : tout sous un même toit, avec un grand parking. Le modèle se répand dans le monde.", wp('Carrefour (entreprise)')),
     (1427, GE, 'Warren Buffett prend Berkshire Hathaway', '1965', None, False, 2, False, "Il transforme une filature en difficulté en société d'investissement, l'une des plus riches du monde.", wp('Berkshire Hathaway')),
     (1428, GE, 'Intel', '1968-07-18', 'en cours', False, 2, False, "Fondée par Robert Noyce et Gordon Moore ; inventeur du microprocesseur en 1971.", wp('Intel')),
-    (1429, GE, 'Airbus', '1970-12-18', 'en cours', False, 3, False, "Alliance européenne, surtout française et allemande, pour faire face à Boeing ; premier constructeur d'avions de ligne depuis 2019.", wp('Airbus')),
     (1430, GE, 'Microsoft', '1975-04-04', 'en cours', False, 3, False, "Fondée par Bill Gates et Paul Allen ; Windows équipe la plupart des ordinateurs du monde.", wp('Microsoft')),
     (1431, GE, 'Apple', '1976-04-01', 'en cours', False, 3, False, "Fondée par Steve Jobs et Steve Wozniak ; première entreprise à valoir 1 000 milliards de dollars en Bourse, en 2018.", wp('Apple')),
     (1432, GE, 'Enron', '1985', '2001-12-02', False, 2, False, "Géant américain de l'énergie qui s'effondre quand ses fraudes comptables sont découvertes.", wp('Enron')),

@@ -22,7 +22,6 @@ LOT_HFR = [
     (11618, HFR, 'La Ve République', '1958-10-04', 'en cours', False, 3, False, 'Constitution voulue par de Gaulle.', 'u:https://fr.wikipedia.org/w/index.php?search=Cinqui%C3%A8me%20R%C3%A9publique%20%28France%29'),
     (11619, HFR, 'Élection du président au suffrage universel', '1962-10-28', None, False, 2, False, 'Référendum voulu par de Gaulle.', 'u:https://fr.wikipedia.org/w/index.php?search=R%C3%A9f%C3%A9rendum%20fran%C3%A7ais%20sur%20l%27%C3%A9lection%20au%20suffrage%20universel%20du%20pr%C3%A9sident%20de%20la%20R%C3%A9publique'),
     (11620, HFR, 'Première alternance de la Ve République', '1981-05-10', None, False, 2, False, 'Élection de François Mitterrand.', 'u:https://fr.wikipedia.org/w/index.php?search=%C3%89lection%20pr%C3%A9sidentielle%20fran%C3%A7aise%20de%201981'),
-    (11621, HFR, "Discours du Vél d'Hiv de Jacques Chirac", '1995-07-16', None, False, 1, False, "L'État reconnaît la responsabilité de la France dans la déportation des Juifs.", 'u:https://fr.wikipedia.org/w/index.php?search=Discours%20du%20V%C3%A9l%27%20d%27Hiv'),
     (11622, HFR, "L'euro dans les poches", '2002-01-01', None, False, 2, False, 'Pièces et billets en euros remplacent le franc.', 'u:https://fr.wikipedia.org/w/index.php?search=Euro'),
 ]
 
@@ -51,7 +50,6 @@ OCE = "Histoire de l'Océanie"
 LOT_OCE = [
     (11801, OCE, "Premiers habitants de l'Australie", '-65000', None, True, 2, False, 'Les ancêtres des Aborigènes arrivent ; date discutée (entre -65 000 et -50 000).', 'u:https://fr.wikipedia.org/w/index.php?search=Aborig%C3%A8nes%20d%27Australie'),
     (11802, OCE, 'La culture Lapita', '-1500', '-500', True, 1, False, 'Navigateurs qui commencent le peuplement du Pacifique.', 'u:https://fr.wikipedia.org/w/index.php?search=Culture%20Lapita'),
-    (11803, OCE, "Les moaï de l'île de Pâques", '1250', '1500', True, 2, False, 'Grandes statues de pierre des Rapa Nui.', 'u:https://fr.wikipedia.org/w/index.php?search=Moa%C3%AF'),
     (11804, OCE, 'Les Maoris en Nouvelle-Zélande', '1280', None, True, 2, False, 'Les navigateurs polynésiens peuplent les dernières grandes terres vides.', 'u:https://fr.wikipedia.org/w/index.php?search=Maoris'),
     (11805, OCE, 'Traité de Waitangi', '1840-02-06', None, False, 2, False, 'Accord fondateur entre la Couronne britannique et des chefs maoris.', 'u:https://fr.wikipedia.org/w/index.php?search=Trait%C3%A9%20de%20Waitangi'),
     (11806, OCE, 'Fédération australienne', '1901-01-01', None, False, 2, False, "Les colonies britanniques forment le Commonwealth d'Australie.", 'u:https://fr.wikipedia.org/w/index.php?search=F%C3%A9d%C3%A9ration%20de%20l%27Australie'),
@@ -82,5 +80,5 @@ LOT_ENE = [
 NOUVELLES_FAMILLES_REG = {HFR: 'rep', MOR: 'rep', OCE: 'rep', ENE: 'rep'}
 
 PAYS_REG = """
-11601 FR|11602 FR|11603 FR|11604 FR|11605 FR|11606 FR|11607 FR|11608 FR|11609 FR|11610 FR|11611 FR|11612 FR|11613 FR|11614 FR|11615 FR|11616 FR|11617 FR|11618 FR|11619 FR|11620 FR|11621 FR|11622 FR|11701 FR,GB,SY,IQ|11702 SA,SY|11703 GB,PS|11704 TR|11705 SA|11706 SA|11707 PS,IL|11708 IL,PS|11709 IR|11710 LB|11711 AF,RU|11712 PS|11713 KW,IQ|11714 IL,AE,BH|11715 SY|11801 AU|11802 NC,FJ|11803 CL|11804 NZ|11805 NZ|11806 AU|11807 PF|11808 NC|11809 AU|11810 NC|11901 GB|11902 UA|11903 DK,NO,SE|11904 PL|11905 HU|11906 PL,LT|11907 PL|11908 NO|11909 FI|11910 PL|11911 EE,LV,LT|11912 CZ|11913 PL,CZ,HU,LT,LV,EE
+11601 FR|11602 FR|11603 FR|11604 FR|11605 FR|11606 FR|11607 FR|11608 FR|11609 FR|11610 FR|11611 FR|11612 FR|11613 FR|11614 FR|11615 FR|11616 FR|11617 FR|11618 FR|11619 FR|11620 FR|11622 FR|11701 FR,GB,SY,IQ|11702 SA,SY|11703 GB,PS|11704 TR|11705 SA|11706 SA|11707 PS,IL|11708 IL,PS|11709 IR|11710 LB|11711 AF,RU|11712 PS|11713 KW,IQ|11714 IL,AE,BH|11715 SY|11801 AU|11802 NC,FJ|11804 NZ|11805 NZ|11806 AU|11807 PF|11808 NC|11809 AU|11810 NC|11901 GB|11902 UA|11903 DK,NO,SE|11904 PL|11905 HU|11906 PL,LT|11907 PL|11908 NO|11909 FI|11910 PL|11911 EE,LV,LT|11912 CZ|11913 PL,CZ,HU,LT,LV,EE
 """

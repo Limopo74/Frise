@@ -65,7 +65,6 @@ LOT_EP = [
 
 LOT_CP = [
     (1542, CP, 'La Fronde', '1648', '1653', False, 3, False, "Révolte des parlementaires puis des princes contre Mazarin pendant l'enfance de Louis XIV, qui ne l'oubliera pas.", wp('La Fronde')),
-    (1543, CP, 'Affaire des poisons', '1679', '1682', False, 2, False, "Empoisonneuses et messes noires jusqu'à l'entourage de Louis XIV ; Mme de Montespan est soupçonnée.", wp('Affaire des poisons')),
     (1544, CP, 'Affaire du collier de la reine', '1785', '1786', False, 2, False, "Une escroquerie au nom de Marie-Antoinette, innocente, ruine pourtant sa réputation.", wp('Affaire du collier de la reine')),
     (1545, CP, 'Fuite à Varennes', '1791-06-21', None, False, 3, False, "Louis XVI, en fuite, est reconnu et ramené à Paris : la confiance dans le roi est brisée.", wp('Fuite de Louis XVI et arrestation à Varennes')),
     (1546, CP, 'Coup d\'État du 18 Brumaire', '1799-11-09', None, False, 3, False, "Bonaparte renverse le Directoire et prend le pouvoir comme Premier consul.", wp('Coup d\'État du 18 Brumaire')),
@@ -122,7 +121,7 @@ PAYS_EP_CP = """
 1492 GR|1493 IT|1494 IT|1495 TR|1497 IT|1498 GB|1499 IT|1500 MX|1501 MX|1502 IT|1503 GB|1504 FR|1505 US|1506 GB
 1507 HT|1508 IN|1509 FR|1510 AT|1511 GB|1512 CN|1513 FJ|1514 DE|1515 FR|1517 FR|1520 RU|1521 GB|1523 US
 1526 CD|1528 US|1529 FR|1531 GB|1532 CN|1533 CN|1534 MX|1535 HT|1536 GN|1537 BR|1538 YE|1539 CN|1540 GB
-1542 FR|1543 FR|1544 FR|1545 FR|1546 FR|1547 FR|1548 FR|1549 FR|1550 FR|1551 FR|1552 FR|1553 FR|1554 FR
+1542 FR|1544 FR|1545 FR|1546 FR|1547 FR|1548 FR|1549 FR|1550 FR|1551 FR|1552 FR|1553 FR|1554 FR
 1555 FR,GB|1556 FR,DE|1558 DE|1559 DE|1560 FR|1561 DE|1562 DE|1563 EG|1564 HU|1565 FR|1566 FR|1567 DE
 1568 CU,US,RU|1569 CZ|1570 FR|1571 CL|1572 PT|1573 IR,US|1574 PL|1575 CN|1576 DE|1577 RU|1578 RU|1579 RU
 1580 US|1581 US|1582 FR|1583 FR|1584 TN|1585 UA|1586 GB|1587 ES|1588 FR|1589 US|1590 FR|1591 KR

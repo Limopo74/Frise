@@ -22,7 +22,6 @@ LOT_MT = [
     (19108, MT, 'Le calendrier julien', '-45-01-01', None, False, 3, False, "Jules César impose une année de 365 jours avec un jour de plus tous les quatre ans.", wp('Calendrier julien')),
     (19109, MT, 'Le calendrier hébraïque fixé', '359', None, True, 1, False, "Selon la tradition, Hillel II publie les règles de calcul du calendrier juif.", wp('Calendrier hébraïque')),
     (19110, MT, "L'ère chrétienne", '525', None, False, 3, False, "Le moine Denys le Petit compte les années à partir de la naissance supposée de Jésus.", wp('Anno Domini')),
-    (19111, MT, "L'Hégire, an 1 musulman", '622-07-16', None, False, 3, False, "Le départ de Mahomet de La Mecque vers Médine devient le début du calendrier musulman.", wp('Calendrier hégirien')),
     (19112, MT, 'Le calendrier d\'Omar Khayyam', '1079', None, False, 1, False, "Le poète et savant persan calcule une année d'une précision supérieure au futur calendrier grégorien.", wp('Calendrier persan')),
     (19113, MT, "L'horloge astronomique de Su Song", '1088', None, False, 2, False, "Une tour de dix mètres à Kaifeng, mue par une roue à eau, avec un mécanisme d'échappement.", wp('Su Song')),
     (19114, MT, "L'horloge éléphant d'al-Jazari", '1206', None, False, 1, False, "L'ingénieur décrit des horloges à eau à automates, dont un éléphant qui sonne les demi-heures.", wp('Al-Jazari')),
@@ -67,7 +66,7 @@ LOT_MT = [
 NOUVELLES_FAMILLES_MT = {MT: 'sci'}
 
 PAYS_MT = """
-19101 EG|19102 EG|19103 EG|19104 EG|19105 IQ|19106 EG|19107 CN|19108 IT|19109 IL|19110 IT|19111 SA|19112 IR|19113 CN
+19101 EG|19102 EG|19103 EG|19104 EG|19105 IQ|19106 EG|19107 CN|19108 IT|19109 IL|19110 IT|19112 IR|19113 CN
 19114 TR|19116 IT|19117 FR|19118 CZ|19119 MX|19120 FR|19121 FR|19122 IT|19123 IT|19124 NL|19125 GB|19126 GB|19127 GB
 19128 FR|19129 FR|19130 GB|19131 GB|19132 GB|19133 US,CA|19134 US|19135 FR|19136 FR|19137 FR|19138 DE|19139 RU|19140 US
 19141 FR|19142 CN|19143 GB|19144 FR|19145 FR|19146 FR|19147 US|19148 WS|19149 MX|19150 FR

@@ -119,7 +119,7 @@ LIENS = [
     (7037, 1515),  # Louis Pasteur → Pasteur et le vaccin contre la rage
     (5249, 1529),  # Françoise Barré-Sinoussi → Découverte du VIH
     (6433, 1542),  # Louis XIV → La Fronde
-    (6433, 1543),  # Louis XIV → Affaire des poisons
+    (6433, 5909),  # Louis XIV → Procès de la Voisin (affaire des poisons)
     (6440, 1545),  # Louis XVI → Fuite à Varennes
     (6443, 1548),  # Charles X → Les Trois Glorieuses
     (6001, 1549),  # Louis-Napoléon Bonaparte → Coup d'État du 2 décembre 1851
@@ -190,7 +190,6 @@ LIENS = [
     (6423, 5905),  # Henri VIII → Procès de Thomas More
     (4601, 5906),  # Galilée → Procès de Galilée
     (6433, 5908),  # Louis XIV → Procès de Fouquet
-    (6433, 5909),  # Louis XIV → Procès de la Voisin (affaire des poisons)
     (8616, 5911),  # Voltaire → Affaire Calas
     (6440, 5912),  # Louis XVI → Procès de Louis XVI
     (8537, 5916),  # Oscar Wilde → Procès d'Oscar Wilde
@@ -279,7 +278,6 @@ LIENS = [
     (6442, 11609),  # Louis XVIII → La Restauration
     (6443, 11609),  # Charles X → La Restauration
     (6021, 11620),  # François Mitterrand → Première alternance de la Ve République
-    (6022, 11621),  # Jacques Chirac → Discours du Vél d'Hiv de Jacques Chirac
     (8515, 12105, 'cree'),  # Molière → Dom Juan
     (8515, 12106, 'cree'),  # Molière → Le Misanthrope
     (8515, 12107, 'cree'),  # Molière → Le Malade imaginaire
@@ -380,7 +378,6 @@ LIENS = [
     (7025, 19010, 'cree'),  # Buffon → Buffon et l'âge de la Terre
     (5215, 19014, 'cree'),  # Joseph Fourier → L'effet de serre
     (6349, 19108),  # Jules César → Le calendrier julien
-    (4718, 19111),  # Mahomet → L'Hégire, an 1 musulman
     (5203, 19112, 'cree'),  # Omar Khayyam → Le calendrier d'Omar Khayyam
     (6473, 19120),  # Charles IX → L'année commence le 1er janvier
     (4601, 19123, 'cree'),  # Galilée → Galilée et le pendule
