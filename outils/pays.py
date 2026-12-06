@@ -384,6 +384,8 @@ from lot_sculptures_chansons import PAYS_SCU  # noqa: E402
 T += PAYS_SCU
 from lot_olympie import PAYS_OLY  # noqa: E402
 T += PAYS_OLY
+from lot_favorites import PAYS_FAV  # noqa: E402
+T += PAYS_FAV
 
 def lire():
     pays = {}

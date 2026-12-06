@@ -3567,4 +3567,16 @@ LIENS = [
     (6407, 22416, 'lie'),  # Néron → Néron aux Jeux
     (22421, 22420, 'episode'),  # Hermès découvert → pendant les fouilles allemandes
     (22422, 498, 'lie'),  # Première flamme à Olympie → Jeux d'été de Berlin 1936
+    # Favorites et salonnières (lot_favorites)
+    (6433, 22434, 'lie'),  # Louis XIV → Louise de La Vallière, sa favorite
+    (22434, 15005, 'rival'),  # Louise de La Vallière ↔ Madame de Montespan, qui la supplante
+    (6436, 22436, 'lie'),  # Louis XV → Madame de Châteauroux, sa favorite
+    (6425, 22432, 'lie'),  # Soliman le Magnifique → Roxelane, son épouse
+    (14312, 22438, 'lie'),  # Horatio Nelson → Emma Hamilton, sa compagne
+    (22453, 10413, 'lie'),  # Madame Necker → Madame de Staël, sa fille
+    (22440, 8616, 'lie'),  # Ninon de Lenclos → Voltaire, à qui elle lègue de l'argent pour des livres
+    (22450, 8616, 'lie'),  # Madame du Deffand → Voltaire, correspondance
+    (22450, 22452, 'rival'),  # Madame du Deffand ↔ Julie de Lespinasse, qui lui prend ses habitués
+    (22442, 10707, 'lie'),  # Marie Duplessis → La Traviata, inspirée de sa vie
+    (22446, 22447, 'lie'),  # Madame de Rambouillet → Madeleine de Scudéry, formée dans son salon
 ]
