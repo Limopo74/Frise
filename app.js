@@ -15,6 +15,9 @@ const FAMILLES = [
   { id: 'spo', nom: 'Sport', couleur: '#EA580C' },
 ];
 const FAM = Object.fromEntries(FAMILLES.map((f) => [f.id, f]));
+// Couleurs pour daltoniens : choisies pour rester distinctes en deutéranopie et protanopie (palettes Okabe-Ito et Paul Tol)
+const COULEURS_DALTONIENS = { rep: '#5A5A5A', pol: '#0077BB', sci: '#2299CC', tec: '#009E73', art: '#CC79A7', let: '#BB8811', exp: '#228833', con: '#CC3311', quo: '#7A5195', spo: '#EE6677' };
+for (const f of FAMILLES) f.couleur0 = f.couleur;
 
 /* Thèmes : des sous-catégories de plusieurs familles réunies. Choisir un thème ne masque rien :
    ses fiches gardent la couleur de leur famille, tout le reste passe en pâle.
@@ -57,7 +60,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.86 du 6 décembre 2026';
+const VERSION_APPLI = '3.87 du 6 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -243,6 +246,18 @@ function appliquerTheme() {
   if (meta) meta.content = getComputedStyle(document.documentElement).getPropertyValue('--bande').trim() || '#16171A';
 }
 appliquerTheme();
+function appliquerPalette() {
+  for (const f of FAMILLES) f.couleur = reglages.palette === 'daltonien' ? COULEURS_DALTONIENS[f.id] : f.couleur0;
+}
+appliquerPalette();
+// Confort de lecture : fort contraste, gaucher, moins d'animations
+function appliquerConfort() {
+  const cl = document.body.classList;
+  cl.toggle('contraste', !!reglages.contraste);
+  cl.toggle('gaucher', !!reglages.gaucher);
+  cl.toggle('calme', !!reglages.calme);
+}
+appliquerConfort();
 
 const toile = document.getElementById('frise');
 const ctx = toile.getContext('2d');
@@ -259,7 +274,8 @@ const btRevenir = document.getElementById('bt-revenir');
 let retourVue = null, attenteRevenir = 0;
 
 function lireCouleurs() {
-  const st = getComputedStyle(document.documentElement);
+  // Lu sur body : le fort contraste y change les couleurs
+  const st = getComputedStyle(document.body);
   const v = (n) => st.getPropertyValue(n).trim();
   couleurs = { fond: v('--fond'), encre: v('--encre'), gris: v('--gris'), trait: v('--trait'), bande: v('--bande'), bandeEncre: v('--bande-encre'), doux: v('--doux') };
 }
@@ -282,17 +298,27 @@ function sensAffiche() {
 }
 let VERTICAL = sensAffiche() === 'vertical';
 let RUBAN = 0, hautIcones = 0, VOIE = 150, RESERVE = 0, BAS = 0;
+// Années en haut (téléphone droit, au choix) : la bande des années et des époques monte, les boutons descendent sous le pouce
+let ANNEES_HAUT = false, HAUT_T = 0;
+const epH = () => (reglages.sansEpoques ? 0 : HAUT_EPOQUES);
+// Haut de la bande des années, haut et bas de la partie où sont les noms (dans la toile)
+const yBande = () => (ANNEES_HAUT ? 0 : H - BANDE - BAS);
+const zHaut = () => HAUT_T + HAUT_VIE;
+const zBas = () => (ANNEES_HAUT ? H : H - BANDE - BAS);
 
 function appliquerSens() {
   const sens = sensAffiche();
   VERTICAL = sens === 'vertical';
   document.body.classList.toggle('vertical', VERTICAL);
   document.body.classList.toggle('bas', sens === 'bas');
+  ANNEES_HAUT = sens === 'bas' && reglages.annees === 'haut';
+  HAUT_T = ANNEES_HAUT ? BANDE + epH() : 0;
+  document.body.classList.toggle('haut', ANNEES_HAUT);
   const boite = iconesEl.getBoundingClientRect();
   RUBAN = VERTICAL ? boite.width / ECH : 0;
   hautIcones = VERTICAL ? boite.height / ECH : 0;
   // Temps en bas : les boutons sont en haut, la toile commence en dessous ; en bas, seule la barre de gestes
-  BAS = sens === 'bas' ? sondeBas.offsetHeight / ECH : 0;
+  BAS = sens === 'bas' && !ANNEES_HAUT ? sondeBas.offsetHeight / ECH : 0;
   if (Math.abs(toile.clientHeight / ECH - H) > 1 || Math.abs(toile.getBoundingClientRect().top - toileHaut) > 1) { redimensionner(); return; }
   // La frise se termine avant les icônes, pour que l'année en cours reste visible
   RESERVE = VERTICAL ? hautIcones + 4 : sens === 'bas' ? 20 : boite.width / ECH + 12;
@@ -356,7 +382,7 @@ function largeurTexte(txt, police) {
   if (w == null) { ctx.font = police; w = ctx.measureText(txt).width; largeurs.set(k, w); }
   return w;
 }
-function police(poids, taille) { return poids + ' ' + taille + 'px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'; }
+function police(poids, taille) { if (reglages.contraste) poids = Math.min(900, poids + 100); return poids + ' ' + taille + 'px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'; }
 
 function demanderDessin() {
   if (dessinPrevu) return;
@@ -528,7 +554,7 @@ function remonter() {
   cancelAnimationFrame(animHaut);
   const oy0 = vue.oy, t0 = performance.now();
   const pas = (m) => {
-    const k = Math.min(1, (m - t0) / 320);
+    const k = calme() ? 1 : Math.min(1, (m - t0) / 320);
     vue.oy = oy0 * Math.pow(1 - k, 3);
     dessiner(m);
     if (k < 1) animHaut = requestAnimationFrame(pas); else memoriserVue();
@@ -539,6 +565,8 @@ function remonter() {
 
 let zonesRail = null;
 const LARGEUR_RAIL = 22;
+// Gaucher : le rail passe sur le bord droit
+const surRail = (x) => (reglages.gaucher ? x >= W - LARGEUR_RAIL : x <= LARGEUR_RAIL);
 function dessinerRail(sections, courante, haut, bas) {
   zonesRail = null;
   const L = bas - haut;
@@ -556,14 +584,15 @@ function dessinerRail(sections, courante, haut, bas) {
     const ici = fam === courante, cachee = masquees.has(fam.id);
     ctx.fillStyle = fam.couleur;
     ctx.globalAlpha = cachee ? 0.22 : ici ? 1 : 0.7;
-    ctx.fillRect(0, yy + GAP / 2, ici ? 7 : 4, h);
+    const lr = ici ? 7 : 4;
+    ctx.fillRect(reglages.gaucher ? W - lr : 0, yy + GAP / 2, lr, h);
     zonesRail.push({ id: fam.id, haut: yy, bas: yy + h + GAP });
     yy += h + GAP;
   }
   ctx.restore();
 }
 function appuiRail(x, y) {
-  if (!zonesRail || VERTICAL || x > LARGEUR_RAIL) return false;
+  if (!zonesRail || VERTICAL || !surRail(x)) return false;
   const z = zonesRail.find((q) => y >= q.haut && y < q.bas);
   if (!z) return false;
   familleSeule(z.id);
@@ -648,7 +677,7 @@ function allerVers(c1, s1, apres, sansRetour) {
   cancelAnimationFrame(animCadre); cancelAnimationFrame(animZoom);
   ancre = null;
   const s0 = vue.s, c0 = vue.c, t0 = performance.now();
-  const duree = mouvementReduit.matches ? 0 : 420;
+  const duree = calme() ? 0 : 420;
   const pas = (m) => {
     const k = duree ? Math.min(1, (m - t0) / duree) : 1, e = 1 - Math.pow(1 - k, 3);
     vue.s = Math.exp(Math.log(s0) + (Math.log(Math.max(0.6, s1)) - Math.log(s0)) * e);
@@ -664,7 +693,7 @@ function montrerTheme() {
   const t = themeActif();
   if (!t || VERTICAL) return;
   const parId = new Map(donnees.fiches.map((f) => [f.id, f]));
-  const visible = () => zonesTouche.some((z) => !z.ruban && z.x + z.w > 0 && z.x < W && z.y + z.h > HAUT_VIE && z.y < H - BANDE - BAS - 20 && parId.has(z.id) && dansTheme(t, parId.get(z.id)));
+  const visible = () => zonesTouche.some((z) => !z.ruban && z.x + z.w > 0 && z.x < W && z.y + z.h > zHaut() && z.y < zBas() - 20 && parId.has(z.id) && dansTheme(t, parId.get(z.id)));
   const depart = vue.oy;
   dessiner(performance.now());
   for (let oy = 0; !visible(); oy += H / 3) {
@@ -753,8 +782,11 @@ function dessinerFrise(maintenant) {
   const naissance = /^-?\d{1,4}$/.test(reglages.naissance) ? +reglages.naissance : null;
   HAUT_VIE = naissance != null ? 18 : 0;
   if (VERTICAL) { placerBoutonsZoom(null); dessinerVertical(naissance); dessinerRepereQuiz(); return; }
-  const EP = reglages.sansEpoques ? 0 : HAUT_EPOQUES;
-  const basBande = H - BANDE - BAS, hautZone = HAUT_VIE, basZone = basBande - EP;
+  const EP = epH();
+  // Espacement des lignes de noms : serré, normal ou aéré
+  const PAS = { serre: 21, aere: 30 }[reglages.espacement] || 24;
+  HAUT_T = ANNEES_HAUT ? BANDE + EP : 0;
+  const basBande = yBande(), hautZone = HAUT_T + HAUT_VIE, basZone = ANNEES_HAUT ? H : basBande - EP;
 
   ctx.fillStyle = couleurs.fond;
   ctx.fillRect(0, 0, W, H);
@@ -842,11 +874,11 @@ function dessinerFrise(maintenant) {
         lignes.push([]); r = lignes.length - 1;
       }
       lignes[r].push([debutPris, fin]);
-      const yy = y + r * 24;
+      const yy = y + r * PAS;
       const dedans = !vue.couloir || !choisie || ((finT(f) != null ? finT(f) : f.a) >= corA && f.a <= corB);
       ctx.globalAlpha = (dedans ? 1 : 0.18) * attenuation(f) * alphaTheme(f);
       // Dans le bloc épinglé, seulement les lignes entières : pas de noms coupés à mi-hauteur
-      const vu = dessin === 'entier' ? yy >= haut && yy + 20 <= bas : yy > haut - 24 && yy < bas + 4;
+      const vu = dessin === 'entier' ? yy >= haut && yy + 20 <= bas : yy > haut - PAS && yy < bas + 4;
       if (dessin && vu) {
         const tX = xs + tx;
         let encreNom = couleurs.encre, encreDates = couleurs.gris, base = yy + 11;
@@ -882,7 +914,7 @@ function dessinerFrise(maintenant) {
     }
     if (!points.length) return lignes.length;
     // Ligne des points : les fiches sans nom, à leur date
-    const yp = y + lignes.length * 24 + 2;
+    const yp = y + lignes.length * PAS + 2;
     const vuP = dessin === 'entier' ? yp >= haut && yp + 10 <= bas : yp > haut - 12 && yp < bas;
     if (dessin && vuP) {
       ctx.globalAlpha = 0.55;
@@ -900,7 +932,7 @@ function dessinerFrise(maintenant) {
 
   const groupes = groupesVisibles(iMin, (f) => X(finT(f) != null ? finT(f) : f.a) > -10 && X(f.a) < W + 10);
   // Lignes de noms par famille : ce qui tient à l'écran, partagé entre les familles qui ont des fiches
-  const lignesEcran = Math.max(3, Math.floor((basCouloirs - hautZone - 30) / 24));
+  const lignesEcran = Math.max(3, Math.floor((basCouloirs - hautZone - 30) / PAS));
   const nbAvec = Math.max(1, groupes.filter((g) => g.fiches.length).length);
   const lignesBase = { moins: 2, plus: 5 }[reglages.densite] || 3;
   // Mode Liens : toutes les fiches liées gardent leur nom
@@ -923,7 +955,7 @@ function dessinerFrise(maintenant) {
   // Chacune garde sa hauteur si tout tient ; sinon la place se partage, sans qu'une famille en cache une autre
   const placeEp = Math.round((basCouloirs - hautZone) * 0.5) - 8;
   let resteEp = placeEp, aPartager = epinglees.slice().sort((p, q) => p.n - q.n);
-  for (const g of epinglees) g.h = Math.max(1, g.n) * 24 + 26;
+  for (const g of epinglees) g.h = Math.max(1, g.n) * PAS + 26;
   while (aPartager.length) {
     const part = resteEp / aPartager.length;
     const g = aPartager.shift();
@@ -946,7 +978,7 @@ function dessinerFrise(maintenant) {
     if (fam) nomsFamilles.push({ fam, y: y - 18 });
     const n = poserFamille(visibles, y, hautZone, basDefile, true, limite);
     // Une famille sans fiche à ce niveau ne prend presque pas de place
-    if (n) y += n * 24 + 26; else if (fam) nomsFamilles.pop();
+    if (n) y += n * PAS + 26; else if (fam) nomsFamilles.pop();
     if (fam && n) sections.push({ fam, haut: yDebut - 24, bas: y - 24 });
   }
   // Famille en haut de l'écran : son nom y reste accroché, poussé par la suivante qui arrive
@@ -1027,40 +1059,42 @@ function dessinerFrise(maintenant) {
 
   // Bande de votre vie, épinglée en haut
   if (naissance != null) {
-    ctx.fillStyle = couleurs.doux; ctx.fillRect(0, 0, W, HAUT_VIE);
+    const yv = HAUT_T;
+    ctx.fillStyle = couleurs.doux; ctx.fillRect(0, yv, W, HAUT_VIE);
     const x0 = Math.max(0, X(naissance)), x1 = Math.min(W, X(ANNEE_EN_COURS));
-    if (x1 > x0) { ctx.fillStyle = couleurs.encre; ctx.fillRect(x0, 7, x1 - x0, 4); }
+    if (x1 > x0) { ctx.fillStyle = couleurs.encre; ctx.fillRect(x0, yv + 7, x1 - x0, 4); }
     ctx.font = police(700, 10);
     for (let a = 0; naissance + a <= ANNEE_EN_COURS; a += 10) {
       const x = X(naissance + a);
       if (x < 2 || x > W - 40) continue;
       const txt = a ? a + ' ans' : 'naissance';
       const w = largeurTexte(txt, police(700, 10));
-      ctx.fillStyle = couleurs.doux; ctx.fillRect(x - 1, 2, w + 8, 14);
-      ctx.fillStyle = couleurs.encre; ctx.fillText(txt, x + 3, 13);
+      ctx.fillStyle = couleurs.doux; ctx.fillRect(x - 1, yv + 2, w + 8, 14);
+      ctx.fillStyle = couleurs.encre; ctx.fillText(txt, x + 3, yv + 13);
     }
   }
 
-  if (EP) dessinerEpoques(false, basZone, EP);
+  if (EP) dessinerEpoques(false, ANNEES_HAUT ? BANDE : basZone, EP);
 
-  // Bande du temps, toujours en bas
+  // Bande du temps, en bas (ou en haut, au choix) ; les petits traits des dates touchent la frise
+  const yTrait = ANNEES_HAUT ? basBande + BANDE - 8 : basBande, dyT = ANNEES_HAUT ? -5 : 0;
   ctx.fillStyle = couleurs.bande;
   ctx.fillRect(0, basBande, W, BANDE + BAS);
   const xAnnee = X(ANNEE_EN_COURS + 0.5);
   const anneeVisible = xAnnee > 70 && xAnnee < W - 10;
   ctx.fillStyle = couleurs.encre; ctx.globalAlpha = 0.3;
-  ctx.fillRect(Math.round(X(ANNEE_EN_COURS + 1)), hautZone, 1, basBande - hautZone);
+  ctx.fillRect(Math.round(X(ANNEE_EN_COURS + 1)), hautZone, 1, (ANNEES_HAUT ? H : basBande) - hautZone);
   ctx.globalAlpha = 1;
   ctx.fillStyle = couleurs.bandeEncre;
   ctx.font = police(600, 12.5);
   ctx.textAlign = 'center';
   // Sous les années, le nom de la décennie, du siècle ou du millénaire
   const avecSous = grads.some((g) => g.sous);
-  const yNom = basBande + (avecSous ? 21 : 27);
+  const yNom = basBande + (avecSous ? 21 : 27) + dyT;
   for (const g of grads) {
     if (g.x < 84 || g.x > W - RESERVE - 14) continue;
     if (anneeVisible && Math.abs(g.x - xAnnee) < 44) continue;
-    ctx.fillRect(Math.round(g.x), basBande, 1, 8);
+    ctx.fillRect(Math.round(g.x), yTrait, 1, 8);
     ctx.fillText(g.n, g.x, yNom);
   }
   if (avecSous) {
@@ -1069,13 +1103,13 @@ function dessinerFrise(maintenant) {
     for (const g of grads) {
       if (!g.sous || g.x < 84 || g.x > W - RESERVE - 14) continue;
       if (anneeVisible && Math.abs(g.x - xAnnee) < 44) continue;
-      ctx.fillText(g.sous, g.x, basBande + 33);
+      ctx.fillText(g.sous, g.x, basBande + 33 + dyT);
     }
     ctx.globalAlpha = 1;
   }
   if (anneeVisible && vue.s > 2) {
     ctx.font = police(800, 12.5);
-    ctx.fillRect(Math.round(xAnnee), basBande, 1, 8);
+    ctx.fillRect(Math.round(xAnnee), yTrait, 1, 8);
     ctx.fillText(String(ANNEE_EN_COURS), xAnnee, yNom);
   }
   ctx.textAlign = 'left';
@@ -1237,16 +1271,19 @@ function dessinerRubanVies(haut, bas, iMin, choisie) {
   // La poignée se met au milieu de la place laissée entre le titre et les boutons
   ctx.font = police(700, 10.5);
   const titreVies = 'Vies et périodes · ' + vus.length.toLocaleString('fr-FR');
-  const gaucheLibre = 10 + largeurTexte(titreVies, ctx.font) + 8;
+  const largTitre = largeurTexte(titreVies, ctx.font), gaucher = !!reglages.gaucher;
   const boite = document.body.classList.contains('zoom-ruban') ? document.getElementById('zoom').getBoundingClientRect() : null;
-  const droiteLibre = boite && boite.width ? boite.left / ECH - 8 : W;
+  const avecBoite = boite && boite.width;
+  // Gaucher : les boutons à gauche, le titre à droite
+  const gaucheLibre = gaucher ? (avecBoite ? boite.right / ECH + 8 : 0) : 10 + largTitre + 8;
+  const droiteLibre = gaucher ? W - 10 - largTitre - 8 : avecBoite ? boite.left / ECH - 8 : W;
   // Pas assez de place (petit écran, tous les boutons) : la poignée se fait plus courte
   const libre = droiteLibre - gaucheLibre;
   const lp = Math.max(16, Math.min(36, libre - 8));
   if (libre >= 20) rectArrondi((gaucheLibre + droiteLibre) / 2 - lp / 2, haut + 7, lp, 4, 2);
   ctx.globalAlpha = 1;
   ctx.fillStyle = couleurs.gris;
-  ctx.fillText(titreVies, 10, haut + PH / 2 + 8);
+  ctx.fillText(titreVies, gaucher ? W - 10 - largTitre : 10, haut + PH / 2 + 8);
   placerBoutonsZoom(haut + PH / 2 + 1);
 }
 // Les boutons se rangent à droite de la ligne « Vies et périodes » : ils ne cachent plus de noms sur la frise
@@ -1411,7 +1448,7 @@ const NIVEAUX_VIES = [0, 0.3, 0.7];
 function caleVies(cible) {
   const p0 = partVies(), t0 = performance.now();
   const pas = (m) => {
-    const k = Math.min(1, (m - t0) / 180), e = 1 - Math.pow(1 - k, 3);
+    const k = calme() ? 1 : Math.min(1, (m - t0) / 180), e = 1 - Math.pow(1 - k, 3);
     reglages.partVies = p0 + (cible - p0) * e;
     dessiner(m);
     if (k < 1) requestAnimationFrame(pas); else { reglages.partVies = cible; sauvegarder(); demanderDessin(); }
@@ -1740,7 +1777,7 @@ function montrerNoms() { vue.nomsJusqua = performance.now() + 1300; demanderDess
 
 // Ancre du zoom : un nom qui garde sa hauteur pendant que la frise range ses lignes autrement
 let ancre = null;
-const milieuTravers = () => (VERTICAL ? (RUBAN + W - HAUT_VIE) / 2 : (HAUT_VIE + H - BANDE - BAS) / 2);
+const milieuTravers = () => (VERTICAL ? (RUBAN + W - HAUT_VIE) / 2 : (zHaut() + zBas()) / 2);
 const traversDe = (z) => (VERTICAL ? z.x : z.y);
 function plusProche(axe, travers) {
   let mieux = null, d0 = Infinity;
@@ -1809,7 +1846,7 @@ toile.addEventListener('pointerdown', (e) => {
     geste = { mode: 'glisse', x0: (e.clientX / ECH), y0: yP, c0: vue.c, oy0: vue.oy };
     // Ruban : la poignée change sa hauteur, le reste le fait défiler sans bouger les familles
     if (dansZoneVies(yP)) {
-      if (yP < zoneVies.haut + zoneVies.ph) geste = { mode: 'poignee', y0: yP, t0: performance.now(), part0: partVies(), suivi: [], total: H - BANDE - BAS - HAUT_VIE - (reglages.sansEpoques ? 0 : HAUT_EPOQUES) };
+      if (yP < zoneVies.haut + zoneVies.ph) geste = { mode: 'poignee', y0: yP, t0: performance.now(), part0: partVies(), suivi: [], total: zBas() - zHaut() - (ANNEES_HAUT ? 0 : epH()) };
       else { geste.ruban = true; geste.oyV0 = vue.oyV; }
     }
     trace = [{ t: performance.now(), x: (e.clientX / ECH), y: ((e.clientY - toileHaut) / ECH) }];
@@ -1900,7 +1937,7 @@ function finPointeur(e) {
     if (trace.length > 1 && maintenant - trace[trace.length - 1].t < 90) {
       const a = trace[0], b = trace[trace.length - 1], dt = Math.max(8, b.t - a.t);
       const vx = (b.x - a.x) / dt, vy = (b.y - a.y) / dt;
-      if (reglages.sansElan) { /* pas d'élan */ } else if (VERTICAL) elan(vy, vx); else elan(vx, surRuban ? 0 : vy);
+      if (reglages.sansElan || calme()) { /* pas d'élan */ } else if (VERTICAL) elan(vy, vx); else elan(vx, surRuban ? 0 : vy);
     }
     memoriserVue();
     return;
@@ -1950,7 +1987,7 @@ function zoomerAnime(px, facteur, versS, versC, travers, preferChoix) {
   const s1 = Math.max(0.6, versS || vue.s * facteur);
   if (versC != null) noterSaut(versC, s1);
   const pas = (m) => {
-    const k = Math.min(1, (m - t0) / 260), e = 1 - Math.pow(1 - k, 3);
+    const k = calme() ? 1 : Math.min(1, (m - t0) / 260), e = 1 - Math.pow(1 - k, 3);
     vue.s = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * e);
     vue.c = versC != null ? c0 + (versC - c0) * e : ym - (px - MARGE) / longueurUtile() * vue.s + vue.s / 2;
     borner();
@@ -1970,9 +2007,9 @@ function appuiSurLeTemps(x, y) {
     dansAnnees = x < RUBAN;
     dansEpoques = x >= RUBAN && x < RUBAN + EP;
   } else {
-    const basBande = H - BANDE - BAS;
+    const basBande = yBande();
     dansAnnees = y >= basBande && y < basBande + BANDE;
-    dansEpoques = y >= basBande - EP && y < basBande;
+    dansEpoques = ANNEES_HAUT ? y >= BANDE && y < BANDE + EP : y >= basBande - EP && y < basBande;
   }
   if (dansEpoques) {
     const an = anA(axe);
@@ -1994,7 +2031,7 @@ function appuiSurLeTemps(x, y) {
 let minuterieLong = 0, appuiLongFait = false;
 function appuiLong(x, y) {
   // Sur une date : le résumé de la décennie, du siècle… sous le doigt
-  const dansAnnees = VERTICAL ? x < RUBAN && y < H - hautIcones - 10 : y >= H - BANDE - BAS && y < H - BAS;
+  const dansAnnees = VERTICAL ? x < RUBAN && y < H - hautIcones - 10 : y >= yBande() && y < yBande() + BANDE;
   if (dansAnnees) {
     appuiLongFait = true;
     if (navigator.vibrate) navigator.vibrate(12);
@@ -2004,7 +2041,7 @@ function appuiLong(x, y) {
   // Sur le rail ou le nom d'une famille : on l'épingle au-dessus du ruban, ou on la libère
   if (!VERTICAL && !reglages.melange) {
     const nomFam = zonesNomsFam.find((q) => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h);
-    const rail = !nomFam && zonesRail && x <= LARGEUR_RAIL && zonesRail.find((q) => y >= q.haut && y < q.bas);
+    const rail = !nomFam && zonesRail && surRail(x) && zonesRail.find((q) => y >= q.haut && y < q.bas);
     const id = nomFam ? nomFam.id : rail ? rail.id : null;
     if (id) {
       appuiLongFait = true;
@@ -2013,7 +2050,7 @@ function appuiLong(x, y) {
       return;
     }
   }
-  const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
+  const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > zHaut() && y < zBas();
   const zone = dansFrise && zoneSous(x, y);
   if (!zone || reglages.sansZoomAppui) return;
   const f = donnees.fiches.find((o) => o.id === zone.id);
@@ -2124,7 +2161,7 @@ function appui(x, y) {
   // Bande épinglée vide : un appui réaffiche ses sous-catégories
   const vide = !modeLiens && zonesVides.find((q) => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h);
   if (vide) { afficherRubsDe(vide.id); return; }
-  const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > HAUT_VIE && y < H - BANDE - BAS;
+  const dansFrise = VERTICAL ? x > RUBAN && x < W - HAUT_VIE : y > zHaut() && y < zBas();
   const zone = dansFrise && zoneSous(x, y);
   // Ligne des points sans nom : un appui zoome à cet endroit, les noms apparaissent
   const pt = !zone && dansFrise && zonesPoints.find((q) => y >= q.y && y <= q.y + q.h && x >= q.x0 && x <= q.x1);
@@ -2422,7 +2459,7 @@ function allerAFiche(id, retour) {
     message('« ' + f.n + ' » était masquée : sa catégorie est de nouveau affichée');
   }
   // D'une fiche à une autre (lien, contemporain, retour) : la fiche descend le temps du trajet
-  const voyage = feuilleType === 'fiche' && !mouvementReduit.matches;
+  const voyage = feuilleType === 'fiche' && !calme();
   ouvrirFiche(id, retour);
   if (voyage) debutTrajet(f);
   viserFiche(f, voyage);
@@ -2430,6 +2467,8 @@ function allerAFiche(id, retour) {
 
 // Trajet entre deux fiches : la fiche s'efface vers le bas, la frise se déplace, puis la fiche remonte
 const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
+// Moins d'animations : choisi dans les réglages, ou demandé par le téléphone
+function calme() { return !!reglages.calme || mouvementReduit.matches; }
 let trajet = null;
 function debutTrajet(f) {
   trajet = { id: f.id };
@@ -2495,7 +2534,7 @@ function centrerSur(f, ajusterZoom) {
     if (zone && (zone.x < RUBAN + 4 || zone.x + zone.w > W - HAUT_VIE - 4)) { vue.oy += zone.x - RUBAN - 20; borner(); }
   } else if (zone && zone.ruban) {
     if (zone.y < zoneVies.haut + zoneVies.ph || zone.y > zoneVies.bas - 20) vue.oyV = Math.max(0, Math.min(oyVMax, vue.oyV + zone.y - (zoneVies.haut + zoneVies.bas) / 2));
-  } else if (zone && (zone.y < HAUT_VIE + 10 || zone.y > H - BANDE - BAS - 40)) { vue.oy += zone.y - (H - BANDE - BAS) / 2; borner(); }
+  } else if (zone && (zone.y < zHaut() + 10 || zone.y > zBas() - 40)) { vue.oy += zone.y - (zHaut() + zBas()) / 2; borner(); }
   memoriserVue();
   demanderDessin();
 }
@@ -2528,7 +2567,7 @@ function viserFiche(f, voyage) {
   const bosse = voyage ? Math.max(0, Math.log(Math.abs(cible(s1) - c0) * 1.3) - (Math.log(s0) + Math.log(s1)) / 2) : 0;
   const T = voyage ? Math.min(1100, 520 + 160 * bosse) : 380;
   const pas = (maintenant) => {
-    const k = Math.min(1, (maintenant - t0) / T);
+    const k = calme() ? 1 : Math.min(1, (maintenant - t0) / T);
     const e = voyage ? (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2) : 1 - Math.pow(1 - k, 3);
     vue.s = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * e + bosse * 4 * e * (1 - e));
     vue.c = c0 + (cible(vue.s) - c0) * e;
@@ -2545,7 +2584,7 @@ function viserFiche(f, voyage) {
     const oy0 = vue.oy;
     const oy1 = VERTICAL
       ? (zone.x < RUBAN + 4 || zone.x + zone.w > W - HAUT_VIE - 4 ? oy0 + zone.x - RUBAN - 30 : oy0)
-      : oy0 + zone.y - (HAUT_VIE + Math.min(basVisible, H - BANDE - BAS, zoneVies ? zoneVies.haut : Infinity)) / 2 + 12;
+      : oy0 + zone.y - (zHaut() + Math.min(basVisible, zBas(), zoneVies ? zoneVies.haut : Infinity)) / 2 + 12;
     const t1 = performance.now();
     const defile = (m) => {
       const q = Math.min(1, (m - t1) / 220);
@@ -2982,7 +3021,7 @@ function resumesReglages() {
   const gestes = actifs([[!reglages.sansElan, 'élan'], [!reglages.sansZoomAppui, 'appui long'], [!reglages.sansBoutonsZoom, 'boutons + −']]);
   return {
     ecran: 'Apparence ' + ({ clair: 'claire', sombre: 'sombre' }[reglages.theme] || 'auto') + ' · Frise ' +
-      ({ bas: 'temps en bas', vertical: 'temps qui descend', horizontal: 'couchée' }[reglages.sens] || 'auto') + ' · Texte ' + ({ petit: 'petit', grand: 'grand' }[reglages.taille] || 'normal'),
+      ({ bas: 'droite', vertical: 'temps qui descend', horizontal: 'couchée' }[reglages.sens] || 'auto') + (reglages.annees === 'haut' ? ' · années en haut' : '') + ' · Texte ' + ({ petit: 'petit', grand: 'grand' }[reglages.taille] || 'normal'),
     frise: 'Familles ' + (reglages.melange ? 'mêlées' : 'séparées') + ' · ' + nbFam + ' sur ' + FAMILLES.length + ' affichées' + (reglages.sansPersonnages ? ' · sans personnages' : '') + (reglages.epinglees.length ? ' · ' + reglages.epinglees.length + ' épinglée' + (reglages.epinglees.length > 1 ? 's' : '') : '') + (themeActif() ? ' · thème ' + themeActif().nom : ''),
     noms: [{ moins: 'L’essentiel', plus: 'Plus de noms' }[reglages.densite], phrase(aCote) || 'Noms seuls'].filter(Boolean).join(' · '),
     gestes: phrase(gestes) || 'Tout désactivé',
@@ -3005,10 +3044,18 @@ function ouvrirReglages() {
 
     section('ecran', 'oeil', 'Écran',
       choixSegments('r-theme', 'Apparence', [['', 'Auto'], ['clair', 'Clair'], ['sombre', 'Sombre']], reglages.theme || '') +
-      choixSegments('r-sens', 'Sens de la frise', [['auto', 'Auto'], ['bas', 'Temps en bas'], ['vertical', 'Temps qui descend'], ['horizontal', 'Téléphone couché']], reglages.sens) +
-      '<p class="aide">« Auto » garde le temps en bas, téléphone droit ou couché. « Temps qui descend » range les années de haut en bas, à gauche.</p>' +
+      choixSegments('r-sens', 'Sens de la frise', [['auto', 'Auto'], ['bas', 'Droit'], ['horizontal', 'Couché'], ['vertical', 'Temps qui descend']], reglages.sens) +
+      '<p class="aide">« Auto » suit le téléphone, tenu droit ou couché. « Temps qui descend » range les années de haut en bas, à gauche.</p>' +
+      choixSegments('r-annees', 'Années, téléphone droit', [['', 'En bas'], ['haut', 'En haut']], reglages.annees || '') +
+      '<p class="aide">En haut, les boutons passent en bas de l’écran, sous le pouce.</p>' +
       choixSegments('r-libelles', 'Noms sous les icônes', [['', 'Au début'], ['oui', 'Toujours'], ['non', 'Jamais']], reglages.libelles || '') +
-      choixSegments('r-taille', 'Taille du texte', [['petit', 'Petit'], ['normal', 'Normal'], ['grand', 'Grand']], reglages.taille || 'normal')) +
+      choixSegments('r-taille', 'Taille du texte', [['petit', 'Petit'], ['normal', 'Normal'], ['grand', 'Grand']], reglages.taille || 'normal') +
+      '<span class="etiquette">Confort de lecture</span>' +
+      choixSegments('r-espacement', 'Espacement des lignes', [['serre', 'Serré'], ['normal', 'Normal'], ['aere', 'Aéré']], reglages.espacement || 'normal') +
+      choixSegments('r-palette', 'Couleurs des familles', [['', 'Habituelles'], ['daltonien', 'Pour daltoniens']], reglages.palette || '') +
+      interrupteur('r-contraste', 'Fort contraste', reglages.contraste) +
+      interrupteur('r-gaucher', 'Gaucher : boutons + et − à gauche, rail des familles à droite', reglages.gaucher) +
+      interrupteur('r-calme', 'Moins d’animations', reglages.calme)) +
 
     section('frise', 'couches', 'Frise',
       choixSegments('r-melange', 'Familles', [['', 'Séparées'], ['1', 'Mêlées']], reglages.melange ? '1' : '') +
@@ -3017,7 +3064,7 @@ function ouvrirReglages() {
       interrupteur('r-epoques', 'Bande des grandes époques', !reglages.sansEpoques) +
       interrupteur('r-noms', 'Noms des familles toujours visibles', reglages.nomsToujours) +
       interrupteur('r-ruban', 'Vies et longues périodes dans un ruban', !reglages.sansRuban) +
-      '<p class="aide">Temps en bas : les personnes et ce qui dure 30 ans ou plus passent dans un ruban au-dessus des années. Tirez sa poignée pour lire les noms.</p>' +
+      '<p class="aide">Téléphone droit ou couché : les personnes et ce qui dure 30 ans ou plus passent dans un ruban, en bas de la frise. Tirez sa poignée pour lire les noms.</p>' +
       interrupteur('r-perso', 'Personnages affichés', !reglages.sansPersonnages) +
       '<p class="aide">Épingles : dans Familles, l’épingle d’une famille, d’une sous-catégorie ou d’un thème le garde en bas, au-dessus des vies, ' + MAX_EPINGLEES + ' au plus.</p>' +
       '<span class="etiquette">Panneau Familles</span>' +
@@ -3082,6 +3129,12 @@ function ouvrirReglages() {
 
   brancherSegments('r-theme', (v) => { reglages.theme = v; appliquerTheme(); lireCouleurs(); });
   brancherSegments('r-sens', (v) => { reglages.sens = v; vue.oy = 0; appliquerSens(); borner(); memoriserVue(); });
+  brancherSegments('r-annees', (v) => { reglages.annees = v; vue.oy = 0; yBoutonsZoom = undefined; redimensionner(); borner(); memoriserVue(); });
+  brancherSegments('r-espacement', (v) => { reglages.espacement = v; vue.oy = 0; });
+  brancherSegments('r-palette', (v) => { reglages.palette = v; appliquerPalette(); });
+  brancherInterrupteur('r-contraste', (on) => { reglages.contraste = on; appliquerConfort(); largeurs.clear(); coupes.clear(); lireCouleurs(); });
+  brancherInterrupteur('r-gaucher', (on) => { reglages.gaucher = on; appliquerConfort(); yBoutonsZoom = undefined; });
+  brancherInterrupteur('r-calme', (on) => { reglages.calme = on; appliquerConfort(); });
   brancherSegments('r-libelles', (v) => { reglages.libelles = v; appliquerLibelles(); });
   brancherSegments('r-taille', (v) => { reglages.taille = v; largeurs.clear(); coupes.clear(); redimensionner(); });
   brancherSegments('r-densite', (v) => { reglages.densite = v; });
@@ -3136,7 +3189,8 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: true, masquees: [], rubMasquees: [], sansPersonnages: false, sansRuban: false, partVies: 0, epinglees: [], sansRappelFiltre: false, panPerso: false, panResume: false, panRien: false });
+    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: true, masquees: [], rubMasquees: [], sansPersonnages: false, sansRuban: false, partVies: 0, epinglees: [], sansRappelFiltre: false, panPerso: false, panResume: false, panRien: false, annees: '', espacement: 'normal', palette: '', contraste: false, gaucher: false, calme: false });
+    appliquerPalette(); appliquerConfort();
     delete reglages.themeFiches; majTheme();
     // Comme au premier jour : les noms sous les icônes reviennent pour les prochaines ouvertures
     delete reglages.libelles; reglages.ouvertures = 1; appliquerLibelles();
@@ -3517,8 +3571,8 @@ const RUBRIQUES_AIDE = [
     'Sous les années, la bande du temps nomme la décennie, le siècle ou le millénaire.',
     'En bas à gauche, la période affichée reste écrite. Touchez-la pour voir sa place dans le temps entier et choisir une autre époque.',
     'Le sablier, à droite de « Vies et périodes », ouvre le résumé de l’époque affichée : les grands événements, les longues périodes en cours et les personnes qui vivaient alors. Un appui long sur une date fait la même chose pour ce moment-là.']],
-  ['personnes', 'Le ruban des vies', 'Personnes et longues périodes au-dessus des années', [
-    'Temps en bas, les personnes et ce qui dure 30 ans ou plus (empires, courants, guerres longues) sont rangés en traits fins au-dessus des années, par date de naissance.',
+  ['personnes', 'Le ruban des vies', 'Personnes et longues périodes en bas de la frise', [
+    'Téléphone droit ou couché, les personnes et ce qui dure 30 ans ou plus (empires, courants, guerres longues) sont rangés en traits fins dans un ruban en bas de la frise, par date de naissance.',
     'Tirez la poignée du ruban : il se cale sur trois hauteurs, poignée seule, traits fins ou noms. Un appui passe des traits aux noms.',
     'Toucher un événement allume les vies qui le traversent.',
     'Les entreprises, journaux, BD, groupes et modèles de voitures restent dans leur famille. Réglages › Frise pour retirer le ruban.']],
@@ -3545,7 +3599,7 @@ const RUBRIQUES_AIDE = [
     'Vos fiches restent dans ce téléphone, rien n’est envoyé. Réglages › Mes fiches › « Exporter » crée une sauvegarde à garder de côté ; « Importer » la remet.',
     'Les fiches du catalogue arrivent avec les mises à jour sans toucher aux vôtres. « Actualiser l’application », en bas des réglages, charge la dernière version.']],
   ['curseurs', 'Les réglages', 'Ce que change chaque section', [
-    'Écran : clair ou sombre, sens de la frise, noms sous les icônes, taille du texte. Frise : familles séparées ou mêlées, fond, époques, noms des familles, ruban. Noms : combien de noms, leur style, années, âge, drapeaux, pictogrammes.',
+    'Écran : clair ou sombre, sens de la frise, années en haut ou en bas, noms sous les icônes, taille du texte, et le confort de lecture (espacement des lignes, couleurs pour daltoniens, fort contraste, gaucher, moins d’animations). Frise : familles séparées ou mêlées, fond, époques, noms des familles, ruban. Noms : combien de noms, leur style, années, âge, drapeaux, pictogrammes.',
     'Gestes : élan, appui long, boutons + et −. Ma vie : votre année de naissance ajoute une bande de votre vie et votre âge dans les fiches.',
     '« Remettre l’affichage par défaut » revient aux réglages du premier jour, pensés pour découvrir l’appli, sans toucher à vos fiches.']],
 ];

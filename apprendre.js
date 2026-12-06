@@ -462,11 +462,11 @@ function defilerVersLien(f) {
   if (VERTICAL) {
     if (z.x < RUBAN + 4 || z.x + z.w > W - HAUT_VIE - 4) oy1 = oy0 + z.x - RUBAN - 30;
   } else {
-    const bas = Math.min(H - BANDE - BAS, basBarreLiens());
-    if (z.y < HAUT_VIE + 30 || z.y > bas - 30) oy1 = oy0 + z.y - (HAUT_VIE + bas) / 2;
+    const bas = Math.min(zBas(), basBarreLiens());
+    if (z.y < zHaut() + 30 || z.y > bas - 30) oy1 = oy0 + z.y - (zHaut() + bas) / 2;
   }
   if (oy1 === oy0) return;
-  const t0 = performance.now(), T = mouvementReduit.matches ? 0 : 260;
+  const t0 = performance.now(), T = calme() ? 0 : 260;
   const pas = (m) => {
     const q = T ? Math.min(1, (m - t0) / T) : 1;
     vue.oy = oy0 + (oy1 - oy0) * (1 - Math.pow(1 - q, 3));
@@ -848,8 +848,8 @@ function dessinerRepereQuiz() {
     rectArrondi(W - w - 8, p - 11, w, 22, 11);
     ctx.fillStyle = couleurs.fond; ctx.fillText(txt, W - w - 1, p + 4);
   } else {
-    const bas = H - BANDE - BAS;
-    ctx.fillRect(Math.round(p) - 1, HAUT_VIE, 2, bas - HAUT_VIE);
+    const bas = zBas();
+    ctx.fillRect(Math.round(p) - 1, zHaut(), 2, bas - zHaut());
     rectArrondi(p - w / 2, bas - 30, w, 22, 11);
     ctx.fillStyle = couleurs.fond; ctx.fillText(txt, p - w / 2 + 7, bas - 15);
   }
