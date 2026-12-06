@@ -3579,4 +3579,9 @@ LIENS = [
     (22450, 22452, 'rival'),  # Madame du Deffand ↔ Julie de Lespinasse, qui lui prend ses habitués
     (22442, 10707, 'lie'),  # Marie Duplessis → La Traviata, inspirée de sa vie
     (22446, 22447, 'lie'),  # Madame de Rambouillet → Madeleine de Scudéry, formée dans son salon
+    # Humoristes (lot_humoristes)
+    (22479, 22483, 'cree'),  # Jamel Debbouze → Le Jamel Comedy Club
+    (22480, 22483, 'lie'),  # Blanche Gardin, révélée au Jamel Comedy Club
+    (22464, 13602, 'lie'),  # Francis Blanche → Pierre Dac, son complice de Signé Furax
+    (22470, 22481, 'lie'),  # Richard Pryor anime Saturday Night Live en décembre 1975
 ]
