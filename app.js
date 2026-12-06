@@ -60,7 +60,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.87 du 6 décembre 2026';
+const VERSION_APPLI = '3.88 du 6 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -924,6 +924,12 @@ function dessinerFrise(maintenant) {
         if (x1 - x0 > 4) ctx.fillRect(Math.max(-4, x0), yp + 3, Math.min(W + 4, x1) - Math.max(-4, x0), 2);
         ctx.beginPath(); ctx.arc(x0, yp + 4, 2.5, 0, Math.PI * 2); ctx.fill();
       }
+      // Un point seul ne dit rien : « +N » annonce les noms qui n'ont pas trouvé de place (un appui zoome)
+      const xg = Math.min(...points.map((f) => X(f.a))), xd = Math.max(...points.map((f) => X(finT(f) != null ? finT(f) : f.a)));
+      const t = '+' + points.length;
+      ctx.globalAlpha = 1; ctx.font = police(600, 10.5); ctx.fillStyle = couleurs.gris;
+      const tw = largeurTexte(t, police(600, 10.5));
+      ctx.fillText(t, xd + 6 + tw < W - 4 ? Math.max(16, xd + 6) : Math.max(16, xg - 6 - tw), yp + 8);
       ctx.globalAlpha = 1;
       zonesPoints.push({ y: Math.max(haut, yp - 6), h: 20, x0: Math.min(...points.map((f) => X(f.a))) - 12, x1: Math.max(...points.map((f) => X(finT(f) != null ? finT(f) : f.a))) + 12 });
     }
@@ -1150,7 +1156,7 @@ function suivreFeuille() {
   requestAnimationFrame(pas);
 }
 
-// Le ruban : poignée, puis les longues périodes, puis les vies
+// Le ruban : poignée, puis les périodes par famille, puis les vies
 function dessinerRubanVies(haut, bas, iMin, choisie) {
   const PH = POIGNEE_VIES;
   zoneVies = { haut, bas, ph: PH };
@@ -1179,10 +1185,15 @@ function dessinerRubanVies(haut, bas, iMin, choisie) {
   let y = debutContenu - vue.oyV;
   // Les vies et périodes liées à la fiche choisie passent avant les deux groupes
   const reste = vus.filter((f) => !enAvant(f));
-  for (const [titre, liste] of [['', vus.filter(enAvant).sort(parDate)], ['Vies', reste.filter((f) => f.p).sort(parDate)], ['Longues périodes', reste.filter((f) => !f.p).sort(parDate)]]) {
+  // Les périodes se rangent par famille, dans l'ordre du rail, pour que la guerre d'Irak reste avec les Conflits
+  // Les périodes passent avant les vies : moins nombreuses, elles ne se perdent pas sous des dizaines de noms
+  const groupesRuban = [['', vus.filter(enAvant).sort(parDate)]]
+    .concat(FAMILLES.map((fa) => [fa.nom, reste.filter((f) => !f.p && f.f === fa.id).sort(parDate), fa.couleur]))
+    .concat([['Vies', reste.filter((f) => f.p).sort(parDate)]]);
+  for (const [titre, liste, coulTitre] of groupesRuban) {
     if (!liste.length) continue;
     if (nomme && titre) {
-      ctx.globalAlpha = 1; ctx.fillStyle = couleurs.gris; ctx.font = police(700, 10.5);
+      ctx.globalAlpha = 1; ctx.fillStyle = coulTitre || couleurs.gris; ctx.font = police(700, 10.5);
       ctx.fillText(titre, 10, y + 10);
       y += 18;
     }
@@ -1410,10 +1421,12 @@ function blocFicheApprendre() { return ''; }
 function brancherFicheApprendre() {}
 
 /* ---------- Ruban des vies et des longues périodes ----------
-   Temps en bas : les personnes et ce qui dure 30 ans ou plus quittent les couloirs des familles
+   Temps en bas : les personnes et ce qui dure un an ou plus quittent les couloirs des familles
    pour un ruban au-dessus des années, en traits fins de la couleur de leur famille.
    On le tire par sa poignée : assez haut, les traits deviennent des noms. */
-const DUREE_LONGUE = 30;
+// Au-dessus du ruban, seulement des points : ce qui dure un an ou plus (guerre, procès, règne…) passe dans le ruban,
+// ce qui dure moins d'un an devient un point à sa date de début, ses dates restant écrites à côté du nom
+const DUREE_LONGUE = 1;
 // Assez haute pour porter les boutons calendrier, Revenir, − et +, rangés à sa droite
 const POIGNEE_VIES = 38;
 let zoneVies = null, oyVMax = 0;
@@ -1435,6 +1448,7 @@ const BARRE_GARDEE = new Set([681, 1241, 1240, 1047, 1010]);
 const POINT_SEUL = new Set([4324, 8721, 19227, 19044, 9608]); // Minitel, station Mir, Transsibérien, forage de Kola, Qingming
 function enPoint(f) {
   if (f.p || f.b == null || f.b <= f.a) return false;
+  if (f.b - f.a < DUREE_LONGUE) return true;
   if (f.k && BARRE_GARDEE.has(f.k)) return false;
   return RUBRIQUES_POINT.has(f.r) || (f.k && POINT_SEUL.has(f.k)) || (!!f.ec && /^Création /.test(f.n));
 }
@@ -1564,7 +1578,8 @@ function datesVie(f) {
     if (vue.s > ZOOM_DATES) return '';
     const d = moisAn(f.at, f.a);
     if (f.b == null) return d;
-    return d + ' – ' + (f.ec ? '' : moisAn(f.bt, f.b));
+    const fin = f.ec ? '' : moisAn(f.bt, f.b);
+    return fin === d ? d : d + ' – ' + fin;
   }
   if (f.b == null) return '';
   // Une personne encore en vie n'a pas de date de mort : « 1946– »
@@ -3064,7 +3079,7 @@ function ouvrirReglages() {
       interrupteur('r-epoques', 'Bande des grandes époques', !reglages.sansEpoques) +
       interrupteur('r-noms', 'Noms des familles toujours visibles', reglages.nomsToujours) +
       interrupteur('r-ruban', 'Vies et longues périodes dans un ruban', !reglages.sansRuban) +
-      '<p class="aide">Téléphone droit ou couché : les personnes et ce qui dure 30 ans ou plus passent dans un ruban, en bas de la frise. Tirez sa poignée pour lire les noms.</p>' +
+      '<p class="aide">Téléphone droit ou couché : les personnes et ce qui dure un an ou plus passent dans un ruban, en bas de la frise ; au-dessus, seulement des points. Tirez sa poignée pour lire les noms.</p>' +
       interrupteur('r-perso', 'Personnages affichés', !reglages.sansPersonnages) +
       '<p class="aide">Épingles : dans Familles, l’épingle d’une famille, d’une sous-catégorie ou d’un thème le garde en bas, au-dessus des vies, ' + MAX_EPINGLEES + ' au plus.</p>' +
       '<span class="etiquette">Panneau Familles</span>' +
@@ -3572,7 +3587,7 @@ const RUBRIQUES_AIDE = [
     'En bas à gauche, la période affichée reste écrite. Touchez-la pour voir sa place dans le temps entier et choisir une autre époque.',
     'Le sablier, à droite de « Vies et périodes », ouvre le résumé de l’époque affichée : les grands événements, les longues périodes en cours et les personnes qui vivaient alors. Un appui long sur une date fait la même chose pour ce moment-là.']],
   ['personnes', 'Le ruban des vies', 'Personnes et longues périodes en bas de la frise', [
-    'Téléphone droit ou couché, les personnes et ce qui dure 30 ans ou plus (empires, courants, guerres longues) sont rangés en traits fins dans un ruban en bas de la frise, par date de naissance.',
+    'Téléphone droit ou couché, les personnes et ce qui dure un an ou plus (empires, courants, guerres, procès) sont rangés en traits fins dans un ruban en bas de la frise : les périodes par famille, puis les vies par date de naissance. Au-dessus, seulement des points.',
     'Tirez la poignée du ruban : il se cale sur trois hauteurs, poignée seule, traits fins ou noms. Un appui passe des traits aux noms.',
     'Toucher un événement allume les vies qui le traversent.',
     'Les entreprises, journaux, BD, groupes et modèles de voitures restent dans leur famille. Réglages › Frise pour retirer le ruban.']],
