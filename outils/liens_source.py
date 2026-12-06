@@ -3624,4 +3624,29 @@ LIENS = [
     (22527, 7041, 'lie'),  # Lucian Freud, petit-fils de Sigmund Freud
     (22526, 22527, 'lie'),  # Francis Bacon et Lucian Freud, amis et rivaux de la peinture anglaise
     (22525, 172, 'lie'),  # Suzanne Valadon, modèle de Toulouse-Lautrec
+    # Œuvres et artistes, lot 2 : sculpture (lot_sculpture2)
+    (12004, 22566, 'cree'),  # sculpteur → œuvre
+    (12005, 22567, 'cree'),  # sculpteur → œuvre
+    (140, 22568, 'cree'),  # sculpteur → œuvre
+    (22560, 22569, 'cree'),  # sculpteur → œuvre
+    (96, 22570, 'cree'),  # sculpteur → œuvre
+    (22561, 22571, 'cree'),  # sculpteur → œuvre
+    (12009, 22572, 'cree'),  # sculpteur → œuvre
+    (12010, 22573, 'cree'),  # sculpteur → œuvre
+    (12011, 22574, 'cree'),  # sculpteur → œuvre
+    (12012, 22575, 'cree'),  # sculpteur → œuvre
+    (12013, 22576, 'cree'),  # sculpteur → œuvre
+    (12014, 22577, 'cree'),  # sculpteur → œuvre
+    (163, 22578, 'cree'),  # sculpteur → œuvre
+    (22562, 22579, 'cree'),  # sculpteur → œuvre
+    (22564, 22580, 'cree'),  # sculpteur → œuvre
+    (22563, 22581, 'cree'),  # sculpteur → œuvre
+    (12019, 22582, 'cree'),  # sculpteur → œuvre
+    (22565, 22583, 'cree'),  # sculpteur → œuvre
+    (22572, 8616, 'lie'),  # Voltaire assis de Houdon → Voltaire
+    (22575, 354, 'lie'),  # La Danse de Carpeaux, sur la façade de l'Opéra Garnier
+    (22574, 351, 'lie'),  # Le Départ des volontaires, sur l'Arc de triomphe
+    (22576, 3017, 'lie'),  # Lion de Belfort, souvenir du siège de 1870-1871
+    (22564, 5434, 'courant'),  # Marcel Duchamp, figure de Dada
+    (22563, 12014, 'lie'),  # François Pompon, praticien de Rodin
 ]

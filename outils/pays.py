@@ -392,6 +392,8 @@ from lot_orchestres_cirque import PAYS_OCI  # noqa: E402
 T += PAYS_OCI
 from lot_oeuvres_artistes import PAYS_OA1  # noqa: E402
 T += PAYS_OA1
+from lot_sculpture2 import PAYS_SC2  # noqa: E402
+T += PAYS_SC2
 
 def lire():
     pays = {}
