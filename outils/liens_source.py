@@ -3649,4 +3649,26 @@ LIENS = [
     (22576, 3017, 'lie'),  # Lion de Belfort, souvenir du siège de 1870-1871
     (22564, 5434, 'courant'),  # Marcel Duchamp, figure de Dada
     (22563, 12014, 'lie'),  # François Pompon, praticien de Rodin
+    # Musique : compositeurs → œuvres, et familles de musiciens
+    (291, 22596, 'cree'),  # Vivaldi → Quatre Saisons
+    (293, 22597, 'cree'),  # Bach → Passion selon saint Matthieu
+    (294, 22598, 'cree'),  # Haendel → Messie
+    (299, 22599, 'cree'),  # Beethoven → 5e symphonie
+    (299, 22600, 'cree'),  # Beethoven → 9e symphonie
+    (301, 22601, 'cree'),  # Berlioz → Symphonie fantastique
+    (310, 22602, 'cree'),  # Johann Strauss fils → Beau Danube bleu
+    (315, 22603, 'cree'),  # Dvořák → Nouveau Monde
+    (320, 22604, 'cree'),  # Debussy → Prélude à l'après-midi d'un faune
+    (326, 22605, 'cree'),  # Gershwin → Rhapsody in Blue
+    (325, 22606, 'cree'),  # Prokofiev → Pierre et le Loup
+    (329, 22607, 'cree'),  # Messiaen → Quatuor pour la fin du temps
+    (15223, 22608, 'cree'),  # John Cage → 4′33″
+    (292, 22609, 'cree'),  # Rameau → Indes galantes
+    (299, 22610, 'cree'),  # Beethoven → Fidelio
+    (307, 22611, 'cree'),  # Verdi → Nabucco
+    (318, 22612, 'cree'),  # Puccini → Turandot
+    (22590, 302, 'lie'),  # Fanny Mendelssohn, sœur de Felix
+    (22591, 304, 'lie'),  # Clara Schumann, épouse de Robert
+    (22591, 311, 'lie'),  # Clara Schumann, amie proche de Brahms
+    (22592, 14806, 'lie'),  # Lili Boulanger, sœur de Nadia
 ]
