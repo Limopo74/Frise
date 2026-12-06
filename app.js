@@ -57,7 +57,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.70 du 6 décembre 2026';
+const VERSION_APPLI = '3.71 du 6 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -570,28 +570,32 @@ function appuiRail(x, y) {
   return true;
 }
 // Un appui : cette famille seule. Le même appui encore : on retrouve ce qu'on avait avant.
+// Les familles épinglées restent affichées : l'épingle garde une famille quoi qu'on fasse.
 function familleSeule(id) {
-  const autres = FAMILLES.filter((f) => f.id !== id).map((f) => f.id);
-  const seuleActuelle = (m) => m.length === FAMILLES.length - 1 ? FAMILLES.find((f) => !m.includes(f.id)).id : null;
-  const actuelle = seuleActuelle(reglages.masquees);
+  const epi = epingleesActives();
+  const gardees = (x) => FAMILLES.filter((f) => f.id !== x && !epi.includes(f.id)).map((f) => f.id);
+  // Masquées exactement comme « cette famille seule » (épinglées mises à part)
+  const estSeule = (x, m) => { const g = gardees(x); return g.length > 0 && m.length === g.length && g.every((y) => m.includes(y)); };
+  const actuelle = FAMILLES.map((f) => f.id).find((x) => estSeule(x, reglages.masquees)) || null;
   if (actuelle === id) {
     reglages.masquees = (reglages.avantSeule || []).filter((x) => FAM[x]);
-    if (seuleActuelle(reglages.masquees) === id) reglages.masquees = [];
+    if (estSeule(id, reglages.masquees)) reglages.masquees = [];
     delete reglages.avantSeule;
     message('Toutes les familles');
   } else {
     if (!actuelle) reglages.avantSeule = reglages.masquees.slice();
-    reglages.masquees = autres;
+    reglages.masquees = gardees(id);
     // Si toutes ses sous-catégories étaient masquées, rien n'apparaîtrait
     const rubs = new Set(donnees.fiches.filter((f) => f.f === id && f.r).map((f) => f.r));
     if (rubs.size && [...rubs].every((r) => reglages.rubMasquees.includes(r))) reglages.rubMasquees = reglages.rubMasquees.filter((r) => !rubs.has(r));
-    message(FAM[id].nom + ' seule · touchez encore pour tout revoir');
+    // Le bandeau du haut dit déjà ce qui est affiché : le message dit seulement comment revenir
+    message('Touchez encore la couleur pour tout revoir');
   }
   vue.oy = 0;
   sauvegarder(); demanderDessin();
   // Une famille seule : la frise montre sa période ; tout revoir : on retrouve la vue d'avant
   if (actuelle === id) { if (vueAvantSeule) allerVers(vueAvantSeule.c, vueAvantSeule.s); vueAvantSeule = null; }
-  else { const avant = { c: vue.c, s: vue.s }; if (cadrerSelection() && !actuelle) vueAvantSeule = avant; }
+  else { const avant = { c: vue.c, s: vue.s }; if (cadrerSelection(id) && !actuelle) vueAvantSeule = avant; }
 }
 
 /* ---------- Cadrage : après un choix de familles, la frise montre la période des fiches gardées ---------- */
@@ -613,8 +617,9 @@ function periodeSelection(liste) {
   return fin > debut ? { debut, fin } : { debut: debut - 5, fin: debut + 5 };
 }
 // Renvoie vrai si la frise a bougé
-function cadrerSelection() {
-  const liste = fichesSelection();
+// seule : cadrer sur cette famille seulement (les familles épinglées ne comptent pas)
+function cadrerSelection(seule) {
+  const liste = fichesSelection().filter((f) => !seule || f.f === seule);
   const p = periodeSelection(liste);
   if (!p) return false;
   const c = (p.debut + p.fin) / 2;
@@ -685,6 +690,8 @@ function apresPanneauFamilles() {
 /* ---------- Familles épinglées : gardées au-dessus du ruban, quoi qu'on fasse défiler ---------- */
 
 const MAX_EPINGLEES = 3;
+// Épingles prises en compte : temps en bas et familles séparées seulement
+const epingleesActives = () => VERTICAL || reglages.melange ? [] : reglages.epinglees.filter((x) => FAM[x]);
 const estEpinglee = (id) => !VERTICAL && !reglages.melange && !modeLiens && reglages.epinglees.includes(id);
 function basculerEpingle(id) {
   if (!FAM[id]) return;
@@ -2722,8 +2729,11 @@ const filtreEl = document.getElementById('filtre-actif'), liensChoixEl = documen
 let signaturePastilles = '';
 function texteFiltre() {
   const vues = FAMILLES.filter((x) => !reglages.masquees.includes(x.id));
+  const epi = epingleesActives();
+  const vuesLibres = vues.filter((x) => !epi.includes(x.id));
   const morceaux = [];
   if (vues.length === 1) morceaux.push(vues[0].nom + ' seulement');
+  else if (vuesLibres.length === 1 && vues.length === vuesLibres.length + epi.length) morceaux.push(vuesLibres[0].nom + ' et les épinglées');
   else if (vues.length < FAMILLES.length) morceaux.push(vues.length + ' familles sur ' + FAMILLES.length);
   else if (reglages.rubMasquees.length) morceaux.push('Sous-catégories masquées');
   if (reglages.sansPersonnages) morceaux.push('sans personnages');
@@ -2740,6 +2750,7 @@ function majPastilles() {
   filtreEl.hidden = !filtre;
   if (filtre) { filtreEl.querySelector('span').textContent = filtre; filtreEl.setAttribute('aria-label', filtre + ', toucher pour tout réafficher'); }
   liensChoixEl.hidden = !nb;
+  if (document.getElementById('message').classList.contains('visible')) placerMessage();
   if (nb) {
     liensChoixEl.querySelector('span').textContent = nb + (nb > 1 ? ' liens' : ' lien') + ' · ' + f.n;
     liensChoixEl.setAttribute('aria-label', 'Voir sur la frise les ' + nb + ' fiches liées à ' + f.n);
@@ -3126,8 +3137,15 @@ function importer(fichier) {
 
 const boiteMessage = document.getElementById('message');
 let attenteMessage = 0;
+// Sous les pastilles du haut quand il y en a : le message ne les recouvre pas
+function placerMessage() {
+  const b = document.getElementById('pastilles').getBoundingClientRect();
+  boiteMessage.style.top = b.height > 0 ? Math.round(b.bottom + 8) + 'px' : '';
+}
 function message(txt) {
   boiteMessage.textContent = txt;
+  placerMessage();
+  requestAnimationFrame(placerMessage);
   boiteMessage.classList.add('visible');
   clearTimeout(attenteMessage);
   attenteMessage = setTimeout(() => boiteMessage.classList.remove('visible'), 2200);
@@ -3345,7 +3363,7 @@ const RUBRIQUES_AIDE = [
   ['couches', 'Les familles', 'Rail de gauche, filtres, épingles', [
     'À gauche, le rail aux couleurs des familles montre où vous êtes. Touchez une couleur pour n’afficher que cette famille, et la frise se place sur sa période ; touchez-la encore pour retrouver ce que vous aviez avant.',
     'L’icône Familles choisit les familles et sous-catégories affichées. « Personnages » masque ou réaffiche d’un coup toutes les personnes.',
-    'Épingler une famille la garde au-dessus des vies quoi qu’on fasse défiler, trois au plus : appui long sur la couleur du rail ou le nom de la famille, ou dans Réglages › Frise. Le même geste la libère.',
+    'Épingler une famille la garde au-dessus des vies quoi qu’on fasse défiler, trois au plus : appui long sur la couleur du rail ou le nom de la famille, ou dans Réglages › Frise. Le même geste la libère. Quand on touche une couleur du rail pour n’afficher qu’une famille, les familles épinglées restent affichées.',
     'Quand des familles sont cachées, une pastille en haut le rappelle (« Arts seulement ») : la toucher réaffiche tout.',
     'Le rail et les épingles ne servent qu’avec le temps en bas et les familles séparées.']],
   ['lien', 'Thèmes et liens', 'Ce qui traverse les familles', [
