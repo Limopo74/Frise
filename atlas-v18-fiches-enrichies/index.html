@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Frise universelle · Atlas V18.13 — Atlas chronologique</title>
+<title>Frise universelle · Atlas V18.14 — Atlas chronologique</title>
 <style>
 :root{
  --atlas-paper:#ffffff;
@@ -588,6 +588,11 @@ body.edition #drawer .drawer-top :is(strong,#recordIndex){color:var(--atlas-ink)
 #periodContent{display:flex;flex-direction:column;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 #periodPlot{flex:1 0 64px;height:auto;min-height:64px;max-height:none}
 #periodContent .period-more{flex:none;max-height:none}
+.period-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:0 10px;padding:4px 10px 0;border-bottom:1px solid var(--atlas-rule);color:var(--atlas-ink);background:var(--atlas-paper)}
+.period-nav label{grid-column:1/-1;text-align:center;font:650 .83rem/1.35 system-ui}
+.period-nav input{width:100%;min-width:0;margin:0;height:44px;accent-color:var(--atlas-blue);cursor:pointer;touch-action:pan-y}
+.period-nav button{min-height:44px;min-width:44px;padding:0 6px;border:0;background:transparent;color:var(--atlas-blue);font-weight:650}
+.period-nav :focus-visible{outline:2px solid var(--atlas-blue);outline-offset:-2px}
 </style>
 <style>
 /* Commandes rassemblées autour de la date, de la frise et de ses filtres. */
@@ -694,7 +699,7 @@ body.reading-links :is(.context-strip,.ruler,.dock,#timelinePanes,#foldPanel,#li
 </style>
 </head>
 <body>
-<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.13<span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button type="button" id="refreshAtlas" aria-label="Actualiser la frise" title="Actualiser la frise"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M20 10a8 8 0 1 0 .1 4"/></svg><span>Actualiser</span></button><details class="atlas-pop" id="atlasMenu"><summary>Menu</summary><div class="atlas-pop-body"><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button id="helpBtn" aria-label="Ouvrir l’aide">Aide</button></div></details></div></div></header>
+<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.14<span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button type="button" id="refreshAtlas" aria-label="Actualiser la frise" title="Actualiser la frise"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M20 10a8 8 0 1 0 .1 4"/></svg><span>Actualiser</span></button><details class="atlas-pop" id="atlasMenu"><summary>Menu</summary><div class="atlas-pop-body"><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button id="helpBtn" aria-label="Ouvrir l’aide">Aide</button></div></details></div></div></header>
 <div class="ruler" id="ruler"><div class="ruler-inner" id="rulerInner"></div></div>
 <div class="context-strip"><button id="quickPrev" aria-label="Reculer dans le temps">‹</button><button class="edition-range" id="editionRange" title="Choisir une époque" aria-label="Choisir une époque"></button><button id="quickNext" aria-label="Avancer dans le temps">›</button><details id="zoomMenu" class="atlas-pop"><summary id="zoomLabel">Zoom · Année</summary><div class="quick-time"><label class="depth-field"><span>Zoom</span><select aria-label="Profondeur temporelle" id="depthSelect"><option value="">Vue libre</option><option value="millennium">Millénaire</option><option value="century">Siècle</option><option value="decade">Décennie</option><option value="year" selected>Année</option><option value="month">Mois</option><option value="week">Semaine</option><option value="day">Jour</option></select></label><span class="quick-sep"></span><button id="quickMinus" aria-label="Dézoomer">−</button><button id="quickPlus" aria-label="Zoomer">+</button></div></details><span id="eraContext">1973</span><span id="densityHint">Explorer les époques</span></div>
 <main>
@@ -710,7 +715,12 @@ body.reading-links :is(.context-strip,.ruler,.dock,#timelinePanes,#foldPanel,#li
 <div class="link-toolbar"><h2 id="linkViewTitle" tabindex="-1">Frise des liens</h2><button type="button" id="clearFocus">Revenir à la frise</button></div>
 <div id="linkScroll"><div id="linkCanvas"></div></div></section><div id="lifeStrip" hidden></div><div class="countline"><h2>Événements et créations</h2><small id="eventCount">—</small></div>
 <div id="timelinePanes"><section class="plot-card event-card"><div class="plot-header"><strong id="plotMode">Frise horizontale</strong><small id="gestureHint">Glisser · pincer pour zoomer</small><div class="plot-controls"><button id="themePrev" hidden aria-label="Thèmes précédents">‹</button><button id="themeNext" hidden aria-label="Thèmes suivants">›</button><button id="uncertainEvents" hidden></button><div id="termTools"><button id="termConfigButton" aria-label="Configurer les règnes et mandats par pays">Règnes et mandats · Pays</button></div><button id="listEvents" aria-label="Ouvrir la liste des fiches de cette époque">Liste des fiches</button></div></div><div id="termFrame"><div id="termLanes" aria-label="Règnes et mandats sur la ligne de temps"></div><div class="plot horizontal thematic" id="eventPlot" tabindex="0" aria-label="Frise des événements, utiliser les flèches et plus ou moins"><div class="plot-inner" id="eventInner"></div></div></div></section>
-<section class="plot-card period-card" id="periodSection"><div class="plot-header"><strong id="periodCount">Vies et périodes</strong><span id="periodGrip" role="separator" tabindex="0" aria-label="Hauteur du volet Vies et périodes" aria-controls="periodContent" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Glisser vers le haut ou le bas"></span><small id="periodHint">Intervalles réels · triés par importance</small><div class="plot-controls"><button type="button" aria-controls="periodContent" id="periodToggle" aria-expanded="false">Déplier</button></div></div><div id="periodContent" hidden><div class="plot horizontal" id="periodPlot" tabindex="0" aria-label="Vies et périodes, même époque"><div class="plot-inner" id="periodInner"></div></div><div class="period-more"><label><input id="periodExistence" type="checkbox"> Durées d’existence</label><small id="periodShown">—</small><button id="allPeriods">Voir la liste complète</button></div></div></section>
+<section class="plot-card period-card" id="periodSection"><div class="plot-header"><strong id="periodCount">Vies et périodes</strong><span id="periodGrip" role="separator" tabindex="0" aria-label="Hauteur du volet Vies et périodes" aria-controls="periodContent" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Glisser vers le haut ou le bas"></span><small id="periodHint">Intervalles réels · triés par importance</small><div class="plot-controls"><button type="button" aria-controls="periodContent" id="periodToggle" aria-expanded="false">Déplier</button></div></div><div id="periodContent" hidden><div class="period-nav">
+<label for="periodYear" id="periodYearLabel">Parcourir la frise</label>
+<button type="button" id="periodFirst" aria-label="Aller au début de la frise">Début</button>
+<input type="range" id="periodYear" aria-label="Année à explorer sur toute la frise" aria-describedby="periodYearLabel" min="0" max="1000000" step="1">
+<button type="button" id="periodLast" aria-label="Aller à la fin de la frise">Fin</button>
+</div><div class="plot horizontal" id="periodPlot" tabindex="0" aria-label="Vies et périodes, même époque"><div class="plot-inner" id="periodInner"></div></div><div class="period-more"><label><input id="periodExistence" type="checkbox"> Durées d’existence</label><small id="periodShown">—</small><button id="allPeriods">Voir la liste complète</button></div></div></section>
 </div>
 <div class="legend" id="legend" aria-label="Catégories" hidden></div>
 <p class="trail-note" id="footnote" hidden>Catalogue embarqué en lecture seule · gravures documentées dans certaines fiches · sans IA intégrée.</p>
@@ -1161,7 +1171,42 @@ function renderVerticalEvents(items){const plot=E("eventPlot"),inner=E("eventInn
 function intervalLayout(items,dim,maxLanes){const b=bounds(),lanes=Array.from({length:Math.max(1,maxLanes)},()=>[]),placed=[],hidden=[];const focus=focalIds();const order=items.slice().sort((a,b)=>Number(b.k===state.selected)-Number(a.k===state.selected)||Number(!!focus?.has(b.k))-Number(!!focus?.has(a.k))||b.i-a.i||a.a-b.a||a.k-b.k);
  for(const f of order){let a=clamp(px(toU(Math.max(f.a,b.lo)),dim),0,dim),z=clamp(px(toU(Math.min(end(f),b.hi)),dim),0,dim);if(z-a<4){a=clamp(a,0,Math.max(0,dim-4));z=Math.min(dim,a+4);}let idx=lanes.findIndex(list=>list.every(r=>a>=r[1]+6||z+6<=r[0]));if(idx<0){hidden.push(f);continue;}lanes[idx].push([a,z]);placed.push({f,a,z,idx});}
  return {placed,hidden};}
-function renderPeriods(items){const plot=E("periodPlot"),inner=E("periodInner");if(!state.periodVisible||!state.periodOpen)return;const w=Math.max(280,plot.clientWidth),h=plot.clientHeight||160,o=state.orientation,pad=o==="h"?8:12,dim=Math.max(12,(o==="h"?w:h)-pad-(o==="h"?8:12));let html=axisHTML(dim,o,pad),max=o==="h"?Math.max(1,Math.floor((h-31)/28)):Math.max(1,Math.floor((w-70)/30));max=Math.min(max,12);const {placed,hidden}=intervalLayout(items,dim,max);
+// Le curseur global garde de la place pour les siècles récents, quel que soit le zoom du tracé.
+const periodSlider = E("periodYear");
+function periodSliderLimits(){
+ return [toU(MIN,"adaptive"),toU(lastViewYear(),"adaptive")];
+}
+function syncPeriodYear(){
+ const year = Math.floor(fromU(state.center));
+ const era = ERA.find(([start,end]) => start<=year && year<end);
+ const label = [fmtYear(year),era?.[2]].filter(Boolean).join(" · ");
+ const [start,end] = periodSliderLimits();
+ periodSlider.value = Math.round((toU(year,"adaptive")-start)/(end-start)*periodSlider.max);
+ periodSlider.setAttribute("aria-valuetext",label);
+ E("periodYearLabel").textContent = label;
+}
+E("periodFirst").addEventListener("click",()=>{remember();setDepth("year",MIN)});
+E("periodLast").addEventListener("click",()=>{remember();setDepth("year",lastViewYear())});
+periodSlider.addEventListener("pointerdown",remember);
+periodSlider.addEventListener("input",()=>{
+ const [start,end] = periodSliderLimits();
+ const position = start+(end-start)*periodSlider.valueAsNumber/periodSlider.max;
+ const year = historicYear(Math.round(axisYear(fromU(position,"adaptive"))));
+ setDepth("year",clamp(year,MIN,lastViewYear()));
+});
+periodSlider.addEventListener("keydown",event=>{
+ const axis = axisYear(Math.floor(fromU(state.center)));
+ const delta = {ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageUp:10,PageDown:-10};
+ let year;
+ if(event.key==="Home")year=MIN;
+ else if(event.key==="End")year=lastViewYear();
+ else if(Object.hasOwn(delta,event.key))year=historicYear(axis+delta[event.key]);
+ else return;
+ event.preventDefault();
+ if(!event.repeat)remember();
+ setDepth("year",clamp(year,MIN,lastViewYear()));
+});
+function renderPeriods(items){const plot=E("periodPlot"),inner=E("periodInner");if(!state.periodVisible||!state.periodOpen)return;syncPeriodYear();const w=Math.max(280,plot.clientWidth),h=plot.clientHeight||160,o=state.orientation,pad=o==="h"?8:12,dim=Math.max(12,(o==="h"?w:h)-pad-(o==="h"?8:12));let html=axisHTML(dim,o,pad),max=o==="h"?Math.max(1,Math.floor((h-31)/28)):Math.max(1,Math.floor((w-70)/30));max=Math.min(max,12);const {placed,hidden}=intervalLayout(items,dim,max);
  for(const r of placed){const f=r.f,col=F(f)[1],title=f.n+" · "+dateLabel(f,true),len=r.z-r.a;let css=o==="h"?"left:"+(pad+r.a)+"px;top:"+(31+r.idx*28)+"px;width:"+len+"px;height:24px":"top:"+(pad+r.a)+"px;left:"+(67+r.idx*30)+"px;height:"+len+"px;width:25px";html+='<button class="period-bar '+(o==="v"?"vertical ":"")+(f.k===state.selected?"selected":"")+'" style="--color:'+col+';'+css+'" data-id="'+f.k+'" title="'+esc(title)+'" aria-label="'+esc(title)+'">'+(len>=42?esc(f.n):"")+'</button>';}
  if(!items.length)html+='<div class="empty">Aucune vie ni période dans cette fenêtre.</div>';inner.innerHTML=html;E("periodShown").textContent=placed.length+" barres visibles"+(hidden.length?" · "+formatNum(hidden.length)+" autres dans la liste":"")+(state.existence?" · durées d’existence activées":"");
 }
