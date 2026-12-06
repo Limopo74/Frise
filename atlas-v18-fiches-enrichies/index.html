@@ -793,7 +793,11 @@ function chooseDepth(unit,anchor){
  remember();closeControls();setDepth(unit,anchor);
 }
 function stepTime(dir){
- const unit=currentDepth();if(!unit){pan(dir*.45);return}
+ const unit=currentDepth();
+ if(!unit){
+  state.center=toU(historicYear(axisYear(fromU(state.center))+dir));
+  normalizeView();schedule();return;
+ }
  const b=bounds(),anchor=historicYear(axisYear(dir<0?b.lo:b.hi)+(dir<0?-1:1)/730);
  if(!calendarInterval(unit,anchor))return;
  setDepth(unit,anchor);
@@ -826,7 +830,7 @@ function updateDepthControls(){
  const b=bounds(),[a,z]=limits();
  for(const [id,dir] of [["quickPrev",-1],["prev",-1],["quickNext",1],["next",1]]){
   const button=E(id);button.disabled=dir<0?b.a<=a+1e-7:b.b>=z-2e-7;
-  button.setAttribute("aria-label",(dir<0?"Reculer":"Avancer")+(unit?" · "+DEPTH_NAMES[unit]:" dans le temps"));
+  button.setAttribute("aria-label",(dir<0?"Reculer":"Avancer")+" · "+DEPTH_NAMES[unit||"year"]);
  }
  for(const id of ["quickPlus","zoomIn"])E(id).disabled=state.span<=minimumSpan()+1e-8;
  for(const id of ["quickMinus","zoomOut"])E(id).disabled=state.span>=z-a-1e-7;
@@ -887,7 +891,10 @@ function continents(f){return regions(f).map(c=>geoNames[c]).join(" · ")||"Non 
 function dateLabel(f,showDuration=false){const a=f.at||fmtYear(f.a);if(f.kind==="life"||f.kind==="period"||(showDuration&&f.kind==="creation")){if(f.ec)return a+(f.kind==="life"?" – en vie selon le catalogue":" – en cours");if(f.b!=null)return a+" – "+(f.bt||fmtYear(f.b));}return a;}
 function typeLabel(f){return {point:"Fait daté",creation:"Création / lancement",life:"Vie",period:"Période réelle"}[f.kind]}
 function end(f){return f.ec?nowYear:(f.b??null);}
-const state={termPins:["FR"],termShow:true,termGov:false,orientation:"h",layout:"mixed",scale:"linear",center:1973.5,span:35,density:0,focusId:null,mapDepth:1,mapIndex:0,cardOpen:new Set(["context"]),family:"",score:0,country:"",existence:false,periodVisible:true,periodOpen:false,selected:null,view:null,history:[],clusters:new Map(),eventList:[],periodList:[],reveal:false,quizId:null,quizReveal:false,quizSeen:new Set(),listLimit:40};
+const openingYear=1973;
+const openingSpan=1-1e-7; // La borne de fin reste dans l’année affichée.
+const openingPeriod={depth:"year",depthAnchor:openingYear,center:openingYear+openingSpan/2,span:openingSpan};
+const state={termPins:["FR"],termShow:true,termGov:false,orientation:"h",layout:"mixed",scale:"linear",...openingPeriod,density:0,focusId:null,mapDepth:1,mapIndex:0,cardOpen:new Set(["context"]),family:"",score:0,country:"",existence:false,periodVisible:true,periodOpen:false,selected:null,view:null,history:[],clusters:new Map(),eventList:[],periodList:[],reveal:false,quizId:null,quizReveal:false,quizSeen:new Set(),listLimit:40};
 let learning={};try{learning=JSON.parse(localStorage.getItem("frise-universelle-v4-learning")||"{}")||{}}catch{}
 const save=(id,v)=>rate(id,v);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -1624,7 +1631,7 @@ function gestures(el){const ptr=new Map();let base=null,moved=false,slop=5;const
  function finish(e){if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(moved)blockedPlot=el;if(ptr.size){reset();}else{base=null;el.classList.remove("dragging");}}
  el.addEventListener("pointerup",finish);el.addEventListener("pointercancel",finish);el.addEventListener("lostpointercapture",finish);
  el.addEventListener("wheel",e=>{const horizontal=state.orientation==="h";if(horizontal&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&Math.abs(e.deltaY)>Math.abs(e.deltaX))return;e.preventDefault();const p=coord(e),g=geom(),fraction=clamp(((horizontal?p.x:p.y)-g.offset)/g.length,0,1);if(e.ctrlKey||e.metaKey)zoom(Math.exp(clamp(e.deltaY,-300,300)*.004),fraction);else pan((horizontal&&Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/g.length*.8);},{passive:false});
- el.addEventListener("keydown",e=>{if(e.target!==el)return;let handled=true;switch(e.key){case "ArrowRight":case "ArrowDown":pan(.15);break;case "ArrowLeft":case "ArrowUp":pan(-.15);break;case "+":case "=":zoom(.7);break;case "-":zoom(1.4);break;case "Home":setCenter(MIN);break;case "End":setCenter(MAX);break;default:handled=false;}if(handled)e.preventDefault();});
+ el.addEventListener("keydown",e=>{if(e.target!==el)return;let handled=true;switch(e.key){case "ArrowRight":case "ArrowDown":stepTime(1);break;case "ArrowLeft":case "ArrowUp":stepTime(-1);break;case "+":case "=":zoom(.7);break;case "-":zoom(1.4);break;case "Home":setCenter(MIN);break;case "End":setCenter(MAX);break;default:handled=false;}if(handled)e.preventDefault();});
 }
 E("search").addEventListener("input",updateSuggestions);
 E("search").closest(".search-wrap").addEventListener("keydown",e=>{
@@ -2225,7 +2232,7 @@ function v7Click(b,e){
  case "focusTarget":{const id=(state.focusStep?relationList(state.focusId)[state.focusStep-1]?.f.k:state.focusId);if(LOOK.has(id))openCard(id);break;}
  case "jumpFamily":prefs.hiddenFamilies=familyKeys(prefs.hiddenFamilies).filter(k=>k!==raw).join(",");selectFilter("family",raw);break;
  case "mapCard":showDrawer({type:"geo",region:"",scope:overlapsWindow(LOOK.get(v.id))?"window":"all",country:raw});break;
- case "displayReset":if(confirm("Rétablir les réglages de lecture et les filtres ? Ton carnet sera conservé.")){Object.assign(prefs,defaultPrefs);state.focusId=null;state.themePage=0;restoreView({center:1973.5,span:35,scale:"linear",orientation:"h",layout:"mixed",family:"",country:"",score:0,density:0,periodOpen:false,periodVisible:true,existence:false});paint();drawDrawer();schedule();persist()}break;
+ case "displayReset":if(confirm("Rétablir les réglages de lecture et les filtres ? Ton carnet sera conservé.")){Object.assign(prefs,defaultPrefs);state.focusId=null;state.themePage=0;restoreView({...openingPeriod,scale:"linear",orientation:"h",layout:"mixed",family:"",country:"",score:0,density:0,periodOpen:false,periodVisible:true,existence:false});paint();drawDrawer();schedule();persist()}break;
  case "family":case "sub":case "country":selectFilter(key,raw);break;
  case "date":{remember();const f=LOOK.get(v.id),date=Number(raw),label=b.textContent.trim();focusCard(v.id);const unit=/^\d{1,2}(?:er)?\s+[a-zéû]/i.test(label)?"week":/^[a-zéû]+\s+[−-]?\d/i.test(label)&&!/^vers|^env/i.test(label)?"month":"year";setDepth(unit,date);closeDrawer();break}
  case "full":{const p=document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();if(p)p.then(()=>{if(state.view?.type==="settings")refreshCard()}).catch(()=>{if(E("localMessage"))E("localMessage").textContent="Plein écran indisponible dans ce navigateur."});else E("localMessage").textContent="Plein écran indisponible.";break;}
