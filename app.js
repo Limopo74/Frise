@@ -60,7 +60,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.89 du 6 décembre 2026';
+const VERSION_APPLI = '3.90 du 6 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -361,11 +361,16 @@ function borner() {
   vue.c = Math.max(MIN_AN, Math.min(ANNEE_EN_COURS + 1 - vue.s / 2, vue.c));
   vue.oy = Math.max(0, Math.min(oyMax, vue.oy));
 }
+// Importance choisie dans le panneau des familles : rien en dessous, quel que soit le zoom
+function impChoisie() {
+  const n = +reglages.impMin;
+  return n >= 2 && n <= 5 ? n : 1;
+}
 function importanceMini() {
   const s = vue.s;
   const base = s > 4000 ? 5 : s > 800 ? 4 : s > 150 ? 3 : s > 30 ? 2 : 1;
   const ecart = reglages.densite === 'plus' ? -1 : reglages.densite === 'moins' ? 1 : 0;
-  return Math.max(1, Math.min(5, base + ecart));
+  return Math.max(impChoisie(), Math.min(5, base + ecart));
 }
 const ECART_PAR_IMPORTANCE = [0, 30, 150, 800, 4000, 1e9];
 function nomNiveau() {
@@ -634,7 +639,7 @@ let vueAvantSeule = null, animCadre = 0;
 function fichesSelection() {
   const masquees = new Set(reglages.masquees), rubMasquees = new Set(reglages.rubMasquees);
   const t = themeActif();
-  return donnees.fiches.filter((f) => FAM[f.f] && !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && !(f.r && rubMasquees.has(f.r)) && (!t || dansTheme(t, f)));
+  return donnees.fiches.filter((f) => FAM[f.f] && !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && !(f.r && rubMasquees.has(f.r)) && f.i >= impChoisie() && (!t || dansTheme(t, f)));
 }
 // Période où se trouvent 80 % des fiches : quelques fiches très anciennes n'écrasent pas le reste
 function periodeSelection(liste) {
@@ -703,7 +708,7 @@ function montrerTheme() {
   demanderDessin();
 }
 // Panneau des familles : on retient le choix à l'ouverture, on cadre une seule fois à la fermeture
-const signatureFiltres = () => JSON.stringify([reglages.masquees.slice().sort(), reglages.rubMasquees.slice().sort(), !!reglages.sansPersonnages, reglages.themeFiches || '']);
+const signatureFiltres = () => JSON.stringify([reglages.masquees.slice().sort(), reglages.rubMasquees.slice().sort(), !!reglages.sansPersonnages, reglages.themeFiches || '', impChoisie()]);
 let filtresALOuverture = null;
 function apresPanneauFamilles() {
   const avant = filtresALOuverture;
@@ -1163,7 +1168,7 @@ function dessinerRubanVies(haut, bas, iMin, choisie) {
   const masquees = new Set(reglages.masquees), rubMasquees = new Set(reglages.rubMasquees);
   // Assez de hauteur : un nom par ligne ; sinon des traits fins, et un cran de plus de fiches
   const nomme = partVies() >= 0.5 && bas - haut - PH >= 150;
-  const seuil = nomme ? iMin : Math.max(1, iMin - 1);
+  const seuil = nomme ? iMin : Math.max(impChoisie(), iMin - 1);
   const vus = donnees.fiches.filter((f) => FAM[f.f] && dansRuban(f) && !prisesEpingles.has(f.id) && !masquees.has(f.f) && !(f.r && rubMasquees.has(f.r)) &&
     !(f.p && reglages.sansPersonnages) && (f.i >= seuil || f.id === vue.choix || liesAuChoix().has(f.id)) && X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10 && !(quiz && quiz.cible === f.id));
   // La fiche choisie et ses fiches liées en haut du ruban, puis tout le reste par date de naissance :
@@ -2734,15 +2739,16 @@ function ouvrirFamilles(deplier) {
   if (deplier && FAM[deplier]) deplies.add(deplier);
   const masquees = new Set(reglages.masquees), rubMasquees = new Set(reglages.rubMasquees);
   const parFamille = new Map();
+  const imp = impChoisie();
   for (const f of donnees.fiches) {
     if (!f.r) continue;
     if (!parFamille.has(f.f)) parFamille.set(f.f, new Map());
     const m = parFamille.get(f.f);
-    m.set(f.r, (m.get(f.r) || 0) + 1);
+    m.set(f.r, (m.get(f.r) || 0) + (f.i >= imp ? 1 : 0));
   }
   const ligneFamille = (x) => {
     const on = !masquees.has(x.id), ouvert = deplies.has(x.id);
-    const nb = donnees.fiches.filter((f) => f.f === x.id).length;
+    const nb = donnees.fiches.filter((f) => f.f === x.id && f.i >= imp).length;
     const rubs = parFamille.has(x.id) ? [...parFamille.get(x.id)].sort((p, q) => p[0].localeCompare(q[0], 'fr')) : [];
     const cachees = rubs.filter(([r]) => rubMasquees.has(r)).length;
     return '<div class="ligne-fam"><button class="lf-choix" data-fam="' + x.id + '" aria-pressed="' + on + '">' +
@@ -2765,6 +2771,9 @@ function ouvrirFamilles(deplier) {
     '<p class="titre-feuille" data-i="couches">Familles</p>' +
     (reglages.panResume ? '<div class="resume-selection" id="resume-sel" aria-live="polite">' + resumeFamilles() + '</div>' : '') +
     (reglages.panPerso ? '<button class="choix-famille seul" id="personnages" aria-pressed="' + !reglages.sansPersonnages + '"><span class="case case-personnes"></span>Personnages <span style="color:var(--gris)">' + donnees.fiches.filter((f) => f.p).length + '</span></button>' : '') +
+    '<div class="filtre-imp"><span class="petit-titre">Importance</span><span class="ligne" role="group" aria-label="Importance minimale">' +
+      [1, 2, 3, 4, 5].map((k) => '<button class="niveau' + (k <= impChoisie() ? ' oui' : '') + '" data-impmin="' + k + '" aria-pressed="' + (k === impChoisie()) + '" aria-label="' + (k === 1 ? 'Toutes les fiches' : k === 5 ? 'Importance 5 seulement' : 'Importance ' + k + ' et plus') + '"><i></i></button>').join('') +
+      '</span><span class="fi-texte">' + texteImp().replace('Importance ', '') + '</span></div>' +
     '<div class="liste-fam">' + FAMILLES.map(ligneFamille).join('') + '</div>' +
     '<p class="petit-titre" style="margin-top:18px">Thèmes</p>' +
     '<p class="aide-panneau">Un seul à la fois : le reste de la frise pâlit</p>' +
@@ -2776,6 +2785,9 @@ function ouvrirFamilles(deplier) {
   for (const f of donnees.fiches) if (f.r && !famDe.has(f.r)) famDe.set(f.r, f.f);
   const fini = () => { sauvegarder(); demanderDessin(); ouvrirFamilles(); };
   if (reglages.panResume) brancherResume();
+  contenu.querySelectorAll('[data-impmin]').forEach((b) => {
+    b.onclick = () => { reglages.impMin = +b.dataset.impmin; fini(); };
+  });
   contenu.querySelectorAll('[data-fam]').forEach((b) => {
     b.onclick = () => {
       const id = b.dataset.fam, on = !reglages.masquees.includes(id);
@@ -2818,7 +2830,7 @@ function ouvrirFamilles(deplier) {
   });
   const perso = document.getElementById('personnages');
   if (perso) perso.onclick = () => { reglages.sansPersonnages = !reglages.sansPersonnages; fini(); };
-  document.getElementById('tout').onclick = () => { reglages.masquees = []; reglages.rubMasquees = []; reglages.sansPersonnages = false; delete reglages.themeFiches; majTheme(); fini(); };
+  document.getElementById('tout').onclick = () => { reglages.masquees = []; reglages.rubMasquees = []; reglages.sansPersonnages = false; reglages.impMin = 1; delete reglages.themeFiches; majTheme(); fini(); };
   const rien = document.getElementById('rien');
   if (rien) rien.onclick = () => {
     reglages.masquees = FAMILLES.map((x) => x.id);
@@ -2828,6 +2840,10 @@ function ouvrirFamilles(deplier) {
   };
 }
 // Bas du panneau : ce que la frise montre
+function texteImp() {
+  const n = impChoisie();
+  return n === 1 ? 'Toutes' : n === 5 ? 'Importance 5 seulement' : 'Importance ' + n + ' et plus';
+}
 function texteCompte() {
   const n = fichesSelection().length, e = reglages.epinglees.length;
   return n.toLocaleString('fr-FR') + ' fiche' + (n > 1 ? 's' : '') + (e ? ' · ' + e + ' épingle' + (e > 1 ? 's' : '') : '');
@@ -2919,6 +2935,7 @@ function texteFiltre() {
   else if (vues.length < FAMILLES.length) morceaux.push(vues.length + ' familles sur ' + FAMILLES.length);
   else if (reglages.rubMasquees.length) morceaux.push('Sous-catégories masquées');
   if (reglages.sansPersonnages) morceaux.push('sans personnages');
+  if (impChoisie() > 1) morceaux.push(texteImp());
   return morceaux.join(' · ').replace(/^./, (c) => c.toUpperCase());
 }
 function majPastilles() {
@@ -2939,9 +2956,10 @@ function majPastilles() {
   }
 }
 filtreEl.onclick = () => {
-  reglages.masquees = []; reglages.rubMasquees = []; reglages.sansPersonnages = false; delete reglages.avantSeule;
+  const imp = impChoisie() > 1;
+  reglages.masquees = []; reglages.rubMasquees = []; reglages.sansPersonnages = false; reglages.impMin = 1; delete reglages.avantSeule;
   sauvegarder(); demanderDessin();
-  message('Toutes les familles sont réaffichées');
+  message(imp ? 'Toutes les fiches sont réaffichées' : 'Toutes les familles sont réaffichées');
 };
 liensChoixEl.onclick = () => {
   const f = donnees.fiches.find((x) => x.id === vue.choix);
@@ -3204,7 +3222,7 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: true, masquees: [], rubMasquees: [], sansPersonnages: false, sansRuban: false, partVies: 0, epinglees: [], sansRappelFiltre: false, panPerso: false, panResume: false, panRien: false, annees: '', espacement: 'normal', palette: '', contraste: false, gaucher: false, calme: false });
+    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: true, masquees: [], rubMasquees: [], impMin: 1, sansPersonnages: false, sansRuban: false, partVies: 0, epinglees: [], sansRappelFiltre: false, panPerso: false, panResume: false, panRien: false, annees: '', espacement: 'normal', palette: '', contraste: false, gaucher: false, calme: false });
     appliquerPalette(); appliquerConfort();
     delete reglages.themeFiches; majTheme();
     // Comme au premier jour : les noms sous les icônes reviennent pour les prochaines ouvertures

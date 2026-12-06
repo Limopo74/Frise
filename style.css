@@ -497,6 +497,10 @@ body.vertical #pastilles { left: calc(50% + 30px); }
 button.puce-sel { cursor: pointer; min-height: 32px; }
 .puce-sel.vide { color: var(--gris); }
 .aide-panneau { font-size: 12px; color: var(--gris); margin: -4px 0 8px; }
+.filtre-imp { display: flex; align-items: center; gap: 2px; margin: 0 0 10px; }
+.filtre-imp .petit-titre { margin: 0 4px 0 0; }
+.filtre-imp .niveau { width: 36px; }
+.filtre-imp .fi-texte { flex: 1; min-width: 0; text-align: right; font-size: 13px; color: var(--gris); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .choix-famille.seul { width: auto; }
 .liens-suite { display: contents; }
 .liens-suite[hidden] { display: none; }
