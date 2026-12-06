@@ -559,12 +559,16 @@ body.libelles #icones svg { width: 19px; height: 19px; }
 body.libelles:not(.bas):not(.vertical) #icones button { width: 58px; }
 
 /* Carte du monde de la fiche */
-.carte-fiche { margin: 14px 0 4px; max-width: 300px; }
-.carte-fiche svg { display: block; width: 100%; height: auto; }
-.carte-fiche .cont { fill: var(--trait); stroke: var(--trait); opacity: .8; stroke-width: .5; }
-.carte-fiche .cont-on { fill-opacity: .55; stroke-opacity: .55; stroke-width: .5; }
-.carte-fiche circle { stroke: var(--feuille); stroke-width: 1.6; }
-.carte-fiche figcaption { margin-top: 4px; font-size: 12px; color: var(--gris); }
+.cartes-fiche { float: right; width: 96px; margin: 8px 44px 6px 12px; display: flex; flex-direction: column; gap: 6px; }
+.cartes-fiche + h2 { margin-right: 0; }
+.cartes-fiche svg { display: block; width: 100%; height: auto; }
+.carte-continent { max-height: 78px; }
+.carte-continent .terre { fill: var(--trait); }
+.carte-continent .terre-on { fill-opacity: .35; stroke: var(--feuille); stroke-width: .25; }
+.carte-continent .pays-on { stroke: var(--feuille); stroke-width: .25; }
+.carte-continent circle { stroke: var(--feuille); stroke-width: .4; }
+.carte-monde .cont { fill: var(--trait); stroke: var(--trait); stroke-width: .5; }
+.carte-monde .cont-on { stroke-width: .5; }
 
 /* Panneau Familles : une ligne par famille, sous-catégories repliées, barre fixe en bas */
 .liste-fam { display: flex; flex-direction: column; }

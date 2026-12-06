@@ -57,7 +57,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.80 du 6 décembre 2026';
+const VERSION_APPLI = '3.81 du 6 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1464,19 +1464,46 @@ function drapeauxDe(f) {
   const p = paysDe(f);
   return p ? p.split(',').map(drapeau).join('') : '';
 }
-// Petite carte du monde de la fiche : continent éclairé, point sur chaque pays (carte.js)
+// Deux petites cartes à droite du titre (carte.js) : le pays sur son continent, le continent sur le monde
 const NOMS_CONTINENTS = { EU: 'Europe', AF: 'Afrique', AA: 'Asie', AN: 'Amérique du Nord', AS: 'Amérique du Sud', OC: 'Océanie' };
+// Cadre de chaque continent en coordonnées de carte.js (x = longitude + 180, y = 84 − latitude)
+const CADRES = { EU: [155, 12, 70, 40], AF: [160, 45, 76, 76], AA: [205, 22, 126, 76], AN: [12, 8, 120, 72], AS: [94, 70, 54, 70], OC: [290, 82, 72, 52] };
 function carteFiche(f, couleur) {
   const p = paysDe(f);
   if (!p || reglages.sansCarte || typeof CARTE === 'undefined') return '';
   const codes = p.split(',');
-  const conts = [...new Set(codes.map((c) => (c === 'EU' ? 'EU' : CARTE.pays[c])).filter(Boolean))];
+  const contDe = (c) => (c === 'EU' ? 'EU' : CARTE.pays[c]);
+  const conts = [...new Set(codes.map(contDe).filter(Boolean))];
   if (!conts.length) return '';
-  const fond = Object.entries(CARTE.continents).map(([k, d]) => '<path d="' + d + '" class="' + (conts.includes(k) ? 'cont-on' : 'cont') + '"' +
-    (conts.includes(k) ? ' style="fill:' + couleur + ';stroke:' + couleur + '"' : '') + '/>').join('');
-  const pts = codes.filter((c) => CARTE.points[c]).map((c) => '<circle cx="' + CARTE.points[c][0] + '" cy="' + CARTE.points[c][1] + '" r="4.6" style="fill:' + couleur + '"/>').join('');
-  return '<figure class="carte-fiche"><svg viewBox="0 0 360 ' + CARTE.h + '" role="img" aria-label="Carte : ' + conts.map((k) => NOMS_CONTINENTS[k]).join(', ') + '">' + fond + pts + '</svg>' +
-    '<figcaption>' + conts.map((k) => NOMS_CONTINENTS[k]).join(' · ') + '</figcaption></figure>';
+  const k0 = conts[0];
+  const ici = codes.filter((c) => contDe(c) === k0 && c !== 'EU');
+  // Points des pays (l'Océanie passe la ligne de changement de date : on la recolle à droite)
+  const pts = ici.filter((c) => CARTE.points[c]).map((c) => { const [x, y] = CARTE.points[c]; return [k0 === 'OC' && x < 100 ? x + 360 : x, y, c]; });
+  const petit = (c) => !CARTE.formes[c] || !CARTE.formes[c][k0] || CARTE.formes[c][k0].length < 160;
+  let [x0, y0, w, h] = CADRES[k0];
+  for (const [x, y] of pts.filter(([, , c]) => petit(c))) { // un pays hors du cadre (Russie, Hawaï…) l'agrandit
+    const xa = Math.min(x0, x - 6), ya = Math.min(y0, y - 6);
+    w = Math.max(x0 + w, x + 6) - xa; h = Math.max(y0 + h, y + 6) - ya; x0 = xa; y0 = ya;
+  }
+  const r = Math.max(w, h) / 28;
+  let terres = '', choisis = '';
+  for (const [code, parts] of Object.entries(CARTE.formes)) {
+    for (const [k, d] of Object.entries(parts)) {
+      const dd = k0 === 'OC' && k === 'OC' ? d.replace(/(\d+(?:\.\d+)?) (\d+(?:\.\d+)?)/g, (m, a, b) => (+a < 100 ? +a + 360 : a) + ' ' + b) : d;
+      if (ici.includes(code) && k === k0) choisis += '<path d="' + dd + '" class="pays-on" style="fill:' + couleur + '"/>';
+      else terres += '<path d="' + dd + '" class="' + (k === k0 ? 'terre-on' : 'terre') + '"' + (k === k0 ? ' style="fill:' + couleur + '"' : '') + '/>';
+    }
+  }
+  // Point seulement pour les pays trop petits pour se voir
+  const petits = pts.filter(([, , c]) => petit(c));
+  const ronds = petits.map(([x, y]) => '<circle cx="' + x + '" cy="' + y + '" r="' + r.toFixed(2) + '" style="fill:' + couleur + '"/>').join('');
+  const nomPays = nomsPays(f) || NOMS_CONTINENTS[k0];
+  const continent = '<svg class="carte-continent" viewBox="' + [x0, y0, w, h].join(' ') + '" role="img" aria-label="' + echapper(nomPays) + ' sur la carte : ' + NOMS_CONTINENTS[k0] + '">' + terres + choisis + ronds + '</svg>';
+  const fond = {};
+  for (const parts of Object.values(CARTE.formes)) for (const [k, d] of Object.entries(parts)) fond[k] = (fond[k] || '') + d;
+  const monde = '<svg class="carte-monde" viewBox="0 0 360 ' + CARTE.h + '" role="img" aria-label="' + conts.map((k) => NOMS_CONTINENTS[k]).join(', ') + ' sur la carte du monde">' +
+    Object.entries(fond).map(([k, d]) => '<path d="' + d + '" class="' + (conts.includes(k) ? 'cont-on' : 'cont') + '"' + (conts.includes(k) ? ' style="fill:' + couleur + ';stroke:' + couleur + '"' : '') + '/>').join('') + '</svg>';
+  return '<div class="cartes-fiche">' + continent + monde + '</div>';
 }
 function nomsPays(f) {
   const p = paysDe(f);
@@ -2353,12 +2380,12 @@ function ouvrirFiche(id, retour, dansSerie) {
     (avant && !serie ? '<button class="fiche-avant" id="fiche-avant">' + echapper(avant.n) + '</button>' : '') +
     '<div class="fiche"><div class="gauche">' +
     '<div class="famille" style="color:' + fam.couleur + '"><span class="carre" style="background:' + fam.couleur + '"></span>' + echapper(fam.nom) + (f.r ? ' · ' + echapper(f.r) : '') + (nomsPays(f) ? '<span class="pays-fiche">' + echapper(nomsPays(f)) + '</span>' : '') + '</div>' +
-    '<h2>' + echapper(f.n) + '</h2>' +
+    carteFiche(f, fam.couleur) + '<h2>' + echapper(f.n) + '</h2>' +
     '<div class="ligne-date">' + echapper(texteDates(f)) + (f.p && f.b != null ? ' <span class="age-vie">' + (f.ec ? ageDe(f) + ' ans aujourd’hui' : ageDe(f) + ' ans à sa mort') + '</span>' : '') +
     (!f.p && f.b != null && f.b > f.a ? ' <span class="age-vie">' + (f.ec ? 'depuis ' : '') + texteDuree(f.a, f.b, auJour(f.at) && auJour(f.bt), f.at, f.bt) + '</span>' : '') + ' <span class="importance" aria-label="Importance ' + f.i + ' sur 5">' + carres + '</span></div>' +
     (f.pl && f.pa != null && f.pb != null ? '<div class="ligne-periode">' + echapper(f.pl) + ' : ' + echapper(f.pat) + ' – ' + echapper(f.pbt) +
       ' <span class="age-vie">' + (f.pec ? 'depuis ' : '') + texteDuree(f.pa, f.pb, auJour(f.pat) && auJour(f.pbt), f.pat, f.pbt) + '</span></div>' : '') +
-    (f.t ? '<p class="texte">' + echapper(f.t) + '</p>' : '') + carteFiche(f, fam.couleur) +
+    (f.t ? '<p class="texte">' + echapper(f.t) + '</p>' : '') +
     '<p class="source">' +
     (hoteSource(f.s) ? '<a href="' + echapper(f.s) + '" target="_blank" rel="noopener">Source : ' + echapper(hoteSource(f.s)) + '</a> · ' : '') +
     '<a href="https://fr.wikipedia.org/w/index.php?go=Go&amp;search=' + encodeURIComponent(f.n) + '" target="_blank" rel="noopener">Wikipédia</a></p>' +
