@@ -3556,4 +3556,15 @@ LIENS = [
     (19243, 19242, 'lie'),  # L'AVE espagnol → Le TGV : technologie du TGV
     (19210, 4509, 'lie'),  # Nuremberg–Fürth → George Stephenson : locomotive Adler construite chez Stephenson
     (19209, 4509, 'lie'),  # Bruxelles–Malines → George Stephenson : locomotives Stephenson
+    # Jeux d'Olympie (lot_olympie)
+    (12001, 22412, 'cree'),  # Phidias → La statue de Zeus par Phidias
+    (22412, 22409, 'conserve'),  # Statue de Zeus → conservée dans le temple de Zeus à Olympie
+    (12002, 22421, 'lie'),  # Praxitèle → Découverte de l'Hermès de Praxitèle (attribution traditionnelle, discutée)
+    (22400, 483, 'debut'),  # Corèbe d'Élis, premier vainqueur → Jeux antiques d'Olympie
+    (22413, 483, 'episode'),  # Cynisca → Jeux antiques d'Olympie
+    (22416, 483, 'episode'),  # Néron aux Jeux → Jeux antiques d'Olympie
+    (22417, 483, 'episode'),  # Varazdat → Jeux antiques d'Olympie
+    (6407, 22416, 'lie'),  # Néron → Néron aux Jeux
+    (22421, 22420, 'episode'),  # Hermès découvert → pendant les fouilles allemandes
+    (22422, 498, 'lie'),  # Première flamme à Olympie → Jeux d'été de Berlin 1936
 ]
