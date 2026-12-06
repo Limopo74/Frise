@@ -3595,4 +3595,33 @@ LIENS = [
     (22507, 22514, 'lie'),  # Karl Wallenda → Nik Wallenda, son arrière-petit-fils
     (13510, 22512, 'cree'),  # Annie Fratellini → son école de cirque
     (22510, 172, 'lie'),  # Cirque Medrano (ex-Fernando), peint par Toulouse-Lautrec
+    # Œuvres et artistes, lot 1 (lot_oeuvres_artistes)
+    (136, 22531, 'cree'),  # peintre → tableau
+    (143, 22532, 'cree'),  # peintre → tableau
+    (151, 22533, 'cree'),  # peintre → tableau
+    (152, 22534, 'cree'),  # peintre → tableau
+    (154, 22535, 'cree'),  # peintre → tableau
+    (159, 22536, 'cree'),  # peintre → tableau
+    (161, 22537, 'cree'),  # peintre → tableau
+    (22520, 22538, 'cree'),  # peintre → tableau
+    (15112, 22539, 'cree'),  # peintre → tableau
+    (15112, 22540, 'cree'),  # peintre → tableau
+    (22522, 22541, 'cree'),  # peintre → tableau
+    (167, 22542, 'cree'),  # peintre → tableau
+    (169, 22543, 'cree'),  # peintre → tableau
+    (169, 22544, 'cree'),  # peintre → tableau
+    (164, 22545, 'cree'),  # peintre → tableau
+    (168, 22546, 'cree'),  # peintre → tableau
+    (22521, 22547, 'cree'),  # peintre → tableau
+    (174, 22548, 'cree'),  # peintre → tableau
+    (176, 22549, 'cree'),  # peintre → tableau
+    (22526, 22550, 'cree'),  # peintre → tableau
+    (177, 22551, 'cree'),  # peintre → tableau
+    (22529, 22552, 'cree'),  # peintre → tableau
+    (22524, 15117, 'lie'),  # Paul Signac, compagnon de Seurat dans le pointillisme
+    (22524, 5424, 'courant'),  # Paul Signac, figure du néo-impressionnisme
+    (22522, 5423, 'courant'),  # Gustave Caillebotte, figure de l'impressionnisme
+    (22527, 7041, 'lie'),  # Lucian Freud, petit-fils de Sigmund Freud
+    (22526, 22527, 'lie'),  # Francis Bacon et Lucian Freud, amis et rivaux de la peinture anglaise
+    (22525, 172, 'lie'),  # Suzanne Valadon, modèle de Toulouse-Lautrec
 ]
