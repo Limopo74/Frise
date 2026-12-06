@@ -3584,4 +3584,15 @@ LIENS = [
     (22480, 22483, 'lie'),  # Blanche Gardin, révélée au Jamel Comedy Club
     (22464, 13602, 'lie'),  # Francis Blanche → Pierre Dac, son complice de Signé Furax
     (22470, 22481, 'lie'),  # Richard Pryor anime Saturday Night Live en décembre 1975
+    # Chefs d'orchestre et cirque (lot_orchestres_cirque)
+    (22497, 22505, 'cree'),  # Daniel Barenboim → West-Eastern Divan Orchestra
+    (22493, 22503, 'lie'),  # Charles Munch dirige le premier concert de l'Orchestre de Paris
+    (22500, 22504, 'lie'),  # Gustavo Dudamel, formé par El Sistema
+    (22491, 319, 'lie'),  # Bruno Walter, disciple et ami de Gustav Mahler
+    (22490, 306, 'lie'),  # Hans von Bülow crée Tristan et Isolde de Wagner
+    (22492, 594, 'lie'),  # Leopold Stokowski dirige la musique de Fantasia
+    (22494, 328, 'lie'),  # Evgueni Mravinski crée des symphonies de Chostakovitch
+    (22507, 22514, 'lie'),  # Karl Wallenda → Nik Wallenda, son arrière-petit-fils
+    (13510, 22512, 'cree'),  # Annie Fratellini → son école de cirque
+    (22510, 172, 'lie'),  # Cirque Medrano (ex-Fernando), peint par Toulouse-Lautrec
 ]
