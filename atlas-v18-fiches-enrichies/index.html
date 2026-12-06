@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Frise universelle · Atlas V18.16.2 — Atlas chronologique</title>
+<title>Frise universelle · Atlas V18.16.3 — Atlas chronologique</title>
 <style>
 :root{
  --atlas-paper:#ffffff;
@@ -174,6 +174,9 @@ body.night #eraContext{color:var(--atlas-ink)}body.night .ruler-focus{color:#fff
 #yearRange{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
 #yearRange label,.book-tools label{display:grid;gap:4px;color:var(--sheet-quiet);font-size:.82rem;font-weight:650}
 #yearRange label{flex:1 1 84px;min-width:0}#yearRange input,.book-tools :is(input,select){width:100%;min-width:0;box-sizing:border-box;font:inherit;color:var(--sheet-ink);background:var(--sheet-paper);border:1px solid var(--sheet-rule);border-radius:6px;padding:8px;min-height:40px}
+#yearRange input,#yearRange button{min-height:44px;font-size:1rem}
+#rangeError{flex-basis:100%;white-space:normal;color:var(--sheet-ink)}#rangeError:empty{display:none}
+@media(max-width:600px){#yearRange button{flex-basis:100%}}
 .book-tools{display:grid;grid-template-columns:1fr;gap:9px;padding:0 0 16px}.book-tools :is(input,select){font-size:1rem}
 .book-count,.book-kind,.book-row small{color:var(--sheet-quiet);font-size:.79rem}
 .book-list{border-top:1px solid var(--sheet-rule)}.book-row{display:grid;width:100%;text-align:left;gap:4px;padding:11px 6px 12px 12px;border:0;border-bottom:1px solid var(--sheet-rule);border-radius:0;color:var(--sheet-ink);background:var(--sheet-paper);box-shadow:inset 3px 0 var(--book-color);overflow-wrap:anywhere}
@@ -710,7 +713,7 @@ body.reading-links :is(.context-strip,.ruler,.dock,#timelinePanes,#foldPanel,#li
 </style>
 </head>
 <body>
-<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.16.2<span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button type="button" id="refreshAtlas" aria-label="Actualiser la frise" title="Actualiser la frise"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M20 10a8 8 0 1 0 .1 4"/></svg><span>Actualiser</span></button><details class="atlas-pop" id="atlasMenu"><summary>Menu</summary><div class="atlas-pop-body"><button id="artistsBtn">Artistes et œuvres</button><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button id="helpBtn" aria-label="Ouvrir l’aide">Aide</button></div></details></div></div></header>
+<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.16.3<span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button type="button" id="refreshAtlas" aria-label="Actualiser la frise" title="Actualiser la frise"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M20 10a8 8 0 1 0 .1 4"/></svg><span>Actualiser</span></button><details class="atlas-pop" id="atlasMenu"><summary>Menu</summary><div class="atlas-pop-body"><button id="artistsBtn">Artistes et œuvres</button><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button id="helpBtn" aria-label="Ouvrir l’aide">Aide</button></div></details></div></div></header>
 <div class="ruler" id="ruler"><div class="ruler-inner" id="rulerInner"></div></div>
 <div class="context-strip"><button id="quickPrev" aria-label="Reculer dans le temps">‹</button><button class="edition-range" id="editionRange" title="Choisir une époque" aria-label="Choisir une époque"></button><button id="quickNext" aria-label="Avancer dans le temps">›</button><details id="zoomMenu" class="atlas-pop"><summary id="zoomLabel">Zoom · Année</summary><div class="quick-time"><label class="depth-field"><span>Zoom</span><select aria-label="Profondeur temporelle" id="depthSelect"><option value="">Vue libre</option><option value="millennium">Millénaire</option><option value="century">Siècle</option><option value="decade">Décennie</option><option value="year" selected>Année</option><option value="month">Mois</option><option value="week">Semaine</option><option value="day">Jour</option></select></label><span class="quick-sep"></span><button id="quickMinus" aria-label="Dézoomer">−</button><button id="quickPlus" aria-label="Zoomer">+</button></div></details><span id="eraContext">1973</span><span id="densityHint">Explorer les époques</span></div>
 <main>
@@ -719,7 +722,10 @@ body.reading-links :is(.context-strip,.ruler,.dock,#timelinePanes,#foldPanel,#li
 <div class="search-summary"><span id="searchCount" role="status" aria-atomic="true"></span><button type="button" id="searchAll" hidden>Voir la liste</button></div>
 <div class="suggest" id="suggest"></div></div></div><div class="seg" aria-label="Orientation"><button data-orientation="h" aria-pressed="true">↔ Horizontal</button><button data-orientation="v" aria-pressed="false">↕ Vertical</button></div><div class="seg" aria-label="Organisation"><button data-layout="mixed" aria-pressed="true">Tout</button><button data-layout="family" aria-pressed="false">Thèmes</button></div><button id="filterToggle" class="filter-button" aria-expanded="false">Filtres ▾</button></div>
 <div class="filters" id="filters" hidden><div id="activeFilters" hidden></div><label>Thématique<select id="family"><option value="">Toutes</option></select></label><label>Sous-thématique<select id="subjectFilter"></select></label><label>Nature de la fiche<select id="natureFilter"></select></label><label>Parcours<select id="collectionFilter"></select></label><label>Pays<select id="country"><option value="">Tous</option></select></label><details class="filter-display"><summary>Affichage des repères</summary><div><label>Densité<select id="density"><option value="0" selected>Automatique selon le zoom</option><option value="2">Essentiel · 2 lignes</option><option value="4">Normal · 4 lignes</option><option value="7">Détaillé · 7 lignes</option></select></label><label class="check"><input type="checkbox" id="periodVisible" checked> Afficher vies et périodes</label><label class="check"><input type="checkbox" id="existence"> Afficher les durées d’existence</label><label class="check"><input type="checkbox" id="filterPeople" data-pref="people"> Masquer les personnes</label></div></details><button id="clearFilters">Effacer les filtres</button><button id="applyThemes" class="primary">Afficher la frise</button></div>
-<div class="era-row" id="eras"><div class="date-year"><label for="yearInput">Aller à une année</label><div class="year-entry"><input id="yearInput" type="number" step="1" value="1925" aria-label="Aller à une année"><button id="goYear">Aller</button></div></div><div class="date-shortcuts"><button id="eraBand" title="Résumé de cette époque"></button><button id="undoView" aria-label="Revenir à la vue précédente" title="Vue précédente" hidden>↶ Retour</button><button class="fold-launch" data-action="startFold" aria-controls="foldPanel">Temps plié</button></div><div class="depth-panel"><label>Profondeur temporelle <select aria-label="Profondeur temporelle" id="depthSelectDate"><option value="">Vue libre</option><option value="millennium">Millénaire</option><option value="century">Siècle</option><option value="decade">Décennie</option><option value="year" selected>Année</option><option value="month">Mois</option><option value="week">Semaine</option><option value="day">Jour</option></select></label><button id="quickToday" aria-label="Centrer sur aujourd’hui">Aujourd’hui</button><p id="depthDetail"></p><details id="calendarDetails"><summary>Calendrier de la sélection</summary><strong id="calendarTitle"></strong><p id="calendarKey"></p><div id="calendarStrip"></div><small>La couleur indique la fenêtre affichée. Sélectionne un mois ou un jour. Les semaines commencent le lundi. Les dates anciennes sont situées sur un calendrier grégorien prolongé.</small></details></div><details class="era-catalog"><summary>Grandes époques</summary><div id="eraChoices" aria-label="Époques du catalogue"></div></details><details id="rangeDetails"><summary>Choisir deux années</summary><form id="yearRange"><label>De<input type="number" step="1" id="fromYear" required placeholder="ex. 1914"></label><label>À, incluse<input type="number" step="1" id="toYear" required placeholder="ex. 1918"></label><button type="submit">Afficher</button></form></details></div>
+<div class="era-row" id="eras"><div class="date-year"><label for="yearInput">Aller à une année</label><div class="year-entry"><input id="yearInput" type="number" step="1" value="1925" aria-label="Aller à une année"><button id="goYear">Aller</button></div></div><details id="rangeDetails"><summary>Choisir deux années</summary><form id="yearRange" novalidate>
+<label>Première année<input type="number" step="1" id="fromYear" required aria-describedby="rangeError" enterkeyhint="next"></label>
+<label>Deuxième année<input type="number" step="1" id="toYear" required aria-describedby="rangeError" enterkeyhint="go"></label>
+<button type="submit">Afficher la période</button><output id="rangeError" role="status" aria-live="polite"></output></form></details><div class="date-shortcuts"><button id="eraBand" title="Résumé de cette époque"></button><button id="undoView" aria-label="Revenir à la vue précédente" title="Vue précédente" hidden>↶ Retour</button><button class="fold-launch" data-action="startFold" aria-controls="foldPanel">Temps plié</button></div><div class="depth-panel"><label>Profondeur temporelle <select aria-label="Profondeur temporelle" id="depthSelectDate"><option value="">Vue libre</option><option value="millennium">Millénaire</option><option value="century">Siècle</option><option value="decade">Décennie</option><option value="year" selected>Année</option><option value="month">Mois</option><option value="week">Semaine</option><option value="day">Jour</option></select></label><button id="quickToday" aria-label="Centrer sur aujourd’hui">Aujourd’hui</button><p id="depthDetail"></p><details id="calendarDetails"><summary>Calendrier de la sélection</summary><strong id="calendarTitle"></strong><p id="calendarKey"></p><div id="calendarStrip"></div><small>La couleur indique la fenêtre affichée. Sélectionne un mois ou un jour. Les semaines commencent le lundi. Les dates anciennes sont situées sur un calendrier grégorien prolongé.</small></details></div><details class="era-catalog"><summary>Grandes époques</summary><div id="eraChoices" aria-label="Époques du catalogue"></div></details></div>
 <details class="date-advanced"><summary>Déplacement et échelle</summary><div class="navtime"><div class="nav-controls"><button id="prev" aria-label="Reculer">‹</button><button id="zoomOut" aria-label="Dézoomer">−</button><button id="zoomIn" aria-label="Zoomer">+</button><button id="next" aria-label="Avancer">›</button><button id="fit" class="fit" aria-label="Voir toute la chronologie">Vue globale</button></div><div class="windowlabel"><strong id="centerLabel">1925</strong><span id="rangeLabel">1915 – 1935</span></div><div class="seg scale-seg" aria-label="Échelle du temps"><button data-scale="linear" aria-pressed="true">Linéaire</button><button data-scale="adaptive" aria-pressed="false">Adaptative</button></div></div></details>
 </div></section>
 <section id="foldPanel" aria-label="Temps plié" hidden></section><section id="focusTrail" aria-labelledby="linkViewTitle" hidden>
@@ -1758,7 +1764,7 @@ function updateSuggestions(){
   '<button type="button" data-search-id="'+f.k+'" style="--color:'+F(f)[1]+'"><span class="swatch" aria-hidden="true"></span><span><b>'+esc(f.n)+'</b><small>'+esc(dateLabel(f)+" · "+F(f)[0])+'</small></span></button>'
  ).join(""):'<p class="search-empty">Essaie un nom plus court, un pays ou une année.</p>';
 }
-function openControls(mode,focus=true){armBack();const p=E("controlPanel");p.dataset.mode=mode;p.hidden=false;E("controlsScroll").scrollTop=0;E("controlTitle").textContent={search:"Rechercher une fiche",themes:"Filtres de la frise",date:"Naviguer dans le temps",settings:"Options d’affichage"}[mode]||"Explorer la frise";E("filters").hidden=mode==="search"||mode==="date";E("filterToggle").setAttribute("aria-expanded",String(!E("filters").hidden));if(mode==="search"){updateSuggestions();if(focus)E("search").focus()}if(mode==="date")E("depthSelectDate").focus({preventScroll:true});schedule();}
+function openControls(mode,focus=true){armBack();const p=E("controlPanel");p.dataset.mode=mode;p.hidden=false;E("controlsScroll").scrollTop=0;E("controlTitle").textContent={search:"Rechercher une fiche",themes:"Filtres de la frise",date:"Naviguer dans le temps",settings:"Options d’affichage"}[mode]||"Explorer la frise";E("filters").hidden=mode==="search"||mode==="date";E("filterToggle").setAttribute("aria-expanded",String(!E("filters").hidden));if(mode==="search"){updateSuggestions();if(focus)E("search").focus()}if(mode==="date"){resetYearRange();if(focus)E("rangeDetails").querySelector("summary").focus({preventScroll:true})}schedule();}
 function closeControls(){E("controlPanel").hidden=true;E("searchResults").hidden=true;schedule();}
 let blockedPlot=null,plotPress=null,deferredPaint=false;
 const pointerSlop=pointerType=>pointerType==="touch"?12:pointerType==="pen"?8:5;
@@ -2113,9 +2119,14 @@ function notebookHTML(v){
 function showBook(filter="all"){showDrawer({type:"notebook",filter,query:""})}
 function selectYears(start,last){
  remember();
- const lower=toU(start),upper=toU(last+1-1e-7);
- state.center=(lower+upper)/2;state.span=upper-lower;
- normalizeView();closeControls();schedule();
+ state.fold=null;state.focusId=null;
+ if(start===last)setDepth("year",start);
+ else{
+  state.depth="";
+  const lower=toU(start),upper=toU(historicYear(axisYear(last)+1-1e-7));
+  state.center=(lower+upper)/2;state.span=upper-lower;normalizeView();
+ }
+ closeControls();E("editionRange").focus({preventScroll:true});
 }
 function renderEraButtons(){
  const endYear=Math.floor(nowYear);
@@ -2133,12 +2144,30 @@ function goToYear(){
  if(!Number.isInteger(y)||y===0||y<MIN||y>lastViewYear()){out.textContent="Saisis une année entre "+fmtYear(MIN)+" et "+fmtYear(lastViewYear())+" (sans année zéro).";field.setAttribute("aria-invalid","true");field.focus();return}
  out.textContent="";field.removeAttribute("aria-invalid");remember();setCenter(y);field.blur();closeControls();
 }
+function clearRangeError(){
+ E("rangeError").textContent="";
+ for(const field of E("yearRange").querySelectorAll("input"))field.removeAttribute("aria-invalid");
+}
+function resetYearRange(){
+ const range=bounds();
+ E("fromYear").value=Math.floor(range.lo);E("toYear").value=Math.floor(range.hi);
+ clearRangeError();
+}
 function validRange(e){
- e.preventDefault();
- const low=E("fromYear"),high=E("toYear"),a=low.valueAsNumber,b=high.valueAsNumber;
- high.setCustomValidity(a===0||b===0?"Il n’y a pas d’année zéro.":a>b?"L’année de fin doit suivre ou égaler l’année de début.":"");
- if(!e.target.reportValidity())return;
- selectYears(a,b);
+ e.preventDefault();clearRangeError();
+ for(const field of e.currentTarget.querySelectorAll("input")){
+  const value=field.valueAsNumber;
+  let message="";
+  if(!Number.isInteger(value))message="Saisis une année entière.";
+  else if(value===0)message="Il n’y a pas d’année zéro. Utilise −1 ou 1.";
+  else if(value<MIN||value>lastViewYear())message="Choisis une année entre "+fmtYear(MIN)+" et "+fmtYear(lastViewYear())+".";
+  if(message){
+   field.setAttribute("aria-invalid","true");E("rangeError").textContent=message;
+   field.focus();return;
+  }
+ }
+ const first=E("fromYear").valueAsNumber,second=E("toYear").valueAsNumber;
+ selectYears(Math.min(first,second),Math.max(first,second));
 }
 
 function presentationChoice(){
@@ -2570,7 +2599,8 @@ function initializeV7(){
  for(const id of ["depthSelect","depthSelectDate"]){E(id).addEventListener("change",e=>{const unit=e.target.value;if(unit)chooseDepth(unit);else{state.depth="";schedule()}})}
 
  E("yearRange").addEventListener("submit",validRange);
- E("yearRange").addEventListener("input",()=>E("toYear").setCustomValidity(""));
+ E("yearRange").addEventListener("input",clearRangeError);
+ E("fromYear").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();E("toYear").focus();E("toYear").select()}});
  document.querySelector(".mast").insertAdjacentHTML("afterend",'<div id="saveWarning" role="status" hidden>Stockage local indisponible. Garde tes changements avec Options → Carnet et sauvegardes → Exporter.</div>');
  try{const json=localStorage.getItem(STORAGE)||localStorage.getItem("atlas-du-temps-v18")||localStorage.getItem("atlas-du-temps-v17")||localStorage.getItem("atlas-du-temps-v16")||localStorage.getItem("atlas-du-temps-v15")||localStorage.getItem("atlas-du-temps-v14")||localStorage.getItem("atlas-du-temps-v13")||localStorage.getItem("atlas-du-temps-v12")||localStorage.getItem("atlas-du-temps-v11")||localStorage.getItem("atlas-du-temps-v10")||localStorage.getItem("atlas-du-temps-v9")||localStorage.getItem("atlas-du-temps-v8")||localStorage.getItem("atlas-du-temps-v7");if(json){const saved=readBundle(JSON.parse(json));if(!Object.hasOwn(saved.pr,"design"))prefs.design="classic";mergeBundle(saved)}else indexData()}catch{indexData();E("saveWarning").hidden=false}
  setDepth("year",fromU(state.center));
