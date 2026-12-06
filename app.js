@@ -57,7 +57,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.72 du 6 décembre 2026';
+const VERSION_APPLI = '3.73 du 6 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1343,10 +1343,23 @@ let zoneVies = null, oyVMax = 0;
 function rubanActif() { return !VERTICAL && !reglages.sansRuban && !modeLiens; }
 // Entreprises, journaux, séries, groupes et modèles de voitures : ce qui dure sans être une période de l'histoire ;
 // ils restent dans leur famille
-// Fiches « en cours » qui ne sont pas des périodes (entreprises, journaux, groupes, BD, modèles de voitures,
-// créations d'institutions) : un point à leur création ; leur durée reste écrite dans la fiche.
-const POINT_EN_COURS = new Set(['Grandes entreprises', 'Grands journaux', 'Bandes dessinées', 'Musiciens et groupes', 'Automobile', 'Dessins animés japonais', 'Dessins animés', 'Séries télévisées']);
-function enPoint(f) { return !!f.ec && !f.p && (POINT_EN_COURS.has(f.r) || /^Création /.test(f.n)); }
+// Point ou barre : une barre seulement quand la durée est l'information (guerre, empire, courant, crise, épidémie,
+// règne, migration, personne). Les choses et les créations (entreprises, journaux, groupes, BD, séries, voitures,
+// avions, paquebots, édifices, chantiers, œuvres, livres) sont un point à leur date de début, terminées ou en cours ;
+// leur durée reste écrite dans la fiche.
+const RUBRIQUES_POINT = new Set(['Grandes entreprises', 'Grands journaux', 'Bandes dessinées', 'Musiciens et groupes',
+  'Automobile', 'Dessins animés japonais', 'Dessins animés', 'Séries télévisées', 'Avions civils', 'Avions militaires',
+  'Bateaux de croisière', 'Cathédrales et édifices religieux', 'Monuments et chantiers', 'Châteaux célèbres',
+  'Chefs-d\'œuvre de la peinture', 'Chefs-d\'œuvre de la sculpture', 'Grands livres', 'Mythes et épopées', 'Grands stades',
+  'Montres célèbres', 'Grands musées', 'Jardins célèbres', 'Meubles iconiques', 'Objets design']);
+// Événements à garder en barre dans ces rubriques (affaire, voyage, arrêt) et choses isolées dans d'autres rubriques
+const BARRE_GARDEE = new Set([681, 1241, 1240, 1047, 1010]);
+const POINT_SEUL = new Set([4324, 8721, 19227, 19044, 9608]); // Minitel, station Mir, Transsibérien, forage de Kola, Qingming
+function enPoint(f) {
+  if (f.p || f.b == null || f.b <= f.a) return false;
+  if (f.k && BARRE_GARDEE.has(f.k)) return false;
+  return RUBRIQUES_POINT.has(f.r) || (f.k && POINT_SEUL.has(f.k)) || (!!f.ec && /^Création /.test(f.n));
+}
 function finT(f) { return enPoint(f) ? null : f.b; }
 const HORS_RUBAN = new Set(['Grandes entreprises', 'Grands journaux', 'Bandes dessinées', 'Musiciens et groupes', 'Automobile']);
 function estLongue(f) { return !f.p && !enPoint(f) && f.b != null && f.b - f.a >= DUREE_LONGUE && !HORS_RUBAN.has(f.r); }
