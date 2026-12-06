@@ -89,7 +89,7 @@ function group(list,key,title,period){const limit=state.expanded[key];const visi
 function renderTimeline(){
  const [events,periods]=filterLists();E("visibleCount").textContent=(events.length+periods.length)+" éléments";E("timeline").innerHTML=group(events,"events","Faits datés et créations",false)+group(periods,"periods","Vies et périodes",true);
  E("yearNum").value=state.year;const range=E("year");if(!range.min||state.year<Number(range.min)||state.year>Number(range.max)){range.min=Math.max(-65000,state.year-100*state.half);range.max=Math.min(2026,state.year+100*state.half)}range.value=state.year;
- E("ticks").innerHTML='<span>'+state.year-state.half+'</span><span>'+state.year+'</span><span>'+(state.year+state.half)+'</span>';
+ E("ticks").innerHTML='<span>'+(state.year-state.half)+'</span><span>'+state.year+'</span><span>'+(state.year+state.half)+'</span>';
  E("track").querySelectorAll(".marker").forEach(x=>x.remove());const bins=new Map();for(const f of events){const bin=Math.min(49,Math.floor((f.a-(state.year-state.half))/(2*state.half)*50));const old=bins.get(bin);if(!old||f.k===state.selected||(old.k!==state.selected&&f.i>old.i))bins.set(bin,f)};[...bins.values()].forEach(f=>{const el=document.createElement("button");el.className="marker "+(f.k===state.selected?"selected":"");el.style.setProperty("--color",fam(f)[1]);el.style.left=((f.a-(state.year-state.half))/(2*state.half)*100)+"%";el.title=f.n;el.setAttribute("aria-label",f.n);el.dataset.id=f.k;E("track").append(el)});
  E("presets").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.year)===state.year)));
 }
