@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Frise universelle · Atlas V18.16 — Atlas chronologique</title>
+<title>Frise universelle · Atlas V18.16.1 — Atlas chronologique</title>
 <style>
 :root{
  --atlas-paper:#ffffff;
@@ -663,7 +663,7 @@ body #termConfigButton{color:var(--atlas-blue);border:0;background:transparent;m
 .date-advanced>summary,#filters .filter-display>summary{min-height:44px;padding:12px 0;font:650 14px/20px system-ui;cursor:pointer}
 #controlPanel[data-mode=themes] #filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
 #filters>.filter-display,#filters>#activeFilters,#filters>#pinnedShelf{grid-column:1/-1}
-#filters>label:has(#country){grid-column:2;grid-row:auto}
+#filters>label{min-width:0}#filters>label:has(#country){grid-column:auto}
 #filters>.filter-display{order:2;border-block:1px solid var(--atlas-rule)}
 #filters>.filter-display>div{display:grid;gap:6px;padding:4px 0 8px}
 #filters>button{order:3;min-height:44px}
@@ -710,7 +710,7 @@ body.reading-links :is(.context-strip,.ruler,.dock,#timelinePanes,#foldPanel,#li
 </style>
 </head>
 <body>
-<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.16<span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button type="button" id="refreshAtlas" aria-label="Actualiser la frise" title="Actualiser la frise"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M20 10a8 8 0 1 0 .1 4"/></svg><span>Actualiser</span></button><details class="atlas-pop" id="atlasMenu"><summary>Menu</summary><div class="atlas-pop-body"><button id="artistsBtn">Artistes et œuvres</button><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button id="helpBtn" aria-label="Ouvrir l’aide">Aide</button></div></details></div></div></header>
+<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.16.1<span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button type="button" id="refreshAtlas" aria-label="Actualiser la frise" title="Actualiser la frise"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M20 10a8 8 0 1 0 .1 4"/></svg><span>Actualiser</span></button><details class="atlas-pop" id="atlasMenu"><summary>Menu</summary><div class="atlas-pop-body"><button id="artistsBtn">Artistes et œuvres</button><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button id="helpBtn" aria-label="Ouvrir l’aide">Aide</button></div></details></div></div></header>
 <div class="ruler" id="ruler"><div class="ruler-inner" id="rulerInner"></div></div>
 <div class="context-strip"><button id="quickPrev" aria-label="Reculer dans le temps">‹</button><button class="edition-range" id="editionRange" title="Choisir une époque" aria-label="Choisir une époque"></button><button id="quickNext" aria-label="Avancer dans le temps">›</button><details id="zoomMenu" class="atlas-pop"><summary id="zoomLabel">Zoom · Année</summary><div class="quick-time"><label class="depth-field"><span>Zoom</span><select aria-label="Profondeur temporelle" id="depthSelect"><option value="">Vue libre</option><option value="millennium">Millénaire</option><option value="century">Siècle</option><option value="decade">Décennie</option><option value="year" selected>Année</option><option value="month">Mois</option><option value="week">Semaine</option><option value="day">Jour</option></select></label><span class="quick-sep"></span><button id="quickMinus" aria-label="Dézoomer">−</button><button id="quickPlus" aria-label="Zoomer">+</button></div></details><span id="eraContext">1973</span><span id="densityHint">Explorer les époques</span></div>
 <main>
@@ -718,7 +718,7 @@ body.reading-links :is(.context-strip,.ruler,.dock,#timelinePanes,#foldPanel,#li
 <div class="controls-scroll" id="controlsScroll"><div class="toolbar"><div class="search-wrap"><div class="search-line"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Titre, année, pays, mots-clés…" aria-label="Rechercher dans le catalogue" autocomplete="off"></div><div id="searchResults" hidden>
 <div class="search-summary"><span id="searchCount" role="status" aria-atomic="true"></span><button type="button" id="searchAll" hidden>Voir la liste</button></div>
 <div class="suggest" id="suggest"></div></div></div><div class="seg" aria-label="Orientation"><button data-orientation="h" aria-pressed="true">↔ Horizontal</button><button data-orientation="v" aria-pressed="false">↕ Vertical</button></div><div class="seg" aria-label="Organisation"><button data-layout="mixed" aria-pressed="true">Tout</button><button data-layout="family" aria-pressed="false">Thèmes</button></div><button id="filterToggle" class="filter-button" aria-expanded="false">Filtres ▾</button></div>
-<div class="filters" id="filters" hidden><div id="activeFilters" hidden></div><label>Thématique<select id="family"><option value="">Toutes</option></select></label><label>Pays<select id="country"><option value="">Tous</option></select></label><details class="filter-display"><summary>Affichage des repères</summary><div><label>Densité<select id="density"><option value="0" selected>Automatique selon le zoom</option><option value="2">Essentiel · 2 lignes</option><option value="4">Normal · 4 lignes</option><option value="7">Détaillé · 7 lignes</option></select></label><label class="check"><input type="checkbox" id="periodVisible" checked> Afficher vies et périodes</label><label class="check"><input type="checkbox" id="existence"> Afficher les durées d’existence</label><label class="check"><input type="checkbox" id="filterPeople" data-pref="people"> Masquer les personnes</label></div></details><button id="clearFilters">Effacer les filtres</button><button id="applyThemes" class="primary">Afficher la frise</button></div>
+<div class="filters" id="filters" hidden><div id="activeFilters" hidden></div><label>Thématique<select id="family"><option value="">Toutes</option></select></label><label>Sous-thématique<select id="subjectFilter"></select></label><label>Nature de la fiche<select id="natureFilter"></select></label><label>Parcours<select id="collectionFilter"></select></label><label>Pays<select id="country"><option value="">Tous</option></select></label><details class="filter-display"><summary>Affichage des repères</summary><div><label>Densité<select id="density"><option value="0" selected>Automatique selon le zoom</option><option value="2">Essentiel · 2 lignes</option><option value="4">Normal · 4 lignes</option><option value="7">Détaillé · 7 lignes</option></select></label><label class="check"><input type="checkbox" id="periodVisible" checked> Afficher vies et périodes</label><label class="check"><input type="checkbox" id="existence"> Afficher les durées d’existence</label><label class="check"><input type="checkbox" id="filterPeople" data-pref="people"> Masquer les personnes</label></div></details><button id="clearFilters">Effacer les filtres</button><button id="applyThemes" class="primary">Afficher la frise</button></div>
 <div class="era-row" id="eras"><div class="date-year"><label for="yearInput">Aller à une année</label><div class="year-entry"><input id="yearInput" type="number" step="1" value="1925" aria-label="Aller à une année"><button id="goYear">Aller</button></div></div><div class="date-shortcuts"><button id="eraBand" title="Résumé de cette époque"></button><button id="undoView" aria-label="Revenir à la vue précédente" title="Vue précédente" hidden>↶ Retour</button><button class="fold-launch" data-action="startFold" aria-controls="foldPanel">Temps plié</button></div><div class="depth-panel"><label>Profondeur temporelle <select aria-label="Profondeur temporelle" id="depthSelectDate"><option value="">Vue libre</option><option value="millennium">Millénaire</option><option value="century">Siècle</option><option value="decade">Décennie</option><option value="year" selected>Année</option><option value="month">Mois</option><option value="week">Semaine</option><option value="day">Jour</option></select></label><button id="quickToday" aria-label="Centrer sur aujourd’hui">Aujourd’hui</button><p id="depthDetail"></p><details id="calendarDetails"><summary>Calendrier de la sélection</summary><strong id="calendarTitle"></strong><p id="calendarKey"></p><div id="calendarStrip"></div><small>La couleur indique la fenêtre affichée. Sélectionne un mois ou un jour. Les semaines commencent le lundi. Les dates anciennes sont situées sur un calendrier grégorien prolongé.</small></details></div><details class="era-catalog"><summary>Grandes époques</summary><div id="eraChoices" aria-label="Époques du catalogue"></div></details><details id="rangeDetails"><summary>Choisir deux années</summary><form id="yearRange"><label>De<input type="number" step="1" id="fromYear" required placeholder="ex. 1914"></label><label>À, incluse<input type="number" step="1" id="toYear" required placeholder="ex. 1918"></label><button type="submit">Afficher</button></form></details></div>
 <details class="date-advanced"><summary>Déplacement et échelle</summary><div class="navtime"><div class="nav-controls"><button id="prev" aria-label="Reculer">‹</button><button id="zoomOut" aria-label="Dézoomer">−</button><button id="zoomIn" aria-label="Zoomer">+</button><button id="next" aria-label="Avancer">›</button><button id="fit" class="fit" aria-label="Voir toute la chronologie">Vue globale</button></div><div class="windowlabel"><strong id="centerLabel">1925</strong><span id="rangeLabel">1915 – 1935</span></div><div class="seg scale-seg" aria-label="Échelle du temps"><button data-scale="linear" aria-pressed="true">Linéaire</button><button data-scale="adaptive" aria-pressed="false">Adaptative</button></div></div></details>
 </div></section>
@@ -768,7 +768,69 @@ const ILLUSTRATIONS = {"4627":{"data":"data:image/webp;base64,UklGRmQCAgBXRUJQVl
 const E=id=>document.getElementById(id);
 const esc=x=>String(x??"").replace(/[&<>"']/g,z=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[z]));
 const norm=x=>String(x??"").normalize("NFD").replace(/\p{Diacritic}/gu,"").toLowerCase();
-const FAMILY={rep:["Repères","#627884"],pol:["Pouvoir","#2466bc"],sci:["Sciences","#168c7b"],tec:["Techniques","#7964c2"],art:["Arts","#cc3a78"],let:["Lettres et musique","#ad770c"],exp:["Explorations","#29925b"],con:["Conflits","#c8453f"],quo:["Vie quotidienne","#94634b"],spo:["Sports","#d77729"],reg:["Règnes et mandats","#866125"]};
+const OLD_FAMILY={rep:["Repères","#627884"],pol:["Pouvoir","#2466bc"],sci:["Sciences","#168c7b"],tec:["Techniques","#7964c2"],art:["Arts","#cc3a78"],let:["Lettres et musique","#ad770c"],exp:["Explorations","#29925b"],con:["Conflits","#c8453f"],quo:["Vie quotidienne","#94634b"],spo:["Sports","#d77729"],reg:["Règnes et mandats","#866125"]};
+const FAMILY={"institutions":["Politique et institutions","#2466bc"],"guerres":["Guerres et résistances","#c8453f"],"societes":["Sociétés, droits et quotidien","#94634b"],"economie":["Économie et travail","#966000"],"croyances":["Croyances et idées","#82569f"],"sciences":["Sciences, santé et nature","#168c7b"],"techniques":["Techniques et transports","#7964c2"],"territoires":["Territoires et explorations","#29925b"],"visuels":["Arts visuels et design","#ba3368"],"architecture":["Architecture et urbanisme","#4b7093"],"litterature":["Littérature et médias","#856324"],"spectacle":["Musique et spectacle vivant","#ab4352"],"cinema":["Cinéma et séries","#674d96"],"sports":["Sports et jeux","#b45c15"]};
+const SUBJECT_BY_COLLECTION={"Grandes figures politiques":["institutions","Vie politique"],"Grands discours":["institutions","Vie politique"],"Rois, reines et empereurs":["institutions","Monarchies et dynasties"],"Grands empires et dynasties":["institutions","Monarchies et dynasties"],"Favorites et salonnières":["institutions","Monarchies et dynasties"],"Premiers ministres français":["institutions","Gouvernements et présidences"],"Présidents américains":["institutions","Gouvernements et présidences"],"Présidents français":["institutions","Gouvernements et présidences"],"Crises politiques":["institutions","Révolutions et crises politiques"],"Révolutions":["institutions","Révolutions et crises politiques"],"Grands sommets internationaux":["institutions","Diplomatie et traités"],"Grands traités":["institutions","Diplomatie et traités"],"Chefs de guerre":["guerres","Guerres et campagnes"],"Guerres":["guerres","Guerres et campagnes"],"Batailles et grands événements de guerre":["guerres","Guerres et campagnes"],"Assassinats politiques":["guerres","Violences politiques"],"Espions et affaires d'espionnage":["guerres","Renseignement"],"Résistantes et résistants":["guerres","Résistances"],"Procès célèbres":["societes","Justice et procès"],"Droits et libertés":["societes","Droits et libertés"],"Alimentation":["societes","Alimentation"],"Animaux domestiques":["societes","Animaux domestiques"],"Fêtes et traditions":["societes","Coutumes et fêtes"],"Hygiène":["societes","Hygiène"],"Logement":["societes","Habitat et vie domestique"],"Objets du quotidien":["societes","Habitat et vie domestique"],"École et enfance":["societes","Éducation et enfance"],"Dérives sectaires":["societes","Emprise et dérives sectaires"],"Travail":["economie","Travail et mouvements sociaux"],"Mouvements sociaux et grèves":["economie","Travail et mouvements sociaux"],"Grandes entreprises":["economie","Entreprises et industrie"],"Expositions universelles":["economie","Entreprises et industrie"],"Monnaie et économie":["economie","Monnaie, finance et échanges"],"Grandes crises économiques":["economie","Crises économiques"],"Agriculture":["economie","Agriculture et élevage"],"Grandes religions":["croyances","Religions et pratiques"],"Papes":["croyances","Religions et pratiques"],"Philosophes":["croyances","Philosophie"],"Mythes et épopées":["croyances","Mythes et légendes"],"Légendes et mystères":["croyances","Mythes et légendes"],"Astronomie":["sciences","Astronomie"],"Biologie et évolution":["sciences","Biologie et évolution"],"Chimie":["sciences","Chimie"],"Grandes épidémies":["sciences","Épidémies et santé publique"],"Mathématiques":["sciences","Mathématiques"],"Médecine":["sciences","Médecine"],"Mesure du temps":["sciences","Mesure du temps"],"Physique":["sciences","Physique"],"Physiciens":["sciences","Physique"],"Savantes et savants":["sciences","Histoire des sciences"],"Sciences de la Terre":["sciences","Terre et environnement"],"Catastrophes naturelles":["sciences","Terre et environnement"],"Informatique":["techniques","Informatique"],"Automobile":["techniques","Automobile"],"Belles voitures":["techniques","Automobile"],"Aviation":["techniques","Aviation"],"Avions civils":["techniques","Aviation"],"Avions militaires":["techniques","Aviation"],"Bateaux de croisière":["techniques","Navigation"],"Chemin de fer":["techniques","Chemins de fer"],"Ingénieurs":["techniques","Inventions et ingénierie"],"Inventeurs":["techniques","Inventions et ingénierie"],"Inventions":["techniques","Inventions et ingénierie"],"Montres célèbres":["techniques","Horlogerie"],"Métaux et matériaux":["techniques","Matériaux"],"Télécommunications":["techniques","Télécommunications"],"Énergie":["techniques","Énergie"],"Aventuriers":["territoires","Voyages et expéditions"],"Explorateurs":["territoires","Voyages et expéditions"],"Pirates et corsaires":["territoires","Navigation et mondes maritimes"],"Conquête spatiale":["territoires","Exploration spatiale"],"Grandes migrations et exodes":["territoires","Migrations et peuplements"],"Arts décoratifs":["visuels","Design et arts décoratifs"],"Meubles iconiques":["visuels","Design et arts décoratifs"],"Objets design":["visuels","Design et arts décoratifs"],"Chefs-d'œuvre de la peinture":["visuels","Peinture"],"Peintures des collections":["visuels","Peinture"],"Peintres":["visuels","Peinture"],"Courants de peinture":["visuels","Peinture"],"Chefs-d'œuvre de la sculpture":["visuels","Sculpture"],"Sculpteurs":["visuels","Sculpture"],"Dessinateurs":["visuels","Dessin, estampe et illustration"],"Courants de mode":["visuels","Mode"],"Stylistes":["visuels","Mode"],"Photographes":["visuels","Photographie"],"Grandes expositions d'art":["visuels","Musées et expositions"],"Grands musées":["visuels","Musées et expositions"],"Architectes":["architecture","Conception et styles architecturaux"],"Courants d'architecture":["architecture","Conception et styles architecturaux"],"Dessins et projets d’architecture":["architecture","Conception et styles architecturaux"],"Châteaux célèbres":["architecture","Bâtiments et monuments"],"Monuments et chantiers":["architecture","Bâtiments et monuments"],"Cathédrales et édifices religieux":["architecture","Bâtiments et monuments"],"Jardins célèbres":["architecture","Jardins et paysage"],"Fondation des villes":["architecture","Villes et urbanisme"],"Grands livres":["litterature","Livres et littérature"],"Écrivains":["litterature","Livres et littérature"],"Bandes dessinées":["litterature","Bande dessinée"],"Littérature jeunesse":["litterature","Littérature jeunesse"],"Poètes":["litterature","Poésie"],"Grands journaux":["litterature","Presse et journalisme"],"Chefs d'orchestre et orchestres":["spectacle","Musique"],"Compositeurs":["spectacle","Musique"],"Courants musicaux":["spectacle","Musique"],"Musiciens et groupes":["spectacle","Musique"],"Chanteuses et chanteurs":["spectacle","Musique"],"Grandes chansons françaises":["spectacle","Musique"],"Grandes chansons du monde":["spectacle","Musique"],"Grands festivals":["spectacle","Musique"],"Opéras et ballets":["spectacle","Opéra"],"Comédies musicales":["spectacle","Comédie musicale"],"Pièces de théâtre":["spectacle","Théâtre"],"Danse et chorégraphes":["spectacle","Danse"],"Cirque et funambules":["spectacle","Cirque"],"Humoristes":["spectacle","Humour"],"Actrices et acteurs":["cinema","Cinéma"],"Cinéastes":["cinema","Cinéma"],"Films américains":["cinema","Cinéma"],"Films français":["cinema","Cinéma"],"James Bond":["cinema","Cinéma"],"Dessins animés":["cinema","Animation"],"Dessins animés japonais":["cinema","Animation"],"Séries télévisées":["cinema","Séries télévisées"],"Jeux et jouets":["sports","Jeux et jouets"],"Jeux Olympiques modernes":["sports","Olympisme"],"Jeux d'Olympie":["sports","Olympisme"],"Grands stades":["sports","Équipements sportifs"],"Sportives et sportifs":["sports","Histoire du sport"],"Athlétisme":["sports","Athlétisme"],"Basket-ball":["sports","Basket-ball"],"Cyclisme":["sports","Cyclisme"],"Football":["sports","Football"],"Rugby":["sports","Rugby"],"Sports mécaniques":["sports","Sports mécaniques"],"Sports nautiques":["sports","Sports nautiques"],"Tennis":["sports","Tennis"],"Bâtiments":["architecture","Bâtiments et monuments"],"Tableaux":["visuels","Peinture"],"Sculptures":["visuels","Sculpture"],"Films":["cinema","Cinéma"],"Albums de jazz":["spectacle","Musique"],"Compositions musicales":["spectacle","Musique"],"Chansons enregistrées":["spectacle","Musique"],"Albums enregistrés":["spectacle","Musique"]};
+const SUBJECT_BY_ID={"10401":["institutions","Monarchies et dynasties"],"10402":["institutions","Monarchies et dynasties"],"10405":["institutions","Monarchies et dynasties"],"10406":["institutions","Monarchies et dynasties"],"10407":["institutions","Monarchies et dynasties"],"10409":["institutions","Monarchies et dynasties"],"10410":["institutions","Monarchies et dynasties"],"15903":["institutions","Monarchies et dynasties"],"15904":["institutions","Monarchies et dynasties"],"11301":["institutions","Monarchies et dynasties"],"11303":["institutions","Monarchies et dynasties"],"11305":["institutions","Monarchies et dynasties"],"11306":["institutions","Monarchies et dynasties"],"11308":["institutions","Monarchies et dynasties"],"11310":["institutions","Monarchies et dynasties"],"11604":["institutions","Monarchies et dynasties"],"11608":["institutions","Monarchies et dynasties"],"10403":["litterature","Poésie"],"10408":["litterature","Poésie"],"10412":["litterature","Livres et littérature"],"10413":["litterature","Livres et littérature"],"10432":["litterature","Livres et littérature"],"4901":["litterature","Livres et littérature"],"4902":["litterature","Livres et littérature"],"13303":["litterature","Livres et littérature"],"13304":["litterature","Livres et littérature"],"13313":["litterature","Livres et littérature"],"10404":["guerres","Résistances"],"10417":["guerres","Résistances"],"10425":["guerres","Résistances"],"10427":["guerres","Résistances"],"10429":["guerres","Résistances"],"10430":["guerres","Résistances"],"11307":["guerres","Résistances"],"15911":["guerres","Résistances"],"3087":["guerres","Résistances"],"10414":["territoires","Voyages et expéditions"],"15801":["territoires","Voyages et expéditions"],"10411":["territoires","Rencontres entre peuples"],"10415":["societes","Droits et libertés"],"10416":["societes","Droits et libertés"],"10418":["societes","Droits et libertés"],"10419":["societes","Droits et libertés"],"10420":["societes","Droits et libertés"],"10422":["societes","Droits et libertés"],"10423":["societes","Droits et libertés"],"10431":["societes","Droits et libertés"],"10433":["societes","Droits et libertés"],"10437":["societes","Droits et libertés"],"10438":["societes","Droits et libertés"],"21826":["societes","Droits et libertés"],"11510":["societes","Droits et libertés"],"11304":["societes","Droits et libertés"],"11319":["societes","Droits et libertés"],"11409":["societes","Droits et libertés"],"11809":["societes","Droits et libertés"],"15814":["societes","Droits et libertés"],"10421":["institutions","Vie politique"],"10428":["institutions","Vie politique"],"10434":["institutions","Vie politique"],"10436":["institutions","Vie politique"],"11311":["institutions","Vie politique"],"11312":["institutions","Vie politique"],"11313":["institutions","Vie politique"],"11316":["institutions","Vie politique"],"11508":["institutions","Vie politique"],"11512":["institutions","Vie politique"],"11513":["institutions","Vie politique"],"11514":["institutions","Vie politique"],"11405":["institutions","Vie politique"],"11419":["institutions","Vie politique"],"16302":["institutions","Vie politique"],"11614":["institutions","Vie politique"],"11619":["institutions","Vie politique"],"11620":["institutions","Vie politique"],"10424":["spectacle","Danse"],"10705":["spectacle","Danse"],"10712":["spectacle","Danse"],"10713":["spectacle","Danse"],"10714":["spectacle","Danse"],"10719":["spectacle","Danse"],"10720":["spectacle","Danse"],"10721":["spectacle","Danse"],"10722":["spectacle","Danse"],"10426":["croyances","Religions et pratiques"],"11601":["croyances","Religions et pratiques"],"11902":["croyances","Religions et pratiques"],"15901":["croyances","Religions et pratiques"],"10435":["sciences","Terre et environnement"],"21955":["societes","Éducation et enfance"],"21962":["societes","Éducation et enfance"],"5213":["sciences","Médecine"],"9801":["economie","Agriculture et élevage"],"9802":["sciences","Histoire des sciences"],"9805":["economie","Entreprises et industrie"],"13312":["spectacle","Musique"],"22047":["spectacle","Musique"],"13702":["spectacle","Théâtre"],"14401":["spectacle","Théâtre"],"21845":["spectacle","Théâtre"],"10724":["spectacle","Comédie musicale"],"13306":["cinema","Cinéma"],"13307":["cinema","Cinéma"],"13309":["cinema","Cinéma"],"13310":["cinema","Cinéma"],"13314":["cinema","Cinéma"],"13301":["visuels","Formation artistique et prix"],"13302":["societes","Prix et distinctions"],"13305":["litterature","Presse et journalisme"],"13308":["litterature","Presse et journalisme"],"13311":["sports","Football"],"9601":["visuels","Sculpture"],"9602":["visuels","Sculpture"],"9603":["visuels","Sculpture"],"9609":["visuels","Sculpture"],"9610":["visuels","Sculpture"],"9627":["visuels","Sculpture"],"9605":["visuels","Dessin, estampe et illustration"],"9614":["visuels","Dessin, estampe et illustration"],"9615":["visuels","Dessin, estampe et illustration"],"9604":["visuels","Peinture"],"9606":["visuels","Peinture"],"9607":["visuels","Peinture"],"9608":["visuels","Peinture"],"9611":["visuels","Peinture"],"9612":["visuels","Peinture"],"9613":["visuels","Peinture"],"9616":["visuels","Peinture"],"9617":["visuels","Peinture"],"9618":["visuels","Peinture"],"9619":["visuels","Peinture"],"9620":["visuels","Peinture"],"9621":["visuels","Peinture"],"9622":["visuels","Peinture"],"9623":["visuels","Peinture"],"9624":["visuels","Peinture"],"9626":["visuels","Peinture"],"9628":["visuels","Peinture"],"9629":["visuels","Peinture"],"9625":["visuels","Art contemporain et installations"],"9630":["visuels","Art contemporain et installations"],"16332":["guerres","Persécutions et violences de masse"],"16333":["guerres","Persécutions et violences de masse"],"16334":["guerres","Persécutions et violences de masse"],"3066":["guerres","Persécutions et violences de masse"],"3084":["guerres","Persécutions et violences de masse"],"3097":["guerres","Persécutions et violences de masse"],"3099":["guerres","Persécutions et violences de masse"],"3109":["guerres","Persécutions et violences de masse"],"16304":["guerres","Persécutions et violences de masse"],"15908":["guerres","Persécutions et violences de masse"],"15910":["guerres","Persécutions et violences de masse"],"11320":["guerres","Persécutions et violences de masse"],"16331":["guerres","Persécutions et violences de masse"],"11616":["guerres","Persécutions et violences de masse"],"11408":["guerres","Persécutions et violences de masse"],"3110":["guerres","Violences politiques"],"3112":["guerres","Violences politiques"],"11518":["guerres","Violences politiques"],"15811":["guerres","Violences politiques"],"15813":["guerres","Violences politiques"],"3068":["institutions","Diplomatie et traités"],"3082":["institutions","Diplomatie et traités"],"3083":["institutions","Diplomatie et traités"],"3104":["institutions","Diplomatie et traités"],"3113":["institutions","Diplomatie et traités"],"11602":["institutions","Diplomatie et traités"],"11903":["institutions","Diplomatie et traités"],"11906":["institutions","Diplomatie et traités"],"11907":["institutions","Diplomatie et traités"],"11913":["institutions","Diplomatie et traités"],"11317":["institutions","Diplomatie et traités"],"11321":["institutions","Diplomatie et traités"],"11403":["institutions","Diplomatie et traités"],"11414":["institutions","Diplomatie et traités"],"11701":["institutions","Diplomatie et traités"],"11703":["institutions","Diplomatie et traités"],"11707":["institutions","Diplomatie et traités"],"11714":["institutions","Diplomatie et traités"],"16305":["institutions","Diplomatie et traités"],"11805":["institutions","Diplomatie et traités"],"11808":["institutions","Diplomatie et traités"],"11603":["institutions","Institutions et régimes"],"11606":["institutions","Institutions et régimes"],"11609":["institutions","Institutions et régimes"],"11610":["institutions","Institutions et régimes"],"11611":["institutions","Institutions et régimes"],"11612":["institutions","Institutions et régimes"],"11615":["institutions","Institutions et régimes"],"11617":["institutions","Institutions et régimes"],"11618":["institutions","Institutions et régimes"],"11912":["institutions","Institutions et régimes"],"15906":["institutions","Institutions et régimes"],"11516":["institutions","Institutions et régimes"],"11404":["institutions","Institutions et régimes"],"11413":["institutions","Institutions et régimes"],"11417":["institutions","Institutions et régimes"],"11704":["institutions","Institutions et régimes"],"11705":["institutions","Institutions et régimes"],"11708":["institutions","Institutions et régimes"],"16306":["institutions","Institutions et régimes"],"16309":["institutions","Institutions et régimes"],"11806":["institutions","Institutions et régimes"],"11605":["institutions","Révolutions et crises politiques"],"15907":["institutions","Révolutions et crises politiques"],"11501":["institutions","Révolutions et crises politiques"],"11502":["institutions","Révolutions et crises politiques"],"11505":["institutions","Révolutions et crises politiques"],"11511":["institutions","Révolutions et crises politiques"],"11515":["institutions","Révolutions et crises politiques"],"11517":["institutions","Révolutions et crises politiques"],"11519":["institutions","Révolutions et crises politiques"],"11520":["institutions","Révolutions et crises politiques"],"11402":["institutions","Révolutions et crises politiques"],"11406":["institutions","Révolutions et crises politiques"],"11702":["institutions","Révolutions et crises politiques"],"11712":["institutions","Révolutions et crises politiques"],"11715":["institutions","Révolutions et crises politiques"],"16303":["institutions","Révolutions et crises politiques"],"16307":["institutions","Révolutions et crises politiques"],"15804":["institutions","Révolutions et crises politiques"],"15805":["institutions","Révolutions et crises politiques"],"15812":["institutions","Révolutions et crises politiques"],"11911":["institutions","Révolutions et crises politiques"],"11908":["institutions","Indépendances et souveraineté"],"11909":["institutions","Indépendances et souveraineté"],"15912":["institutions","Indépendances et souveraineté"],"15913":["institutions","Indépendances et souveraineté"],"11314":["institutions","Indépendances et souveraineté"],"11315":["institutions","Indépendances et souveraineté"],"11503":["institutions","Indépendances et souveraineté"],"11504":["institutions","Indépendances et souveraineté"],"11506":["institutions","Indépendances et souveraineté"],"11411":["institutions","Indépendances et souveraineté"],"11412":["institutions","Indépendances et souveraineté"],"11416":["institutions","Indépendances et souveraineté"],"11418":["institutions","Indépendances et souveraineté"],"15803":["institutions","Indépendances et souveraineté"],"15809":["institutions","Indépendances et souveraineté"],"15810":["institutions","Indépendances et souveraineté"],"11810":["institutions","Indépendances et souveraineté"],"11901":["guerres","Guerres et campagnes"],"11904":["guerres","Guerres et campagnes"],"11905":["guerres","Guerres et campagnes"],"15902":["guerres","Guerres et campagnes"],"15905":["guerres","Guerres et campagnes"],"15909":["guerres","Guerres et campagnes"],"11309":["guerres","Guerres et campagnes"],"11318":["guerres","Guerres et campagnes"],"11507":["guerres","Guerres et campagnes"],"11509":["guerres","Guerres et campagnes"],"11401":["guerres","Guerres et campagnes"],"11407":["guerres","Guerres et campagnes"],"11410":["guerres","Guerres et campagnes"],"11710":["guerres","Guerres et campagnes"],"11711":["guerres","Guerres et campagnes"],"11713":["guerres","Guerres et campagnes"],"16301":["guerres","Guerres et campagnes"],"16308":["guerres","Guerres et campagnes"],"15802":["guerres","Guerres et campagnes"],"15806":["guerres","Guerres et campagnes"],"15807":["guerres","Guerres et campagnes"],"11807":["guerres","Armement et essais"],"15808":["guerres","Armement et essais"],"11607":["societes","Justice et procès"],"11613":["economie","Travail et mouvements sociaux"],"11910":["economie","Travail et mouvements sociaux"],"11622":["economie","Monnaie, finance et échanges"],"11706":["economie","Entreprises et industrie"],"11709":["economie","Entreprises et industrie"],"11415":["economie","Entreprises et industrie"],"11801":["territoires","Migrations et peuplements"],"11802":["territoires","Migrations et peuplements"],"11804":["territoires","Migrations et peuplements"],"11302":["architecture","Villes et urbanisme"],"5516":["architecture","Villes et urbanisme"],"23044":["architecture","Villes et urbanisme"],"337":["architecture","Ponts et grands ouvrages"],"346":["architecture","Ponts et grands ouvrages"],"353":["architecture","Ponts et grands ouvrages"],"355":["architecture","Ponts et grands ouvrages"],"358":["architecture","Ponts et grands ouvrages"],"361":["architecture","Ponts et grands ouvrages"],"366":["architecture","Ponts et grands ouvrages"],"367":["architecture","Ponts et grands ouvrages"],"374":["architecture","Ponts et grands ouvrages"],"375":["architecture","Ponts et grands ouvrages"],"378":["architecture","Ponts et grands ouvrages"],"381":["architecture","Ponts et grands ouvrages"],"357":["visuels","Sculpture"],"362":["visuels","Sculpture"],"363":["visuels","Sculpture"],"380":["visuels","Sculpture"],"22069":["visuels","Sculpture"]};
+const defaultSubjectFamily={rep:"territoires",pol:"institutions",reg:"institutions",exp:"territoires",con:"guerres",quo:"societes",tec:"techniques",sci:"sciences",art:"visuels",let:"litterature",spo:"sports"};
+const workCollections=new Set(["Chefs-d'œuvre de la peinture","Peintures des collections","Chefs-d'œuvre de la sculpture","Tableaux","Sculptures","Dessins et projets d’architecture","Bâtiments","Compositions musicales","Chansons enregistrées","Albums de jazz","Albums enregistrés","Dessins animés","Dessins animés japonais","Séries télévisées","Littérature jeunesse","Opéras et ballets","Monuments et chantiers","Cathédrales et édifices religieux","Châteaux célèbres","Films","Films américains","Films français","Grands livres","Bandes dessinées","Grandes chansons françaises","Grandes chansons du monde","Pièces de théâtre","Comédies musicales"]);
+const facetData={subjects:new Map(),collections:new Set(),natures:new Set(),revision:0};
+function classifyRecord(raw){
+ if(Object.hasOwn(FAMILY,raw.f))return [raw.f,raw.r||"Personnel"];
+ if(raw.term||raw.f==="reg")return ["institutions","Règnes et mandats"];
+ return SUBJECT_BY_ID[raw.k]||SUBJECT_BY_COLLECTION[raw.r]||[defaultSubjectFamily[raw.f]||"societes",raw.r||"Personnel"];
+}
+function recordNature(f,chronology){
+ if(f.term)return "Règnes et mandats";
+ if(chronology==="life"||f.p||f.collection==="Architectes")return "Personnes";
+ if([599,613,1370,5001,10119,10124,10125,10711,10719].includes(f.k))return "Événements et autres repères";
+ if(f.k===10103)return "Œuvres";
+ if(f.collection==="Courants de peinture"&&f.k!==5401&&f.k!==5402||f.collection==="Courants d'architecture"&&f.k!==5516||f.collection==="Courants musicaux")return "Styles et courants";
+ if(f.collection==="James Bond"||[5401,5402].includes(f.k))return "Œuvres";
+ if(workCollections.has(f.collection)&&!/^Première séance|^(?:Création|Fondation|Naissance) (?:de|du|des|d[’'])/.test(f.n))return "Œuvres";
+ if(chronology==="period")return "Périodes";
+ if(chronology==="creation")return "Créations";
+ return "Événements et autres repères";
+}
+function inCollection(f,value){if(value==="role0"||value==="role1")return !!f.term&&f.roles.includes(Number(value.slice(-1)));return !value||(value.startsWith("@")?f.oldFamily===value.slice(1):f.collection===value)}
+function collectionLabel(value){if(value==="role0")return "Chefs d’État";if(value==="role1")return "Chefs de gouvernement";return value?.startsWith("@")?(OLD_FAMILY[value.slice(1)]?.[0]||""):value||""}
+function pinLabel(family,sub){return family==="legacy"?collectionLabel(sub):sub||FAMILY[family][0]}
+function facetMatches(f){return (!prefs.nature||prefs.nature===f.nature)&&inCollection(f,prefs.collection)&&(!prefs.legacyHidden||!prefs.legacyHidden.split(",").includes(f.oldFamily))}
+function termsSelected(){return prefs.sub==="Règnes et mandats"||prefs.nature==="Règnes et mandats"||["role0","role1","@reg","Chefs de gouvernement","Chefs d’État"].includes(prefs.collection)}
+function sortedFrench(values){return [...values].sort((a,b)=>a.localeCompare(b,"fr"))}
+function buildFacetOptions(){
+ facetData.subjects.clear();facetData.collections.clear();facetData.natures.clear();
+ facetData.subjects.set("",new Set());
+ for(const f of ALL){
+  if(!facetData.subjects.has(f.f))facetData.subjects.set(f.f,new Set());
+  facetData.subjects.get(f.f).add(f.r);facetData.subjects.get("").add(f.r);
+  if(f.collection)facetData.collections.add(f.collection);
+  facetData.natures.add(f.nature);
+ }
+ facetData.revision++;
+ const options=(values)=>values.map(v=>opt(v,v,"")).join("");
+ E("natureFilter").innerHTML=opt("","Toutes","")+options(sortedFrench(facetData.natures));
+ E("collectionFilter").innerHTML=opt("","Tous","")+'<optgroup label="Fonctions politiques"><option value="role0">Chefs d’État (y compris les cumuls)</option><option value="role1">Chefs de gouvernement (y compris les cumuls)</option></optgroup><optgroup label="Collections">'+options(sortedFrench(facetData.collections))+'</optgroup><optgroup label="Anciennes thématiques">'+Object.entries(OLD_FAMILY).map(([k,x])=>opt("@"+k,x[0],"")).join("")+'</optgroup>';
+}
+function syncFacetControls(){
+ const sel=E("subjectFilter"),key=state.family+":"+facetData.revision;
+ if(sel.dataset.key!==key){
+  sel.innerHTML=opt("","Toutes","")+sortedFrench(facetData.subjects.get(state.family)||[]).map(v=>opt(v,v,"")).join("");
+  sel.dataset.key=key;
+ }
+ sel.value=prefs.sub;E("natureFilter").value=prefs.nature;E("collectionFilter").value=prefs.collection;
+}
+function installFacetControls(){
+ for(const [id,key] of [["subjectFilter","sub"],["natureFilter","nature"],["collectionFilter","collection"]]){
+  E(id).addEventListener("change",e=>{
+   remember();prefs[key]=e.target.value;state.focusId=null;
+   if(prefs.nature==="Personnes")prefs.people=false;
+   if(key==="nature"&&prefs.nature==="Personnes"){state.periodVisible=true;state.periodOpen=true;syncFields()}
+   schedule();persist();
+  });
+ }
+}
+
 const REL={
  enregistre:["a enregistré","a été enregistré par"],
  catalogueMusee:["figure au catalogue de","répertorie dans son catalogue"],
@@ -787,7 +849,7 @@ const REL={
  cree:["a créé","a été créé par"],courant:["est associé à","est associé à"],episode:["est un épisode de","comprend"],fin:["met fin à","se termine par"],debut:["déclenche","est déclenché par"],conserve:["est conservé dans","conserve"],bati:["a fait bâtir","a été bâti sur ordre de"],influence:["a influencé","a été influencé par"],maitre:["a enseigné à","a été l’élève de"],rival:["est en rivalité avec","est en rivalité avec"],lie:["est en lien avec","est en lien avec"]};
 const CONTINENTS={"Europe":"AL AT BA BE BG BY CH CZ DE DK EE ES EU FI FR GB GR HR HU IE IS IT LT LU LV MC ME MK MT NL NO PL PT RO RS SE SI UA VA","Afrique":"AO BF BJ CD CI CM CV DZ EG ET GA GH GN GW KE LR LY MA ML MZ NA NE NG RW SN TN TZ UG ZA ZM ZW","Asie":"AE AF AM AZ BD BH CN CY GE ID IL IN IQ IR JO JP KH KP KR KW KZ LB LK MM MN MY NP PH PK PS QA SA SG SY TH TW UZ VN YE","Amérique du Nord":"CA CU GT HT JM MX NI PA SV US","Amérique du Sud":"AR BO BR CL CO GY PE UY VE","Océanie":"AU FJ MH NC NZ PF PG SB WS","Europe / Asie":"RU TR"};
 const EXIST=new Set(["Grandes entreprises","Grands journaux","Musiciens et groupes","Bandes dessinées","Dessins animés japonais","Automobile","Belles voitures","Inventions","Avions civils","Avions militaires","Bateaux de croisière","Montres célèbres","Grands livres","Chefs-d'œuvre de la peinture","Chefs-d’œuvre de la peinture"]);
-const F=f=>FAMILY[f.f]||FAMILY.rep;
+const F=f=>FAMILY[f.f]||FAMILY.societes;
 function kind(f){if(f.p)return "life";if((EXIST.has(f.r)||/^(Création|Fondation|Naissance|Lancement) (de|du|des|d[’'])/.test(f.n))&&(f.ec||f.b!=null))return "creation";return f.ec||(f.b!=null&&f.b>f.a)?"period":"point";}
 const nowYear=2026+339/365; // catalogue daté du 6 décembre 2026 ; pas de données nouvelles supposées
 const ALL=[],LOOK=new Map(),LINKS=[],ADJ=new Map();
@@ -928,7 +990,7 @@ function startPrecision(raw){
  return m[1]?"day":"month";
 }
 function renderCalendarStrip(){
- const host=E("calendarStrip"),windowKey=JSON.stringify([state.center,state.span,state.scale,depthAnchor(),calendarRevision,state.family,state.country,prefs.hiddenFamilies,prefs.sub,prefs.region,prefs.people]);
+ const host=E("calendarStrip"),windowKey=JSON.stringify([state.center,state.span,state.scale,depthAnchor(),calendarRevision,state.family,state.country,prefs.hiddenFamilies,prefs.sub,prefs.region,prefs.people,prefs.nature,prefs.collection,prefs.legacyHidden]);
  if(host.dataset.window===windowKey)return;host.dataset.window=windowKey;
  const anchor=depthAnchor(),d=toCalendar(anchor),y=d.getUTCFullYear(),m=d.getUTCMonth(),b=bounds(),span=axisYear(b.hi)-axisYear(b.lo);
  const cells=[];let title;
@@ -986,7 +1048,7 @@ function setCenter(year){if(!Number.isFinite(year))return;state.center=toU(clamp
 function zoom(factor,fraction=.5){const a=state.center-state.span/2,anchor=a+state.span*fraction,[l,h]=limits();state.span=clamp(state.span*factor,minimumSpan(),h-l);state.center=anchor+state.span*(.5-fraction);normalizeView();schedule();}
 function pan(fraction){state.center+=state.span*fraction;normalizeView();schedule();}
 function switchScale(s){if(s===state.scale)return;const b=bounds();state.scale=s;const left=toU(b.lo),right=toU(b.hi);state.span=right-left;state.center=(left+right)/2;normalizeView();schedule();}
-function matches(f){return !familyKeys(prefs.hiddenFamilies).includes(f.f)&&(!prefs.sub||f.r===prefs.sub)&&(!prefs.region||regions(f).includes(prefs.region))&&(!prefs.people||f.kind!=="life")&&(!state.family||f.f===state.family)&&(!state.country||f.countries.includes(state.country));}
+function matches(f){return facetMatches(f)&& !familyKeys(prefs.hiddenFamilies).includes(f.f)&&(!prefs.sub||f.r===prefs.sub)&&(!prefs.region||regions(f).includes(prefs.region))&&(!prefs.people||f.nature!=="Personnes")&&(!state.family||f.f===state.family)&&(!state.country||f.countries.includes(state.country));}
 function lower(arr,y){let l=0,r=arr.length;while(l<r){const m=(l+r)>>1;if(arr[m].a<y)l=m+1;else r=m;}return l;}
 function impreciseInWindow(f,b){
  const label=f.at||"",y=Math.floor(f.a);
@@ -1000,7 +1062,7 @@ function impreciseInWindow(f,b){
 }
 const ordinaryIntervals=[], mandateIntervals=[];
 function eventOnTimeline(f){
- return f.term?state.family==="reg":f.kind==="point"||f.kind==="creation"||(f.kind==="life"&&end(f)==null);
+ return f.term?termsSelected():f.kind==="point"||f.kind==="creation"||(f.kind==="life"&&end(f)==null);
 }
 function collect(){const {lo,hi}=bounds(),ev=[],per=[];for(let i=lower(ALL,lo);i<ALL.length&&ALL[i].a<=hi;i++){const f=ALL[i];if(eventOnTimeline(f)&&matches(f))ev.push(f);}
  const fine=axisYear(hi)-axisYear(lo)<=.12,uncertain=[];
@@ -1010,7 +1072,7 @@ function collect(){const {lo,hi}=bounds(),ev=[],per=[];for(let i=lower(ALL,lo);i
   }
   const ids=new Set(uncertain.map(f=>f.k));for(let i=ev.length-1;i>=0;i--)if(ids.has(ev[i].k))ev.splice(i,1);
  }
- for(const f of (state.family==="reg"?mandateIntervals:ordinaryIntervals)){
+ for(const f of (termsSelected()?mandateIntervals:ordinaryIntervals)){
   if(f.a>hi)break;
   if(end(f)>=lo&&(f.kind!=="creation"||state.existence)&&matches(f))per.push(f);
  }
@@ -1046,7 +1108,7 @@ let measureCtx=null;try{measureCtx=document.createElement("canvas").getContext("
 function titleWidth(t,weight=650,size=13){if(measureCtx){measureCtx.font=weight+" "+size+"px system-ui, sans-serif";return measureCtx.measureText(t).width;}return [...String(t)].length*size*.54;}
 function focalIds(){if(state.focusId==null)return null;return new Set([state.focusId,...(ADJ.get(state.focusId)||[]).map(x=>x.f.k)]);}
 function compactDate(f){const t=f.at||fmtYear(f.a);return t.replace(/^(\d{1,2}(?:er)? )?(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) /i,(_,d,m)=>({janvier:"janv.",février:"févr.",mars:"mars",avril:"avr.",mai:"mai",juin:"juin",juillet:"juil.",août:"août",septembre:"sept.",octobre:"oct.",novembre:"nov.",décembre:"déc."}[m.toLowerCase()]||m)+" ");}
-const PICTOS={rep:"◆",pol:"⚑",sci:"✳",tec:"⚙",art:"◈",let:"♫",exp:"✦",con:"◇",quo:"●",spo:"◎"};
+const PICTOS={institutions:"⚑",guerres:"◇",societes:"●",economie:"◉",croyances:"✧",sciences:"✳",techniques:"⚙",territoires:"✦",visuels:"◈",architecture:"▥",litterature:"▤",spectacle:"♫",cinema:"▣",sports:"◎",rep:"◆",pol:"⚑",sci:"✳",tec:"⚙",art:"◈",let:"♫",exp:"✦",con:"◇",quo:"●",spo:"◎"};
 function autoRows(count,w){if(state.density)return state.layout==="mixed"?Math.min(24,state.density*3):state.density;const span=bounds().hi-bounds().lo,wide=w>=700,base=span>500?2:span>90?3:span>15?4:span>3?5:6;return Math.max(1,Math.min(count, state.layout==="mixed"?Math.min(18,base*(wide?3:2)):base+(wide?1:0)+(state.family?2:0)));}
 function timelineMeta(f,w){const span=bounds().hi-bounds().lo,icon=PICTOS[f.f]||"◆";let date=span<2?f.at||fmtYear(f.a):span<=40?compactDate(f):f.at&&(/vers|env|siècle|millénaire/i.test(f.at))?f.at:fmtYear(Math.floor(f.a));let flagText=span<=30&&f.countries.length?f.countries.slice(0,w>=700?2:1).map(flag).join(""):"";return {date:prefs.dates?date:"",flagText:prefs.flags?flagText:"",icon:prefs.icons?icon:""};}
 function packLabels(items,w,rows,pad=8,focus=focalIds()){
@@ -1491,7 +1553,7 @@ function restoreDrawer(v){
 function remember(){
  armBack();
  const panel=E("controlPanel");
- visits.push({view:snapshot(),filters:{region:prefs.region,sub:prefs.sub,people:prefs.people,hiddenFamilies:prefs.hiddenFamilies},focus:state.focusId,fold:state.fold?{...state.fold}:null,
+ visits.push({view:snapshot(),filters:{region:prefs.region,sub:prefs.sub,nature:prefs.nature,collection:prefs.collection,legacyHidden:prefs.legacyHidden,people:prefs.people,hiddenFamilies:prefs.hiddenFamilies},focus:state.focusId,fold:state.fold?{...state.fold}:null,
  linkScroll:E("linkScroll").scrollTop,selected:state.selected,page:state.themePage,plot:E("eventPlot").scrollTop,panel:panel.hidden?null:panel.dataset.mode,
  query:E("search").value,searchScroll:E("controlsScroll").scrollTop,drawer:captureDrawer(),history:state.history.slice()});
  if(visits.length>35)visits.shift();
@@ -1682,7 +1744,7 @@ function dismissDrawer(){
 }
 
 let revealPlotId=null;
-function focusCard(id){const f=LOOK.get(id);if(!f)return;state.focusId=null;revealPlotId=id;state.selected=id;if(!matches(f)){prefs.hiddenFamilies="";prefs.region="";prefs.sub="";prefs.people=false;state.family="";state.country="";E("family").value="";E("country").value="";}if(f.kind==="life"||f.kind==="period"){state.periodVisible=true;state.periodOpen=true;E("periodVisible").checked=true;}let width=axisYear(bounds().hi)-axisYear(bounds().lo);const duration=f.kind==="life"||f.kind==="period"?Math.max(0,axisYear(end(f)??f.a)-axisYear(f.a)):0;if(duration>0&&duration>width*1.3)setWindow(historicYear(axisYear(f.a)+duration/2),Math.max(20,duration*1.15));else setWindow(f.a,Math.min(Math.max(width,1),f.a<1000?500:100));}
+function focusCard(id){const f=LOOK.get(id);if(!f)return;state.focusId=null;revealPlotId=id;state.selected=id;if(!matches(f)){prefs.hiddenFamilies="";prefs.region="";prefs.sub="";prefs.nature="";prefs.collection="";prefs.legacyHidden="";prefs.people=false;state.family="";state.country="";E("family").value="";E("country").value="";}if(f.kind==="life"||f.kind==="period"){state.periodVisible=true;state.periodOpen=true;E("periodVisible").checked=true;}let width=axisYear(bounds().hi)-axisYear(bounds().lo);const duration=f.kind==="life"||f.kind==="period"?Math.max(0,axisYear(end(f)??f.a)-axisYear(f.a)):0;if(duration>0&&duration>width*1.3)setWindow(historicYear(axisYear(f.a)+duration/2),Math.max(20,duration*1.15));else setWindow(f.a,Math.min(Math.max(width,1),f.a<1000?500:100));}
 function setFilter(id,value){if(id==="family")prefs.sub="";state[id]=value;E(id).value=value;schedule();}
 function updateSuggestions(){
  const query=E("search").value.trim(),results=E("searchResults"),box=E("suggest");
@@ -1756,6 +1818,7 @@ E("search").closest(".search-wrap").addEventListener("keydown",e=>{
  (next<0?input:rows[next]).focus();
 });
 E("density").addEventListener("change",e=>{state.density=Number(e.target.value);schedule();});
+installFacetControls();
 E("family").addEventListener("change",e=>setFilter("family",e.target.value));E("country").addEventListener("change",e=>setFilter("country",e.target.value));
 E("existence").addEventListener("change",e=>{state.existence=e.target.checked;schedule();});E("periodVisible").addEventListener("change",e=>{state.periodVisible=e.target.checked;schedule();});
 E("yearInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();goToYear();}});
@@ -1783,7 +1846,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!e.t
  case "focusLinks":if(state.view?.id){remember();state.focusId=state.view.id;closeControls();closeDrawer();render();E("linkViewTitle").focus({preventScroll:true})}break;
  case "clearFocus":state.focusId=null;render();E("editionRange").focus({preventScroll:true});break;
  case "filterToggle":E("filters").hidden=!E("filters").hidden;b.setAttribute("aria-expanded",String(!E("filters").hidden));break;
- case "clearFilters":prefs.hiddenFamilies="";prefs.region="";prefs.sub="";prefs.people=false;state.family="";state.country="";state.existence=false;state.periodVisible=true;E("family").value="";E("country").value="";E("existence").checked=false;E("periodVisible").checked=true;schedule();break;
+ case "clearFilters":prefs.hiddenFamilies="";prefs.region="";prefs.sub="";prefs.nature="";prefs.collection="";prefs.legacyHidden="";prefs.people=false;state.family="";state.country="";state.existence=false;state.periodVisible=true;E("family").value="";E("country").value="";E("existence").checked=false;E("periodVisible").checked=true;schedule();break;
  case "prev":stepTime(-1);break;case "next":stepTime(1);break;case "zoomOut":zoom(1.55);break;case "zoomIn":zoom(.62);break;
  case "fit":{remember();closeControls();const [a,z]=limits();state.center=(a+z)/2;state.span=z-a;normalizeView();schedule();break;}
  case "goYear":goToYear();break;
@@ -1813,7 +1876,7 @@ E("country").innerHTML='<option value="">Tous</option>'+countryCodes.map(c=>'<op
 E("legend").innerHTML='<span><b>Couleurs :</b></span>'+Object.entries(FAMILY).map(([k,v])=>'<button data-legend="'+k+'" aria-pressed="false" style="--color:'+v[1]+'"><span class="swatch"></span> '+esc(v[0])+'</button>').join("")+'<span><i class="swatch line"></i> Durée réelle</span><span><b class="count">+N</b> Fiches regroupées</span>';
 gestures(E("eventPlot"));gestures(E("periodPlot"));if(typeof ResizeObserver!=="undefined"){const obs=new ResizeObserver(schedule);obs.observe(document.querySelector("main"));obs.observe(E("eventPlot"));obs.observe(E("periodPlot"));}else window.addEventListener("resize",schedule);
 const STORAGE="atlas-du-temps-v18-fiches-enrichies";
-const defaultPrefs={design:"edition",simple:true,theme:"auto",spacing:"normal",large:false,contrast:false,left:false,motion:false,grid:true,icons:false,flags:false,dates:true,images:true,known:false,people:false,region:"",sub:"",birth:"",axis:"top",hold:false,inertia:false,zoomButtons:true,stripes:false,eraBand:true,labelStyle:"line",dockText:true,filterReminder:true,pinned:"",pinnedSubs:[],pinVersion:1,hiddenFamilies:"",cardMap:true,autoOrient:false,palette:"standard",remember:true};
+const defaultPrefs={design:"edition",simple:true,theme:"auto",spacing:"normal",large:false,contrast:false,left:false,motion:false,grid:true,icons:false,flags:false,dates:true,images:true,known:false,nature:"",collection:"",legacyHidden:"",people:false,region:"",sub:"",birth:"",axis:"top",hold:false,inertia:false,zoomButtons:true,stripes:false,eraBand:true,labelStyle:"line",dockText:true,filterReminder:true,pinned:"",pinnedSubs:[],pinVersion:1,subjectVersion:1,hiddenFamilies:"",cardMap:true,autoOrient:false,palette:"standard",remember:true};
 let prefs={...defaultPrefs},progress={drafts:{},notes:{},stars:{},schedule:{},records:{},edges:[]};
 const visits=[];
 const familiesOriginal=Object.fromEntries(Object.entries(FAMILY).map(([k,v])=>[k,v[1]]));
@@ -1852,11 +1915,11 @@ function updateShelf(){
  
  renderFold();clearTimeout(saveTimer);saveTimer=setTimeout(persist,350);
  E("undoView").hidden=!visits.length;
- const filters=[state.family?FAMILY[state.family][0]:"",state.country?PAYS_NOMS[state.country]||state.country:"",geoNames[prefs.region],prefs.sub,prefs.people?"Personnes masquées":"",familyKeys(prefs.hiddenFamilies).length?"Thèmes masqués":""].filter(Boolean);
+ const filters=[state.family?FAMILY[state.family][0]:"",state.country?PAYS_NOMS[state.country]||state.country:"",geoNames[prefs.region],prefs.sub,prefs.nature,collectionLabel(prefs.collection),prefs.legacyHidden?"Anciens thèmes masqués":"",prefs.people?"Personnes masquées":"",familyKeys(prefs.hiddenFamilies).length?"Thèmes masqués":""].filter(Boolean);
  const badge=E("filterBadge");
  badge.hidden=!filters.length||!prefs.filterReminder;
  badge.textContent=String(filters.length);
- E("filterPeople").checked=prefs.people;
+ E("filterPeople").checked=prefs.people;syncFacetControls();
  E("navThemes").setAttribute("aria-label",badge.hidden?"Filtres":"Filtres actifs · "+filters.join(", "));
  E("activeFilters").hidden=!filters.length;
  E("activeFilters").textContent=filters.join(" · ");
@@ -1869,7 +1932,7 @@ function paint(){
  document.querySelector('meta[name="theme-color"]').content=getComputedStyle(d).getPropertyValue('--atlas-paper').trim();
  d.dataset.labels=prefs.labelStyle;for(const [k,v] of Object.entries({stripes:prefs.stripes,iconbar:!prefs.dockText,nozoom:!prefs.zoomButtons}))c.toggle(k,v);
  const alternate=["#585959","#276696","#00816c","#63499a","#a3486f","#896500","#136f77","#a74422","#705c36","#995400","#82631a"];
- Object.keys(FAMILY).forEach((k,i)=>FAMILY[k][1]=prefs.palette==="alternative"?alternate[i]:familiesOriginal[k]);
+ Object.keys(FAMILY).forEach((k,i)=>FAMILY[k][1]=prefs.palette==="alternative"?(alternate[i]||familiesOriginal[k]):familiesOriginal[k]);
 }
 function due(id){return !!progress.schedule[id]&&progress.schedule[id].due<=Date.now()}
 function rate(id,result){if(!LOOK.has(id))return;learning[id]=result;const intervals=[1,3,7,16,35,75];const step=result==="review"?0:Math.min(intervals.length,(progress.schedule[id]?.step||0)+1);const days=step?intervals[step-1]:0;progress.schedule[id]={step,due:Date.now()+(days?days*86400000:600000)};persist();}
@@ -1878,30 +1941,35 @@ function indexData(){
  calendarRevision++;lastNetwork=null;orderedRelations.clear();
  const overrides=progress.records;
  ALL.length=0;LOOK.clear();LINKS.length=0;ADJ.clear();
- const add=(raw)=>{
+ const add=(raw,original)=>{
+   const oldFamily=original?.f??raw.f,collection=original?.r??raw.r;
+   const chronology=raw.personalKind||kind(raw);
+   const [fKey,subject]=classifyRecord(raw);
+   const nature=recordNature({...raw,collection},chronology);
+   raw={...raw,f:fKey,r:subject,oldFamily,collection,nature};
    const countries=recordCountries(raw);
    const searchTitle=searchText(raw.n);
-   const fields=searchText([raw.n,raw.r,F(raw)[0],raw.at,...countries.map(c=>PAYS_NOMS[c]||c)].join(" "));
-   const f={...raw,calendarPrecision:startPrecision(raw),a:datePosition(raw.a,raw.at),b:datePosition(raw.b,raw.bt),countries,kind:raw.personalKind||kind(raw),searchTitle,searchFields:fields,searchable:fields+" "+searchText(raw.t)};
+   const fields=searchText([raw.n,raw.r,F(raw)[0],raw.collection,OLD_FAMILY[raw.oldFamily]?.[0],raw.nature,raw.at,...countries.map(c=>PAYS_NOMS[c]||c)].join(" "));
+   const f={...raw,calendarPrecision:startPrecision(raw),a:datePosition(raw.a,raw.at),b:datePosition(raw.b,raw.bt),countries,kind:chronology,searchTitle,searchFields:fields,searchable:fields+" "+searchText(raw.t)};
    ALL.push(f);LOOK.set(f.k,f);
  };
- for(const original of CATALOGUE.fiches)add({...original,...overrides[original.k],k:original.k});
+ for(const original of CATALOGUE.fiches)add({...original,...overrides[original.k],k:original.k},original);
  for(const row of Object.values(overrides))if(!LOOK.has(row.k))add(row);
- ALL.sort((a,b)=>a.a-b.a||a.k-b.k);termReindex();
+ ALL.sort((a,b)=>a.a-b.a||a.k-b.k);termReindex();buildFacetOptions();
  ordinaryIntervals.length=mandateIntervals.length=0;
  for(const f of ALL){
   if(end(f)==null||!["life","period","creation"].includes(f.kind))continue;
   if(!f.term)ordinaryIntervals.push(f);
-  if(f.f==="reg")mandateIntervals.push(f);
+  if(f.term)mandateIntervals.push(f);
  }
  const found=new Set();
- function connect(a,b,t,custom){if(!LOOK.has(a)||!LOOK.has(b)||a===b)return;const key=relationKey(a,b,t);if(found.has(key))return;found.add(key);LINKS.push([a,b,t]);for(const [x,y,i] of [[a,b,0],[b,a,1]]){if(!ADJ.has(x))ADJ.set(x,[]);ADJ.get(x).push({f:LOOK.get(y),type:t,label:(t==="cree"&&LOOK.get(b).r==="Inventions"?["a inventé","a été inventé par"]:REL[t]||REL.lie)[i]+(custom?" · lien personnel":"")});}}
+ function connect(a,b,t,custom){if(!LOOK.has(a)||!LOOK.has(b)||a===b)return;const key=relationKey(a,b,t);if(found.has(key))return;found.add(key);LINKS.push([a,b,t]);for(const [x,y,i] of [[a,b,0],[b,a,1]]){if(!ADJ.has(x))ADJ.set(x,[]);ADJ.get(x).push({f:LOOK.get(y),type:t,label:(t==="cree"&&LOOK.get(b).collection==="Inventions"?["a inventé","a été inventé par"]:REL[t]||REL.lie)[i]+(custom?" · lien personnel":"")});}}
  for(const [a,b,t] of LIENS_CATALOGUE)connect(a,b,t||"lie",false);
  for(const [a,b,t] of progress.edges)connect(a,b,t,true);
  E("catalogueCount").textContent=formatNum(ALL.length)+" fiches · "+formatNum(LINKS.length)+" liens";
 }
 function cleanRecord(raw){
- if(!raw||!Number.isSafeInteger(raw.k)||raw.k<=0||typeof raw.n!=="string"||!raw.n.trim()||!Number.isFinite(raw.a)||raw.a<MIN||raw.a>MAX||!Object.hasOwn(familiesOriginal,raw.f)||!["point","creation","life","period"].includes(raw.personalKind))throw Error("Fiche personnelle invalide.");
+ if(!raw||!Number.isSafeInteger(raw.k)||raw.k<=0||typeof raw.n!=="string"||!raw.n.trim()||!Number.isFinite(raw.a)||raw.a<MIN||raw.a>MAX||(!Object.hasOwn(familiesOriginal,raw.f)&&!Object.hasOwn(OLD_FAMILY,raw.f))||!["point","creation","life","period"].includes(raw.personalKind))throw Error("Fiche personnelle invalide.");
  if(raw.b!=null&&(!Number.isFinite(raw.b)||raw.b<raw.a||raw.b>MAX))throw Error("La fin doit suivre le début.");
  if(raw.personalKind==="period"&&!raw.ec&&raw.b==null)throw Error("Une période doit avoir une fin ou être indiquée en cours.");if(raw.personalKind==="point"&&(raw.ec||raw.b!=null))throw Error("Un événement ponctuel a uniquement une date de début.");
  const s=typeof raw.s==="string"?raw.s.trim():"";if(s&&!/^https?:\/\//i.test(s))throw Error("La source doit être une adresse HTTP ou HTTPS.");
@@ -1919,8 +1987,17 @@ function readBundle(obj){
  for(const [k,v] of Object.entries(obj.learning||{}))if(valid.has(+k)&&["known","review"].includes(v))marks[k]=v;
  for(const edge of p.edges||[]){if(!Array.isArray(edge)||!valid.has(edge[0])||!valid.has(edge[1])||edge[0]===edge[1]||!Object.hasOwn(REL,edge[2]))throw Error("Lien personnel invalide.");out.edges.push(edge.slice(0,3))}
  const pr={};for(const [k,v] of Object.entries(defaultPrefs))if(typeof obj.prefs?.[k]===typeof v)pr[k]=typeof v==="string"?obj.prefs[k].slice(0,150):obj.prefs[k];
- pr.pinnedSubs=Array.isArray(obj.prefs?.pinnedSubs)?obj.prefs.pinnedSubs.filter(p=>Array.isArray(p)&&p.length===2&&Object.hasOwn(FAMILY,p[0])&&typeof p[1]==="string"&&p[1].length>0&&p[1].length<=150):[];
- if(!obj.prefs?.pinVersion)pr.pinned=familyKeys(pr.pinned).filter(k=>k!=="pol").join(",");
+ pr.pinnedSubs=Array.isArray(obj.prefs?.pinnedSubs)?obj.prefs.pinnedSubs.filter(p=>Array.isArray(p)&&p.length===2&&(Object.hasOwn(FAMILY,p[0])||p[0]==="legacy")&&typeof p[1]==="string"&&p[1].length>0&&p[1].length<=150):[];
+ const oldPrefs=obj.prefs||{},oldKeys=v=>String(v||"").split(",").filter(k=>Object.hasOwn(OLD_FAMILY,k));
+ for(const k of oldKeys(oldPrefs.pinned))if(oldPrefs.pinVersion||k!=="pol")pr.pinnedSubs.push(["legacy","@"+k]);
+ for(const p of (Array.isArray(oldPrefs.pinnedSubs)?oldPrefs.pinnedSubs:[]))if(Array.isArray(p)&&Object.hasOwn(OLD_FAMILY,p[0])&&typeof p[1]==="string"&&p[1].length<=150)pr.pinnedSubs.push(["legacy",p[1]]);
+ pr.pinned=familyKeys(pr.pinned).join(",");
+ if(!oldPrefs.subjectVersion){
+   pr.legacyHidden=oldKeys(oldPrefs.hiddenFamilies).join(",");
+   if(oldPrefs.sub){pr.collection=oldPrefs.sub;pr.sub=""}
+   else if(Object.hasOwn(OLD_FAMILY,obj.view?.family))pr.collection="@"+obj.view.family;
+ }
+ pr.subjectVersion=1;
  if(Object.hasOwn(pr,"design")&&!["edition","classic"].includes(pr.design))delete pr.design;
  return {out,pr,marks,view:obj.view}
 }
@@ -1975,7 +2052,7 @@ function cardHTML(f) {
  if(f.term)return termCard(f);
  const isLife=f.kind==="life", start=f.at||fmtYear(Math.floor(f.a));
  const construction=f.k===359&&!progress.records[f.k];
- const begin=construction?"Début du chantier (date discutée)":isLife?"Naissance":f.kind==="creation"?(f.r==="Grandes entreprises"?"Fondation":"Création"):f.kind==="period"?"Début":"Date";
+ const begin=construction?"Début du chantier (date discutée)":isLife?"Naissance":f.kind==="creation"?(f.collection==="Grandes entreprises"?"Fondation":"Création"):f.kind==="period"?"Début":"Date";
  const finish=f.ec?(isLife?"En vie selon le catalogue":"En cours selon le catalogue"):(f.bt||(f.b!=null?fmtYear(Math.floor(f.b)):"Date inconnue"));
  const finishTitle=construction?"Achèvement du chantier":isLife?(f.ec?"Statut":"Décès"):"Fin";
  const dateCell=(label,value,when)=>'<div><small>'+esc(label)+'</small>'+(Number.isFinite(when)?link("date",value,when):'<strong>'+esc(value)+'</strong>')+'</div>';
@@ -1991,6 +2068,7 @@ function cardHTML(f) {
  if(isLife&&f.b!=null)context+='<p>Durée de vie estimée à '+Math.round(axisYear(f.b)-axisYear(f.a))+' ans.</p>';
  if(prefs.birth&&f.a>=Number(prefs.birth)&&f.a<new Date().getFullYear()+1)context+='<p>Tu avais environ '+(Math.floor(f.a)-Number(prefs.birth))+' ans à cette date.</p>';
  context+=imageHTML(f);
+ if(f.collection)context+=group("Parcours",link("collection",f.collection,f.collection));
  if(prefs.cardMap&&countries)context+=group("Filtrer la frise par pays",'<div class="record-places">'+countries+'</div>');
  const contemporaries=ALL.filter(x=>x.k!==f.k&&x.kind==="life"&&x.a<=f.a&&end(x)!=null&&end(x)>=f.a).sort((a,b)=>Math.abs(a.a-f.a)-Math.abs(b.a-f.a));
  const nearby=simultaneous(f);
@@ -2144,7 +2222,7 @@ function gamePage(v){
  const msg=v.mode==="order"?(r.answer===earliest.k?"Exact. ":"")+r.pair.map(k=>LOOK.get(k)).sort((a,b)=>a.a-b.a).map(f=>f.n+" · "+f.at).join(" → "):f.n+" · "+f.at+" (écart de "+Math.abs(Math.floor(f.a)-r.guess)+" ans).";
  return pageTitle(v.mode==="order"?"Lequel vient en premier ?":"Placer sur la frise")+'<p>Manche '+v.number+' / 5 · '+v.score+' point'+(v.score>1?"s":"")+'</p><div class="v-game">'+(v.mode==="order"?'<div class="v-actions">'+choices+'</div>':'<h3 class="v-group">'+esc(f.n)+'</h3><label>Ton année · <output id="gameYear">'+r.guess+'</output><input type="range" id="gameRange" min="'+r.lo+'" max="'+r.hi+'" value="'+r.guess+'" '+(answered?'disabled':'')+'></label><p>'+r.lo+' — '+r.hi+' · un point à cinq ans près.</p><div class="v-actions">'+action("placeAnswer","Vérifier",answered?"disabled":"")+'</div>')+(answered?'<p role="status">'+esc(msg)+'</p><div class="v-actions">'+action("nextRound",v.number<5?"Manche suivante":"Voir mon résultat")+(v.mode==="order"?r.pair.map(k=>action("gameCard","Lire · "+LOOK.get(k).n,'data-value="'+k+'"')).join(""):action("gameCard","Lire la fiche"))+'</div>':'')+'</div>';
 }
-function editView(v){const f=LOOK.get(v.id)||{n:"",f:"rep",r:"Personnel",kind:"point",a:Math.round(fromU(state.center)),countries:[]};
+function editView(v){const f=LOOK.get(v.id)||{n:"",f:"societes",r:"Personnel",kind:"point",a:Math.round(fromU(state.center)),countries:[]};
  return pageTitle(v.id?"Modifier ma copie":"Créer une fiche personnelle")+'<form class="v-form" id="recordForm"><label>Titre<input required maxlength="200" name="n" value="'+esc(f.n)+'"></label><label>Type<select name="kind">'+Object.entries({point:"Événement",creation:"Création",period:"Période",life:"Personne"}).map(([k,t])=>opt(k,t,f.kind)).join("")+'</select></label><label>Thème<select name="f">'+Object.entries(FAMILY).map(([k,x])=>opt(k,x[0],f.f)).join("")+'</select></label><label>Catégorie<input name="r" maxlength="120" value="'+esc(f.r)+'"></label><label>Année de début ou de naissance<input type="number" step="1" min="'+MIN+'" max="'+MAX+'" name="start" required value="'+Math.floor(f.a)+'"></label><label>Date de début affichée<input name="at" maxlength="80" placeholder="Ex. 21 juillet 1969" value="'+esc(f.at||"")+'"></label><label>Année de fin ou de décès, si connue<input type="number" step="1" name="stop" max="'+MAX+'" value="'+(f.b==null?"":Math.floor(f.b))+'"></label><label>Date de fin affichée<input name="bt" maxlength="80" value="'+esc(f.bt||"")+'"></label><label><span><input name="ongoing" type="checkbox" '+(f.ec?'checked':'')+'> En cours ou personne en vie</span></label><label>Pays ou territoires (codes séparés par des virgules)<input name="codes" placeholder="FR, US" value="'+esc(f.countries.join(", "))+'"></label><label>L’essentiel<textarea name="t" maxlength="5000">'+esc(f.t||"")+'</textarea></label><label>Source<input type="url" name="s" value="'+esc(f.s||"")+'"></label><button class="primary">Enregistrer ma fiche</button><output class="v-status" role="status"></output></form>';
 }
 function extraDrawer(){
@@ -2154,7 +2232,7 @@ function extraDrawer(){
  switch(v.type){
  case "pins":html=pinForm(v);break;case "inquiryOrigins":html=inquiryOrigins();break;case "termConfig":html=termConfig();break;case "termList":html=termList(v);break;case "notebook":html=notebookHTML(v);break;case "settings":html=settings();break;case "geo":html=mapView(v);break;case "study":html=study();break;case "inquiry":html=inquiryHTML(v);break;case "game":html=gamePage(v);break;
  case "result":html=pageTitle(v.score+" / 5")+'<p>Partie terminée.</p><div class="v-actions">'+action(v.mode,"Rejouer")+action("study","Autres activités")+'</div>';break;
- case "trail":{const fam=v.family||"sci";const choices=ALL.filter(f=>f.f===fam&&(ADJ.get(f.k)||[]).length).sort((a,b)=>a.a-b.a);const path=choices.length?Array.from({length:Math.min(5,choices.length)},(_,i)=>choices[Math.round(i*(choices.length-1)/Math.max(1,Math.min(4,choices.length-1)))]):[];html=pageTitle("Cinq repères à travers le temps")+'<label class="pref-row">Choisir un thème<select id="trailFamily">'+Object.entries(FAMILY).map(([k,x])=>opt(k,x[0],fam)).join("")+'</select></label><div class="rel-list">'+path.map((f,i)=>relRow(f,"Étape "+(i+1))).join("")+'</div>';break;}
+ case "trail":{const fam=v.family||"sciences";const choices=ALL.filter(f=>f.f===fam&&(ADJ.get(f.k)||[]).length).sort((a,b)=>a.a-b.a);const path=choices.length?Array.from({length:Math.min(5,choices.length)},(_,i)=>choices[Math.round(i*(choices.length-1)/Math.max(1,Math.min(4,choices.length-1)))]):[];html=pageTitle("Cinq repères à travers le temps")+'<label class="pref-row">Choisir un thème<select id="trailFamily">'+Object.entries(FAMILY).map(([k,x])=>opt(k,x[0],fam)).join("")+'</select></label><div class="rel-list">'+path.map((f,i)=>relRow(f,"Étape "+(i+1))).join("")+'</div>';break;}
  case "epoch":{const {ev,per}=collect(),b=bounds();html=pageTitle(formatWindow(b.lo,b.hi))+themeBars(ev)+'<h3 class="v-group">Repères de cette fenêtre</h3><div class="rel-list">'+ev.slice(0,6).map(f=>relRow(f)).join("")+'</div><div class="v-actions">'+action("epochEvents","Tous les événements · "+ev.length)+action("epochLives","Vies et périodes · "+per.length)+'</div>';break;}
  case "edit":html=editView(v);break;
  case "edge":html=pageTitle("Relier "+LOOK.get(v.id).n)+'<form class="v-form" id="edgeForm"><label>Relation depuis cette fiche<select name="rel">'+Object.entries(REL).map(([k,x])=>opt(k,x[0],"lie")).join("")+'</select></label><label>Rechercher la fiche à relier<input id="edgeQuery" autocomplete="off"></label><label>Destination<select name="target" id="edgeTarget" required><option value="">Saisis un titre</option></select></label><button class="primary">Ajouter le lien</button><output role="status"></output></form>';break;
@@ -2173,7 +2251,7 @@ function yearFromText(str,year,old){
  const start=new Date(0),stop=new Date(0);start.setUTCFullYear(year,0,1);stop.setUTCFullYear(year+1,0,1);return year+(date-start)/(stop-start)
 }
 function changePin(family,sub,enabled){
- if(!Object.hasOwn(FAMILY,family))return;
+ if(!Object.hasOwn(FAMILY,family)&&family!=="legacy")return;
  if(sub){
   prefs.pinnedSubs=prefs.pinnedSubs.filter(([f,r])=>f!==family||r!==sub);
   if(enabled)prefs.pinnedSubs.push([family,sub]);
@@ -2201,15 +2279,15 @@ document.addEventListener("change",e=>{
 });
 function pinRecords(family,sub){
  const {lo,hi}=bounds();
- return ALL.filter(f=>f.f===family&&(!sub||f.r===sub)&&f.a<=hi&&(end(f)??f.a)>=lo&&(!state.country||f.countries.includes(state.country))&&(!prefs.region||regions(f).includes(prefs.region))&&(!prefs.people||f.kind!=="life"));
+ return ALL.filter(f=>(family==="legacy"?inCollection(f,sub):f.f===family&&(!sub||f.r===sub))&&(!prefs.nature||prefs.nature===f.nature)&&f.a<=hi&&(end(f)??f.a)>=lo&&(!state.country||f.countries.includes(state.country))&&(!prefs.region||regions(f).includes(prefs.region))&&(!prefs.people||f.nature!=="Personnes"));
 }
 function renderPinnedShelf(){
  const shelf=E("pinnedShelf"),pins=[...familyKeys(prefs.pinned).map(k=>[k,""]),...prefs.pinnedSubs];
  shelf.hidden=!pins.length;
  const html=pins.map(([family,sub])=>{
-  const label=sub||FAMILY[family][0],records=pinRecords(family,sub);
+  const label=pinLabel(family,sub),records=pinRecords(family,sub);
   const caption=records.length?formatNum(records.length)+(records.length===1?" fiche":" fiches")+" · "+records[0].n:"Aucune fiche à cette époque";
-  return '<div class="pin-row" data-family="'+esc(family)+'" data-sub="'+esc(sub)+'" style="--pin-color:'+FAMILY[family][1]+'"><button class="pin-name" data-pin-action="filter" title="'+esc("Filtrer la frise · "+label)+'" aria-pressed="'+(state.family===family&&prefs.sub===sub)+'">'+esc(label)+'</button><button class="pin-records" data-pin-action="records" '+(!records.length?'disabled':'')+'>'+esc(caption)+'</button><button class="pin-remove" data-pin-action="remove" aria-label="'+esc("Désépingler "+label)+'">×</button></div>';
+  return '<div class="pin-row" data-family="'+esc(family)+'" data-sub="'+esc(sub)+'" style="--pin-color:'+(FAMILY[family]?.[1]||"#627884")+'"><button class="pin-name" data-pin-action="filter" title="'+esc("Filtrer la frise · "+label)+'" aria-pressed="'+(family==="legacy"?prefs.collection===sub:state.family===family&&prefs.sub===sub)+'">'+esc(label)+'</button><button class="pin-records" data-pin-action="records" '+(!records.length?'disabled':'')+'>'+esc(caption)+'</button><button class="pin-remove" data-pin-action="remove" aria-label="'+esc("Désépingler "+label)+'">×</button></div>';
  }).join("");
  if(shelf._markup!==html){shelf.innerHTML=html;shelf._markup=html}
 }
@@ -2322,7 +2400,7 @@ function handleForm(e){
 }
 function selectFilter(k,val){
  remember();state.focusId=null;
- if(k==="family"){state.family=val;prefs.sub=""}if(k==="sub")prefs.sub=val;if(k==="country")state.country=val;
+ if(k==="family"){state.family=val;prefs.sub=""}if(k==="sub"){prefs.sub=val;state.family=state.view?.id?LOOK.get(state.view.id)?.f||"":""}if(k==="country")state.country=val;
  if(k==="map"){state.country=val.country||"";prefs.region=val.region||""}
  syncFields();const {ev,per}=collect();
  if(k==="map"&&val.scope==="all"&&!ev.length&&!per.length){const target=ALL.find(matches);if(target)setWindow(target.a,target.a<1000?400:45)}
@@ -2337,10 +2415,10 @@ function v7Click(b,e){
  if(b.dataset.pinAction){
   const row=b.closest(".pin-row"),family=row.dataset.family,sub=row.dataset.sub;
   if(b.dataset.pinAction==="remove"){changePin(family,sub,false);E("choosePin").focus()}
-  if(b.dataset.pinAction==="records")openList(pinRecords(family,sub),(sub||FAMILY[family][0])+" · "+formatWindow(bounds().lo,bounds().hi));
+  if(b.dataset.pinAction==="records")openList(pinRecords(family,sub),pinLabel(family,sub)+" · "+formatWindow(bounds().lo,bounds().hi));
   if(b.dataset.pinAction==="filter"){
-   const active=state.family===family&&prefs.sub===sub;
-   remember();prefs.sub=active?"":sub;state.family=active?"":family;
+   const active=family==="legacy"?prefs.collection===sub:state.family===family&&prefs.sub===sub;
+   remember();prefs.collection=family==="legacy"&&!active?sub:"";prefs.sub=active||family==="legacy"?"":sub;state.family=active||family==="legacy"?"":family;
    prefs.hiddenFamilies=familyKeys(prefs.hiddenFamilies).filter(k=>k!==family).join(",");
    syncFields();schedule();persist();
   }
@@ -2417,6 +2495,7 @@ function v7Click(b,e){
  case "jumpFamily":prefs.hiddenFamilies=familyKeys(prefs.hiddenFamilies).filter(k=>k!==raw).join(",");selectFilter("family",raw);break;
  case "mapCard":showDrawer({type:"geo",region:"",scope:overlapsWindow(LOOK.get(v.id))?"window":"all",country:raw});break;
  case "displayReset":if(confirm("Rétablir les réglages de lecture et les filtres ? Ton carnet sera conservé.")){Object.assign(prefs,defaultPrefs);state.focusId=null;state.themePage=0;restoreView({...openingPeriod,scale:"linear",orientation:"h",layout:"mixed",family:"",country:"",density:0,periodOpen:false,periodVisible:true,existence:false});paint();drawDrawer();schedule();persist()}break;
+ case "collection":openList(ALL.filter(f=>f.collection===raw),raw);break;
  case "family":case "sub":case "country":selectFilter(key,raw);break;
  case "date":{remember();const f=LOOK.get(v.id),date=Number(raw),label=b.textContent.trim();focusCard(v.id);const unit=/^\d{1,2}(?:er)?\s+[a-zéû]/i.test(label)?"week":/^[a-zéû]+\s+[−-]?\d/i.test(label)&&!/^vers|^env/i.test(label)?"month":"year";setDepth(unit,date);closeDrawer();break}
  case "full":{const p=document.fullscreenElement?document.exitFullscreen?.():document.documentElement.requestFullscreen?.();if(p)p.then(()=>{if(state.view?.type==="settings")refreshCard()}).catch(()=>{if(E("localMessage"))E("localMessage").textContent="Plein écran indisponible dans ce navigateur."});else E("localMessage").textContent="Plein écran indisponible.";break;}
@@ -2509,6 +2588,7 @@ function initializeV7(){
  document.addEventListener("change",async e=>{const el=e.target,v=state.view,key=el.dataset.pref;
  if(el.dataset.pin||el.dataset.showfamily){const pin=!!el.dataset.pin,k=el.dataset.pin||el.dataset.showfamily,field=pin?"pinned":"hiddenFamilies",s=new Set(familyKeys(prefs[field]));if(pin?el.checked:!el.checked)s.add(k);else s.delete(k);prefs[field]=[...s].join(",");schedule();persist();return}
  if(key){const value=el.type==="checkbox"?el.checked:el.value;
+ if(key==="people"&&value&&prefs.nature==="Personnes")prefs.nature="";
  if(key==="scale")switchScale(value);else if(Object.hasOwn(defaultPrefs,key))prefs[key]=value;else if(Object.hasOwn(state,key))state[key]=key==="density"?Number(value):value;
  if(key==="autoOrient"&&value)orientAuto();if(key==="orientation"){prefs.autoOrient=false;const chk=document.querySelector("[data-pref=autoOrient]");if(chk)chk.checked=false}if(key==="autoOrient"&&value){const sel=document.querySelector("[data-pref=orientation]");if(sel)sel.value=state.orientation}paint();syncFields();schedule();persist();return}
  if(el.id==="birth"){if(el.value&&!el.checkValidity()){el.reportValidity();return}prefs.birth=el.value;persist()}
@@ -2644,7 +2724,7 @@ function termLane(code,role,b,vertical){
 }
 let termPaintKey="";
 function renderTerms(){
- const hidden=familyKeys(prefs.hiddenFamilies).includes("reg"),shown=!hidden&&(state.termShow||state.family==="reg"),vertical=state.orientation==="v",codes=termCountries(),root=E("termLanes");
+ const hidden=familyKeys(prefs.hiddenFamilies).includes("institutions"),shown=!hidden&&(state.termShow||termsSelected()),vertical=state.orientation==="v",codes=termCountries(),root=E("termLanes");
  E("termTools").hidden=hidden;root.hidden=!shown||!codes.length;
  E("termFrame").classList.toggle("term-vertical",vertical);E("termConfigButton").textContent=shown?"Règnes":"Afficher les règnes";
  if(root.hidden){termPaintKey="";return}
@@ -2687,7 +2767,7 @@ function termActions(b){
   if(state.country)state.country=f.countries[0];
   state.termShow=true;if(f.roles.includes(1)&&!f.roles.includes(0))state.termGov=true;
   state.family="";state.focusId=null;state.depth="";state.depthAnchor=null;
-  prefs.sub="";prefs.region="";prefs.hiddenFamilies="";prefs.people=false;
+  prefs.sub="";prefs.nature="";prefs.collection="";prefs.legacyHidden="";prefs.region="";prefs.hiddenFamilies="";prefs.people=false;
   const left=toU(f.a),right=toU(end(f));state.center=(left+right)/2;state.span=right-left;
   normalizeView();syncFields();closeDrawer();closeControls();schedule();return true
  }
