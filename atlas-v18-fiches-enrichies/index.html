@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d252b">
-<title>Frise universelle · Atlas V18.06 — Fiches enrichies</title>
+<title>Frise universelle · Atlas V18.07 — Fiches enrichies</title>
 <style>
 :root{color-scheme:light;--ink:#1c272e;--muted:#636d73;--paper:#faf9f6;--white:#fff;--line:#dadbd5;--dark:#20282f;--accent:#176c70;--soft:#e8f2f0;--shadow:0 12px 32px #19252b18;--rail:54px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #159197;outline-offset:2px}button[aria-pressed="true"]{font-weight:750;background:var(--soft);border-color:#a5cfc8;color:#14575d}button:disabled{opacity:.45;cursor:default}button,select,input{min-width:0}button{border:1px solid var(--line);background:var(--white);border-radius:9px;padding:8px 11px}a{color:#0c696d}h1,h2,h3,p{margin:0}button[data-id],button[data-cluster]{touch-action:manipulation}[hidden]{display:none!important}
 header{background:var(--dark);color:white;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #17212a13}.top{max-width:1440px;margin:auto;padding:13px 20px;display:flex;align-items:center;gap:14px}.logo{width:36px;height:36px;border:1.5px solid #95c6c6;border-radius:10px;display:grid;place-items:center;color:#a8d7d1;font-size:21px;font-weight:800;flex-shrink:0}.brand{display:flex;gap:10px;align-items:center;min-width:0}.brand h1{font-size:18px;letter-spacing:-.5px;font-weight:750;white-space:nowrap}.brand small{font-size:11px;color:#c5d3d4;display:block}.top-actions{margin-left:auto;display:flex;gap:7px}.top-actions button{background:transparent;color:#fff;border-color:#64747d;border-radius:9px;padding:8px 12px;font-size:13px}.top-actions button:hover{background:#35454d}
@@ -421,7 +421,7 @@ body.night .mobile-track i {background:#a6c4bd}
 </style>
 </head>
 <body>
-<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.06 · <span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button type="button" id="refreshAtlas" aria-label="Actualiser la frise" title="Actualiser la frise"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M20 10a8 8 0 1 0 .1 4"/></svg><span>Actualiser</span></button><button id="helpBtn" aria-label="Ouvrir l’aide">?</button></div></div></header>
+<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.07 · <span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button type="button" id="refreshAtlas" aria-label="Actualiser la frise" title="Actualiser la frise"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M20 10a8 8 0 1 0 .1 4"/></svg><span>Actualiser</span></button><button id="helpBtn" aria-label="Ouvrir l’aide">?</button></div></div></header>
 <div id="activeFilters" hidden></div><div class="ruler" id="ruler"><div class="ruler-inner" id="rulerInner"></div></div>
 <div class="context-strip"><button id="undoView" aria-label="Revenir à la vue précédente" title="Vue précédente" hidden>↶ Retour</button><button class="fold-launch" data-action="startFold" aria-controls="foldPanel">Temps plié</button><button class="edition-range" id="editionRange" title="Choisir une époque" aria-label="Choisir une époque"></button><span id="eraContext">1973</span><span id="densityHint">Explorer les époques</span><button id="eraBand" title="Résumé de cette époque"></button><button id="quickDensity" title="Changer le nombre de lignes de la frise">Densité : auto ▾</button></div>
 <main>
@@ -478,10 +478,11 @@ const EXIST=new Set(["Grandes entreprises","Grands journaux","Musiciens et group
 const F=f=>FAMILY[f.f]||FAMILY.rep;
 function kind(f){if(f.p)return "life";if((EXIST.has(f.r)||/^(Création|Fondation|Naissance|Lancement) (de|du|des|d[’'])/.test(f.n))&&(f.ec||f.b!=null))return "creation";return f.ec||(f.b!=null&&f.b>f.a)?"period":"point";}
 const nowYear=2026+339/365; // catalogue daté du 6 décembre 2026 ; pas de données nouvelles supposées
-const ALL=CATALOGUE.fiches.map(f=>({...f,kind:kind(f),countries:f.countries||(PAYS_CATALOGUE[f.k]||"").split(",").filter(Boolean),query:norm(f.n+" "+f.r+" "+f.at)})).sort((a,b)=>a.a-b.a||a.k-b.k);
-const LOOK=new Map(ALL.map(f=>[f.k,f]));const LINKS=LIENS_CATALOGUE.filter(e=>LOOK.has(e[0])&&LOOK.has(e[1]));
-const ADJ=new Map();for(const [a,b,t] of LINKS){if(a===b)continue;for(const [from,to,dir] of [[a,b,0],[b,a,1]]){if(!ADJ.has(from))ADJ.set(from,[]);ADJ.get(from).push({f:LOOK.get(to),label:(REL[t||"lie"]||REL.lie)[dir]})}}
-const MIN=Math.floor(ALL[0].a),MAX=Math.max(2027,Math.ceil(ALL[ALL.length-1].a));const formatNum=n=>Math.round(n).toLocaleString("fr-FR");
+const ALL=[],LOOK=new Map(),LINKS=[],ADJ=new Map();
+const MIN=Math.floor(CATALOGUE.fiches.reduce((year,f)=>Math.min(year,f.a),Infinity));
+const MAX=Math.ceil(CATALOGUE.fiches.reduce((year,f)=>Math.max(year,f.a),2027));
+function recordCountries(f){return f.countries||(PAYS_CATALOGUE[f.k]||"").split(",").filter(Boolean)}
+const formatNum=n=>Math.round(n).toLocaleString("fr-FR");
 const formatYearNumber=n=>Math.abs(n)<10000?String(Math.abs(n)):formatNum(Math.abs(n));
 const fmtYear=y=>{const n=Math.floor(y);return n<0?formatYearNumber(n)+" av. J.-C.":formatYearNumber(n)};
 const DAY_MS=86400000;
@@ -660,7 +661,7 @@ function minimumSpan(){
 }
 function normalizeView(){let [a,b]=limits();state.span=clamp(state.span,minimumSpan(),b-a);state.center=clamp(state.center,a+state.span/2,b-state.span/2);}
 function bounds(){const a=state.center-state.span/2,b=state.center+state.span/2;const snap=y=>Math.abs(y-Math.round(y))<1e-8?Math.round(y):y;return {a,b,lo:snap(fromU(a)),hi:snap(fromU(b))};}
-function setWindow(year,width){const a=toU(year-width/2),b=toU(year+width/2);state.span=Math.max(minimumSpan(),b-a);state.center=toU(year);normalizeView();schedule();}
+function setWindow(year,width){const axis=axisYear(year),a=toU(historicYear(axis-width/2)),b=toU(historicYear(axis+width/2));state.center=toU(year);state.span=Math.max(minimumSpan(),b-a);normalizeView();schedule();}
 function setCenter(year){if(!Number.isFinite(year))return;state.center=toU(clamp(year,MIN,MAX));normalizeView();schedule();}
 function zoom(factor,fraction=.5){const a=state.center-state.span/2,anchor=a+state.span*fraction,[l,h]=limits();state.span=clamp(state.span*factor,minimumSpan(),h-l);state.center=anchor+state.span*(.5-fraction);normalizeView();schedule();}
 function pan(fraction){state.center+=state.span*fraction;normalizeView();schedule();}
@@ -671,8 +672,8 @@ function impreciseInWindow(f,b){
  const label=f.at||"",y=Math.floor(f.a);
  if(!label||!Number.isFinite(y))return true;
  const clean=label.trim().replace(/−/g,"-");
- if(/^\d{1,2}(?:er)?\s+\p{L}+\s+-?\d+$/u.test(clean))return false;
- const month=clean.match(/^(\p{L}+)\s+-?\d+$/u),m=month?MONTH_NAMES.indexOf(month[1].toLowerCase()):-1;
+ if(f.calendarPrecision==="day")return false;
+ const month=clean.match(/^(\p{L}+)\s+-?\d+$/u),m=f.calendarPrecision==="month"&&month?MONTH_NAMES.indexOf(month[1].toLowerCase()):-1;
  if(m<0)return y>=Math.floor(b.lo)&&y<=Math.floor(b.hi);
  const year=axisYear(y);
  return fromCalendar(utcDay(year,m))<=b.hi&&fromCalendar(utcDay(year,m+1))>b.lo;
@@ -685,15 +686,22 @@ function noteReadingLane(){
  E("plotMode").textContent=lane&&first.getBoundingClientRect().top<edge-8?"Thème · "+lane.textContent:"Frise horizontale · par thèmes";
 }
 
-function collect(){const {lo,hi}=bounds(),ev=[],per=[];for(let i=lower(ALL,lo);i<ALL.length&&ALL[i].a<=hi;i++){let f=ALL[i];if(f.term){if(state.family==="reg"&&matches(f))ev.push(f);continue}if(matches(f)&&(f.kind==="point"||f.kind==="creation"||(f.kind==="life"&&end(f)==null)))ev.push(f);}
+const ordinaryIntervals=[], mandateIntervals=[];
+function eventOnTimeline(f){
+ return f.term?state.family==="reg":f.kind==="point"||f.kind==="creation"||(f.kind==="life"&&end(f)==null);
+}
+function collect(){const {lo,hi}=bounds(),ev=[],per=[];for(let i=lower(ALL,lo);i<ALL.length&&ALL[i].a<=hi;i++){const f=ALL[i];if(eventOnTimeline(f)&&matches(f))ev.push(f);}
  const fine=axisYear(hi)-axisYear(lo)<=.12,uncertain=[];
  if(fine){
   for(let i=lower(ALL,Math.floor(lo));i<ALL.length&&Math.floor(ALL[i].a)<=Math.floor(hi);i++){
-   const f=ALL[i];if(matches(f)&&(f.kind==="point"||f.kind==="creation"||(f.kind==="life"&&end(f)==null))&&impreciseInWindow(f,{lo,hi}))uncertain.push(f);
+   const f=ALL[i];if(eventOnTimeline(f)&&matches(f)&&impreciseInWindow(f,{lo,hi}))uncertain.push(f);
   }
   const ids=new Set(uncertain.map(f=>f.k));for(let i=ev.length-1;i>=0;i--)if(ids.has(ev[i].k))ev.splice(i,1);
  }
- for(const f of ALL){if(f.a>hi)break;if((f.term&&state.family!=="reg")||!matches(f))continue;const b=end(f);if(b!=null&&b>=lo&&((f.kind==="life"||f.kind==="period")||(state.existence&&f.kind==="creation")))per.push(f);}
+ for(const f of (state.family==="reg"?mandateIntervals:ordinaryIntervals)){
+  if(f.a>hi)break;
+  if(end(f)>=lo&&(f.kind!=="creation"||state.existence)&&matches(f))per.push(f);
+ }
  return {ev,per,uncertain};}
 function niceStep(span,n){const raw=span/Math.max(1,n),p=10**Math.floor(Math.log10(Math.max(raw,.0001))),v=raw/p;return (v<=1?1:v<=2?2:v<=5?5:10)*p;}
 function ticks(dim){const b=bounds(),max=Math.max(2,Math.floor(dim/85)),out=[];if(axisYear(b.hi)-axisYear(b.lo)<3)return calendarTicks(dim,b);if(state.scale==="linear"){let step=niceStep(b.hi-b.lo,max);for(let y=Math.ceil(b.lo/step)*step;y<=b.hi+step*1e-9&&out.length<40;y+=step){if(Math.floor(y)!==0)out.push({u:toU(y),y})}}else{const step=state.span/max;for(let i=0;i<=max;i++){let u=b.a+i*step,y=fromU(u);const n=niceStep(Math.abs(fromU(u+step)-y),2);y=Math.round(y/n)*n;u=toU(y);if(Math.floor(y)!==0&&u>=b.a&&u<=b.b&&!out.some(x=>Math.abs(x.u-u)<state.span/max*.48))out.push({u,y});}}
@@ -1014,7 +1022,11 @@ function relationKey(a,b,type){
  const labels=REL[type];
  return JSON.stringify(labels&&labels[0]===labels[1]&&a>b?[b,a,type]:[a,b,type]);
 }
-function relationList(id){return (ADJ.get(id)||[]).slice().sort((a,b)=>b.f.i-a.f.i||a.f.a-b.f.a);}
+const orderedRelations=new Map();
+function relationList(id){
+ if(!orderedRelations.has(id))orderedRelations.set(id,(ADJ.get(id)||[]).slice().sort((a,b)=>b.f.i-a.f.i||a.f.a-b.f.a));
+ return orderedRelations.get(id);
+}
 function directDestinations(id){
  const byId=new Map();
  for(const {f,label} of relationList(id)){
@@ -1050,9 +1062,35 @@ function network(id){
 function networkHTML(id){const {levels,paths}=network(id);return levels.map((items,i)=>'<details class="network" '+(i===0?'open':'')+'><summary>Niveau '+(i+1)+' · '+formatNum(items.length)+' fiche'+(items.length!==1?'s':'')+'</summary>'+(!items.length?'<p class="muted">Aucune relation supplémentaire.</p>':items.slice(0,8).map(z=>'<div class="path"><strong>'+esc(LOOK.get(id).n)+'</strong>'+paths.get(z).map(p=>' <span aria-label="relation '+esc(p.label)+'">→ '+esc(p.label)+' →</span> <button data-id="'+p.to+'">'+esc(LOOK.get(p.to).n)+'</button>').join("")+'</div>').join("")+(items.length>8?'<button class="page-more" data-depth="'+(i+1)+'">Voir les '+items.length+' destinations</button>':'') )+'</details>').join("");}
 function relRow(f,label){return '<button data-id="'+f.k+'" style="--color:'+F(f)[1]+'"><span class="dot"></span><span class="label">'+esc(f.n)+'<small>'+esc(label?label+" · "+dateLabel(f):dateLabel(f)+" · "+F(f)[0])+'</small></span><span class="arr">›</span></button>';}
 function simultaneous(f){let lo=f.kind==="period"||f.kind==="life"?f.a:f.a-4,hi=f.kind==="period"||f.kind==="life"?end(f)??f.a+4:f.a+4;let a=[];for(let i=lower(ALL,lo);i<ALL.length&&ALL[i].a<=hi;i++){let x=ALL[i];if(x.k!==f.k&&(x.kind==="point"||x.kind==="creation"))a.push(x);}return a.sort((a,b)=>b.i-a.i||Math.abs(a.a-f.a)-Math.abs(b.a-f.a)).slice(0,5);}
-function question(f){if(f.k===5522)return {q:"Quel événement parisien consacre l’Art déco en 1925 ?",a:"L’exposition de Paris en 1925."};if(f.kind==="life"&&f.b!=null)return {q:"Quelles sont les dates de vie de "+f.n+" ?",a:dateLabel(f,true)};if(f.kind==="period")return {q:"À quelle période la fiche situe-t-elle "+f.n+" ?",a:dateLabel(f,true)};return {q:"À quelle date le catalogue situe-t-il "+f.n+" ?",a:f.at||fmtYear(f.a)};}
-function lecturesHTML(f){return (f.lectures||[]).filter(s=>/^https?:\/\//i.test(s)).map((s,i)=>'<a href="'+esc(s)+'" target="_blank" rel="noopener noreferrer">Repère '+(i+1)+' · '+esc(new URL(s).hostname.replace(/^www\./,""))+'</a>').join(" · ")}
-function sourceHTML(f){if(typeof f.s==="string"&&/^https?:\/\//i.test(f.s)){try{const u=new URL(f.s);return 'Source de la fiche · <a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+esc(u.hostname)+'</a>'+((f.lectures||[]).length?'<br>'+lecturesHTML(f):'')}catch{}}return "Références présentes : 0.";}
+function question(f){
+ if(!progress.records[f.k]&&f.k===359)return {q:"À quelle date la construction de la tour Eiffel s’achève-t-elle ?",a:f.bt};
+ if(!progress.records[f.k]&&f.k===5522)return {q:"Quel événement parisien consacre l’Art déco en 1925 ?",a:"L’exposition de Paris en 1925."};
+ if(f.term)return {q:"Quel nom manque sur cette fiche ? "+(PAYS_NOMS[f.countries[0]]||f.countries[0])+" · "+f.office+" · début : "+(/^[-−]\d+$/.test(f.at)?fmtYear(f.a):f.at||fmtYear(f.a)),a:f.n};
+ if(f.kind==="life")return f.b!=null&&!f.ec?{q:"Quelles sont les dates de vie de "+f.n+" ?",a:dateLabel(f,true)}:{q:"À quelle date naît "+f.n+" ?",a:f.at||fmtYear(f.a)};
+ if(f.kind==="creation")return {q:"À quelle date la fiche situe-t-elle la création de « "+f.n+" » ?",a:f.at||fmtYear(f.a)};
+ if(f.kind==="period")return {q:"À quelle période la fiche situe-t-elle « "+f.n+" » ?",a:dateLabel(f,true)};
+ return {q:"À quelle date le catalogue situe-t-il « "+f.n+" » ?",a:f.at||fmtYear(f.a)};
+}
+function referenceURL(value){
+ if(typeof value!=="string")return null;
+ try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)&&!u.username&&!u.password?u:null}catch{return null}
+}
+function referenceLinks(f){
+ const links=new Map();
+ for(const [i,value] of [f.s,...(f.lectures||[])].entries()){
+  const u=referenceURL(value);
+  if(!u||links.has(u.href))continue;
+  const label=u.searchParams.has("search")?"Recherche":i===0?"Source de la fiche":"Lecture complémentaire";
+  links.set(u.href,'<a href="'+esc(u.href)+'" target="_blank" rel="noopener noreferrer">'+label+' · '+esc(u.hostname)+'</a>');
+ }
+ return [...links.values()].join("<br>")||"Aucune référence renseignée.";
+}
+function sourceHTML(f){
+ let note="";
+ if(!progress.records[f.k]&&f.k===359)note='<p><b>Dates du chantier.</b> La source du catalogue situe le début au 28 janvier 1887. Le site officiel de la tour indique le 26 janvier pour le début des fondations et le 31 mars 1889 pour l’achèvement. <a href="https://www.toureiffel.paris/fr/le-monument/histoire" target="_blank" rel="noopener noreferrer">Consulter les dates du chantier</a></p>';
+ if(!progress.records[f.k]&&f.k===3082)note='<p><b>Date de signature.</b> Chemins de mémoire confirme la signature à Rethondes le 11 novembre 1918. <a href="https://www.cheminsdememoire.gouv.fr/sites/default/files/editeur/1919-1939-002.pdf#page=2" target="_blank" rel="noopener noreferrer">Consulter le document, page 2</a></p>';
+ return '<div class="source-facts">'+referenceLinks(f)+note+'<p>Nombre de confirmations indépendantes non vérifié.</p></div>';
+}
 function precisionLabel(f){
  const v=(f.at||"").replace(/−/g,"-").trim();
  if(/vers|environ|approxim|^env\.|^c\.|siècle|millénaire|circa/i.test(v))return "Date approximative ou période";
@@ -1293,7 +1331,7 @@ function dismissDrawer(){
 }
 
 let revealPlotId=null;
-function focusCard(id){const f=LOOK.get(id);if(!f)return;revealPlotId=id;state.selected=id;if(!matches(f)){prefs.hiddenFamilies="";prefs.region="";prefs.sub="";prefs.people=false;state.family="";state.score=0;state.country="";E("family").value="";E("score").value="0";E("country").value="";}if(f.kind==="life"||f.kind==="period"){state.periodVisible=true;state.periodOpen=true;E("periodVisible").checked=true;}let width=state.scale==="linear"?state.span:bounds().hi-bounds().lo;const duration=f.kind==="life"||f.kind==="period"?Math.max(0,(end(f)??f.a)-f.a):0;if(duration>0&&duration>width*1.3)setWindow((f.a+end(f))/2,Math.max(20,duration*1.15));else setWindow(f.a,Math.min(Math.max(width,1),f.a<1000?500:100));}
+function focusCard(id){const f=LOOK.get(id);if(!f)return;revealPlotId=id;state.selected=id;if(!matches(f)){prefs.hiddenFamilies="";prefs.region="";prefs.sub="";prefs.people=false;state.family="";state.score=0;state.country="";E("family").value="";E("score").value="0";E("country").value="";}if(f.kind==="life"||f.kind==="period"){state.periodVisible=true;state.periodOpen=true;E("periodVisible").checked=true;}let width=axisYear(bounds().hi)-axisYear(bounds().lo);const duration=f.kind==="life"||f.kind==="period"?Math.max(0,axisYear(end(f)??f.a)-axisYear(f.a)):0;if(duration>0&&duration>width*1.3)setWindow(historicYear(axisYear(f.a)+duration/2),Math.max(20,duration*1.15));else setWindow(f.a,Math.min(Math.max(width,1),f.a<1000?500:100));}
 function setFilter(id,value){state[id]=value;E(id).value=value;schedule();}
 function updateSuggestions(){
  const query=E("search").value.trim(),results=E("searchResults"),box=E("suggest");
@@ -1418,9 +1456,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!e.t
  case "themeNext":state.themePage=(state.themePage||0)+1;schedule();break;
  }
 });
-E("catalogueCount").textContent=formatNum(ALL.length)+" fiches · "+formatNum(LINKS.length)+" liens";
 E("family").innerHTML='<option value="">Toutes</option>'+Object.entries(FAMILY).map(([k,v])=>'<option value="'+k+'">'+esc(v[0])+'</option>').join("");
-const countryCodes=[...new Set(ALL.flatMap(f=>f.countries))].sort((a,b)=>(PAYS_NOMS[a]||a).localeCompare(PAYS_NOMS[b]||b,"fr"));
+const countryCodes=[...new Set(CATALOGUE.fiches.flatMap(recordCountries))].sort((a,b)=>(PAYS_NOMS[a]||a).localeCompare(PAYS_NOMS[b]||b,"fr"));
 E("country").innerHTML='<option value="">Tous</option>'+countryCodes.map(c=>'<option value="'+esc(c)+'">'+esc(PAYS_NOMS[c]||c)+'</option>').join("");
 E("legend").innerHTML='<span><b>Couleurs :</b></span>'+Object.entries(FAMILY).map(([k,v])=>'<button data-legend="'+k+'" aria-pressed="false" style="--color:'+v[1]+'"><span class="swatch"></span> '+esc(v[0])+'</button>').join("")+'<span><i class="swatch line"></i> Durée réelle</span><span><b class="count">+N</b> Fiches regroupées</span>';
 gestures(E("eventPlot"));gestures(E("periodPlot"));if(typeof ResizeObserver!=="undefined"){const obs=new ResizeObserver(schedule);obs.observe(document.querySelector("main"));obs.observe(E("eventPlot"));obs.observe(E("periodPlot"));}else window.addEventListener("resize",schedule);
@@ -1481,11 +1518,11 @@ function due(id){return !!progress.schedule[id]&&progress.schedule[id].due<=Date
 function rate(id,result){if(!LOOK.has(id))return;learning[id]=result;const intervals=[1,3,7,16,35,75];const step=result==="review"?0:Math.min(intervals.length,(progress.schedule[id]?.step||0)+1);const days=step?intervals[step-1]:0;progress.schedule[id]={step,due:Date.now()+(days?days*86400000:600000)};persist();}
 let calendarRevision=0;
 function indexData(){
- calendarRevision++;lastNetwork=null;
+ calendarRevision++;lastNetwork=null;orderedRelations.clear();
  const overrides=progress.records;
  ALL.length=0;LOOK.clear();LINKS.length=0;ADJ.clear();
  const add=(raw)=>{
-   const countries=raw.countries||(PAYS_CATALOGUE[raw.k]||"").split(",").filter(Boolean);
+   const countries=recordCountries(raw);
    const searchTitle=searchText(raw.n);
    const fields=searchText([raw.n,raw.r,F(raw)[0],raw.at,...countries.map(c=>PAYS_NOMS[c]||c)].join(" "));
    const f={...raw,calendarPrecision:startPrecision(raw),a:datePosition(raw.a,raw.at),b:datePosition(raw.b,raw.bt),countries,kind:raw.personalKind||kind(raw),searchTitle,searchFields:fields,searchable:fields+" "+searchText(raw.t)};
@@ -1494,6 +1531,12 @@ function indexData(){
  for(const original of CATALOGUE.fiches)add({...original,...overrides[original.k],k:original.k});
  for(const row of Object.values(overrides))if(!LOOK.has(row.k))add(row);
  ALL.sort((a,b)=>a.a-b.a||a.k-b.k);termReindex();
+ ordinaryIntervals.length=mandateIntervals.length=0;
+ for(const f of ALL){
+  if(end(f)==null||!["life","period","creation"].includes(f.kind))continue;
+  if(!f.term)ordinaryIntervals.push(f);
+  if(f.f==="reg")mandateIntervals.push(f);
+ }
  const found=new Set();
  function connect(a,b,t,custom){if(!LOOK.has(a)||!LOOK.has(b)||a===b)return;const key=relationKey(a,b,t);if(found.has(key))return;found.add(key);LINKS.push([a,b,t]);for(const [x,y,i] of [[a,b,0],[b,a,1]]){if(!ADJ.has(x))ADJ.set(x,[]);ADJ.get(x).push({f:LOOK.get(y),type:t,label:(t==="cree"&&LOOK.get(b).r==="Inventions"?["a inventé","a été inventé par"]:REL[t]||REL.lie)[i]+(custom?" · lien personnel":"")});}}
  for(const [a,b,t] of LIENS_CATALOGUE)connect(a,b,t||"lie",false);
@@ -1526,9 +1569,10 @@ function mergeBundle(b){for(const k of ["notes","stars","schedule","records","dr
 function cardHTML(f) {
  if(f.term)return termCard(f);
  const links=relationList(f.k), isLife=f.kind==="life", start=f.at||fmtYear(Math.floor(f.a));
- const begin=isLife?"Naissance":f.kind==="creation"?(f.r==="Grandes entreprises"?"Fondation":"Création"):f.kind==="period"?"Début":"Date";
+ const construction=f.k===359&&!progress.records[f.k];
+ const begin=construction?"Début du chantier (date discutée)":isLife?"Naissance":f.kind==="creation"?(f.r==="Grandes entreprises"?"Fondation":"Création"):f.kind==="period"?"Début":"Date";
  const finish=f.ec?(isLife?"En vie selon le catalogue":"En cours selon le catalogue"):(f.bt||(f.b!=null?fmtYear(Math.floor(f.b)):"Date inconnue"));
- const finishTitle=isLife?(f.ec?"Statut":"Décès"):"Fin";
+ const finishTitle=construction?"Achèvement du chantier":isLife?(f.ec?"Statut":"Décès"):"Fin";
  const dateCell=(label,value,when)=>'<div><small>'+esc(label)+'</small>'+(Number.isFinite(when)?link("date",value,when):'<strong>'+esc(value)+'</strong>')+'</div>';
  const dateBlock='<div class="record-dates">'+dateCell(begin,start,f.a)+((isLife||f.kind==="period")?dateCell(finishTitle,finish,f.ec?null:f.b):'')+'</div>';
  const countries=f.countries.map(c=>link("country",flag(c)+" "+(PAYS_NOMS[c]||c),c)).join(" ");
@@ -1537,7 +1581,7 @@ function cardHTML(f) {
  if(f.kind==="creation"&&end(f)!=null)context+='<div class="existence-note"><strong>Durée d’existence</strong><p>'+esc(start+" – "+finish)+'</p>'+action("toggleDuration",state.existence?"Masquer les durées sur la frise":"Afficher les durées sur la frise")+'</div>';
  context+='<div class="facts"><div class="fact"><small>Précision de la date de début</small><strong>'+esc(precisionLabel(f))+'</strong></div><div class="fact"><small>Notoriété en France</small><strong>'+f.i+' / 5</strong><small>Estimation éditoriale</small></div></div>';
  if(f.pl)context+='<p><b>'+esc(f.pl)+'</b> · '+esc([f.pat,f.pec?"en cours":f.pbt].filter(Boolean).join(" – "))+'</p>';
- if(isLife&&f.b!=null)context+='<p>Durée de vie estimée à '+Math.round(f.b-f.a)+' ans.</p>';
+ if(isLife&&f.b!=null)context+='<p>Durée de vie estimée à '+Math.round(axisYear(f.b)-axisYear(f.a))+' ans.</p>';
  if(prefs.birth&&f.a>=Number(prefs.birth)&&f.a<new Date().getFullYear()+1)context+='<p>Tu avais environ '+(Math.floor(f.a)-Number(prefs.birth))+' ans à cette date.</p>';
  context+=imageHTML(f);
  if(prefs.cardMap&&countries)context+=group("Filtrer la frise par pays",'<div class="record-places">'+countries+'</div>');
@@ -1550,7 +1594,7 @@ function cardHTML(f) {
  const origin='<p class="muted">'+[catalogCount?formatNum(catalogCount)+(catalogCount===1?" relation du catalogue":" relations du catalogue"):"",personalCount?formatNum(personalCount)+(personalCount===1?" lien personnel":" liens personnels"):""].filter(Boolean).join(" · ")+'</p>';
  const paths=links.length?origin+'<div class="link-switch" aria-label="Présentation des relations">'+["routes","list","graph","timeline"].map((k,i)=>'<button data-link-tab="'+k+'" aria-pressed="'+(k===tab)+'">'+["Parcours","Liste","Graphe","Chronologie"][i]+'</button>').join("")+'</div>'+(tab==="routes"?relationRoutes(f,links):tab==="timeline"?relationTimeline(f):tab==="graph"?graphHTML(f):'<div class="rel-list">'+links.slice(0,10).map(r=>relRow(r.f,f.n+" "+r.label+" "+r.f.n)).join("")+'</div>'+(links.length>10?'<button id="allDirect" class="page-more">Voir les '+links.length+' liens directs</button>':'')+group("Suivre les liens sur quatre niveaux",networkHTML(f.k)))+'<div class="v-actions"><button id="focusLinks">Voir ces liens sur la frise</button><button data-action="startFold">Temps plié</button></div>':'<p>Aucune relation enregistrée pour cette fiche.</p>';
  const geoSource=!f.countries.length&&!progress.records[f.k]&&scopeByRecord.get(f.k)?.source;
- const source='<div class="source-facts"><p>'+sourceHTML(f)+(geoSource?'<br><a href="'+esc(geoSource)+'" target="_blank" rel="noopener">Coordonnées de la ville · Nations unies</a>':'')+'</p><p><strong>Confirmations indépendantes de la date</strong><br>Nombre non vérifié.</p></div>';
+ const source=sourceHTML(f)+(geoSource?'<p><a href="'+esc(geoSource)+'" target="_blank" rel="noopener">Coordonnées de la ville · Nations unies</a></p>':'');
  const q=question(f), learned=learning[f.k];
  const learn='<div class="question"><p>'+esc(q.q)+'</p>'+(state.reveal?'<div class="answer">'+esc(q.a)+'</div><div class="actions"><button data-learn="known">Je connais</button><button data-learn="review">À revoir</button><button id="hideAnswer">Masquer la réponse</button></div>':'<button id="reveal">Voir la réponse</button>')+'</div>'+(learned?'<p>'+ (learned==="known"?"Marquée comme connue.":(due(f.k)?"Révision disponible maintenant.":"Prochaine révision dans "+Math.max(1,Math.ceil((progress.schedule[f.k]?.due-Date.now())/60000)||10)+" min."))+'</p>':'')+'<div class="v-actions"><button id="quizThis">Réviser cette fiche</button></div>';
  const personal='<div class="v-actions">'+action("star",progress.stars[f.k]?"★ Retirer des favoris":"☆ Ajouter aux favoris")+'</div><form id="noteForm" class="v-form"><label>Ma note<textarea maxlength="6000" name="note">'+esc(progress.drafts[f.k]??progress.notes[f.k]??"")+'</textarea></label><button>Enregistrer la note</button><output role="status">'+(Object.hasOwn(progress.drafts,f.k)?"Brouillon retrouvé. Enregistre-le pour valider la note.":"")+'</output></form><div class="v-actions">'+action("edit","Corriger ma copie")+action("edge","Relier une fiche")+(progress.records[f.k]?action("resetItem",CATALOGUE.fiches.some(x=>x.k===f.k)?"Restaurer la fiche du catalogue":"Supprimer ma fiche"):"")+'</div>';
@@ -1954,12 +1998,12 @@ function initializeV7(){
  E("goYear").parentElement.insertAdjacentHTML("afterend",'<output id="yearFeedback" role="status"></output>');
  E("yearInput").addEventListener("input",()=>{E("yearFeedback").textContent="";E("yearInput").removeAttribute("aria-invalid")});
  for(const id of ["depthSelect","depthSelectDate"]){E(id).addEventListener("change",e=>{const unit=e.target.value;if(unit)chooseDepth(unit);else{state.depth="";schedule()}})}
- E("eventPlot").addEventListener("scroll",noteReadingLane,{passive:true});renderEraButtons();
+ E("eventPlot").addEventListener("scroll",noteReadingLane,{passive:true});
  E("yearRange").addEventListener("submit",validRange);
  E("yearRange").addEventListener("input",()=>E("toYear").setCustomValidity(""));
  document.querySelector(".mast").insertAdjacentHTML("afterend",'<div id="saveWarning" role="status" hidden>Stockage local indisponible. Garde tes changements avec Options → Mon carnet et mes sauvegardes → Exporter.</div>');
  try{const json=localStorage.getItem(STORAGE)||localStorage.getItem("atlas-du-temps-v18")||localStorage.getItem("atlas-du-temps-v17")||localStorage.getItem("atlas-du-temps-v16")||localStorage.getItem("atlas-du-temps-v15")||localStorage.getItem("atlas-du-temps-v14")||localStorage.getItem("atlas-du-temps-v13")||localStorage.getItem("atlas-du-temps-v12")||localStorage.getItem("atlas-du-temps-v11")||localStorage.getItem("atlas-du-temps-v10")||localStorage.getItem("atlas-du-temps-v9")||localStorage.getItem("atlas-du-temps-v8")||localStorage.getItem("atlas-du-temps-v7");if(json){const saved=readBundle(JSON.parse(json));if(!Object.hasOwn(saved.pr,"design"))prefs.design="classic";mergeBundle(saved)}else indexData()}catch{indexData();E("saveWarning").hidden=false}
- E("quickToday").textContent="Aujourd’hui";paint();syncFields();
+ renderEraButtons();E("quickToday").textContent="Aujourd’hui";paint();syncFields();
  if(prefs.autoOrient)orientAuto();matchMedia("(orientation: portrait)").addEventListener?.("change",()=>{if(prefs.autoOrient)orientAuto()});
  configureGestures();addEventListener("pagehide",persist);matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",paint);
  E("periodExistence").addEventListener("change",e=>{state.existence=e.target.checked;syncFields();schedule()});
@@ -2097,7 +2141,7 @@ function successionButton(f,dir){
 }
 function termCard(f){
  const bio=f.bio?'<button data-id="'+f.bio+'">Ouvrir la biographie</button>':"";
- return '<article class="record-intro term-card"><div class="record-cover"><div class="record-category">Règnes et mandats · '+esc(PAYS_NOMS[f.countries[0]])+'</div><h2>'+esc(f.n)+'</h2><p>'+esc(f.office)+'</p></div><div class="term-dates"><div><small>Début</small><strong>'+esc(f.at)+'</strong></div><div><small>'+ (f.ec?'Situation au 6 décembre 2026':'Fin')+'</small><strong>'+esc(f.ec?'En fonction':f.bt)+'</strong></div></div>'+cardGeography(f)+'<p class="record-summary">'+esc(f.t)+'</p><button class="record-locate" data-termexplore="'+f.k+'">Explorer cette période →</button><div class="term-succ">'+successionButton(f,-1)+successionButton(f,1)+'</div><div class="term-links">'+bio + (f.bio&&ADJ.get(f.bio)?.length?'<button data-inquiry-origin="'+f.bio+'">Enquêter depuis la biographie</button>':'')+'<a href="'+esc(f.s)+'" target="_blank" rel="noopener noreferrer">Source · '+(f.s.includes('wikidata.org')?'Wikidata':esc(new URL(f.s).hostname.replace(/^(www[0-9]*\.|fr\.)/,'')))+' ↗</a>'+lecturesHTML(f)+'</div></article>';
+ return '<article class="record-intro term-card"><div class="record-cover"><div class="record-category">Règnes et mandats · '+esc(PAYS_NOMS[f.countries[0]])+'</div><h2>'+esc(f.n)+'</h2><p>'+esc(f.office)+'</p></div><div class="term-dates"><div><small>Début</small><strong>'+esc(f.at)+'</strong></div><div><small>'+ (f.ec?'Situation au 6 décembre 2026':'Fin')+'</small><strong>'+esc(f.ec?'En fonction':f.bt)+'</strong></div></div>'+cardGeography(f)+'<p class="record-summary">'+esc(f.t)+'</p><button class="record-locate" data-termexplore="'+f.k+'">Explorer cette période →</button><div class="term-succ">'+successionButton(f,-1)+successionButton(f,1)+'</div><div class="term-links">'+bio + (f.bio&&ADJ.get(f.bio)?.length?'<button data-inquiry-origin="'+f.bio+'">Enquêter depuis la biographie</button>':'')+'<button type="button" id="quizThis">Réviser cette fiche</button></div></article>'+acc("sources","Sources",sourceHTML(f));
 }
 function termActions(b){
  const d=b.dataset;
