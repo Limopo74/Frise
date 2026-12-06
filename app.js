@@ -737,8 +737,8 @@ function dessinerFrise(maintenant) {
   const choisie = vue.choix ? donnees.fiches.find((f) => f.id === vue.choix) : null;
   let corA = 0, corB = 0;
   if ((vue.couloir || modeLiens) && choisie) {
-    corA = choisie.b != null ? choisie.a : choisie.a - 0.5;
-    corB = choisie.b != null ? choisie.b : choisie.a + 0.5;
+    corA = finT(choisie) != null ? choisie.a : choisie.a - 0.5;
+    corB = finT(choisie) != null ? finT(choisie) : choisie.a + 0.5;
     const x0 = Math.max(-2, X(corA)), x1 = Math.min(W + 2, X(corB));
     ctx.fillStyle = FAM[choisie.f].couleur + '1F';
     ctx.fillRect(x0, hautZone, Math.max(3, x1 - x0), basZone - hautZone);
@@ -777,9 +777,9 @@ function dessinerFrise(maintenant) {
     for (const f of ordre) {
       const coul = FAM[f.f].couleur;
       const x0 = X(f.a);
-      const barre = f.b != null && X(f.b) - x0 > 4;
+      const barre = finT(f) != null && X(finT(f)) - x0 > 4;
       const xs = barre ? Math.max(-4, x0) : x0 - 3;
-      const lb = barre ? Math.min(W + 4, X(f.b)) - xs : 0;
+      const lb = barre ? Math.min(W + 4, X(finT(f))) - xs : 0;
       const pol = police(f.i >= 5 ? 700 : f.i >= 4 ? 600 : 500, 12);
       const dv = datesVie(f);
       const dw = dv ? largeurTexte(dv, POLICE_DATES) + 6 : 0;
@@ -814,7 +814,7 @@ function dessinerFrise(maintenant) {
       }
       lignes[r].push([debutPris, fin]);
       const yy = y + r * 24;
-      const dedans = !vue.couloir || !choisie || ((f.b != null ? f.b : f.a) >= corA && f.a <= corB);
+      const dedans = !vue.couloir || !choisie || ((finT(f) != null ? finT(f) : f.a) >= corA && f.a <= corB);
       ctx.globalAlpha = (dedans ? 1 : 0.18) * attenuation(f) * alphaTheme(f);
       // Dans le bloc épinglé, seulement les lignes entières : pas de noms coupés à mi-hauteur
       const vu = dessin === 'entier' ? yy >= haut && yy + 20 <= bas : yy > haut - 24 && yy < bas + 4;
@@ -859,17 +859,17 @@ function dessinerFrise(maintenant) {
       ctx.globalAlpha = 0.55;
       for (const f of points) {
         ctx.fillStyle = FAM[f.f].couleur;
-        const x0 = X(f.a), x1 = f.b != null ? X(f.b) : x0;
+        const x0 = X(f.a), x1 = finT(f) != null ? X(finT(f)) : x0;
         if (x1 - x0 > 4) ctx.fillRect(Math.max(-4, x0), yp + 3, Math.min(W + 4, x1) - Math.max(-4, x0), 2);
         ctx.beginPath(); ctx.arc(x0, yp + 4, 2.5, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
-      zonesPoints.push({ y: Math.max(haut, yp - 6), h: 20, x0: Math.min(...points.map((f) => X(f.a))) - 12, x1: Math.max(...points.map((f) => X(f.b != null ? f.b : f.a))) + 12 });
+      zonesPoints.push({ y: Math.max(haut, yp - 6), h: 20, x0: Math.min(...points.map((f) => X(f.a))) - 12, x1: Math.max(...points.map((f) => X(finT(f) != null ? finT(f) : f.a))) + 12 });
     }
     return lignes.length + 0.5;
   };
 
-  const groupes = groupesVisibles(iMin, (f) => X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10);
+  const groupes = groupesVisibles(iMin, (f) => X(finT(f) != null ? finT(f) : f.a) > -10 && X(f.a) < W + 10);
   // Lignes de noms par famille : ce qui tient à l'écran, partagé entre les familles qui ont des fiches
   const lignesEcran = Math.max(3, Math.floor((basCouloirs - hautZone - 30) / 24));
   const nbAvec = Math.max(1, groupes.filter((g) => g.fiches.length).length);
@@ -1343,8 +1343,13 @@ let zoneVies = null, oyVMax = 0;
 function rubanActif() { return !VERTICAL && !reglages.sansRuban && !modeLiens; }
 // Entreprises, journaux, séries, groupes et modèles de voitures : ce qui dure sans être une période de l'histoire ;
 // ils restent dans leur famille
+// Fiches « en cours » qui ne sont pas des périodes (entreprises, journaux, groupes, BD, modèles de voitures,
+// créations d'institutions) : un point à leur création ; leur durée reste écrite dans la fiche.
+const POINT_EN_COURS = new Set(['Grandes entreprises', 'Grands journaux', 'Bandes dessinées', 'Musiciens et groupes', 'Automobile', 'Dessins animés japonais', 'Dessins animés', 'Séries télévisées']);
+function enPoint(f) { return !!f.ec && !f.p && (POINT_EN_COURS.has(f.r) || /^Création /.test(f.n)); }
+function finT(f) { return enPoint(f) ? null : f.b; }
 const HORS_RUBAN = new Set(['Grandes entreprises', 'Grands journaux', 'Bandes dessinées', 'Musiciens et groupes', 'Automobile']);
-function estLongue(f) { return !f.p && f.b != null && f.b - f.a >= DUREE_LONGUE && !HORS_RUBAN.has(f.r); }
+function estLongue(f) { return !f.p && !enPoint(f) && f.b != null && f.b - f.a >= DUREE_LONGUE && !HORS_RUBAN.has(f.r); }
 function dansRuban(f) { return rubanActif() && (f.p || estLongue(f)); }
 // Part de la hauteur donnée au ruban ; une très petite part ne laisse que la poignée
 const NIVEAUX_VIES = [0, 0.3, 0.7];
@@ -1472,8 +1477,8 @@ function dessinerVertical(naissance) {
   const choisie = vue.choix ? donnees.fiches.find((f) => f.id === vue.choix) : null;
   let corA = 0, corB = 0;
   if ((vue.couloir || modeLiens) && choisie) {
-    corA = choisie.b != null ? choisie.a : choisie.a - 0.5;
-    corB = choisie.b != null ? choisie.b : choisie.a + 0.5;
+    corA = finT(choisie) != null ? choisie.a : choisie.a - 0.5;
+    corB = finT(choisie) != null ? finT(choisie) : choisie.a + 0.5;
     const y0 = Math.max(-2, X(corA)), y1 = Math.min(H + 2, X(corB));
     ctx.fillStyle = FAM[choisie.f].couleur + '1F';
     ctx.fillRect(gauche, y0, droite - gauche, Math.max(3, y1 - y0));
@@ -1491,15 +1496,15 @@ function dessinerVertical(naissance) {
   ctx.textBaseline = 'alphabetic';
   const style = reglages.etiquette || 'trait';
   const extra = style === 'trait' ? 0 : 10;
-  for (const { fam, fiches: visibles } of groupesVisibles(iMin, (f) => X(f.b != null ? f.b : f.a) > -10 && X(f.a) < H + 10)) {
+  for (const { fam, fiches: visibles } of groupesVisibles(iMin, (f) => X(finT(f) != null ? finT(f) : f.a) > -10 && X(f.a) < H + 10)) {
     const voies = [];
     if (fam) nomsFamilles.push({ fam, x });
     for (const f of visibles) {
       const coul = FAM[f.f].couleur;
       const y0 = X(f.a);
-      const barre = f.b != null && X(f.b) - y0 > 4;
+      const barre = finT(f) != null && X(finT(f)) - y0 > 4;
       const ys = barre ? Math.max(-4, y0) : y0;
-      const ye = barre ? Math.min(H + 4, X(f.b)) : y0;
+      const ye = barre ? Math.min(H + 4, X(finT(f))) : y0;
       const pol = police(f.i >= 5 ? 700 : f.i >= 4 ? 600 : 500, 12);
       // Les dates vont à droite du nom ; si la colonne est trop étroite, juste dessous
       const dv = datesVie(f);
@@ -1518,7 +1523,7 @@ function dessinerVertical(naissance) {
       let r = voies.findIndex((e) => e + 4 < debutPris);
       if (r < 0) { voies.push(fin); r = voies.length - 1; } else voies[r] = fin;
       const xx = x + r * VOIE;
-      const dedans = !vue.couloir || !choisie || ((f.b != null ? f.b : f.a) >= corA && f.a <= corB);
+      const dedans = !vue.couloir || !choisie || ((finT(f) != null ? finT(f) : f.a) >= corA && f.a <= corB);
       ctx.globalAlpha = (dedans ? 1 : 0.18) * attenuation(f) * alphaTheme(f);
       if (xx > gauche - VOIE && xx < droite + 4) {
         const tX = xx + 10 + (extra ? 5 : 0);
