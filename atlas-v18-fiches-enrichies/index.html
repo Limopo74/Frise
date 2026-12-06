@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d252b">
-<title>Frise universelle · Atlas V18.04 — Fiches enrichies</title>
+<title>Frise universelle · Atlas V18.05 — Fiches enrichies</title>
 <style>
 :root{color-scheme:light;--ink:#1c272e;--muted:#636d73;--paper:#faf9f6;--white:#fff;--line:#dadbd5;--dark:#20282f;--accent:#176c70;--soft:#e8f2f0;--shadow:0 12px 32px #19252b18;--rail:54px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #159197;outline-offset:2px}button[aria-pressed="true"]{font-weight:750;background:var(--soft);border-color:#a5cfc8;color:#14575d}button:disabled{opacity:.45;cursor:default}button,select,input{min-width:0}button{border:1px solid var(--line);background:var(--white);border-radius:9px;padding:8px 11px}a{color:#0c696d}h1,h2,h3,p{margin:0}button[data-id],button[data-cluster]{touch-action:manipulation}[hidden]{display:none!important}
 header{background:var(--dark);color:white;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #17212a13}.top{max-width:1440px;margin:auto;padding:13px 20px;display:flex;align-items:center;gap:14px}.logo{width:36px;height:36px;border:1.5px solid #95c6c6;border-radius:10px;display:grid;place-items:center;color:#a8d7d1;font-size:21px;font-weight:800;flex-shrink:0}.brand{display:flex;gap:10px;align-items:center;min-width:0}.brand h1{font-size:18px;letter-spacing:-.5px;font-weight:750;white-space:nowrap}.brand small{font-size:11px;color:#c5d3d4;display:block}.top-actions{margin-left:auto;display:flex;gap:7px}.top-actions button{background:transparent;color:#fff;border-color:#64747d;border-radius:9px;padding:8px 12px;font-size:13px}.top-actions button:hover{background:#35454d}
@@ -375,9 +375,34 @@ body.night .card-geo{--geo-line:#586c64;--geo-bg:#23342e;--geo-text:#f2f7f0;--ge
 .search-empty {margin:.75rem;line-height:1.45}
 #suggest button:focus-visible, #searchAll:focus-visible {outline:3px solid currentColor;outline-offset:-3px}
 </style>
+<style>
+.event-card .plot.vertical .event-chip.roomy .text b {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.16;font-size:14px}
+body.large .event-card .plot.vertical .event-chip.roomy .text b {font-size:17px}
+.event-chip.roomy small,.vertical-group small {display:block;font:500 11px/1.2 system-ui,sans-serif}
+body[data-labels=tint] .mobile-example {background:color-mix(in srgb,var(--color) 13%,var(--white))}
+body[data-labels=fill] .mobile-example {background:var(--color);color:white;text-shadow:0 1px 2px #333}
+.mobile-groups {padding:2px 8px 4px}
+.mobile-group {position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:4px 2px 8px}
+.mobile-example {min-width:0;min-height:44px;display:grid;align-content:center;justify-items:start;gap:3px;padding:3px 4px;text-align:left;background:transparent;color:inherit;border:0}
+.mobile-example strong {font:700 14px/1.2 system-ui,sans-serif;overflow-wrap:anywhere}
+.mobile-example small {font:550 12px/1.2 system-ui,sans-serif;color:inherit}
+.mobile-example[aria-current="true"] {outline:2px solid currentColor;outline-offset:-2px;border-radius:4px}
+.mobile-example.dimmed {opacity:.65}
+body.mutedknown .mobile-example[data-known] {opacity:.55}
+body.large .mobile-example strong {font-size:17px}
+body.large .mobile-example small {font-size:14px}
+.mobile-group-open {display:grid;align-content:center;justify-items:center;gap:3px;max-width:34vw;min-width:68px;min-height:44px;padding:4px 7px;border:1px solid var(--rule,var(--line));border-radius:5px;color:inherit;background:var(--pale,var(--white));font:650 12px/1.15 system-ui,sans-serif}
+.mobile-group-open small {font:500 11px/1.18 system-ui,sans-serif}
+.mobile-track {position:absolute;inset:auto 0 3px;height:2px;background:var(--rule,var(--line));pointer-events:none}
+.mobile-track i {position:absolute;inset-block:0;min-width:2px;background:var(--lane)}
+.mobile-track b {position:absolute;top:50%;width:7px;height:7px;transform:translate(-50%,-50%);border-radius:50%;background:var(--color)}
+body.night .mobile-group-open {background:#2c4144;color:#ecf4ee;border-color:#587174}
+body.night .mobile-track {background:#4b6061}
+body.night .mobile-track i {background:#a6c4bd}
+</style>
 </head>
 <body>
-<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.04 · <span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button type="button" id="refreshAtlas" aria-label="Actualiser la frise" title="Actualiser la frise"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M20 10a8 8 0 1 0 .1 4"/></svg><span>Actualiser</span></button><button id="helpBtn" aria-label="Ouvrir l’aide">?</button></div></div></header>
+<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.05 · <span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button type="button" id="refreshAtlas" aria-label="Actualiser la frise" title="Actualiser la frise"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M20 10a8 8 0 1 0 .1 4"/></svg><span>Actualiser</span></button><button id="helpBtn" aria-label="Ouvrir l’aide">?</button></div></div></header>
 <div id="activeFilters" hidden></div><div class="ruler" id="ruler"><div class="ruler-inner" id="rulerInner"></div></div>
 <div class="context-strip"><button id="undoView" aria-label="Revenir à la vue précédente" title="Vue précédente" hidden>↶ Retour</button><button class="fold-launch" data-action="startFold" aria-controls="foldPanel">Temps plié</button><button class="edition-range" id="editionRange" title="Choisir une époque" aria-label="Choisir une époque"></button><span id="eraContext">1973</span><span id="densityHint">Explorer les époques</span><button id="eraBand" title="Résumé de cette époque"></button><button id="quickDensity" title="Changer le nombre de lignes de la frise">Densité : auto ▾</button></div>
 <main>
@@ -668,13 +693,13 @@ function axisHTML(dim,orientation,offset=0){const l=labelTicks(dim,orientation,o
  const st=orientation==="h"?"left:"+l.mid+"px":"top:"+l.mid+"px";return '<div class="axis">'+s+'<div class="centerline '+orientation+'" style="'+st+'"></div><div class="center-tick '+orientation+'" style="'+st+'">'+esc(l.focus)+'</div></div>';}
 function chooseRepresentative(list){return list.reduce((best,f)=>!best||f.k===state.selected||(best.k!==state.selected&&(f.i>best.i||(f.i===best.i&&Math.abs(toU(f.a)-state.center)<Math.abs(toU(best.a)-state.center))))?f:best,null);}
 function bucketEvents(items,dim,binSize){const N=Math.max(1,Math.ceil(dim/binSize-1e-9)),step=dim/N,bins=new Map();for(const f of items){const n=clamp(Math.floor(px(toU(f.a),dim)/step),0,N-1);if(!bins.has(n))bins.set(n,[]);bins.get(n).push(f);}return [...bins.entries()].sort((a,b)=>a[0]-b[0]).map(([n,items])=>({n,items,step,rep:chooseRepresentative(items)}));}
-function clusterMarkup(g,x,y,w,h,orientation,position,laneStart=0){const f=g.rep,meta=timelineMeta(f,w),hasMany=g.items.length>1,color=F(f)[1],key="c"+state.clusters.size;state.clusters.set(key,g.items);const title=hasMany?g.items.length+" fiches · "+f.n:f.n;const groupDate=hasMany?(()=>{const a=fmtYear(Math.floor(g.items[0].a)),z=fmtYear(Math.floor(g.items[g.items.length-1].a));return a===z?a:a+" – "+z})():meta.date;const selected=g.items.some(v=>v.k===state.selected);const data=hasMany?'data-cluster="'+key+'"':'data-id="'+f.k+'"';
+function clusterMarkup(g,x,y,w,h,orientation,position,laneStart=0,roomy=false){const f=g.rep,meta=timelineMeta(f,w),hasMany=g.items.length>1,color=F(f)[1],key="c"+state.clusters.size;state.clusters.set(key,g.items);const title=hasMany?g.items.length+" fiches · "+f.n:f.n;const groupDate=hasMany?(()=>{const a=fmtYear(Math.floor(g.items[0].a)),z=fmtYear(Math.floor(g.items[g.items.length-1].a));return a===z?a:a+" – "+z})():meta.date;const selected=g.items.some(v=>v.k===state.selected);const data=hasMany?'data-cluster="'+key+'"':'data-id="'+f.k+'"';
  let line="",dot="";
  if(orientation==="h"){const ax=position,ay=y+h+7;dot='<button type="button" tabindex="-1" '+data+' aria-label="'+esc(title)+'" class="point h" style="--color:'+color+';left:'+ax+'px;top:'+ay+'px"></button>';line='<i class="stem" style="--color:'+color+';left:'+ax+'px;top:'+(y+h)+'px;width:1px;height:7px"></i>';}
  else{const ax=laneStart+4,ay=position;dot='<button type="button" tabindex="-1" '+data+' aria-label="'+esc(title)+'" class="point v" style="--color:'+color+';left:'+ax+'px;top:'+ay+'px"></button>';line='<i class="stem" style="--color:'+color+';left:'+ax+'px;top:'+ay+'px;width:'+Math.max(0,x-ax)+'px;height:1px"></i>';}
- const badgeWidth=hasMany?Math.max(46,titleWidth("+"+(g.items.length-1),700,12)+18):0;
- const badge=hasMany?'<button class="vertical-group" data-cluster="'+key+'" aria-label="Voir les '+g.items.length+' fiches du groupe" style="--color:'+color+';left:'+(x+w-badgeWidth)+'px;top:'+y+'px;width:'+badgeWidth+'px;height:'+h+'px">+'+(g.items.length-1)+'</button>':'';
- return line+dot+'<button class="event-chip '+(orientation==="v"?"vertical ":"")+(selected?"selected":"")+'" data-id="'+f.k+'" title="'+esc(f.n)+'" aria-label="'+esc(f.n+" · "+dateLabel(f))+'" style="--color:'+color+';left:'+x+'px;top:'+y+'px;width:'+Math.max(10,w-badgeWidth)+'px;height:'+h+'px"><span class="text"><b><span class="v-picto">'+esc(meta.icon)+'</span> '+esc(f.n)+'</b><small>'+esc(meta.date)+(meta.flagText&&!hasMany?' · '+esc(meta.flagText):'')+'</small></span>'+'</button>'+badge;
+ const badgeWidth=roomy&&hasMany?Math.max(58,titleWidth(formatNum(g.items.length),700,13)+12):hasMany?Math.max(46,titleWidth("+"+(g.items.length-1),700,12)+18):0;
+ const badge=hasMany?'<button class="vertical-group" data-cluster="'+key+'" aria-label="Voir les '+g.items.length+' fiches du groupe" style="--color:'+color+';left:'+(x+w-badgeWidth)+'px;top:'+y+'px;width:'+badgeWidth+'px;height:'+h+'px">'+(roomy?formatNum(g.items.length)+'<small>fiches ›</small>':'+'+(g.items.length-1))+'</button>':'';
+ return line+dot+'<button class="event-chip '+(orientation==="v"?"vertical ":"")+(roomy?"roomy ":"")+(selected?"selected":"")+'" data-id="'+f.k+'" title="'+esc(f.n)+'" aria-label="'+esc(f.n+" · "+dateLabel(f))+'" style="--color:'+color+';left:'+x+'px;top:'+y+'px;width:'+Math.max(10,w-badgeWidth)+'px;height:'+h+'px"><span class="text"><b><span class="v-picto">'+esc(meta.icon)+'</span> '+esc(f.n)+'</b><small>'+esc(meta.date)+(meta.flagText&&!hasMany?' · '+esc(meta.flagText):'')+'</small></span>'+'</button>'+badge;
 }
 
 // Measure actual titles with the browser's font metrics; fallback is deterministic.
@@ -713,6 +738,40 @@ function timelineLineHeight(){
  if(prefs.spacing==="compact")return 34;
  return matchMedia("(pointer:coarse)").matches?48:40;
 }
+function mobileTimeline(width){
+ return width<=600||(width<=950&&matchMedia("(pointer:coarse)").matches);
+}
+function mobileGroupRange(first,last){
+ const a=fmtYear(Math.floor(first.a)),b=fmtYear(Math.floor(last.a));
+ if(a!==b)return a+" – "+b;
+ if(bounds().hi-bounds().lo<=2){
+  const short=f=>compactDate(f)||a;
+  const start=short(first),finish=short(last);
+  if(start!==finish)return start+" – "+finish;
+  return start;
+ }
+ return a;
+}
+function mobileEventGroups(lane,width,count,focus){
+ const dim=width-16,groups=bucketEvents(lane.items,dim,dim/count);
+ const percent=f=>clamp(px(toU(f.a),100),0,100);
+ let rows="";
+ for(const group of groups){
+  const items=group.items,first=items[0],last=items[items.length-1];
+  const f=group.rep,range=mobileGroupRange(first,last),meta=timelineMeta(f,width);
+  const title=(meta.icon?meta.icon+" ":"")+f.n;
+  const date=[prefs.dates?(f.at||fmtYear(f.a)):"",meta.flagText].filter(Boolean).join(" · ");
+  let more="";
+  if(items.length>1){
+   const key="m"+state.clusters.size;
+   state.clusters.set(key,items);
+   more='<button type="button" class="mobile-group-open" data-cluster="'+key+'" data-group-range="'+esc(range)+'" aria-label="'+esc("Ouvrir les "+items.length+" fiches du groupe · "+range)+'"><span>'+formatNum(items.length)+' fiches ›</span><small>'+esc(range)+'</small></button>';
+  }
+  rows+='<div class="mobile-group" style="--color:'+F(f)[1]+'"><button type="button" class="mobile-example'+(focus&&!focus.has(f.k)?' dimmed':'')+'" data-id="'+f.k+'"'+(f.k===state.selected?' aria-current="true"':'')+'><strong>'+esc(title)+'</strong>'+(date?'<small>'+esc(date)+'</small>':'')+'</button>'+more+
+   '<span class="mobile-track" aria-hidden="true"><i style="left:'+percent(first)+'%;width:'+(percent(last)-percent(first))+'%"></i><b style="left:'+percent(f)+'%"></b></span></div>';
+ }
+ return {rows,shown:groups.length};
+}
 function renderEvents(items){
  const plot=E("eventPlot"),inner=E("eventInner"),w=Math.max(280,plot.clientWidth||390),pad=8;renderRuler(w);
  if(state.orientation==="v"){inner.style.height="100%";plot.classList.remove("atlas-horizontal");renderVerticalEvents(items);E("densityHint").textContent="Groupes par date";return;}
@@ -725,6 +784,14 @@ function renderEvents(items){
    let available=main.getBoundingClientRect().bottom-plot.getBoundingClientRect().top;
    for(let next=card.nextElementSibling;next;next=next.nextElementSibling)available-=next.getBoundingClientRect().height;
    maxRows=Math.max(1,Math.min(lane.items.length,Math.floor((available-94)/timelineLineHeight())));
+  }
+  const mobile=mobileTimeline(w);
+  const groupCount=state.density?state.density:clamp(maxRows,2,6);
+  if(mobile&&lane.items.length>=Math.max(8,groupCount*2)){
+   const grouped=mobileEventGroups(lane,w,groupCount,focus);
+   totalShown+=grouped.shown;totalHidden+=lane.items.length-grouped.shown;
+   html+='<section class="atlas-lane" style="--lane:'+lane.color+'"><button class="atlas-lane-title" data-lane="'+(lane.k||"all")+'"><span>'+esc(lane.k?lane.name:"Repères de la période")+'</span><small>'+formatNum(lane.items.length)+' ›</small></button><div class="mobile-groups">'+grouped.rows+'</div></section>';
+   continue;
   }
   const {placed,hidden}=packLabels(lane.items,w,maxRows,pad,focus),numRows=placed.length?Math.max(...placed.map(p=>p.row))+1:0,step=timelineLineHeight(),top=41;
   totalShown+=placed.length;totalHidden+=hidden.length;
@@ -759,7 +826,9 @@ function renderVerticalEvents(items){const plot=E("eventPlot"),inner=E("eventInn
   E("themePrev").hidden=!theme||pages<2;E("themeNext").hidden=!theme||pages<2;E("themePrev").disabled=state.themePage===0;E("themeNext").disabled=state.themePage>=pages-1;
   if(theme)E("plotMode").textContent="Frise verticale · thèmes "+(state.themePage*columns+1)+"–"+(state.themePage*columns+active.length)+"/"+families.length;
   const cw=(w-base-6)/active.length,lanes=active.map(k=>({k,items:k?items.filter(f=>f.f===k):items}));
-  lanes.forEach((lane,i)=>{const x=base+i*cw;if(i)html+='<div class="lane-rule" style="top:0;bottom:0;left:'+x+'px;width:1px"></div>';if(lane.k)html+='<div class="lane-label" style="--color:'+FAMILY[lane.k][1]+';left:'+(x+6)+'px;top:2px;max-width:'+(cw-8)+'px;white-space:normal">'+esc(FAMILY[lane.k][0])+'</div>';for(const g of bucketEvents(lane.items,dim,dim/Math.max(1,Math.floor(dim/(prefs.large?58:46))))){const p=pad+px(toU(g.rep.a),dim),y=pad+g.n*g.step+1;html+=clusterMarkup(g,x+13,y,Math.max(30,cw-18),Math.min(prefs.large?50:38,g.step-4),"v",p,x);}});
+  lanes.forEach((lane,i)=>{const x=base+i*cw;if(i)html+='<div class="lane-rule" style="top:0;bottom:0;left:'+x+'px;width:1px"></div>';if(lane.k)html+='<div class="lane-label" style="--color:'+FAMILY[lane.k][1]+';left:'+(x+6)+'px;top:2px;max-width:'+(cw-8)+'px;white-space:normal">'+esc(FAMILY[lane.k][0])+'</div>';const roomy=mobileTimeline(w)&&lane.items.length>=8;
+   const spacing=roomy?(prefs.large?82:68):(prefs.large?58:46);
+   for(const g of bucketEvents(lane.items,dim,dim/Math.max(1,Math.floor(dim/spacing)))){const p=pad+px(toU(g.rep.a),dim),y=pad+g.n*g.step+1;html+=clusterMarkup(g,x+13,y,Math.max(30,cw-18),Math.min(roomy?spacing-6:prefs.large?50:38,g.step-4),"v",p,x,roomy);}});
 
  }
  if(!items.length)html+='<div class="empty">Aucun fait daté dans cette fenêtre.<br>Dézoomez ou changez les filtres.</div>';
@@ -1282,7 +1351,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!e.t
  if(b.dataset.era){selectYears(Number(b.dataset.start),Number(b.dataset.end));return;}
  if(b.dataset.legend){setFilter("family",state.family===b.dataset.legend?"":b.dataset.legend);return;}
  if(b.dataset.searchId){visitSearch(Number(b.dataset.searchId));return;}
- if(b.dataset.cluster){let items=state.clusters.get(b.dataset.cluster);if(items){let title="Repères du groupe";if(b.dataset.near&&e.detail!==0&&typeof e.clientX==="number"&&b.getBoundingClientRect){const r=b.getBoundingClientRect(),w=r.width,where=clamp(e.clientX-r.left-8,0,w-16),u=bounds().a+state.span*where/Math.max(1,w-16),radius=Math.max(.002,state.span*15/Math.max(1,w-16));const close=items.filter(f=>Math.abs(toU(f.a)-u)<=radius);if(close.length){items=close;title="Repères proches de "+fmtYear(fromU(u));}}openList(items.slice().sort((a,b)=>a.a-b.a||b.i-a.i),title,true,true);}return;}
+ if(b.dataset.cluster){let items=state.clusters.get(b.dataset.cluster);if(items){let title=b.dataset.groupRange?"Repères · "+b.dataset.groupRange:"Repères du groupe";if(b.dataset.near&&e.detail!==0&&typeof e.clientX==="number"&&b.getBoundingClientRect){const r=b.getBoundingClientRect(),w=r.width,where=clamp(e.clientX-r.left-8,0,w-16),u=bounds().a+state.span*where/Math.max(1,w-16),radius=Math.max(.002,state.span*15/Math.max(1,w-16));const close=items.filter(f=>Math.abs(toU(f.a)-u)<=radius);if(close.length){items=close;title="Repères proches de "+fmtYear(fromU(u));}}openList(items.slice().sort((a,b)=>a.a-b.a||b.i-a.i),title,true,true);}return;}
  if(b.dataset.id){const id=Number(b.dataset.id);if(!LOOK.has(id))return;if(state.view?.type==="list"){showDrawer({type:"card",id,sequence:listItems(state.view).map(f=>f.k)});schedule()}else if(state.view?.type!=="card"||state.view.id!==id)openCard(id);return;}
  if(b.dataset.mapDepth){state.mapDepth=Number(b.dataset.mapDepth);state.mapIndex=0;state.cardOpen.add("relations");refreshCard();return;}
  if(b.dataset.depth){const depth=Number(b.dataset.depth),id=state.view?.id;if(id!=null){const n=network(id);openList(n.levels[depth-1].map(k=>LOOK.get(k)),"Relations de niveau "+depth);};return;}
@@ -1369,7 +1438,7 @@ function updateShelf(){
  const filters=[state.family?FAMILY[state.family][0]:"",state.country?PAYS_NOMS[state.country]||state.country:"",geoNames[prefs.region],prefs.sub,state.score?"Notoriété ≥ "+state.score:"",prefs.people?"Personnes masquées":"",familyKeys(prefs.hiddenFamilies).length?"Thèmes masqués":""].filter(Boolean);
  E("activeFilters").hidden=!filters.length||!prefs.filterReminder;
  E("activeFilters").innerHTML=filters.length?'<button id="clearFiltersTop">Effacer ×</button>'+esc(filters.join(" · ")):"";
- if(prefs.known)document.querySelectorAll(".atlas-label[data-id]").forEach(b=>b.toggleAttribute("data-known",learning[b.dataset.id]==="known"));
+ if(prefs.known)document.querySelectorAll(".atlas-label[data-id],.mobile-example[data-id]").forEach(b=>b.toggleAttribute("data-known",learning[b.dataset.id]==="known"));
 }
 function paint(){
  const d=document.body,c=d.classList;c.toggle("edition",prefs.design==="edition");
