@@ -57,7 +57,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.74 du 6 décembre 2026';
+const VERSION_APPLI = '3.75 du 6 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -1422,6 +1422,20 @@ function drapeauxDe(f) {
   const p = paysDe(f);
   return p ? p.split(',').map(drapeau).join('') : '';
 }
+// Petite carte du monde de la fiche : continent éclairé, point sur chaque pays (carte.js)
+const NOMS_CONTINENTS = { EU: 'Europe', AF: 'Afrique', AA: 'Asie', AN: 'Amérique du Nord', AS: 'Amérique du Sud', OC: 'Océanie' };
+function carteFiche(f, couleur) {
+  const p = paysDe(f);
+  if (!p || reglages.sansCarte || typeof CARTE === 'undefined') return '';
+  const codes = p.split(',');
+  const conts = [...new Set(codes.map((c) => (c === 'EU' ? 'EU' : CARTE.pays[c])).filter(Boolean))];
+  if (!conts.length) return '';
+  const fond = Object.entries(CARTE.continents).map(([k, d]) => '<path d="' + d + '" class="' + (conts.includes(k) ? 'cont-on' : 'cont') + '"' +
+    (conts.includes(k) ? ' style="fill:' + couleur + ';stroke:' + couleur + '"' : '') + '/>').join('');
+  const pts = codes.filter((c) => CARTE.points[c]).map((c) => '<circle cx="' + CARTE.points[c][0] + '" cy="' + CARTE.points[c][1] + '" r="4.6" style="fill:' + couleur + '"/>').join('');
+  return '<figure class="carte-fiche"><svg viewBox="0 0 360 ' + CARTE.h + '" role="img" aria-label="Carte : ' + conts.map((k) => NOMS_CONTINENTS[k]).join(', ') + '">' + fond + pts + '</svg>' +
+    '<figcaption>' + conts.map((k) => NOMS_CONTINENTS[k]).join(' · ') + '</figcaption></figure>';
+}
 function nomsPays(f) {
   const p = paysDe(f);
   if (!p || typeof PAYS_NOMS === 'undefined') return '';
@@ -2299,7 +2313,7 @@ function ouvrirFiche(id, retour, dansSerie) {
     (!f.p && f.b != null && f.b > f.a ? ' <span class="age-vie">' + (f.ec ? 'depuis ' : '') + texteDuree(f.a, f.b, auJour(f.at) && auJour(f.bt), f.at, f.bt) + '</span>' : '') + ' <span class="importance" aria-label="Importance ' + f.i + ' sur 5">' + carres + '</span></div>' +
     (f.pl && f.pa != null && f.pb != null ? '<div class="ligne-periode">' + echapper(f.pl) + ' : ' + echapper(f.pat) + ' – ' + echapper(f.pbt) +
       ' <span class="age-vie">' + (f.pec ? 'depuis ' : '') + texteDuree(f.pa, f.pb, auJour(f.pat) && auJour(f.pbt), f.pat, f.pbt) + '</span></div>' : '') +
-    (f.t ? '<p class="texte">' + echapper(f.t) + '</p>' : '') +
+    (f.t ? '<p class="texte">' + echapper(f.t) + '</p>' : '') + carteFiche(f, fam.couleur) +
     '<p class="source">' +
     (hoteSource(f.s) ? '<a href="' + echapper(f.s) + '" target="_blank" rel="noopener">Source : ' + echapper(hoteSource(f.s)) + '</a> · ' : '') +
     '<a href="https://fr.wikipedia.org/w/index.php?go=Go&amp;search=' + encodeURIComponent(f.n) + '" target="_blank" rel="noopener">Wikipédia</a></p>' +
@@ -2942,6 +2956,8 @@ function ouvrirReglages() {
       interrupteur('r-ages', 'Âge', reglages.ages) +
       interrupteur('r-drapeaux', 'Drapeaux des pays', !reglages.sansDrapeaux) +
       interrupteur('r-pictos', 'Pictogrammes des rubriques', !reglages.sansPictos) +
+      '<span class="etiquette">Dans les fiches</span>' +
+      interrupteur('r-carte', 'Carte du monde', !reglages.sansCarte) +
       '<span class="etiquette">Révision</span>' +
       interrupteur('r-attenuer', 'Atténuer les fiches que je connais', !reglages.sansAttenuer)) +
 
@@ -2971,6 +2987,7 @@ function ouvrirReglages() {
       '<p class="aide" style="margin:0">Remet l’écran, la frise, les noms et les gestes comme au premier jour, sans familles épinglées ni thème. Vos fiches ne changent pas.</p>') +
 
     '<div class="ligne pied"><button class="bouton discret" id="r-maj">Actualiser l’application</button><span class="aide" style="margin:0">Version ' + VERSION_APPLI + '</span></div>' +
+    '<p class="aide">Carte du monde : Natural Earth (domaine public) ; position des pays : world-countries (licence ODbL).</p>' +
     '</div>');
   majResumes();
   // Une seule section ouverte : le navigateur s'en charge avec name="reglages", ceci couvre les plus anciens
@@ -2997,6 +3014,7 @@ function ouvrirReglages() {
   brancherInterrupteur('r-bandes', (on) => { reglages.sansBandes = !on; });
   brancherInterrupteur('r-epoques', (on) => { reglages.sansEpoques = !on; });
   brancherInterrupteur('r-pictos', (on) => { reglages.sansPictos = !on; largeurs.clear(); });
+  brancherInterrupteur('r-carte', (on) => { reglages.sansCarte = !on; });
   brancherInterrupteur('r-drapeaux', (on) => { reglages.sansDrapeaux = !on; coupes.clear(); });
   brancherInterrupteur('r-attenuer', (on) => { reglages.sansAttenuer = !on; });
   brancherInterrupteur('r-noms', (on) => { reglages.nomsToujours = on; });

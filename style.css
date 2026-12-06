@@ -557,3 +557,11 @@ body.libelles #icones button { flex-direction: column; gap: 2px; }
 body.libelles #icones .libelle { display: block; font-size: 10px; line-height: 12px; font-weight: 600; letter-spacing: .01em; white-space: nowrap; }
 body.libelles #icones svg { width: 19px; height: 19px; }
 body.libelles:not(.bas):not(.vertical) #icones button { width: 58px; }
+
+/* Carte du monde de la fiche */
+.carte-fiche { margin: 14px 0 4px; max-width: 300px; }
+.carte-fiche svg { display: block; width: 100%; height: auto; }
+.carte-fiche .cont { fill: var(--trait); stroke: var(--trait); opacity: .8; stroke-width: .5; }
+.carte-fiche .cont-on { fill-opacity: .55; stroke-opacity: .55; stroke-width: .5; }
+.carte-fiche circle { stroke: var(--feuille); stroke-width: 1.6; }
+.carte-fiche figcaption { margin-top: 4px; font-size: 12px; color: var(--gris); }

@@ -1,6 +1,6 @@
 // Garde l'application disponible sans réseau. Changer VERSION à chaque mise à jour.
-const VERSION = 'frise-3-74';
-const FICHIERS = ['./', 'index.html', 'style.css', 'icones.css', 'app.js', 'apprendre.js', 'catalogue.js', 'pays.js', 'liens.js', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png'];
+const VERSION = 'frise-3-75';
+const FICHIERS = ['./', 'index.html', 'style.css', 'icones.css', 'app.js', 'apprendre.js', 'catalogue.js', 'pays.js', 'carte.js', 'liens.js', 'manifest.webmanifest', 'icones/icone-192.png', 'icones/icone-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
