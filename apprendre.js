@@ -559,6 +559,25 @@ function auMemeMoment(f) {
     .sort((p, q) => ecart(p) - ecart(q) || q.i - p.i).slice(0, 4);
 }
 
+// Par ricochet : les fiches liées aux fiches liées (un seul pas de plus, comme le prototype « relations sur
+// plusieurs niveaux », mais sans aller au-delà : passé deux pas, les chemins traversent les grandes fiches carrefour
+// et ne disent plus rien). Une fiche carrefour (plus de 15 liens) ne sert pas de passage.
+const MAX_PASSAGE = 15;
+function parRicochet(f) {
+  const directs = liensOrdonnes(f.id).map((o) => o.autre);
+  const exclus = new Set([f.id, ...directs.map((d) => d.id)]);
+  const vus = new Map();
+  for (const m of directs) {
+    const sesLiens = liensOrdonnes(m.id);
+    if (sesLiens.length > MAX_PASSAGE) continue;
+    for (const { autre } of sesLiens) {
+      if (exclus.has(autre.id) || vus.has(autre.id)) continue;
+      vus.set(autre.id, { x: autre, via: m });
+    }
+  }
+  return [...vus.values()].sort((p, q) => (q.x.f === f.f) - (p.x.f === f.f) || q.x.i - p.x.i || q.via.i - p.via.i || p.x.a - q.x.a).slice(0, 5);
+}
+
 function blocFicheApprendre(f, partie) {
   const e = etatAppr(f.id);
   if (partie === 'boutons') {
@@ -572,12 +591,15 @@ function blocFicheApprendre(f, partie) {
       const libelle = TYPES_LIENS[l.t] ? TYPES_LIENS[l.t][l.a === f.id ? 0 : 1] : 'lié à';
       return '<span class="puce lien' + (l.cat ? ' fixe' : '') + '"><button data-va="' + autre.id + '"><span>' + libelle + '</span> <b>' + echapper(autre.n) + '</b></button>' + (l.cat ? '' : '<button class="retirer" data-retirer="' + donnees.liens.indexOf(l) + '" aria-label="Retirer ce lien">×</button>') + '</span>';
     });
+  const ricochets = puces.length ? parRicochet(f) : [];
   return '<div id="fa-photo"></div>' +
     '<p class="petit-titre" data-i="lien">Liens' + (puces.length > 8 ? ' <span class="nb-liens">' + puces.length + '</span>' : '') + '</p><div class="puces">' +
     (puces.length ? '<button class="puce voir-liens" id="fa-voir-liens">Voir sur la frise</button>' : '') +
     puces.slice(0, 8).join('') +
     (puces.length > 8 ? '<span class="liens-suite" hidden>' + puces.slice(8).join('') + '</span><button class="puce ajout" id="fa-plus-liens">Voir les ' + (puces.length - 8) + ' autres</button>' : '') +
     '<button class="puce ajout" id="fa-lier">Ajouter un lien</button></div>' +
+    (ricochets.length ? '<p class="petit-titre" data-i="lien">Par ricochet</p><div class="puces">' +
+      ricochets.map(({ x, via }) => '<button class="puce" data-va="' + x.id + '"><span class="pastille-famille" style="background:' + FAM[x.f].couleur + '"></span><b>' + echapper(x.n) + '</b> <span>par ' + echapper(via.n) + '</span></button>').join('') + '</div>' : '') +
     (memes.length ? '<p class="petit-titre" data-i="horloge">Au même moment</p><div class="puces">' +
       memes.map((o) => '<button class="puce" data-va="' + o.id + '"><span class="pastille-famille" style="background:' + FAM[o.f].couleur + '"></span><b>' + echapper(o.n) + '</b> <span>' + echapper(o.at || formatAn(o.a)) + '</span></button>').join('') + '</div>' : '');
 }
