@@ -24,6 +24,8 @@ def lien_direct(url):
     return url
 from importances import IMPORTANCES  # noqa: E402
 from textes_longs import TEXTES_LONGS  # noqa: E402
+from textes_clairs import TEXTES_CLAIRS  # noqa: E402
+from lisibilite import rendre_lisible  # noqa: E402
 
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
         'septembre', 'octobre', 'novembre', 'décembre']
@@ -69,6 +71,8 @@ def main():
             f['p'] = 1
         # Texte allongé des grandes fiches (outils/textes_longs.py)
         texte = TEXTES_LONGS.get(num, texte)
+        # Réécriture à la main pour la lecture facile (outils/textes_clairs.py), puis corrections automatiques
+        texte = rendre_lisible(TEXTES_CLAIRS.get(num, texte))
         if texte:
             f['t'] = texte
         if src:
@@ -102,6 +106,7 @@ def main():
     assert set(PERIODES) <= vus, set(PERIODES) - vus
     assert set(IMPORTANCES) <= vus, set(IMPORTANCES) - vus
     assert set(TEXTES_LONGS) <= vus, set(TEXTES_LONGS) - vus
+    assert set(TEXTES_CLAIRS) <= vus, set(TEXTES_CLAIRS) - vus
     print(len(sortie), 'fiches, version', version)
 
 
