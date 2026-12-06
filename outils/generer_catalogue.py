@@ -23,6 +23,7 @@ def lien_direct(url):
             return 'https://fr.wikipedia.org/wiki/' + quote(terme.replace(' ', '_'), safe="_()',-.")
     return url
 from importances import IMPORTANCES  # noqa: E402
+from textes_longs import TEXTES_LONGS  # noqa: E402
 
 MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août',
         'septembre', 'octobre', 'novembre', 'décembre']
@@ -66,6 +67,8 @@ def main():
             f['b'], f['bt'] = b, bt
         if pers:
             f['p'] = 1
+        # Texte allongé des grandes fiches (outils/textes_longs.py)
+        texte = TEXTES_LONGS.get(num, texte)
         if texte:
             f['t'] = texte
         if src:
@@ -98,6 +101,7 @@ def main():
         fh.write(texte)
     assert set(PERIODES) <= vus, set(PERIODES) - vus
     assert set(IMPORTANCES) <= vus, set(IMPORTANCES) - vus
+    assert set(TEXTES_LONGS) <= vus, set(TEXTES_LONGS) - vus
     print(len(sortie), 'fiches, version', version)
 
 
