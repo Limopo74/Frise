@@ -57,7 +57,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.76 du 6 décembre 2026';
+const VERSION_APPLI = '3.77 du 6 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -690,28 +690,57 @@ function apresPanneauFamilles() {
 /* ---------- Familles épinglées : gardées au-dessus du ruban, quoi qu'on fasse défiler ---------- */
 
 const MAX_EPINGLEES = 3;
-// Épingles prises en compte : temps en bas et familles séparées seulement
+// Familles épinglées (sans les sous-catégories ni les thèmes) : temps en bas et familles séparées seulement
 const epingleesActives = () => VERTICAL || reglages.melange ? [] : reglages.epinglees.filter((x) => FAM[x]);
 const estEpinglee = (id) => !VERTICAL && !reglages.melange && !modeLiens && reglages.epinglees.includes(id);
-function basculerEpingle(id) {
-  if (!FAM[id]) return;
-  if (reglages.epinglees.includes(id)) {
-    reglages.epinglees = reglages.epinglees.filter((x) => x !== id);
-    message(FAM[id].nom + ' libérée');
+// Une épingle est une famille (son id), une sous-catégorie (« r:Peintres ») ou un thème (« t:guerre »)
+function infoEpingle(cle) {
+  if (FAM[cle]) return { id: cle, nom: FAM[cle].nom, couleur: FAM[cle].couleur, famId: cle, test: (f) => f.f === cle };
+  if (cle.startsWith('r:')) {
+    const r = cle.slice(2), f0 = donnees.fiches.find((f) => f.r === r);
+    if (!f0 || !FAM[f0.f]) return null;
+    return { id: cle, nom: r, couleur: FAM[f0.f].couleur, famId: f0.f, rub: r, test: (f) => f.r === r };
+  }
+  if (cle.startsWith('t:')) {
+    const t = THEMES.find((x) => x.id === cle.slice(2));
+    if (!t) return null;
+    // Un regroupement garde la couleur de sa famille ; un thème transversal prend l'encre
+    return { id: cle, nom: t.nom, couleur: t.fam && FAM[t.fam] ? FAM[t.fam].couleur : null, famId: t.fam || null, theme: t, test: (f) => dansTheme(t, f) };
+  }
+  return null;
+}
+// Épingles dessinées dans la bande du bas, dans l'ordre où elles ont été posées
+const epinglesDessin = () => VERTICAL || reglages.melange || modeLiens ? [] : reglages.epinglees.map(infoEpingle).filter(Boolean);
+// Ce qu'une épingle doit voir : sa famille, sa sous-catégorie, ou les sous-catégories et familles du thème
+function reafficherPour(info) {
+  const dedans = donnees.fiches.filter(info.test);
+  const rubs = new Set(dedans.map((f) => f.r)), fams = new Set(dedans.map((f) => f.f));
+  reglages.rubMasquees = reglages.rubMasquees.filter((r) => !rubs.has(r));
+  reglages.masquees = reglages.masquees.filter((id) => !fams.has(id));
+}
+function basculerEpingle(cle) {
+  const info = infoEpingle(cle);
+  if (!info) return;
+  if (reglages.epinglees.includes(cle)) {
+    reglages.epinglees = reglages.epinglees.filter((x) => x !== cle);
+    message(info.nom + ' : épingle retirée');
   } else if (reglages.epinglees.length >= MAX_EPINGLEES) {
-    message(MAX_EPINGLEES + ' familles épinglées au plus : libérez-en une');
+    message(MAX_EPINGLEES + ' épingles au plus : retirez-en une');
     return false;
   } else {
-    reglages.epinglees = reglages.epinglees.concat(id);
-    // Une famille épinglée mais masquée n'apparaîtrait pas : on la réaffiche
-    reglages.masquees = reglages.masquees.filter((x) => x !== id);
-    message(VERTICAL ? FAM[id].nom + ' épinglée · visible avec le temps en bas' : FAM[id].nom + ' épinglée · appui long pour la libérer');
+    reglages.epinglees = reglages.epinglees.concat(cle);
+    // Épinglée mais masquée, elle n'apparaîtrait pas : on la réaffiche
+    reglages.melange = false;
+    reafficherPour(info);
+    message(VERTICAL ? info.nom + ' épinglée · visible avec le temps en bas' : info.nom + ' épinglée en bas');
   }
   sauvegarder(); demanderDessin();
   return true;
 }
 // Noms des familles dessinés (pastilles) : un appui long y épingle ou libère la famille
 let zonesNomsFam = [], zonesPoints = [], zonesVides = [];
+// Fiches posées dans la bande des épingles : le ruban des vies ne les redessine pas
+let prisesEpingles = new Set();
 
 function dessinerFrise(maintenant) {
   dessinPrevu = false;
@@ -876,10 +905,21 @@ function dessinerFrise(maintenant) {
   const lignesBase = { moins: 2, plus: 5 }[reglages.densite] || 3;
   // Mode Liens : toutes les fiches liées gardent leur nom
   const limite = modeLiens ? Infinity : nbAvec === 1 ? lignesEcran : Math.max(lignesBase, Math.floor(lignesEcran / nbAvec));
-  // Familles épinglées : leur hauteur se mesure d'abord, elles se posent juste au-dessus du ruban.
+  // Épingles (familles, sous-catégories, thèmes) : leur hauteur se mesure d'abord, elles se posent juste au-dessus du ruban.
+  // Une fiche ne s'affiche qu'une fois : prise par la première épingle qui la veut, elle quitte les couloirs qui défilent.
   // Elles ne prennent jamais plus de la moitié de la place des couloirs.
-  const epinglees = groupes.filter((g) => g.fam && estEpinglee(g.fam.id))
-    .map((g) => ({ ...g, n: poserFamille(g.fiches, 0, 0, 0, false, limite) }));
+  // Une sous-catégorie ou un thème épinglé garde aussi ses vies (peintres, écrivains…) : elles quittent alors le ruban.
+  const prises = new Set(), famillesEp = new Set();
+  const toutes = groupes.flatMap((g) => g.fiches);
+  const epis = epinglesDessin();
+  const fichesEtVies = epis.some((e) => !FAM[e.id]) ? toutes.concat(groupesVisibles(iMin, (f) => X(finT(f) != null ? finT(f) : f.a) > -10 && X(f.a) < W + 10, true).flatMap((g) => g.fiches)) : toutes;
+  const epinglees = epis.map((e) => {
+    const fiches = (FAM[e.id] ? toutes : fichesEtVies).filter((f) => !prises.has(f.id) && e.test(f)).sort((p, q) => p.a - q.a);
+    for (const f of fiches) prises.add(f.id);
+    if (FAM[e.id]) famillesEp.add(e.id);
+    return { fam: e, fiches, n: poserFamille(fiches, 0, 0, 0, false, limite) };
+  });
+  prisesEpingles = prises;
   // Chacune garde sa hauteur si tout tient ; sinon la place se partage, sans qu'une famille en cache une autre
   const placeEp = Math.round((basCouloirs - hautZone) * 0.5) - 8;
   let resteEp = placeEp, aPartager = epinglees.slice().sort((p, q) => p.n - q.n);
@@ -899,8 +939,9 @@ function dessinerFrise(maintenant) {
   ctx.save();
   ctx.beginPath(); ctx.rect(0, hautZone, W, basDefile - hautZone); ctx.clip();
   ctx.textBaseline = 'alphabetic';
-  for (const { fam, fiches: visibles } of groupes) {
-    if (fam && estEpinglee(fam.id)) continue;
+  for (const { fam, fiches: tout } of groupes) {
+    if (fam && famillesEp.has(fam.id)) continue;
+    const visibles = prises.size ? tout.filter((f) => !prises.has(f.id)) : tout;
     const yDebut = y;
     if (fam) nomsFamilles.push({ fam, y: y - 18 });
     const n = poserFamille(visibles, y, hautZone, basDefile, true, limite);
@@ -918,13 +959,13 @@ function dessinerFrise(maintenant) {
     const suivante = sections[iCourante + 1] && nomsFamilles.find((x) => x.fam === sections[iCourante + 1].fam);
     if (suivante) yAccroche = Math.min(yAccroche, suivante.y - 20);
   }
-  const pastille = (fam, yn) => {
+  const pastille = (fam, yn, epi) => {
     const w = largeurTexte(fam.nom, police(700, 11)) + 14;
     ctx.fillStyle = couleurs.fond;
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(12, yn, w, 16, 8) : ctx.rect(12, yn, w, 16); ctx.fill();
-    ctx.fillStyle = fam.couleur;
+    ctx.fillStyle = fam.couleur || couleurs.encre;
     ctx.fillText(fam.nom, 19, yn + 12);
-    zonesNomsFam.push({ id: fam.id, x: 12, y: yn - 4, w, h: 24 });
+    zonesNomsFam.push({ id: fam.id, x: 12, y: yn - 4, w, h: 24, epingle: !!epi });
   };
   ctx.font = police(700, 11);
   // Noms des autres familles : visibles en défilant, ou toujours si l'option est choisie
@@ -954,13 +995,13 @@ function dessinerFrise(maintenant) {
       poserFamille(g.fiches, haut + 24, haut, haut + g.h - 2, 'entier', limite);
       // Rien à montrer : la bande dit pourquoi, au lieu de rester vide
       if (!g.n) {
-        const rubs = rubsDeFamille(g.fam.id);
+        const rubs = g.fam.rub ? [g.fam.rub] : g.fam.famId && FAM[g.fam.id] ? rubsDeFamille(g.fam.famId) : [];
         const cachees = rubs.some((r) => rubMasquees.has(r));
         const txt = cachees ? 'Sous-catégories masquées · toucher pour les afficher' : 'Rien à cette époque';
         ctx.font = police(500, 12);
         ctx.fillStyle = couleurs.gris;
         ctx.fillText(txt, 19, haut + 36);
-        if (cachees) zonesVides.push({ id: g.fam.id, x: 0, y: haut + 20, w: largeurTexte(txt, police(500, 12)) + 38, h: 24 });
+        if (cachees) zonesVides.push({ id: g.fam.famId, x: 0, y: haut + 20, w: largeurTexte(txt, police(500, 12)) + 38, h: 24 });
       }
       ctx.restore();
       haut += g.h;
@@ -968,9 +1009,9 @@ function dessinerFrise(maintenant) {
     ctx.font = police(700, 11);
     for (const { fam, y: yn } of nomsEp) {
       if (yn > basCouloirs) continue;
-      pastille(fam, yn);
-      // Petit trait plein devant le nom : cette famille est épinglée
-      ctx.fillStyle = fam.couleur; ctx.fillRect(4, yn + 3, 4, 10);
+      pastille(fam, yn, true);
+      // Petit trait plein devant le nom : épinglée
+      ctx.fillStyle = fam.couleur || couleurs.encre; ctx.fillRect(4, yn + 3, 4, 10);
     }
     ctx.restore();
     ctx.fillStyle = couleurs.encre; ctx.globalAlpha = 0.16; ctx.fillRect(0, basDefile, W, 1); ctx.globalAlpha = 1;
@@ -1083,7 +1124,7 @@ function dessinerRubanVies(haut, bas, iMin, choisie) {
   // Assez de hauteur : un nom par ligne ; sinon des traits fins, et un cran de plus de fiches
   const nomme = partVies() >= 0.5 && bas - haut - PH >= 150;
   const seuil = nomme ? iMin : Math.max(1, iMin - 1);
-  const vus = donnees.fiches.filter((f) => FAM[f.f] && dansRuban(f) && !masquees.has(f.f) && !(f.r && rubMasquees.has(f.r)) &&
+  const vus = donnees.fiches.filter((f) => FAM[f.f] && dansRuban(f) && !prisesEpingles.has(f.id) && !masquees.has(f.f) && !(f.r && rubMasquees.has(f.r)) &&
     !(f.p && reglages.sansPersonnages) && (f.i >= seuil || f.id === vue.choix || liesAuChoix().has(f.id)) && X(f.b != null ? f.b : f.a) > -10 && X(f.a) < W + 10 && !(quiz && quiz.cible === f.id));
   // La fiche choisie et ses fiches liées en haut du ruban, puis tout le reste par date de naissance :
   // l'importance décide seulement de qui apparaît
@@ -1391,12 +1432,13 @@ function afficherRubsDe(id) {
   sauvegarder(); demanderDessin();
   message(FAM[id].nom + ' : sous-catégories affichées');
 }
-function groupesVisibles(iMin, dansVue) {
+// seulesVies : les fiches du ruban (vies, longues périodes) au lieu de celles des couloirs
+function groupesVisibles(iMin, dansVue, seulesVies) {
   const masquees = new Set(reglages.masquees);
   const rubMasquees = new Set(reglages.rubMasquees);
   // Mode Liens : seulement la fiche et ses fiches liées, quels que soient les filtres
   const garde = modeLiens ? (f) => FAM[f.f] && (f.id === modeLiens.id || modeLiens.ids.has(f.id)) && dansVue(f)
-    : (f) => FAM[f.f] && !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && !dansRuban(f) && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix || liesAuChoix().has(f.id)) && dansVue(f) && !(quiz && quiz.cible === f.id);
+    : (f) => FAM[f.f] && !masquees.has(f.f) && !(f.p && reglages.sansPersonnages) && !!dansRuban(f) === !!seulesVies && !(f.r && rubMasquees.has(f.r)) && (f.i >= iMin || f.id === vue.choix || liesAuChoix().has(f.id)) && dansVue(f) && !(quiz && quiz.cible === f.id);
   const parDate = (p, q) => p.a - q.a;
   // Mode Liens : la fiche et ses fiches liées se rangent ensemble, dans l'ordre du temps, sans les écarts des familles ;
   // chacune garde sa date et sa couleur, les fils restent courts. En sortant, tout reprend sa place.
@@ -2049,6 +2091,9 @@ function appui(x, y) {
   dernierAppui = { t: maintenant, x, y, zoom: false };
   if (!modeLiens && appuiRail(x, y)) return;
   if (appuiSurLeTemps(x, y)) return;
+  // Nom d'une épingle, en bas : un appui ouvre Familles, déplié sur sa famille
+  const nomEp = !modeLiens && zonesNomsFam.find((q) => q.epingle && x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h);
+  if (nomEp) { const info = infoEpingle(nomEp.id); ouvrirFamilles(info && info.famId); return; }
   // Bande épinglée vide : un appui réaffiche ses sous-catégories
   const vide = !modeLiens && zonesVides.find((q) => x >= q.x && x <= q.x + q.w && y >= q.y && y <= q.y + q.h);
   if (vide) { afficherRubsDe(vide.id); return; }
@@ -2587,74 +2632,92 @@ function ouvrirFormulaire(f) {
 
 /* ---------- Familles affichées ---------- */
 
-function boutonTheme(t) {
-  return '<button class="choix-theme" data-i="cible" data-theme="' + t.id + '" aria-pressed="' + (reglages.themeFiches === t.id) + '">' + echapper(t.nom) + ' <span>' + donnees.fiches.filter((f) => dansTheme(t, f)).length + '</span></button>';
-}
 
-function ouvrirFamilles() {
-  const masquees = new Set(reglages.masquees);
-  ouvrirFeuille('familles',
-    '<p class="titre-feuille" data-i="couches">Familles affichées</p>' +
-    '<div class="resume-selection" id="resume-sel" aria-live="polite">' + resumeFamilles() + '</div>' +
-    '<p class="petit-titre" data-i="cible" style="margin-top:2px">Thèmes</p>' +
-    '<p class="aide-panneau">Met en avant à travers les familles ; le reste pâlit</p>' +
-    '<div class="sous-categories themes">' +
-    THEMES.filter((t) => !t.fam).map(boutonTheme).join('') +
-    '</div>' +
-    '<div class="actions" style="margin:16px 0 10px"><button class="bouton discret" id="tout">Tout afficher</button><button class="bouton discret" id="rien">Tout désélectionner</button></div>' +
-    '<button class="choix-famille seul" id="personnages" aria-pressed="' + !reglages.sansPersonnages + '"><span class="case case-personnes"></span>Personnages <span style="color:var(--gris)">' + donnees.fiches.filter((f) => f.p).length + '</span></button>' +
-    '<p class="aide-panneau">Les vies, dans toutes les familles</p>' +
-    '<p class="petit-titre" style="margin-top:14px">Familles</p>' +
-    '<p class="aide-panneau">Ce qui s’affiche sur la frise</p>' +
-    '<div class="grille-familles">' +
-    FAMILLES.map((x) => {
-      const nb = donnees.fiches.filter((f) => f.f === x.id).length;
-      const on = !masquees.has(x.id);
-      return '<button class="choix-famille" data-fam="' + x.id + '" aria-pressed="' + on + '"><span class="case" style="border-color:' + x.couleur + ';background:' + (on ? x.couleur : 'transparent') + '"></span>' + echapper(x.nom) + ' <span style="color:var(--gris)">' + nb + '</span></button>';
-    }).join('') + '</div>' +
-    sousCategories());
-  // Rubriques de chaque famille, pour réactiver l'une quand on réactive l'autre
-  const rubsDe = new Map(), famDe = new Map();
+// Familles dépliées dans le panneau : gardées tant que l'appli reste ouverte
+const deplies = new Set();
+const SVG_EPINGLE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3h5M8.5 3v5L5.5 11h9l-3-3V3M10 11v6"/></svg>';
+const SVG_FLECHE = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 8 10 12.5 14.5 8"/></svg>';
+function boutonEpingle(cle, nom) {
+  const on = reglages.epinglees.includes(cle);
+  return '<button class="lf-epingle" data-epi="' + echapper(cle) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Retirer l’épingle de ' : 'Épingler en bas ') + echapper(nom) + '">' + SVG_EPINGLE + '</button>';
+}
+// Rond : met en avant (le reste pâlit), un seul à la fois
+function ligneTheme(t, couleur) {
+  const on = reglages.themeFiches === t.id;
+  const nb = donnees.fiches.filter((f) => dansTheme(t, f)).length;
+  return '<div class="ligne-fam' + (couleur ? ' sous' : '') + '"><button class="lf-choix" data-theme="' + t.id + '" aria-pressed="' + on + '">' +
+    '<span class="rond" style="--c:' + (couleur || 'var(--encre)') + '"></span><span class="lf-nom">' + echapper(t.nom) + '</span><span class="lf-nb">' + nb + '</span></button>' +
+    boutonEpingle('t:' + t.id, t.nom) + '</div>';
+}
+function ouvrirFamilles(deplier) {
+  if (deplier && FAM[deplier]) deplies.add(deplier);
+  const masquees = new Set(reglages.masquees), rubMasquees = new Set(reglages.rubMasquees);
+  const parFamille = new Map();
   for (const f of donnees.fiches) {
     if (!f.r) continue;
-    if (!rubsDe.has(f.f)) rubsDe.set(f.f, new Set());
-    rubsDe.get(f.f).add(f.r);
-    if (!famDe.has(f.r)) famDe.set(f.r, f.f);
+    if (!parFamille.has(f.f)) parFamille.set(f.f, new Map());
+    const m = parFamille.get(f.f);
+    m.set(f.r, (m.get(f.r) || 0) + 1);
   }
-  brancherResume();
-  const marquerRub = (r, on) => contenu.querySelectorAll('[data-rub]').forEach((x) => { if (x.dataset.rub === r) x.setAttribute('aria-pressed', String(on)); });
-  const marquerFam = (id, on) => {
-    const b = contenu.querySelector('[data-fam="' + id + '"]');
-    if (!b) return;
-    b.setAttribute('aria-pressed', String(on));
-    b.querySelector('.case').style.background = on ? FAM[id].couleur : 'transparent';
+  const ligneFamille = (x) => {
+    const on = !masquees.has(x.id), ouvert = deplies.has(x.id);
+    const nb = donnees.fiches.filter((f) => f.f === x.id).length;
+    const rubs = parFamille.has(x.id) ? [...parFamille.get(x.id)].sort((p, q) => p[0].localeCompare(q[0], 'fr')) : [];
+    const cachees = rubs.filter(([r]) => rubMasquees.has(r)).length;
+    return '<div class="ligne-fam"><button class="lf-choix" data-fam="' + x.id + '" aria-pressed="' + on + '">' +
+      '<span class="case" style="border-color:' + x.couleur + ';background:' + (on ? x.couleur : 'transparent') + '"></span>' +
+      '<span class="lf-nom">' + echapper(x.nom) + (on && cachees ? '<small>' + cachees + ' masquée' + (cachees > 1 ? 's' : '') + '</small>' : '') + '</span><span class="lf-nb">' + nb + '</span></button>' +
+      boutonEpingle(x.id, x.nom) +
+      (rubs.length ? '<button class="lf-deplier" data-deplier="' + x.id + '" aria-expanded="' + ouvert + '" aria-label="Sous-catégories de ' + echapper(x.nom) + '">' + SVG_FLECHE + '</button>' : '<span class="lf-deplier"></span>') +
+      '</div>' +
+      (ouvert ? '<div class="sous-fam' + (on ? '' : ' eteinte') + '">' +
+        THEMES.filter((t) => t.fam === x.id).map((t) => ligneTheme(t, x.couleur)).join('') +
+        rubs.map(([r, n]) => {
+          const vu = !rubMasquees.has(r);
+          return '<div class="ligne-fam sous"><button class="lf-choix" data-rub="' + echapper(r) + '" aria-pressed="' + vu + '">' +
+            '<span class="case petite" style="border-color:' + x.couleur + ';background:' + (vu ? x.couleur : 'transparent') + '"></span>' +
+            '<span class="lf-nom">' + echapper(r) + '</span><span class="lf-nb">' + n + '</span></button>' +
+            boutonEpingle('r:' + r, r) + '</div>';
+        }).join('') + '</div>' : '');
   };
-  contenu.querySelectorAll('[data-rub]').forEach((b) => {
-    b.onclick = () => {
-      const r = b.dataset.rub, on = b.getAttribute('aria-pressed') === 'true';
-      reglages.rubMasquees = on ? reglages.rubMasquees.concat(r) : reglages.rubMasquees.filter((x) => x !== r);
-      b.setAttribute('aria-pressed', String(!on));
-      // Réactiver une sous-catégorie réactive aussi sa famille, sinon rien n'apparaît
-      const id = famDe.get(r);
-      if (!on && id && reglages.masquees.includes(id)) { reglages.masquees = reglages.masquees.filter((x) => x !== id); marquerFam(id, true); }
-      sauvegarder(); demanderDessin(); majResume();
-    };
-  });
+  ouvrirFeuille('familles',
+    '<p class="titre-feuille" data-i="couches">Familles</p>' +
+    (reglages.panResume ? '<div class="resume-selection" id="resume-sel" aria-live="polite">' + resumeFamilles() + '</div>' : '') +
+    (reglages.panPerso ? '<button class="choix-famille seul" id="personnages" aria-pressed="' + !reglages.sansPersonnages + '"><span class="case case-personnes"></span>Personnages <span style="color:var(--gris)">' + donnees.fiches.filter((f) => f.p).length + '</span></button>' : '') +
+    '<div class="liste-fam">' + FAMILLES.map(ligneFamille).join('') + '</div>' +
+    '<p class="petit-titre" style="margin-top:18px">Thèmes</p>' +
+    '<p class="aide-panneau">Un seul à la fois : le reste de la frise pâlit</p>' +
+    '<div class="liste-fam">' + THEMES.filter((t) => !t.fam).map((t) => ligneTheme(t)).join('') + '</div>' +
+    '<div class="barre-familles"><span id="compte-fam">' + texteCompte() + '</span>' +
+    (reglages.panRien ? '<button class="bouton discret" id="rien">Tout masquer</button>' : '') +
+    '<button class="bouton discret" id="tout">Tout afficher</button></div>');
+  const famDe = new Map();
+  for (const f of donnees.fiches) if (f.r && !famDe.has(f.r)) famDe.set(f.r, f.f);
+  const fini = () => { sauvegarder(); demanderDessin(); ouvrirFamilles(); };
+  if (reglages.panResume) brancherResume();
   contenu.querySelectorAll('[data-fam]').forEach((b) => {
     b.onclick = () => {
-      const id = b.dataset.fam, on = b.getAttribute('aria-pressed') === 'true';
+      const id = b.dataset.fam, on = !reglages.masquees.includes(id);
       reglages.masquees = on ? reglages.masquees.concat(id) : reglages.masquees.filter((x) => x !== id);
-      marquerFam(id, !on);
+      // Masquée, une famille épinglée ne s'afficherait plus : l'épingle part avec elle
+      if (on) reglages.epinglees = reglages.epinglees.filter((x) => x !== id);
       // Réactiver une famille dont toutes les sous-catégories sont masquées les réactive toutes
-      const rubs = rubsDe.get(id);
-      if (!on && rubs && [...rubs].every((r) => reglages.rubMasquees.includes(r))) {
-        reglages.rubMasquees = reglages.rubMasquees.filter((r) => !rubs.has(r));
-        rubs.forEach((r) => marquerRub(r, true));
-      }
-      sauvegarder(); demanderDessin(); majResume();
+      const rubs = parFamille.has(id) ? [...parFamille.get(id).keys()] : [];
+      if (!on && rubs.length && rubs.every((r) => reglages.rubMasquees.includes(r))) reglages.rubMasquees = reglages.rubMasquees.filter((r) => !rubs.includes(r));
+      fini();
     };
   });
-  // Thème : un seul à la fois ; le choisir réaffiche ses sous-catégories et leurs familles
+  contenu.querySelectorAll('[data-rub]').forEach((b) => {
+    b.onclick = () => {
+      const r = b.dataset.rub, on = !reglages.rubMasquees.includes(r);
+      reglages.rubMasquees = on ? reglages.rubMasquees.concat(r) : reglages.rubMasquees.filter((x) => x !== r);
+      if (on) reglages.epinglees = reglages.epinglees.filter((x) => x !== 'r:' + r);
+      // Réactiver une sous-catégorie réactive aussi sa famille, sinon rien n'apparaît
+      const id = famDe.get(r);
+      if (!on && id) reglages.masquees = reglages.masquees.filter((x) => x !== id);
+      fini();
+    };
+  });
   contenu.querySelectorAll('[data-theme]').forEach((b) => {
     b.onclick = () => {
       const t = THEMES.find((x) => x.id === b.dataset.theme);
@@ -2662,19 +2725,31 @@ function ouvrirFamilles() {
       ouvrirFamilles();
     };
   });
-  // Personnages : toutes les vies, dans toutes les familles, d'un seul geste
-  document.getElementById('personnages').onclick = (e) => {
-    reglages.sansPersonnages = !reglages.sansPersonnages;
-    e.currentTarget.setAttribute('aria-pressed', String(!reglages.sansPersonnages));
-    sauvegarder(); demanderDessin(); majResume();
-  };
-  document.getElementById('tout').onclick = () => { reglages.masquees = []; reglages.rubMasquees = []; reglages.sansPersonnages = false; delete reglages.themeFiches; majTheme(); sauvegarder(); demanderDessin(); ouvrirFamilles(); };
-  document.getElementById('rien').onclick = () => {
+  contenu.querySelectorAll('[data-epi]').forEach((b) => {
+    b.onclick = () => { if (basculerEpingle(b.dataset.epi) !== false) ouvrirFamilles(); };
+  });
+  contenu.querySelectorAll('[data-deplier]').forEach((b) => {
+    b.onclick = () => {
+      const id = b.dataset.deplier;
+      if (deplies.has(id)) deplies.delete(id); else deplies.add(id);
+      ouvrirFamilles();
+    };
+  });
+  const perso = document.getElementById('personnages');
+  if (perso) perso.onclick = () => { reglages.sansPersonnages = !reglages.sansPersonnages; fini(); };
+  document.getElementById('tout').onclick = () => { reglages.masquees = []; reglages.rubMasquees = []; reglages.sansPersonnages = false; delete reglages.themeFiches; majTheme(); fini(); };
+  const rien = document.getElementById('rien');
+  if (rien) rien.onclick = () => {
     reglages.masquees = FAMILLES.map((x) => x.id);
     reglages.rubMasquees = [...famDe.keys()];
-    reglages.sansPersonnages = true;
-    sauvegarder(); demanderDessin(); ouvrirFamilles();
+    reglages.epinglees = [];
+    fini();
   };
+}
+// Bas du panneau : ce que la frise montre
+function texteCompte() {
+  const n = fichesSelection().length, e = reglages.epinglees.length;
+  return n.toLocaleString('fr-FR') + ' fiche' + (n > 1 ? 's' : '') + (e ? ' · ' + e + ' épingle' + (e > 1 ? 's' : '') : '');
 }
 
 // Ce qui est choisi, résumé en haut du panneau ; reste visible quand on fait défiler
@@ -2714,12 +2789,6 @@ function brancherResume() {
   };
   const p = document.getElementById('sel-perso');
   if (p) p.onclick = () => { reglages.sansPersonnages = false; sauvegarder(); demanderDessin(); ouvrirFamilles(); };
-}
-function majResume() {
-  const el = document.getElementById('resume-sel');
-  if (!el) return;
-  el.innerHTML = resumeFamilles();
-  brancherResume();
 }
 
 function choisirTheme(t) {
@@ -2772,7 +2841,7 @@ function texteFiltre() {
   return morceaux.join(' · ').replace(/^./, (c) => c.toUpperCase());
 }
 function majPastilles() {
-  const filtre = themeActif() || modeLiens ? '' : texteFiltre();
+  const filtre = themeActif() || modeLiens || reglages.sansRappelFiltre ? '' : texteFiltre();
   // Seul accès aux liens depuis la frise : loin des noms, il ne se touche pas par erreur
   const f = vue.choix && !feuilleType && !modeLiens ? donnees.fiches.find((x) => x.id === vue.choix) : null;
   const nb = f ? nbLiensChoix() : 0;
@@ -2797,26 +2866,6 @@ liensChoixEl.onclick = () => {
   const f = donnees.fiches.find((x) => x.id === vue.choix);
   if (f && typeof entrerLiens === 'function') entrerLiens(f);
 };
-
-// Sous-catégories : les rubriques des fiches, rangées sous leur famille
-function sousCategories() {
-  const parFamille = new Map();
-  for (const f of donnees.fiches) {
-    if (!f.r) continue;
-    if (!parFamille.has(f.f)) parFamille.set(f.f, new Map());
-    const m = parFamille.get(f.f);
-    m.set(f.r, (m.get(f.r) || 0) + 1);
-  }
-  if (!parFamille.size) return '';
-  const masquees = new Set(reglages.rubMasquees);
-  return '<p class="petit-titre" data-i="etiquette" style="margin-top:14px">Sous-catégories</p><p class="aide-panneau">Pastilles pleines : regroupements à mettre en avant</p><div class="sous-categories">' +
-    FAMILLES.filter((x) => parFamille.has(x.id)).map((x) =>
-      '<div class="groupe-rub"><span class="nom-fam" style="color:' + x.couleur + '">' + echapper(x.nom) + '</span>' +
-      THEMES.filter((t) => t.fam === x.id).map(boutonTheme).join('') +
-      [...parFamille.get(x.id)].sort((p, q) => p[0].localeCompare(q[0], 'fr')).map(([r, nb]) =>
-        '<button class="choix-rub" data-rub="' + echapper(r) + '" aria-pressed="' + !masquees.has(r) + '" style="--c:' + x.couleur + '">' + echapper(r) + ' <span>' + nb + '</span></button>').join('') +
-      '</div>').join('') + '</div>';
-}
 
 /* ---------- Recherche ---------- */
 
@@ -2942,11 +2991,13 @@ function ouvrirReglages() {
       interrupteur('r-noms', 'Noms des familles toujours visibles', reglages.nomsToujours) +
       interrupteur('r-ruban', 'Vies et longues périodes dans un ruban', !reglages.sansRuban) +
       '<p class="aide">Temps en bas : les personnes et ce qui dure 30 ans ou plus passent dans un ruban au-dessus des années. Tirez sa poignée pour lire les noms.</p>' +
-      '<span class="etiquette">Familles épinglées</span>' +
-      '<div class="sous-categories themes">' +
-      FAMILLES.map((x) => '<button class="choix-rub" data-epingle="' + x.id + '" aria-pressed="' + reglages.epinglees.includes(x.id) + '" style="--c:' + x.couleur + '">' + echapper(x.nom) + '</button>').join('') +
-      '</div>' +
-      '<p class="aide">Restent au-dessus des vies quand on fait défiler, ' + MAX_EPINGLEES + ' au plus. Temps en bas et familles séparées seulement. Aussi par appui long sur une famille.</p>') +
+      interrupteur('r-perso', 'Personnages affichés', !reglages.sansPersonnages) +
+      '<p class="aide">Épingles : dans Familles, l’épingle d’une famille, d’une sous-catégorie ou d’un thème le garde en bas, au-dessus des vies, ' + MAX_EPINGLEES + ' au plus.</p>' +
+      '<span class="etiquette">Panneau Familles</span>' +
+      interrupteur('r-rappel', 'Rappel du filtre en haut de la frise', !reglages.sansRappelFiltre) +
+      interrupteur('r-pan-perso', 'Interrupteur Personnages', reglages.panPerso) +
+      interrupteur('r-pan-resume', 'Résumé en haut du panneau', reglages.panResume) +
+      interrupteur('r-pan-rien', 'Bouton Tout masquer', reglages.panRien)) +
 
     section('noms', 'etiquette', 'Noms',
       choixSegments('r-densite', 'Noms visibles en dézoomant', [['moins', 'L’essentiel'], ['normal', 'Normal'], ['plus', 'Plus']], reglages.densite || 'normal') +
@@ -3030,13 +3081,11 @@ function ouvrirReglages() {
   };
   document.getElementById('r-guide').onclick = () => ouvrirGuide(0);
   document.getElementById('r-aide').onclick = () => ouvrirAide();
-  contenu.querySelectorAll('[data-epingle]').forEach((b) => {
-    b.onclick = () => {
-      if (basculerEpingle(b.dataset.epingle) === false) return;
-      b.setAttribute('aria-pressed', String(reglages.epinglees.includes(b.dataset.epingle)));
-      majResumes();
-    };
-  });
+  brancherInterrupteur('r-perso', (on) => { reglages.sansPersonnages = !on; });
+  brancherInterrupteur('r-rappel', (on) => { reglages.sansRappelFiltre = !on; });
+  brancherInterrupteur('r-pan-perso', (on) => { reglages.panPerso = on; });
+  brancherInterrupteur('r-pan-resume', (on) => { reglages.panResume = on; });
+  brancherInterrupteur('r-pan-rien', (on) => { reglages.panRien = on; });
   document.getElementById('r-export').onclick = exporter;
   document.getElementById('r-maj').onclick = actualiser;
   document.getElementById('r-import').onchange = (e) => importer(e.target.files[0]);
@@ -3060,7 +3109,7 @@ function ouvrirReglages() {
   const btDefaut = document.getElementById('r-defaut');
   btDefaut.onclick = () => {
     if (btDefaut.dataset.sur !== 'oui') { btDefaut.dataset.sur = 'oui'; btDefaut.textContent = 'Toucher encore : vos fiches ne changent pas'; return; }
-    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: true, masquees: [], rubMasquees: [], sansPersonnages: false, sansRuban: false, partVies: 0, epinglees: [] });
+    Object.assign(reglages, { theme: '', sens: 'auto', taille: 'normal', densite: 'normal', melange: false, etiquette: 'trait', sansDates: false, ages: false, sansBandes: false, sansEpoques: false, sansPictos: false, sansDrapeaux: false, sansAttenuer: false, sansElan: false, sansZoomAppui: false, sansBoutonsZoom: false, nomsToujours: true, masquees: [], rubMasquees: [], sansPersonnages: false, sansRuban: false, partVies: 0, epinglees: [], sansRappelFiltre: false, panPerso: false, panResume: false, panRien: false });
     delete reglages.themeFiches; majTheme();
     // Comme au premier jour : les noms sous les icônes reviennent pour les prochaines ouvertures
     delete reglages.libelles; reglages.ouvertures = 1; appliquerLibelles();
@@ -3448,8 +3497,8 @@ const RUBRIQUES_AIDE = [
     'Les entreprises, journaux, BD, groupes et modèles de voitures restent dans leur famille. Réglages › Frise pour retirer le ruban.']],
   ['couches', 'Les familles', 'Rail de gauche, filtres, épingles', [
     'À gauche, le rail aux couleurs des familles montre où vous êtes. Touchez une couleur pour n’afficher que cette famille, et la frise se place sur sa période ; touchez-la encore pour retrouver ce que vous aviez avant.',
-    'L’icône Familles choisit les familles et sous-catégories affichées. « Personnages » masque ou réaffiche d’un coup toutes les personnes.',
-    'Épingler une famille la garde au-dessus des vies quoi qu’on fasse défiler, trois au plus : appui long sur la couleur du rail ou le nom de la famille, ou dans Réglages › Frise. Le même geste la libère. Quand on touche une couleur du rail pour n’afficher qu’une famille, les familles épinglées restent affichées.',
+    'L’icône Familles montre une ligne par famille : la case l’affiche ou la masque, la flèche déplie ses sous-catégories. Un rond met un thème en avant : le reste pâlit.',
+    'L’épingle garde une famille, une sous-catégorie ou un thème en bas, au-dessus des vies, quoi qu’on fasse défiler, trois au plus. Elle se pose dans Familles, ou par appui long sur la couleur du rail ou le nom d’une famille. Touchez le nom d’une épingle pour ouvrir Familles ; appui long pour la retirer.',
     'Quand des familles sont cachées, une pastille en haut le rappelle (« Arts seulement ») : la toucher réaffiche tout.',
     'Le rail et les épingles ne servent qu’avec le temps en bas et les familles séparées.']],
   ['lien', 'Thèmes et liens', 'Ce qui traverse les familles', [

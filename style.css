@@ -565,3 +565,30 @@ body.libelles:not(.bas):not(.vertical) #icones button { width: 58px; }
 .carte-fiche .cont-on { fill-opacity: .55; stroke-opacity: .55; stroke-width: .5; }
 .carte-fiche circle { stroke: var(--feuille); stroke-width: 1.6; }
 .carte-fiche figcaption { margin-top: 4px; font-size: 12px; color: var(--gris); }
+
+/* Panneau Familles : une ligne par famille, sous-catégories repliées, barre fixe en bas */
+.liste-fam { display: flex; flex-direction: column; }
+.ligne-fam { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--trait); }
+.ligne-fam.sous { min-height: 42px; padding-left: 30px; }
+.lf-choix { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; align-self: stretch; border: 0; background: none; padding: 0; color: var(--encre); font-size: 15px; text-align: left; }
+.ligne-fam.sous .lf-choix { font-size: 14px; }
+.lf-choix .case { width: 20px; height: 20px; border: 2px solid; border-radius: 4px; flex: none; }
+.lf-choix .case.petite { width: 16px; height: 16px; }
+.lf-choix[aria-pressed="false"] .lf-nom { color: var(--gris); }
+.lf-nom { flex: 1; min-width: 0; }
+.lf-nom small { display: block; font-size: 11.5px; color: var(--gris); }
+.lf-nb { font-size: 13px; color: var(--gris); font-variant-numeric: tabular-nums; padding-right: 4px; }
+.rond { width: 18px; height: 18px; border: 2px solid var(--c); border-radius: 50%; flex: none; box-sizing: border-box; }
+.lf-choix[aria-pressed="true"] .rond { background: var(--c); box-shadow: inset 0 0 0 3px var(--feuille); }
+.lf-epingle, .lf-deplier { width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; background: none; padding: 0; color: var(--gris); }
+.lf-epingle svg, .lf-deplier svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lf-epingle[aria-pressed="false"] { opacity: .45; }
+.lf-epingle[aria-pressed="true"] { color: var(--encre); }
+.lf-epingle[aria-pressed="true"] svg { fill: currentColor; }
+.lf-deplier svg { transition: transform .18s; }
+.lf-deplier[aria-expanded="true"] svg { transform: rotate(180deg); }
+.sous-fam { background: var(--doux); border-radius: 8px; margin: 2px 0 6px; }
+.sous-fam .ligne-fam:last-child { border-bottom: 0; }
+.sous-fam.eteinte { opacity: .55; }
+.barre-familles { position: sticky; bottom: 0; display: flex; align-items: center; gap: 8px; margin-top: 16px; padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); background: var(--feuille); border-top: 1px solid var(--trait); }
+.barre-familles #compte-fam { flex: 1; min-width: 0; font-size: 13px; color: var(--gris); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
