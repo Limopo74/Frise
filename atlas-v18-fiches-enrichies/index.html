@@ -1802,7 +1802,11 @@ function gestures(el){const ptr=new Map();let base=null,moved=false,slop=5;const
  el.addEventListener("pointermove",e=>{if(!ptr.has(e.pointerId)||!base)return;ptr.set(e.pointerId,coord(e));const m=measure();const threshold=ptr.size>1?2:slop;
  if(!moved&&Math.abs(m.mid-base.mid)<=threshold&&Math.abs(m.dist-base.dist)<=threshold)return;moved=true;try{el.setPointerCapture(e.pointerId)}catch{};el.classList.add("dragging");if(base.dist>0&&m.dist>0){const fraction=clamp((base.mid-base.offset)/base.length,0,1),anchor=base.center+base.span*(fraction-.5),newSpan=clamp(base.span*base.dist/Math.max(8,m.dist),minimumSpan(),limits()[1]-limits()[0]);state.span=newSpan;state.center=anchor+newSpan*(.5-clamp((m.mid-base.offset)/base.length,0,1));}else{state.center=base.center-(m.mid-base.mid)/base.length*base.span;}normalizeView();schedule();});
  function finish(e){if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(moved)blockedPlot=el;if(ptr.size){reset();}else{base=null;el.classList.remove("dragging");}}
- el.addEventListener("pointerup",finish);el.addEventListener("pointercancel",finish);el.addEventListener("lostpointercapture",finish);
+ // Un zoom peut remplacer le bouton touché avant que le doigt ne soit relevé.
+ document.addEventListener("pointerup",finish,true);
+ document.addEventListener("pointercancel",finish,true);
+ el.addEventListener("lostpointercapture",e=>{if(e.target===el)finish(e)});
+ window.addEventListener("blur",()=>{ptr.clear();base=null;moved=false;el.classList.remove("dragging")});
  el.addEventListener("wheel",e=>{const horizontal=state.orientation==="h";if(horizontal&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&Math.abs(e.deltaY)>Math.abs(e.deltaX))return;e.preventDefault();const p=coord(e),g=geom(),fraction=clamp(((horizontal?p.x:p.y)-g.offset)/g.length,0,1);if(e.ctrlKey||e.metaKey)zoom(Math.exp(clamp(e.deltaY,-300,300)*.004),fraction);else pan((horizontal&&Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/g.length*.8);},{passive:false});
  el.addEventListener("keydown",e=>{if(e.target!==el)return;let handled=true;switch(e.key){case "ArrowRight":case "ArrowDown":stepTime(1);break;case "ArrowLeft":case "ArrowUp":stepTime(-1);break;case "+":case "=":zoom(.7);break;case "-":zoom(1.4);break;case "Home":setCenter(MIN);break;case "End":setCenter(MAX);break;default:handled=false;}if(handled)e.preventDefault();});
 }
@@ -2635,12 +2639,31 @@ function configureGestures(){
  let frame=0,timer=0,track=null;
  const stop=()=>{clearTimeout(timer);cancelAnimationFrame(frame)};
  for(const el of [E("eventPlot"),E("periodPlot")]){
- el.addEventListener("pointerdown",e=>{stop();if(track){track=null;return}const id=Number(e.target.closest("[data-id]")?.dataset.id),point=state.orientation==="h"?e.clientX:e.clientY;track={id:e.pointerId,x:e.clientX,y:e.clientY,slop:pointerSlop(e.pointerType),last:point,time:performance.now(),velocity:0,moved:false};if(id&&prefs.hold)timer=setTimeout(()=>{if(!track||track.moved)return;remember();const f=LOOK.get(id);focusCard(id);if(f.kind==="point"||f.kind==="creation")setWindow(f.a,Math.max(1,Math.min(15,state.span/3)));track=null;blockedPlot=el;releasePaint()},600)});
+ el.addEventListener("pointerdown",e=>{stop();if(track){track=null;return}const id=Number(e.target.closest("[data-id]")?.dataset.id),point=state.orientation==="h"?e.clientX:e.clientY;track={el,id:e.pointerId,x:e.clientX,y:e.clientY,slop:pointerSlop(e.pointerType),last:point,time:performance.now(),velocity:0,moved:false};if(id&&prefs.hold)timer=setTimeout(()=>{if(!track||track.moved)return;remember();const f=LOOK.get(id);focusCard(id);if(f.kind==="point"||f.kind==="creation")setWindow(f.a,Math.max(1,Math.min(15,state.span/3)));track=null;blockedPlot=el;releasePaint()},600)});
  el.addEventListener("pointermove",e=>{if(track?.id!==e.pointerId)return;const now=performance.now(),p=state.orientation==="h"?e.clientX:e.clientY;if(Math.hypot(e.clientX-track.x,e.clientY-track.y)>track.slop){track.moved=true;clearTimeout(timer)}const dt=now-track.time;if(dt>=4){track.velocity=(p-track.last)/dt;track.time=now;track.last=p}});
- el.addEventListener("pointercancel",()=>{stop();track=null});
- el.addEventListener("pointerup",e=>{clearTimeout(timer);const t=track;track=null;if(t?.moved)blockedPlot=el;if(!t?.moved||!prefs.inertia||prefs.motion||matchMedia("(prefers-reduced-motion: reduce)").matches||performance.now()-t.time>100)return;let velocity=clamp(t.velocity,-2,2),start=performance.now();const dim=Math.max(100,state.orientation==="h"?el.clientWidth:el.clientHeight);function glide(now){const dt=Math.min(35,now-start);start=now;velocity*=Math.exp(-dt/95);if(Math.abs(velocity)<.035)return;pan(-velocity*dt/dim);frame=requestAnimationFrame(glide)}frame=requestAnimationFrame(glide)});
  }
+ document.addEventListener("pointercancel",e=>{
+  if(track?.id===e.pointerId){stop();track=null}
+ },true);
+ document.addEventListener("pointerup",e=>{
+  if(track?.id!==e.pointerId)return;
+  clearTimeout(timer);
+  const t=track;
+  track=null;
+  if(!t.moved)return;
+  blockedPlot=t.el;
+  if(!prefs.inertia||prefs.motion||matchMedia("(prefers-reduced-motion: reduce)").matches||performance.now()-t.time>100)return;
+  let velocity=clamp(t.velocity,-2,2),start=performance.now();
+  const dim=Math.max(100,state.orientation==="h"?t.el.clientWidth:t.el.clientHeight);
+  function glide(now){
+   const dt=Math.min(35,now-start);start=now;velocity*=Math.exp(-dt/95);
+   if(Math.abs(velocity)<.035)return;
+   pan(-velocity*dt/dim);frame=requestAnimationFrame(glide)
+  }
+  frame=requestAnimationFrame(glide)
+ },true);
  document.addEventListener("pointerdown",stop,true);
+ window.addEventListener("blur",()=>{stop();track=null});
 }
 
 function readImported(obj){
