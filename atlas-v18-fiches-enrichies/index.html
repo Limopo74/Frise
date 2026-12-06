@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d252b">
-<title>Frise universelle · Atlas V18.03 — Fiches enrichies</title>
+<title>Frise universelle · Atlas V18.04 — Fiches enrichies</title>
 <style>
 :root{color-scheme:light;--ink:#1c272e;--muted:#636d73;--paper:#faf9f6;--white:#fff;--line:#dadbd5;--dark:#20282f;--accent:#176c70;--soft:#e8f2f0;--shadow:0 12px 32px #19252b18;--rail:54px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #159197;outline-offset:2px}button[aria-pressed="true"]{font-weight:750;background:var(--soft);border-color:#a5cfc8;color:#14575d}button:disabled{opacity:.45;cursor:default}button,select,input{min-width:0}button{border:1px solid var(--line);background:var(--white);border-radius:9px;padding:8px 11px}a{color:#0c696d}h1,h2,h3,p{margin:0}button[data-id],button[data-cluster]{touch-action:manipulation}[hidden]{display:none!important}
 header{background:var(--dark);color:white;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #17212a13}.top{max-width:1440px;margin:auto;padding:13px 20px;display:flex;align-items:center;gap:14px}.logo{width:36px;height:36px;border:1.5px solid #95c6c6;border-radius:10px;display:grid;place-items:center;color:#a8d7d1;font-size:21px;font-weight:800;flex-shrink:0}.brand{display:flex;gap:10px;align-items:center;min-width:0}.brand h1{font-size:18px;letter-spacing:-.5px;font-weight:750;white-space:nowrap}.brand small{font-size:11px;color:#c5d3d4;display:block}.top-actions{margin-left:auto;display:flex;gap:7px}.top-actions button{background:transparent;color:#fff;border-color:#64747d;border-radius:9px;padding:8px 12px;font-size:13px}.top-actions button:hover{background:#35454d}
@@ -366,14 +366,25 @@ body.night .card-geo{--geo-line:#586c64;--geo-bg:#23342e;--geo-text:#f2f7f0;--ge
 #drawer .drawer-top::before {display:none}
 .panel-grip:focus-visible {outline:3px solid #399aa8;outline-offset:-3px}
 </style>
+<style>
+#controlPanel[data-mode="search"] .controls-scroll {max-height: min(52vh, 32rem)}
+.controls[data-mode="search"] .suggest {max-height:none;overflow:visible}
+.search-summary {display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin:.35rem 0}
+#searchCount {font-weight:600}
+.search-summary button, #suggest button {min-height:44px}
+.search-empty {margin:.75rem;line-height:1.45}
+#suggest button:focus-visible, #searchAll:focus-visible {outline:3px solid currentColor;outline-offset:-3px}
+</style>
 </head>
 <body>
-<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.03 · <span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button type="button" id="refreshAtlas" aria-label="Actualiser la frise" title="Actualiser la frise"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M20 10a8 8 0 1 0 .1 4"/></svg><span>Actualiser</span></button><button id="helpBtn" aria-label="Ouvrir l’aide">?</button></div></div></header>
+<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.04 · <span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button type="button" id="refreshAtlas" aria-label="Actualiser la frise" title="Actualiser la frise"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M20 10a8 8 0 1 0 .1 4"/></svg><span>Actualiser</span></button><button id="helpBtn" aria-label="Ouvrir l’aide">?</button></div></div></header>
 <div id="activeFilters" hidden></div><div class="ruler" id="ruler"><div class="ruler-inner" id="rulerInner"></div></div>
 <div class="context-strip"><button id="undoView" aria-label="Revenir à la vue précédente" title="Vue précédente" hidden>↶ Retour</button><button class="fold-launch" data-action="startFold" aria-controls="foldPanel">Temps plié</button><button class="edition-range" id="editionRange" title="Choisir une époque" aria-label="Choisir une époque"></button><span id="eraContext">1973</span><span id="densityHint">Explorer les époques</span><button id="eraBand" title="Résumé de cette époque"></button><button id="quickDensity" title="Changer le nombre de lignes de la frise">Densité : auto ▾</button></div>
 <main>
 <section class="controls" id="controlPanel" aria-label="Contrôles de la frise" hidden><button type="button" class="panel-grip" title="Glisser pour déplacer la fenêtre, ou toucher pour changer sa position" aria-label="Régler la position de la fenêtre"></button><div class="control-title"><strong id="controlTitle">Explorer la frise</strong><button id="hideControls" aria-label="Fermer les contrôles">✕</button></div>
-<div class="controls-scroll"><div class="toolbar"><div class="search-wrap"><div class="search-line"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Titre, année, pays, mots-clés…" aria-label="Rechercher dans le catalogue" autocomplete="off"></div><div class="suggest" id="suggest" hidden></div></div><div class="seg" aria-label="Orientation"><button data-orientation="h" aria-pressed="true">↔ Horizontal</button><button data-orientation="v" aria-pressed="false">↕ Vertical</button></div><div class="seg" aria-label="Organisation"><button data-layout="mixed" aria-pressed="true">Tout</button><button data-layout="family" aria-pressed="false">Thèmes</button></div><button id="filterToggle" class="filter-button" aria-expanded="false">Filtres ▾</button></div>
+<div class="controls-scroll" id="controlsScroll"><div class="toolbar"><div class="search-wrap"><div class="search-line"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Titre, année, pays, mots-clés…" aria-label="Rechercher dans le catalogue" autocomplete="off"></div><div id="searchResults" hidden>
+<div class="search-summary"><span id="searchCount" role="status" aria-atomic="true"></span><button type="button" id="searchAll" hidden>Voir la liste</button></div>
+<div class="suggest" id="suggest"></div></div></div><div class="seg" aria-label="Orientation"><button data-orientation="h" aria-pressed="true">↔ Horizontal</button><button data-orientation="v" aria-pressed="false">↕ Vertical</button></div><div class="seg" aria-label="Organisation"><button data-layout="mixed" aria-pressed="true">Tout</button><button data-layout="family" aria-pressed="false">Thèmes</button></div><button id="filterToggle" class="filter-button" aria-expanded="false">Filtres ▾</button></div>
 <div class="filters" id="filters" hidden><label>Thématique<select id="family"><option value="">Toutes</option></select></label><label>Densité<select id="density"><option value="0" selected>Automatique selon le zoom</option><option value="2">Essentiel · 2 lignes</option><option value="4">Normal · 4 lignes</option><option value="7">Détaillé · 7 lignes</option></select></label><label>Notoriété en France<select id="score"><option value="0">Toutes (0–5)</option><option value="1">1 et +</option><option value="2">2 et +</option><option value="3">3 et +</option><option value="4">4 et +</option><option value="5">5 seulement</option></select></label><label>Pays<select id="country"><option value="">Tous</option></select></label><label class="check"><input type="checkbox" id="existence"> Afficher les durées d’existence</label><label class="check"><input type="checkbox" id="periodVisible" checked> Afficher vies et périodes</label><button id="clearFilters">Effacer les filtres</button><button id="applyThemes" class="primary">Afficher la frise</button></div>
 <div class="era-row" id="eras"><div class="depth-panel"><label>Profondeur temporelle <select aria-label="Profondeur temporelle" id="depthSelectDate"><option value="">Vue libre</option><option value="millennium">Millénaire</option><option value="century">Siècle</option><option value="decade">Décennie</option><option value="year">Année</option><option value="month">Mois</option><option value="week">Semaine</option><option value="day">Jour</option></select></label><button id="quickToday" aria-label="Centrer sur aujourd’hui">Aujourd’hui</button><p id="depthDetail"></p><details id="calendarDetails"><summary>Calendrier de la sélection</summary><strong id="calendarTitle"></strong><p id="calendarKey"></p><div id="calendarStrip"></div><small>La couleur indique la fenêtre affichée. Sélectionne un mois ou un jour. Les semaines commencent le lundi. Les dates anciennes sont situées sur un calendrier grégorien prolongé.</small></details></div><div id="eraChoices" aria-label="Époques du catalogue"></div><details id="rangeDetails"><summary>Choisir deux années</summary><form id="yearRange"><label>De<input type="number" step="1" id="fromYear" required placeholder="ex. 1914"></label><label>À, incluse<input type="number" step="1" id="toYear" required placeholder="ex. 1918"></label><button type="submit">Afficher</button></form></details></div>
 <div class="navtime"><div class="nav-controls"><button id="prev" aria-label="Reculer">‹</button><button id="zoomOut" aria-label="Dézoomer">−</button><button id="zoomIn" aria-label="Zoomer">+</button><button id="next" aria-label="Avancer">›</button><button id="fit" class="fit" aria-label="Voir toute la chronologie">Vue globale</button></div><div class="year-entry"><input id="yearInput" type="number" step="1" value="1925" aria-label="Aller à une année"><button id="goYear">Aller</button></div><div class="windowlabel"><strong id="centerLabel">1925</strong><span id="rangeLabel">1915 – 1935</span></div><div class="seg scale-seg" aria-label="Échelle du temps"><button data-scale="linear" aria-pressed="true">Linéaire</button><button data-scale="adaptive" aria-pressed="false">Adaptative</button></div></div>
@@ -1000,14 +1011,14 @@ function remember(){
  const panel=E("controlPanel");
  visits.push({view:snapshot(),filters:{region:prefs.region,sub:prefs.sub,people:prefs.people,hiddenFamilies:prefs.hiddenFamilies},focus:state.focusId,fold:state.fold?{...state.fold}:null,
  step:state.focusStep,selected:state.selected,page:state.themePage,plot:E("eventPlot").scrollTop,panel:panel.hidden?null:panel.dataset.mode,
- query:E("search").value,searchScroll:E("suggest").scrollTop,drawer:captureDrawer(),history:state.history.slice()});
+ query:E("search").value,searchScroll:E("controlsScroll").scrollTop,drawer:captureDrawer(),history:state.history.slice()});
  if(visits.length>35)visits.shift();
 }
 function goBackView(){restoreVisit(visits.pop())}
 function restoreVisit(last){
  if(!last)return;revealPlotId=null;
  Object.assign(prefs,last.filters);restoreView(last.view);Object.assign(state,{focusId:last.focus,fold:last.fold,focusStep:last.step,selected:last.selected,themePage:last.page});
- if(last.panel){openControls(last.panel);if(last.panel==="search"){E("search").value=last.query;updateSuggestions();E("suggest").scrollTop=last.searchScroll}}else closeControls();
+ if(last.panel){openControls(last.panel);if(last.panel==="search"){E("search").value=last.query;updateSuggestions();E("controlsScroll").scrollTop=last.searchScroll}}else closeControls();
  render();E("eventPlot").scrollTop=last.plot||0;state.history=last.history;if(last.drawer)restoreDrawer(last.drawer);else if(drawerIsOpen())closeDrawer();
 }
 function showDrawer(view,push=true){
@@ -1153,19 +1164,21 @@ function search(query){
  for(const f of ALL){
   if(!words.every(word=>f.searchable.includes(word)))continue;
   const title=f.searchTitle;
-  let rank=4;
+  let rank=6;
   if(title===phrase)rank=0;
-  else if(title.startsWith(phrase))rank=1;
-  else if(words.every(word=>title.includes(word)))rank=2;
-  else if(words.every(word=>f.searchFields.includes(word)))rank=3;
+  else if(title.startsWith(phrase+" "))rank=1;
+  else if((" "+title+" ").includes(" "+phrase+" "))rank=2;
+  else if(title.startsWith(phrase))rank=3;
+  else if(words.every(word=>title.includes(word)))rank=4;
+  else if(words.every(word=>f.searchFields.includes(word)))rank=5;
   ranked.push({f,rank});
  }
  return ranked.sort((a,b)=>a.rank-b.rank||b.f.i-a.f.i||a.f.a-b.f.a||a.f.k-b.f.k).map(x=>x.f);
 }
 function visitSearch(id=null){
- const input=E("search"),box=E("suggest"),items=search(input.value);
+ const input=E("search"),items=search(input.value);
  if(!items.length)return;
- const origin={query:input.value,scroll:box.scrollTop,panelScroll:E("controlPanel").scrollTop,selected:state.selected,plot:E("eventPlot").scrollTop,focusId:id};
+ const origin={query:input.value,scroll:E("controlsScroll").scrollTop,selected:state.selected,plot:E("eventPlot").scrollTop,focusId:id};
  closeControls();
  if(id!==null)showDrawer({type:"card",id,sequence:items.map(f=>f.k),searchOrigin:origin});
  else showDrawer({type:"list",title:"Résultats pour « "+input.value.trim()+" »",items,searchOrigin:origin});
@@ -1177,16 +1190,27 @@ function dismissDrawer(){
  state.selected=origin.selected;openControls("search",false);E("search").value=origin.query;updateSuggestions();render();
  E("eventPlot").scrollTop=origin.plot;
  const box=E("suggest"),result=origin.focusId==null?E("searchAll"):box.querySelector('[data-search-id="'+origin.focusId+'"]');
- (result||E("hideControls")).focus({preventScroll:true});
- box.scrollTop=origin.scroll;E("controlPanel").scrollTop=origin.panelScroll;
+ (result&&!result.hidden?result:E("search")).focus({preventScroll:true});
+ E("controlsScroll").scrollTop=origin.scroll;
 }
 
 let revealPlotId=null;
 function focusCard(id){const f=LOOK.get(id);if(!f)return;revealPlotId=id;state.selected=id;if(!matches(f)){prefs.hiddenFamilies="";prefs.region="";prefs.sub="";prefs.people=false;state.family="";state.score=0;state.country="";E("family").value="";E("score").value="0";E("country").value="";}if(f.kind==="life"||f.kind==="period"){state.periodVisible=true;state.periodOpen=true;E("periodVisible").checked=true;}let width=state.scale==="linear"?state.span:bounds().hi-bounds().lo;const duration=f.kind==="life"||f.kind==="period"?Math.max(0,(end(f)??f.a)-f.a):0;if(duration>0&&duration>width*1.3)setWindow((f.a+end(f))/2,Math.max(20,duration*1.15));else setWindow(f.a,Math.min(Math.max(width,1),f.a<1000?500:100));}
 function setFilter(id,value){state[id]=value;E(id).value=value;schedule();}
-function updateSuggestions(){const val=E("search").value.trim(),box=E("suggest");if(!val){box.hidden=true;return;}const hits=search(val);box.innerHTML=hits.length?hits.slice(0,24).map(f=>'<button data-search-id="'+f.k+'" style="--color:'+F(f)[1]+'"><span class="swatch"></span><span><b>'+esc(f.n)+'</b><small>'+esc(dateLabel(f)+" · "+F(f)[0])+'</small></span></button>').join("")+(hits.length>24?'<button id="searchAll">Tous les '+formatNum(hits.length)+' résultats ›</button>':''):'<div style="padding:14px" class="muted">Aucun résultat.</div>';box.hidden=false;}
+function updateSuggestions(){
+ const query=E("search").value.trim(),results=E("searchResults"),box=E("suggest");
+ results.hidden=!query;
+ E("controlsScroll").scrollTop=0;
+ if(!query){box.replaceChildren();E("searchCount").textContent="";return}
+ const hits=search(query);
+ E("searchCount").textContent=hits.length?formatNum(hits.length)+(hits.length===1?" résultat":" résultats"):"Aucun résultat";
+ E("searchAll").hidden=hits.length<2;
+ box.innerHTML=hits.length?hits.slice(0,24).map(f=>
+  '<button type="button" data-search-id="'+f.k+'" style="--color:'+F(f)[1]+'"><span class="swatch" aria-hidden="true"></span><span><b>'+esc(f.n)+'</b><small>'+esc(dateLabel(f)+" · "+F(f)[0])+'</small></span></button>'
+ ).join(""):'<p class="search-empty">Essaie un nom plus court, un pays ou une année.</p>';
+}
 function openControls(mode,focus=true){armBack();const p=E("controlPanel");p.dataset.mode=mode;p.hidden=false;E("controlTitle").textContent={search:"Rechercher une fiche",themes:"Choisir les thématiques",date:"Naviguer dans le temps",settings:"Options d’affichage"}[mode]||"Explorer la frise";E("filters").hidden=mode==="search"||mode==="date";E("filterToggle").setAttribute("aria-expanded",String(!E("filters").hidden));if(mode==="search"){updateSuggestions();if(focus)E("search").focus()}if(mode==="date")E("depthSelectDate").focus({preventScroll:true});schedule();}
-function closeControls(){E("controlPanel").hidden=true;E("suggest").hidden=true;schedule();}
+function closeControls(){E("controlPanel").hidden=true;E("searchResults").hidden=true;schedule();}
 let blockedPlot=null,plotPress=null,deferredPaint=false;
 const pointerSlop=pointerType=>pointerType==="touch"?12:pointerType==="pen"?8:5;
 let compatibilityClickUntil=0;
@@ -1227,14 +1251,30 @@ function gestures(el){const ptr=new Map();let base=null,moved=false,slop=5;const
  el.addEventListener("wheel",e=>{const horizontal=state.orientation==="h";if(horizontal&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&Math.abs(e.deltaY)>Math.abs(e.deltaX))return;e.preventDefault();const p=coord(e),g=geom(),fraction=clamp(((horizontal?p.x:p.y)-g.offset)/g.length,0,1);if(e.ctrlKey||e.metaKey)zoom(Math.exp(clamp(e.deltaY,-300,300)*.004),fraction);else pan((horizontal&&Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)/g.length*.8);},{passive:false});
  el.addEventListener("keydown",e=>{if(e.target!==el)return;let handled=true;switch(e.key){case "ArrowRight":case "ArrowDown":pan(.15);break;case "ArrowLeft":case "ArrowUp":pan(-.15);break;case "+":case "=":zoom(.7);break;case "-":zoom(1.4);break;case "Home":setCenter(MIN);break;case "End":setCenter(MAX);break;default:handled=false;}if(handled)e.preventDefault();});
 }
-E("search").addEventListener("input",updateSuggestions);E("search").addEventListener("keydown",e=>{if(e.key==="Escape"){E("suggest").hidden=true;}if(e.key==="Enter"&&!e.isComposing){e.preventDefault();visitSearch()}});
+E("search").addEventListener("input",updateSuggestions);
+E("search").closest(".search-wrap").addEventListener("keydown",e=>{
+ if(e.isComposing)return;
+ const input=E("search"),results=E("searchResults");
+ if(e.key==="Escape"&&!results.hidden){
+  e.preventDefault();results.hidden=true;input.focus();return
+ }
+ if(e.target===input&&e.key==="Enter"){e.preventDefault();visitSearch();return}
+ if(e.key!=="ArrowDown"&&e.key!=="ArrowUp")return;
+ if(results.hidden&&e.target===input)updateSuggestions();
+ const rows=[...E("suggest").querySelectorAll("[data-search-id]")];
+ if(results.hidden||!rows.length)return;
+ const index=rows.indexOf(e.target),next=e.key==="ArrowDown"?Math.min(index+1,rows.length-1):index-1;
+ if(index<0&&e.key==="ArrowUp")return;
+ e.preventDefault();
+ (next<0?input:rows[next]).focus();
+});
 E("density").addEventListener("change",e=>{state.density=Number(e.target.value);schedule();});
 E("family").addEventListener("change",e=>setFilter("family",e.target.value));E("score").addEventListener("change",e=>{state.score=Number(e.target.value);schedule();});E("country").addEventListener("change",e=>setFilter("country",e.target.value));
 E("existence").addEventListener("change",e=>{state.existence=e.target.checked;schedule();});E("periodVisible").addEventListener("change",e=>{state.periodVisible=e.target.checked;schedule();});
 E("yearInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();goToYear();}});
 E("drawer").addEventListener("cancel",e=>{e.preventDefault();backOne()});
 E("drawer").addEventListener("close",()=>{if(!drawerIsOpen()){state.view=null;state.history=[]}});E("drawer").addEventListener("click",e=>{if(e.target===E("drawer"))dismissDrawer();});
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!e.target.closest(".search-wrap"))E("suggest").hidden=true;if(!b)return;if(e.detail!==0&&blockedPlot&&b.closest(".plot")===blockedPlot)return;
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!e.target.closest(".search-wrap"))E("searchResults").hidden=true;if(!b)return;if(e.detail!==0&&blockedPlot&&b.closest(".plot")===blockedPlot)return;
  if(termActions(b)||v7Click(b,e))return;
  if(b.dataset.orientation){prefs.autoOrient=false;state.orientation=b.dataset.orientation;schedule();return;}
  if(b.dataset.layout){state.layout=b.dataset.layout;schedule();return;}
