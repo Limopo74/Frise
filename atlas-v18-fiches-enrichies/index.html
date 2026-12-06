@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1d252b">
-<title>Frise universelle · Atlas V18 — Fiches enrichies</title>
+<title>Frise universelle · Atlas V18.01 — Fiches enrichies</title>
 <style>
 :root{color-scheme:light;--ink:#1c272e;--muted:#636d73;--paper:#faf9f6;--white:#fff;--line:#dadbd5;--dark:#20282f;--accent:#176c70;--soft:#e8f2f0;--shadow:0 12px 32px #19252b18;--rail:54px;font:15px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #159197;outline-offset:2px}button[aria-pressed="true"]{font-weight:750;background:var(--soft);border-color:#a5cfc8;color:#14575d}button:disabled{opacity:.45;cursor:default}button,select,input{min-width:0}button{border:1px solid var(--line);background:var(--white);border-radius:9px;padding:8px 11px}a{color:#0c696d}h1,h2,h3,p{margin:0}button[data-id],button[data-cluster]{touch-action:manipulation}[hidden]{display:none!important}
 header{background:var(--dark);color:white;position:sticky;top:0;z-index:5;box-shadow:0 3px 12px #17212a13}.top{max-width:1440px;margin:auto;padding:13px 20px;display:flex;align-items:center;gap:14px}.logo{width:36px;height:36px;border:1.5px solid #95c6c6;border-radius:10px;display:grid;place-items:center;color:#a8d7d1;font-size:21px;font-weight:800;flex-shrink:0}.brand{display:flex;gap:10px;align-items:center;min-width:0}.brand h1{font-size:18px;letter-spacing:-.5px;font-weight:750;white-space:nowrap}.brand small{font-size:11px;color:#c5d3d4;display:block}.top-actions{margin-left:auto;display:flex;gap:7px}.top-actions button{background:transparent;color:#fff;border-color:#64747d;border-radius:9px;padding:8px 12px;font-size:13px}.top-actions button:hover{background:#35454d}
@@ -331,9 +331,23 @@ body.large .plot.atlas-horizontal .atlas-label small{font-size:13px}
 #foldPanel{max-height:44%;overflow-y:auto;overscroll-behavior:contain}
 @media(max-height:520px){#foldPanel{max-height:36%}}
 </style><style>.record-summary{white-space:pre-line;overflow-wrap:anywhere;line-height:1.55}.term-card .record-summary{padding:0 1rem}</style>
+<style>
+.geo-defs{position:absolute;width:0;height:0;pointer-events:none;overflow:hidden}
+.card-geo{margin:10px 0 12px;color:var(--sheet-ink);--geo-line:#aab8af;--geo-bg:#f3f5ef;--geo-text:#20362e;--geo-sea:#edf3f2;--geo-land:#d2ddd5;--geo-ink:#176351}
+.geo-reference{display:flex;align-items:center;gap:10px;color:var(--geo-text);background:var(--geo-bg);border-radius:4px;padding-right:8px}.geo-reference svg{width:82px;height:53px;flex:none;background:var(--geo-sea)}.geo-reference small{display:block;font:400 .82rem/1.35 system-ui,sans-serif}.geo-caption{font:500 .84rem/1.4 system-ui,sans-serif;color:var(--sheet-quiet);margin:7px 0 5px}
+.geo-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:5px}
+#drawer .geo-tile{background:var(--geo-bg);border:1px solid var(--geo-line);border-radius:4px;padding:0 9px 0 0;min-height:54px;color:var(--geo-text);display:grid;grid-template-columns:76px 1fr auto;align-items:center;text-align:left;gap:8px;overflow:hidden;font:600 1rem/1.18 system-ui,sans-serif}
+#drawer .geo-tile svg{display:block;width:76px;height:100%;min-height:52px;background:var(--geo-sea);border-right:1px solid var(--geo-line)}
+.geo-tile b{overflow-wrap:anywhere}.geo-tile small{display:block;font:400 .78rem/1.25 system-ui,sans-serif;margin-top:3px}
+.geo-arrow{font:500 1.4rem/1 system-ui,sans-serif}.geo-water{fill:var(--geo-sea)}.geo-land{fill:var(--geo-land);stroke:var(--geo-sea);stroke-linejoin:round}.geo-feature{fill:var(--geo-ink)}.geo-point{fill:var(--geo-ink);stroke:var(--geo-sea)}
+#drawer .geo-tile:hover{border-color:var(--geo-ink)}#drawer .geo-tile:focus-visible{outline:3px solid var(--geo-ink);outline-offset:1px}
+body.night .card-geo{--geo-line:#586c64;--geo-bg:#23342e;--geo-text:#f2f7f0;--geo-sea:#1c2a2a;--geo-land:#4e6258;--geo-ink:#a2e8c1}
+#drawer .drawer-top :is(#drawerBack,#drawerClose,#recordNext,#recordPrev){min-width:44px;min-height:44px}
+@media(max-width:410px){.geo-tiles{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}#drawer .geo-tile{grid-template-columns:52px 1fr auto;gap:4px;padding-right:4px;font-size:.94rem}#drawer .geo-tile:only-child{grid-template-columns:82px 1fr auto}#drawer .geo-tile svg{width:100%}}
+</style>
 </head>
 <body>
-<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18 · <span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button id="helpBtn" aria-label="Ouvrir l’aide">?</button></div></div></header>
+<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.01 · <span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button id="helpBtn" aria-label="Ouvrir l’aide">?</button></div></div></header>
 <div id="activeFilters" hidden></div><div class="ruler" id="ruler"><div class="ruler-inner" id="rulerInner"></div></div>
 <div class="context-strip"><button id="undoView" aria-label="Revenir à la vue précédente" title="Vue précédente" hidden>↶ Retour</button><button class="fold-launch" data-action="startFold" aria-controls="foldPanel">Temps plié</button><button class="edition-range" id="editionRange" title="Choisir une époque" aria-label="Choisir une époque"></button><span id="eraContext">1973</span><span id="densityHint">Explorer les époques</span><button id="eraBand" title="Résumé de cette époque"></button><button id="quickDensity" title="Changer le nombre de lignes de la frise">Densité : auto ▾</button></div>
 <main>
@@ -1357,7 +1371,7 @@ function cardHTML(f) {
  const dateCell=(label,value,when)=>'<div><small>'+esc(label)+'</small>'+(Number.isFinite(when)?link("date",value,when):'<strong>'+esc(value)+'</strong>')+'</div>';
  const dateBlock='<div class="record-dates">'+dateCell(begin,start,f.a)+((isLife||f.kind==="period")?dateCell(finishTitle,finish,f.ec?null:f.b):'')+'</div>';
  const countries=f.countries.map(c=>link("country",flag(c)+" "+(PAYS_NOMS[c]||c),c)).join(" ");
- const head='<article class="record-intro" style="--family-color:'+F(f)[1]+'"><div class="record-cover"><div class="record-category">'+link("family",F(f)[0],f.f)+'<span aria-hidden="true">/</span>'+link("sub",f.r,f.r)+'</div><h2>'+esc(f.n)+'</h2><div class="record-when">'+dateBlock+(countries?'<div class="record-places">'+countries+'</div>':'')+'</div></div>'+(f.t?'<p class="record-summary">'+esc(f.t)+'</p>':'')+'<button class="record-locate" id="focusEpoch">Voir sur la frise <span aria-hidden="true">→</span></button></article>';
+ const head='<article class="record-intro" style="--family-color:'+F(f)[1]+'"><div class="record-cover"><div class="record-category">'+link("family",F(f)[0],f.f)+'<span aria-hidden="true">/</span>'+link("sub",f.r,f.r)+'</div><h2>'+esc(f.n)+'</h2><div class="record-when">'+dateBlock+(!prefs.cardMap&&countries?'<div class="record-places">'+countries+'</div>':'')+'</div></div>'+cardGeography(f)+(f.t?'<p class="record-summary">'+esc(f.t)+'</p>':'')+'<button class="record-locate" id="focusEpoch">Voir sur la frise <span aria-hidden="true">→</span></button></article>';
  let context='';
  if(f.kind==="creation"&&end(f)!=null)context+='<div class="existence-note"><strong>Durée d’existence</strong><p>'+esc(start+" – "+finish)+'</p>'+action("toggleDuration",state.existence?"Masquer les durées sur la frise":"Afficher les durées sur la frise")+'</div>';
  context+='<div class="facts"><div class="fact"><small>Précision de la date de début</small><strong>'+esc(precisionLabel(f))+'</strong></div><div class="fact"><small>Notoriété en France</small><strong>'+f.i+' / 5</strong><small>Estimation éditoriale</small></div></div>';
@@ -1365,7 +1379,7 @@ function cardHTML(f) {
  if(isLife&&f.b!=null)context+='<p>Durée de vie estimée à '+Math.round(f.b-f.a)+' ans.</p>';
  if(prefs.birth&&f.a>=Number(prefs.birth)&&f.a<new Date().getFullYear()+1)context+='<p>Tu avais environ '+(Math.floor(f.a)-Number(prefs.birth))+' ans à cette date.</p>';
  context+=imageHTML(f);
- if(prefs.cardMap&&f.countries.length)context+=group("Situer sur la carte",smallMap(f.countries)+'<div class="v-actions">'+action("mapCard","Explorer ces lieux")+'</div>');
+ if(prefs.cardMap&&countries)context+=group("Filtrer la frise par pays",'<div class="record-places">'+countries+'</div>');
  const contemporaries=ALL.filter(x=>x.k!==f.k&&x.kind==="life"&&x.a<=f.a&&end(x)!=null&&end(x)>=f.a).sort((a,b)=>b.i-a.i||Math.abs(a.a-f.a)-Math.abs(b.a-f.a));
  const nearby=simultaneous(f);
  if(contemporaries.length)context+=group("Personnes vivant à cette date",'<div class="rel-list">'+contemporaries.slice(0,4).map(x=>relRow(x)).join("")+'</div>'+ (contemporaries.length>4?action("contemporaries","Voir les "+formatNum(contemporaries.length)+" personnes"):""));
@@ -1374,7 +1388,8 @@ function cardHTML(f) {
  const catalogCount=links.filter(x=>!x.label.includes(" · lien personnel")).length,personalCount=links.length-catalogCount;
  const origin='<p class="muted">'+[catalogCount?formatNum(catalogCount)+(catalogCount===1?" relation du catalogue":" relations du catalogue"):"",personalCount?formatNum(personalCount)+(personalCount===1?" lien personnel":" liens personnels"):""].filter(Boolean).join(" · ")+'</p>';
  const paths=links.length?origin+'<div class="link-switch" aria-label="Présentation des relations">'+["list","graph","timeline","braid"].map((k,i)=>'<button data-link-tab="'+k+'" aria-pressed="'+(k===tab)+'">'+["Liste","Graphe","Chronologie","Tresse"][i]+'</button>').join("")+'</div>'+(tab==="braid"?braidHTML(f):tab==="timeline"?relationTimeline(f):tab==="graph"?graphHTML(f):'<div class="rel-list">'+links.slice(0,10).map(r=>relRow(r.f,f.n+" "+r.label+" "+r.f.n)).join("")+'</div>'+(links.length>10?'<button id="allDirect" class="page-more">Voir les '+links.length+' liens directs</button>':'')+group("Suivre les liens sur quatre niveaux",networkHTML(f.k)))+'<div class="v-actions"><button id="focusLinks">Voir ces liens sur la frise</button><button data-action="startFold">Temps plié</button></div>':'<p>Aucune relation enregistrée pour cette fiche.</p>';
- const source='<div class="source-facts"><p>'+sourceHTML(f)+'</p><p><strong>Confirmations indépendantes de la date</strong><br>Nombre non vérifié.</p></div>';
+ const geoSource=!f.countries.length&&!progress.records[f.k]&&scopeByRecord.get(f.k)?.source;
+ const source='<div class="source-facts"><p>'+sourceHTML(f)+(geoSource?'<br><a href="'+esc(geoSource)+'" target="_blank" rel="noopener">Coordonnées de la ville · Nations unies</a>':'')+'</p><p><strong>Confirmations indépendantes de la date</strong><br>Nombre non vérifié.</p></div>';
  const q=question(f), learned=learning[f.k];
  const learn='<div class="question"><p>'+esc(q.q)+'</p>'+(state.reveal?'<div class="answer">'+esc(q.a)+'</div><div class="actions"><button data-learn="known">Je connais</button><button data-learn="review">À revoir</button><button id="hideAnswer">Masquer la réponse</button></div>':'<button id="reveal">Voir la réponse</button>')+'</div>'+(learned?'<p>'+ (learned==="known"?"Marquée comme connue.":(due(f.k)?"Révision disponible maintenant.":"Prochaine révision dans "+Math.max(1,Math.ceil((progress.schedule[f.k]?.due-Date.now())/60000)||10)+" min."))+'</p>':'')+'<div class="v-actions"><button id="quizThis">Réviser cette fiche</button></div>';
  const personal='<div class="v-actions">'+action("star",progress.stars[f.k]?"★ Retirer des favoris":"☆ Ajouter aux favoris")+'</div><form id="noteForm" class="v-form"><label>Ma note<textarea maxlength="6000" name="note">'+esc(progress.drafts[f.k]??progress.notes[f.k]??"")+'</textarea></label><button>Enregistrer la note</button><output role="status">'+(Object.hasOwn(progress.drafts,f.k)?"Brouillon retrouvé. Enregistre-le pour valider la note.":"")+'</output></form><div class="v-actions">'+action("edit","Corriger ma copie")+action("edge","Relier une fiche")+(progress.records[f.k]?action("resetItem",CATALOGUE.fiches.some(x=>x.k===f.k)?"Restaurer la fiche du catalogue":"Supprimer ma fiche"):"")+'</div>';
@@ -1448,7 +1463,7 @@ function settings(){
  const view=(k,l,v)=>pref(k,l,v,state[k]);
  const look=pref("simple","Interface allégée")+pref("theme","Apparence",sets("auto|Selon l’appareil","light|Claire","dark|Sombre"))+pref("palette","Palette",sets("standard|Classique","alternative|Alternative"))+pref("contrast","Contraste renforcé")+pref("large","Grands caractères")+pref("left","Commandes à gauche")+pref("motion","Réduire les animations");
  const nav=pref("autoOrient","Adapter l’orientation à l’écran")+view("orientation","Orientation",sets("h|Horizontale","v|Verticale"))+view("layout","Organisation",sets("family|Par thème","mixed|Tous ensemble"))+view("scale","Échelle",sets("linear|Proportionnelle","adaptive|Temps anciens comprimés"))+pref("axis","Règle de dates",sets("top|En haut","bottom|En bas"))+pref("grid","Afficher la grille")+pref("remember","Retrouver ma dernière vue");
- const labels=pref("labelStyle","Style des libellés",sets("line|Trait","tint|Teinte légère","fill|Fond coloré"))+pref("stripes","Alterner le fond des couloirs")+pref("eraBand","Nom de l’époque sur la règle")+pref("dockText","Texte sous les icônes")+pref("filterReminder","Rappeler les filtres actifs")+pref("cardMap","Carte géographique dans le contexte")+view("density","Nombre de lignes",sets("0|Selon le zoom","2|Deux","4|Quatre","7|Sept"))+pref("spacing","Espacement horizontal des lignes",sets("compact|Serré","normal|Standard","large|Aéré"))+pref("dates","Dates des libellés")+pref("flags","Drapeaux selon le zoom")+pref("icons","Pictogrammes")+pref("images","Gravures dans les fiches")+pref("known","Atténuer les fiches connues");
+ const labels=pref("labelStyle","Style des libellés",sets("line|Trait","tint|Teinte légère","fill|Fond coloré"))+pref("stripes","Alterner le fond des couloirs")+pref("eraBand","Nom de l’époque sur la règle")+pref("dockText","Texte sous les icônes")+pref("filterReminder","Rappeler les filtres actifs")+pref("cardMap","Carte géographique en tête de fiche")+view("density","Nombre de lignes",sets("0|Selon le zoom","2|Deux","4|Quatre","7|Sept"))+pref("spacing","Espacement horizontal des lignes",sets("compact|Serré","normal|Standard","large|Aéré"))+pref("dates","Dates des libellés")+pref("flags","Drapeaux selon le zoom")+pref("icons","Pictogrammes")+pref("images","Gravures dans les fiches")+pref("known","Atténuer les fiches connues");
  const gestures=pref("hold","Appui long pour zoomer sur une fiche")+pref("inertia","Élan après un glissement")+pref("zoomButtons","Boutons de zoom rapides");
  const per=view("periodVisible","Zone Vies et périodes")+pref("people","Masquer les personnes sur la frise")+view("existence","Durée d’existence des créations")+view("score","Notoriété minimale en France",Array.from({length:6},(_,i)=>[i,i+" / 5"]))+'<label class="pref-row">Mon année de naissance <input type="number" id="birth" min="1" max="'+new Date().getFullYear()+'" placeholder="Facultatif" value="'+esc(prefs.birth)+'" style="width:7em"></label>';
  return pageTitle("Options de la frise")+presentationChoice()+group("Lecture et accessibilité",look,true)+group("Navigation et échelle",nav)+group("Libellés et illustrations",labels)+group("Gestes",gestures)+group("Thèmes visibles et raccourcis",familySettings())+group("Vies, périodes et repères personnels",per)+group("Mon carnet et mes sauvegardes",'<div class="v-actions">'+action("favorites","Mes favoris")+action("notes","Mes notes")+action("new","Créer une fiche personnelle")+action("backup","Exporter en JSON")+action("import","Importer un export")+'</div><p>Import accepté : Atlas V7 à V18 ou sauvegarde de la frise de Claude.</p><input hidden type="file" id="restoreFile" accept=".json,application/json"><p>Les modifications sont conservées dans ce navigateur. Un export permet de les retrouver sur un autre appareil.</p>')+'<div class="v-actions">'+action("full",document.fullscreenElement?"Quitter le plein écran":"Plein écran")+action("help","Aide")+action("displayReset","Réglages par défaut")+'</div><output id="localMessage" role="status"></output>';
@@ -1471,7 +1486,9 @@ function mapView(v){
  const active=!!counts[c]&&(!v.region||r===v.region);
  return '<path '+(active?'data-geo="'+esc(c)+'"':'')+' d="'+esc(d)+'" fill="'+(selected===c?"#d18b36":active?"#568b81":"#cdd7d4")+'" stroke="#f8faf8" stroke-width=".27"><title>'+esc(PAYS_NOMS[c]||c)+'</title></path>'
  })).join("");
- return pageTitle("Explorer par lieu")+scope+'<svg class="v-map" viewBox="0 0 360 '+CARTE.h+'" role="img" aria-label="Pays présents dans le catalogue en vert. Sélection également disponible sous la carte.">'+paths+'</svg><form class="v-form"><label>Continent<select id="mapRegion">'+opt("","Tous",v.region)+Object.entries(geoNames).map(([k,n])=>opt(k,n,v.region)).join("")+'</select></label><label>Pays ou territoire<select id="mapCountry">'+opt("","Tous",selected)+countryCodes.filter(c=>counts[c]||c===selected).map(c=>opt(c,(PAYS_NOMS[c]||c)+" · "+(counts[c]||0),selected)).join("")+'</select></label></form><div class="v-actions">'+action("geoList","Voir les "+formatNum(pool.filter(f=>!selected||f.countries.includes(selected)).length)+" fiches")+action("geoApply","Filtrer la frise")+'</div><details><summary>Crédits de la carte</summary><p>Fond Natural Earth, domaine public. Association des pays issue de world-countries (ODbL). Géométrie reprise du fichier carte.js de la frise de Claude. Les contours sont contemporains.</p><a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Licence ODbL 1.0</a></details>';
+ const marker=CARTE.points[selected];
+ const selectedLocator=selected==="EU"?'<rect x="'+regionEurope[0]+'" y="'+regionEurope[1]+'" width="'+regionEurope[2]+'" height="'+regionEurope[3]+'" fill="none" stroke="#86410d" stroke-width="1" stroke-dasharray="3 2"/>':marker&&!CARTE.formes[selected]?'<circle cx="'+marker[0]+'" cy="'+marker[1]+'" r="2" fill="#86410d" stroke="white" stroke-width=".6"/>':'';
+ return pageTitle("Explorer par lieu")+scope+'<svg class="v-map" viewBox="0 0 360 '+CARTE.h+'" role="img" aria-label="'+esc(selected?"Sélection : "+(PAYS_NOMS[selected]||selected):"Pays présents dans le catalogue")+'. Liste des lieux disponible sous la carte.">' +paths+selectedLocator+'</svg><form class="v-form"><label>Continent<select id="mapRegion">'+opt("","Tous",v.region)+Object.entries(geoNames).map(([k,n])=>opt(k,n,v.region)).join("")+'</select></label><label>Pays ou territoire<select id="mapCountry">'+opt("","Tous",selected)+countryCodes.filter(c=>counts[c]||c===selected).map(c=>opt(c,(PAYS_NOMS[c]||c)+" · "+(counts[c]||0),selected)).join("")+'</select></label></form><div class="v-actions">'+action("geoList","Voir les "+formatNum(pool.filter(f=>!selected||f.countries.includes(selected)).length)+" fiches")+action("geoApply","Filtrer la frise")+'</div><details><summary>Crédits de la carte</summary><p>Fond Natural Earth, domaine public. Association des pays issue de world-countries (ODbL). Géométrie reprise du fichier carte.js de la frise de Claude. Les contours sont contemporains.</p><a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">Licence ODbL 1.0</a></details>';
 }
 function nextReview(){
  const next=Object.values(progress.schedule).filter(s=>s.due>Date.now()).sort((a,b)=>a.due-b.due)[0];
@@ -1540,7 +1557,89 @@ function yearFromText(str,year,old){
 }
 function familyKeys(text){return String(text||"").split(",").filter(k=>Object.hasOwn(FAMILY,k))}
 function familySettings(){return Object.entries(FAMILY).map(([k,x])=>'<div class="pref-row"><label><input type="checkbox" data-showfamily="'+k+'" '+(!familyKeys(prefs.hiddenFamilies).includes(k)?'checked':'')+'> '+esc(x[0])+'</label><label><input type="checkbox" data-pin="'+k+'" '+(familyKeys(prefs.pinned).includes(k)?'checked':'')+'> Épingler</label></div>').join("")}
-function smallMap(codes){const paths=Object.entries(CARTE.formes).flatMap(([c,parts])=>Object.values(parts).map(d=>'<path fill="'+(codes.includes(c)?"#227568":"#c7d4d0")+'" stroke="#f4f8f6" stroke-width=".25" d="'+d+'"/>')).join("");return '<svg class="v-map" viewBox="0 0 360 141" role="img" aria-label="'+esc(codes.map(c=>PAYS_NOMS[c]||c).join(", "))+'">'+paths+codes.filter(c=>CARTE.points[c]).map(c=>'<circle cx="'+CARTE.points[c][0]+'" cy="'+CARTE.points[c][1]+'" r="1.8" fill="#ae591b"/>').join("")+'</svg>'}
+// Les vignettes partagent un seul fond vectoriel, déjà embarqué dans l’atlas.
+const regionEurope = [161, 11, 64, 46];
+const localMapFrames = new Map();
+
+function installCardBasemap() {
+ const shapes = Object.entries(CARTE.formes).map(([code, parts]) =>
+  '<path id="atlas-land-'+code+'" d="'+Object.values(parts).join('')+'"/>'
+ ).join('');
+ document.body.insertAdjacentHTML('beforeend',
+  '<svg class="geo-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><g id="atlas-land">'+shapes+'</g></defs></svg>');
+}
+
+function countryFrame(code) {
+ if (code === 'EU') return regionEurope;
+ if (localMapFrames.has(code)) return localMapFrames.get(code);
+ const point = CARTE.points[code];
+ const shapes = CARTE.formes[code];
+ if (!point && !shapes) return null;
+ // Isoler le groupe de terres autour du pays pour garder lisibles les États ayant des territoires éloignés.
+ const rings = Object.values(shapes || {}).flatMap(d => d.match(/M[^Z]+Z/g) || []).map(ring => {
+  const values = ring.match(/-?\d+(?:\.\d+)?/g).map(Number);
+  const x = values.filter((_,i) => i%2===0), y = values.filter((_,i) => i%2===1);
+  return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)];
+ });
+ let [cx, cy] = point || [180,70];
+ let width = 8, height = 6;
+ if (rings.length) {
+  const distance = b => Math.hypot(Math.max(b[0]-cx,cx-b[2],0),Math.max(b[1]-cy,cy-b[3],0));
+  const nearest = rings.slice().sort((a,b) => distance(a)-distance(b))[0];
+  const reach = Math.max(4, nearest[2]-nearest[0], nearest[3]-nearest[1]);
+  const nearby = rings.filter(b => distance(b) <= reach*.8);
+  const left=Math.min(...nearby.map(b=>b[0])), right=Math.max(...nearby.map(b=>b[2]));
+  const top=Math.min(...nearby.map(b=>b[1])), bottom=Math.max(...nearby.map(b=>b[3]));
+  cx=(left+right)/2; cy=(top+bottom)/2;
+  width=Math.max(2.4,(right-left)*1.3); height=Math.max(1.7,(bottom-top)*1.3);
+ }
+ const w=Math.max(width,height*1.65), h=w/1.65;
+ const frame=[cx-w/2,cy-h/2,w,h];
+ localMapFrames.set(code,frame);
+ return frame;
+}
+
+function cardMapTile(code) {
+ const label=PAYS_NOMS[code] || code, frame=countryFrame(code);
+ if (!frame) return '<span class="geo-unknown">'+esc(label)+' · tracé indisponible</span>';
+ const [x,y,w,h]=frame, point=CARTE.points[code], region=code==='EU';
+ let feature='';
+ if (CARTE.formes[code]) feature='<use href="#atlas-land-'+code+'" class="geo-feature"/>';
+ else if (point) feature='<circle class="geo-point" cx="'+point[0]+'" cy="'+point[1]+'" r="'+(w*.052)+'" stroke-width="'+(w*.018)+'"/>';
+ const svg='<svg aria-hidden="true" focusable="false" viewBox="'+frame.join(' ')+'" preserveAspectRatio="xMidYMid meet"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" class="geo-water"/><use href="#atlas-land" class="geo-land" stroke-width="'+(w*.005)+'"/>'+feature+'</svg>';
+ const kind=region?'Région':CARTE.formes[code]?'':'Position indicative';
+ return '<button type="button" class="geo-tile" data-action="mapCard" data-value="'+esc(code)+'" aria-label="'+esc('Explorer sur la carte : '+label)+'">'+svg+'<span><b>'+esc(label)+'</b>'+(kind?'<small>'+kind+'</small>':'')+'</span><span class="geo-arrow" aria-hidden="true">›</span></button>';
+}
+
+// Repères retenus dans le titre ou le premier paragraphe des notices sans pays codé.
+const geoReadingScopes = [
+ {ids:[404,4703,4707,4710],name:'Jérusalem',note:'Ville citée dans la notice',position:[35.17,31.79],source:'https://ungegn.un.org/dashboard/cities/details?id=801'},
+ {ids:[1522],name:'Genève',note:'Ville citée dans la notice',position:[6.14,46.21],source:'https://ungegn.un.org/dashboard/cities/details?id=817'},
+ {ids:[1442],name:'Méditerranée orientale',frame:[195,39,32,20]},
+ {ids:[1496,1557,19115,19641,19647,19702,19706,19708,20108,20545],name:'Europe',frame:regionEurope},
+ {ids:[11315],name:'Afrique',frame:[156,42,82,82]},
+ {ids:[11304],name:'Atlantique',frame:[78,24,128,100]},
+ {ids:[1241,1468,1488,1516,1519,1524,1525,1527,1541,3018,3021,19038,20248,20250,20550],name:'Monde',note:'Portée mondiale'},
+];
+const scopeByRecord = new Map(geoReadingScopes.flatMap(scope=>scope.ids.map(id=>[id,scope])));
+function geographyWithoutCountry(f) {
+ const scope=progress.records[f.k]?null:scopeByRecord.get(f.k);
+ const position=scope?.position;
+ const point=position?[180+position[0],84-position[1]]:null;
+ const frame=point?[point[0]-7.5,point[1]-4.5,15,9]:scope?.frame||[0,0,360,CARTE.h];
+ const pin=point?'<circle class="geo-point" cx="'+point[0]+'" cy="'+point[1]+'" r=".55" stroke-width=".2"/>':'';
+ const name=scope?.name||'Lieu non renseigné', note=scope?.note||(scope?'Région citée dans la notice':'Aucun pays associé dans le catalogue');
+ const img='<svg aria-hidden="true" viewBox="'+frame.join(' ')+'"><use href="#atlas-land" class="geo-land" stroke-width="'+frame[2]*.004+'"/>'+pin+'</svg>';
+ const label='<span><b>'+esc(name)+'</b><small>'+esc(note)+'</small></span>';
+ return '<section class="card-geo" aria-label="Repère géographique"><p class="geo-caption">Géographie actuelle</p><div class="geo-reference">'+img+label+'</div></section>';
+}
+function cardGeography(f) {
+ if (!prefs.cardMap) return '';
+ const codes=[...new Set(f.countries || [])];
+ if (!codes.length) return geographyWithoutCountry(f);
+ return '<section class="card-geo" aria-label="Repères géographiques"><p class="geo-caption">Géographie actuelle</p><div class="geo-tiles">'+codes.map(cardMapTile).join('')+'</div></section>';
+}
+
 const ERA=[[-100000,-3300,"Préhistoire"],[-3300,476,"Antiquité"],[476,1492,"Moyen Âge"],[1492,1789,"Temps modernes"],[1789,1914,"Époque contemporaine"],[1914,1945,"Guerres mondiales"],[1945,1975,"Trente Glorieuses"],[1975,2028,"Monde actuel"]];
 function returnToRecord(id,section){
  const source=state.history.at(-1);
@@ -1648,7 +1747,7 @@ function v7Click(b,e){
  case "focusPrev":case "focusNext":state.focusStep=clamp((state.focusStep||0)+(key==="focusNext"?1:-1),0,relationList(state.focusId).length);focusTrail();break;
  case "focusTarget":{const id=(state.focusStep?relationList(state.focusId)[state.focusStep-1]?.f.k:state.focusId);if(LOOK.has(id))openCard(id);break;}
  case "jumpFamily":prefs.hiddenFamilies=familyKeys(prefs.hiddenFamilies).filter(k=>k!==raw).join(",");selectFilter("family",raw);break;
- case "mapCard":showDrawer({type:"geo",region:"",scope:overlapsWindow(LOOK.get(v.id))?"window":"all",country:LOOK.get(v.id).countries[0]});break;
+ case "mapCard":showDrawer({type:"geo",region:"",scope:overlapsWindow(LOOK.get(v.id))?"window":"all",country:raw});break;
  case "displayReset":if(confirm("Rétablir les réglages de lecture et les filtres ? Ton carnet sera conservé.")){Object.assign(prefs,defaultPrefs);state.focusId=null;state.themePage=0;restoreView({center:1973.5,span:35,scale:"linear",orientation:"h",layout:"mixed",family:"",country:"",score:0,density:0,periodOpen:false,periodVisible:true,existence:false});paint();drawDrawer();schedule();persist()}break;
  case "family":case "sub":case "country":selectFilter(key,raw);break;
  case "date":{remember();const f=LOOK.get(v.id),date=Number(raw),label=b.textContent.trim();focusCard(v.id);const unit=/^\d{1,2}(?:er)?\s+[a-zéû]/i.test(label)?"week":/^[a-zéû]+\s+[−-]?\d/i.test(label)&&!/^vers|^env/i.test(label)?"month":"year";setDepth(unit,date);closeDrawer();break}
@@ -1839,7 +1938,7 @@ function successionButton(f,dir){
 }
 function termCard(f){
  const bio=f.bio?'<button data-id="'+f.bio+'">Ouvrir la biographie</button>':"";
- return '<article class="record-intro term-card"><div class="record-cover"><div class="record-category">Règnes et mandats · '+esc(PAYS_NOMS[f.countries[0]])+'</div><h2>'+esc(f.n)+'</h2><p>'+esc(f.office)+'</p></div><div class="term-dates"><div><small>Début</small><strong>'+esc(f.at)+'</strong></div><div><small>'+ (f.ec?'Situation au 6 décembre 2026':'Fin')+'</small><strong>'+esc(f.ec?'En fonction':f.bt)+'</strong></div></div><p class="record-summary">'+esc(f.t)+'</p><button class="record-locate" data-termexplore="'+f.k+'">Explorer cette période →</button><div class="term-succ">'+successionButton(f,-1)+successionButton(f,1)+'</div><div class="term-links">'+bio + (f.bio&&ADJ.get(f.bio)?.length?'<button data-inquiry-origin="'+f.bio+'">Enquêter depuis la biographie</button>':'')+'<a href="'+esc(f.s)+'" target="_blank" rel="noopener noreferrer">Source · '+(f.s.includes('wikidata.org')?'Wikidata':esc(new URL(f.s).hostname.replace(/^(www[0-9]*\.|fr\.)/,'')))+' ↗</a>'+lecturesHTML(f)+'</div></article>';
+ return '<article class="record-intro term-card"><div class="record-cover"><div class="record-category">Règnes et mandats · '+esc(PAYS_NOMS[f.countries[0]])+'</div><h2>'+esc(f.n)+'</h2><p>'+esc(f.office)+'</p></div><div class="term-dates"><div><small>Début</small><strong>'+esc(f.at)+'</strong></div><div><small>'+ (f.ec?'Situation au 6 décembre 2026':'Fin')+'</small><strong>'+esc(f.ec?'En fonction':f.bt)+'</strong></div></div>'+cardGeography(f)+'<p class="record-summary">'+esc(f.t)+'</p><button class="record-locate" data-termexplore="'+f.k+'">Explorer cette période →</button><div class="term-succ">'+successionButton(f,-1)+successionButton(f,1)+'</div><div class="term-links">'+bio + (f.bio&&ADJ.get(f.bio)?.length?'<button data-inquiry-origin="'+f.bio+'">Enquêter depuis la biographie</button>':'')+'<a href="'+esc(f.s)+'" target="_blank" rel="noopener noreferrer">Source · '+(f.s.includes('wikidata.org')?'Wikidata':esc(new URL(f.s).hostname.replace(/^(www[0-9]*\.|fr\.)/,'')))+' ↗</a>'+lecturesHTML(f)+'</div></article>';
 }
 function termActions(b){
  const d=b.dataset;
@@ -1878,7 +1977,7 @@ document.addEventListener("change",e=>{
  }else if(el.id==="termGov"||el.id==="termShow"){state[el.id]=el.checked;schedule()}
 });
 
-initializeV7();normalizeView();render();
+installCardBasemap();initializeV7();normalizeView();render();
 </script>
 </body>
 </html>
