@@ -57,7 +57,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.69 du 5 décembre 2026';
+const VERSION_APPLI = '3.70 du 6 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -2122,6 +2122,7 @@ function fermerFeuille() {
 // au lieu de quitter l'appli. Une seule entrée d'historique tant que quelque chose est ouvert ;
 // le délai laisse passer les enchaînements (recherche fermée puis fiche ouverte).
 const pileFiches = [];
+let pileEpoque = null;
 // Série de fiches ouverte depuis la recherche : on passe d'un résultat à l'autre avec ‹ › ou en glissant
 let serie = null;
 let entreeRetour = false, ignorerRetour = false, attenteRetour = 0;
@@ -2230,6 +2231,13 @@ function ouvrirFiche(id, retour, dansSerie) {
   if (!f) return;
   // Une fiche ouverte hors de la série (Au même moment, Liens…) quitte la série
   if (serie && !dansSerie && serie.ids[serie.i] !== id) serie = null;
+  // Après « Voir son époque », une fiche ouverte depuis la frise garde le chemin parcouru :
+  // le bouton du haut ramène à la fiche dont on regardait l'époque.
+  if (pileEpoque && vue.couloir && feuilleType !== 'fiche' && !retour && !dansSerie) {
+    pileFiches.splice(0, pileFiches.length, ...pileEpoque);
+    if (pileFiches[pileFiches.length - 1] === id) pileFiches.pop();
+  }
+  pileEpoque = null;
   if (!retour && !dansSerie && feuilleType === 'fiche' && vue.choix && vue.choix !== id) {
     pileFiches.push(vue.choix);
     if (pileFiches.length > 40) pileFiches.shift();
@@ -2277,7 +2285,10 @@ function ouvrirFiche(id, retour, dansSerie) {
     '</div><div class="droite">' + blocFicheApprendre(f, 'suite') +
     '<p class="petit-titre" data-i="personnes">' + (contemporains.length ? (f.b != null ? 'Vivaient en même temps' : 'Vivaient à ce moment') : 'Aucune vie enregistrée à cette époque') + '</p>' +
     '<div class="puces">' + puces + '</div></div></div>');
-  document.getElementById('voir-epoque').onclick = () => { vue.couloir = true; fermerFeuille(); centrerSur(f, false); };
+  document.getElementById('voir-epoque').onclick = () => {
+    const chemin = pileFiches.concat(f.id).slice(-40);
+    vue.couloir = true; fermerFeuille(); pileEpoque = chemin; centrerSur(f, false);
+  };
   document.getElementById('modifier').onclick = () => ouvrirFormulaire(f);
   contenu.querySelectorAll('[data-va]').forEach((b) => { b.onclick = () => allerAFiche(b.dataset.va); });
   if (avant && !serie) document.getElementById('fiche-avant').onclick = ficheAvant;
