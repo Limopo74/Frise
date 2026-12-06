@@ -57,7 +57,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.71 du 6 décembre 2026';
+const VERSION_APPLI = '3.72 du 6 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -2031,7 +2031,7 @@ function appui(x, y) {
   const pt = !zone && dansFrise && zonesPoints.find((q) => y >= q.y && y <= q.y + q.h && x >= q.x0 && x <= q.x1);
   if (pt) { zoomerAnime(x, 1, zoomParAppui(), null, y, false); return; }
   if (zone) {
-    if (modeLiens) { quitterLiens(); allerAFiche(zone.id); return; }
+    if (modeLiens) { ouvrirDepuisLiens(zone.id); return; }
     ouvrirFiche(zone.id);
     feuilleMuetteJusqua = maintenant + 400;
     return;

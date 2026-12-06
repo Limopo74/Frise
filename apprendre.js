@@ -372,8 +372,10 @@ function entrerLiens(f) {
   if (!autres.length) return;
   const avantLiens = { c: vue.c, s: vue.s, oy: vue.oy };
   const ordre = autres.slice().sort((p, q) => p.a - q.a || q.i - p.i).map((o) => o.id);
+  // Chemin des fiches lues jusqu'ici, fiche de départ comprise : une fiche ouverte depuis les liens permet d'y revenir
+  const chemin = pileFiches.concat(f.id).slice(-40);
   fermerFeuille();
-  modeLiens = { id: f.id, ids: new Set(ordre), ordre, i: -1, joue: false, tm: 0 };
+  modeLiens = { id: f.id, ids: new Set(ordre), ordre, i: -1, joue: false, tm: 0, chemin };
   vue.choix = f.id; vue.couloir = false; vue.oy = 0;
   document.body.classList.add('mode-liens');
   modeLiens.avant = avantLiens;
@@ -391,6 +393,14 @@ function cadrerLiens() {
   vue.oy = 0;
   // Puis les familles défilent jusqu'à la fiche choisie, d'où partent les fils
   allerVers((p.debut + p.fin) / 2, Math.max(8, (p.fin - p.debut) * 1.25), () => defilerVersLien(liste[0]));
+}
+// Une fiche ouverte depuis les liens (appui sur un nom ou sur la barre) : son bouton du haut ramène à la fiche de départ
+function ouvrirDepuisLiens(id) {
+  const chemin = modeLiens ? modeLiens.chemin : [];
+  quitterLiens();
+  pileFiches.splice(0, pileFiches.length, ...chemin);
+  if (pileFiches[pileFiches.length - 1] === id) pileFiches.pop();
+  allerAFiche(id);
 }
 function quitterLiens() {
   if (!modeLiens) return;
@@ -476,9 +486,7 @@ document.getElementById('bl-jouer').onclick = () => {
 document.getElementById('bl-texte').onclick = () => {
   const m = modeLiens;
   if (!m) return;
-  const id = m.i >= 0 ? m.ordre[m.i] : m.id;
-  quitterLiens();
-  allerAFiche(id);
+  ouvrirDepuisLiens(m.i >= 0 ? m.ordre[m.i] : m.id);
 };
 document.getElementById('bl-fermer').onclick = quitterLiens;
 
