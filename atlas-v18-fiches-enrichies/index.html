@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>Frise universelle · Atlas V18.15 — Atlas chronologique</title>
+<title>Frise universelle · Atlas V18.15.1 — Atlas chronologique</title>
 <style>
 :root{
  --atlas-paper:#ffffff;
@@ -624,7 +624,19 @@ body #termConfigButton{color:var(--atlas-blue);border:0;background:transparent;m
 #filterBadge{border-radius:12px;padding:1px 5px;background:var(--atlas-button);color:white;min-width:17px;font:700 10px/15px system-ui}
 @media(max-width:959px){#filterBadge{position:absolute;top:1px;left:calc(50% + 5px)}}
 #filters :is(#pinnedShelf,#activeFilters){flex-basis:100%;width:100%;border-radius:5px;padding:7px 10px}
-#pinnedShelf::before{content:"Épinglés · ";font-weight:650}
+
+#pinnedShelf{flex:none;padding:0 8px;max-height:min(30dvh,180px);overflow:auto;border-bottom:1px solid var(--atlas-rule)}
+.pin-row{display:flex;align-items:center;gap:4px;min-width:0;border-left:3px solid var(--pin-color);padding-left:4px}
+.pin-row+.pin-row{border-top:1px solid var(--atlas-rule)}
+.pin-row button,body #choosePin{min-height:44px;background:transparent;color:var(--atlas-blue);border:0}
+.pin-row button{min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+.pin-row .pin-name{max-width:45%;font-weight:700}
+.pin-row .pin-name[aria-pressed=true]{text-decoration:underline}
+.pin-row .pin-records{flex:1}
+.pin-row .pin-remove{width:44px;text-align:center;flex:none;font-size:18px}
+#choosePin{font-weight:650}
+@media(max-width:600px){.event-card>.plot-header #plotMode{display:none}.event-card>.plot-header .plot-controls{width:100%;justify-content:space-between;flex-wrap:wrap}}
+
 .date-year,.date-shortcuts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 10px}
 .date-year .year-entry{flex:1;max-width:220px}
 .date-year .year-entry input{flex:1;min-width:0;width:4em}
@@ -698,7 +710,7 @@ body.reading-links :is(.context-strip,.ruler,.dock,#timelinePanes,#foldPanel,#li
 </style>
 </head>
 <body>
-<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.15<span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button type="button" id="refreshAtlas" aria-label="Actualiser la frise" title="Actualiser la frise"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M20 10a8 8 0 1 0 .1 4"/></svg><span>Actualiser</span></button><details class="atlas-pop" id="atlasMenu"><summary>Menu</summary><div class="atlas-pop-body"><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button id="helpBtn" aria-label="Ouvrir l’aide">Aide</button></div></details></div></div></header>
+<header class="mast"><div class="top"><div class="brand"><span class="logo" aria-hidden="true">F</span><div><h1>Atlas du temps</h1><small>V18.15.1<span id="catalogueCount">Chargement…</span></small></div></div><div class="mast-right"><span id="visibleSummary">—</span><button type="button" id="refreshAtlas" aria-label="Actualiser la frise" title="Actualiser la frise"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4v6h-6"/><path d="M20 10a8 8 0 1 0 .1 4"/></svg><span>Actualiser</span></button><details class="atlas-pop" id="atlasMenu"><summary>Menu</summary><div class="atlas-pop-body"><button id="bookBtn" aria-label="Ouvrir mon carnet">Carnet</button><button id="geoBtn" aria-label="Explorer la carte du monde">Carte</button><button id="helpBtn" aria-label="Ouvrir l’aide">Aide</button></div></details></div></div></header>
 <div class="ruler" id="ruler"><div class="ruler-inner" id="rulerInner"></div></div>
 <div class="context-strip"><button id="quickPrev" aria-label="Reculer dans le temps">‹</button><button class="edition-range" id="editionRange" title="Choisir une époque" aria-label="Choisir une époque"></button><button id="quickNext" aria-label="Avancer dans le temps">›</button><details id="zoomMenu" class="atlas-pop"><summary id="zoomLabel">Zoom · Année</summary><div class="quick-time"><label class="depth-field"><span>Zoom</span><select aria-label="Profondeur temporelle" id="depthSelect"><option value="">Vue libre</option><option value="millennium">Millénaire</option><option value="century">Siècle</option><option value="decade">Décennie</option><option value="year" selected>Année</option><option value="month">Mois</option><option value="week">Semaine</option><option value="day">Jour</option></select></label><span class="quick-sep"></span><button id="quickMinus" aria-label="Dézoomer">−</button><button id="quickPlus" aria-label="Zoomer">+</button></div></details><span id="eraContext">1973</span><span id="densityHint">Explorer les époques</span></div>
 <main>
@@ -706,14 +718,14 @@ body.reading-links :is(.context-strip,.ruler,.dock,#timelinePanes,#foldPanel,#li
 <div class="controls-scroll" id="controlsScroll"><div class="toolbar"><div class="search-wrap"><div class="search-line"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Titre, année, pays, mots-clés…" aria-label="Rechercher dans le catalogue" autocomplete="off"></div><div id="searchResults" hidden>
 <div class="search-summary"><span id="searchCount" role="status" aria-atomic="true"></span><button type="button" id="searchAll" hidden>Voir la liste</button></div>
 <div class="suggest" id="suggest"></div></div></div><div class="seg" aria-label="Orientation"><button data-orientation="h" aria-pressed="true">↔ Horizontal</button><button data-orientation="v" aria-pressed="false">↕ Vertical</button></div><div class="seg" aria-label="Organisation"><button data-layout="mixed" aria-pressed="true">Tout</button><button data-layout="family" aria-pressed="false">Thèmes</button></div><button id="filterToggle" class="filter-button" aria-expanded="false">Filtres ▾</button></div>
-<div class="filters" id="filters" hidden><div id="activeFilters" hidden></div><div id="pinnedShelf" hidden></div><label>Thématique<select id="family"><option value="">Toutes</option></select></label><label>Pays<select id="country"><option value="">Tous</option></select></label><details class="filter-display"><summary>Affichage des repères</summary><div><label>Densité<select id="density"><option value="0" selected>Automatique selon le zoom</option><option value="2">Essentiel · 2 lignes</option><option value="4">Normal · 4 lignes</option><option value="7">Détaillé · 7 lignes</option></select></label><label class="check"><input type="checkbox" id="periodVisible" checked> Afficher vies et périodes</label><label class="check"><input type="checkbox" id="existence"> Afficher les durées d’existence</label><label class="check"><input type="checkbox" id="filterPeople" data-pref="people"> Masquer les personnes</label></div></details><button id="clearFilters">Effacer les filtres</button><button id="applyThemes" class="primary">Afficher la frise</button></div>
+<div class="filters" id="filters" hidden><div id="activeFilters" hidden></div><label>Thématique<select id="family"><option value="">Toutes</option></select></label><label>Pays<select id="country"><option value="">Tous</option></select></label><details class="filter-display"><summary>Affichage des repères</summary><div><label>Densité<select id="density"><option value="0" selected>Automatique selon le zoom</option><option value="2">Essentiel · 2 lignes</option><option value="4">Normal · 4 lignes</option><option value="7">Détaillé · 7 lignes</option></select></label><label class="check"><input type="checkbox" id="periodVisible" checked> Afficher vies et périodes</label><label class="check"><input type="checkbox" id="existence"> Afficher les durées d’existence</label><label class="check"><input type="checkbox" id="filterPeople" data-pref="people"> Masquer les personnes</label></div></details><button id="clearFilters">Effacer les filtres</button><button id="applyThemes" class="primary">Afficher la frise</button></div>
 <div class="era-row" id="eras"><div class="date-year"><label for="yearInput">Aller à une année</label><div class="year-entry"><input id="yearInput" type="number" step="1" value="1925" aria-label="Aller à une année"><button id="goYear">Aller</button></div></div><div class="date-shortcuts"><button id="eraBand" title="Résumé de cette époque"></button><button id="undoView" aria-label="Revenir à la vue précédente" title="Vue précédente" hidden>↶ Retour</button><button class="fold-launch" data-action="startFold" aria-controls="foldPanel">Temps plié</button></div><div class="depth-panel"><label>Profondeur temporelle <select aria-label="Profondeur temporelle" id="depthSelectDate"><option value="">Vue libre</option><option value="millennium">Millénaire</option><option value="century">Siècle</option><option value="decade">Décennie</option><option value="year" selected>Année</option><option value="month">Mois</option><option value="week">Semaine</option><option value="day">Jour</option></select></label><button id="quickToday" aria-label="Centrer sur aujourd’hui">Aujourd’hui</button><p id="depthDetail"></p><details id="calendarDetails"><summary>Calendrier de la sélection</summary><strong id="calendarTitle"></strong><p id="calendarKey"></p><div id="calendarStrip"></div><small>La couleur indique la fenêtre affichée. Sélectionne un mois ou un jour. Les semaines commencent le lundi. Les dates anciennes sont situées sur un calendrier grégorien prolongé.</small></details></div><details class="era-catalog"><summary>Grandes époques</summary><div id="eraChoices" aria-label="Époques du catalogue"></div></details><details id="rangeDetails"><summary>Choisir deux années</summary><form id="yearRange"><label>De<input type="number" step="1" id="fromYear" required placeholder="ex. 1914"></label><label>À, incluse<input type="number" step="1" id="toYear" required placeholder="ex. 1918"></label><button type="submit">Afficher</button></form></details></div>
 <details class="date-advanced"><summary>Déplacement et échelle</summary><div class="navtime"><div class="nav-controls"><button id="prev" aria-label="Reculer">‹</button><button id="zoomOut" aria-label="Dézoomer">−</button><button id="zoomIn" aria-label="Zoomer">+</button><button id="next" aria-label="Avancer">›</button><button id="fit" class="fit" aria-label="Voir toute la chronologie">Vue globale</button></div><div class="windowlabel"><strong id="centerLabel">1925</strong><span id="rangeLabel">1915 – 1935</span></div><div class="seg scale-seg" aria-label="Échelle du temps"><button data-scale="linear" aria-pressed="true">Linéaire</button><button data-scale="adaptive" aria-pressed="false">Adaptative</button></div></div></details>
 </div></section>
 <section id="foldPanel" aria-label="Temps plié" hidden></section><section id="focusTrail" aria-labelledby="linkViewTitle" hidden>
 <div class="link-toolbar"><h2 id="linkViewTitle" tabindex="-1">Frise des liens</h2><button type="button" id="clearFocus">Revenir à la frise</button></div>
 <div id="linkScroll"><div id="linkCanvas"></div></div></section><div id="lifeStrip" hidden></div><div class="countline"><h2>Événements et créations</h2><small id="eventCount">—</small></div>
-<div id="timelinePanes"><section class="plot-card event-card"><div class="plot-header"><strong id="plotMode">Frise horizontale</strong><small id="gestureHint">Glisser · pincer pour zoomer</small><div class="plot-controls"><button id="themePrev" hidden aria-label="Thèmes précédents">‹</button><button id="themeNext" hidden aria-label="Thèmes suivants">›</button><button id="uncertainEvents" hidden></button><div id="termTools"><button id="termConfigButton" aria-label="Configurer les règnes et mandats par pays">Règnes et mandats · Pays</button></div><button id="listEvents" aria-label="Ouvrir la liste des fiches de cette époque">Liste des fiches</button></div></div><div id="termFrame"><div id="termLanes" aria-label="Règnes et mandats sur la ligne de temps"></div><div class="plot horizontal thematic" id="eventPlot" tabindex="0" aria-label="Frise des événements, utiliser les flèches et plus ou moins"><div class="plot-inner" id="eventInner"></div></div></div></section>
+<div id="timelinePanes"><section class="plot-card event-card"><div class="plot-header"><strong id="plotMode">Frise horizontale</strong><small id="gestureHint">Glisser · pincer pour zoomer</small><div class="plot-controls"><button id="choosePin" type="button" aria-label="Épingler une thématique ou une sous-thématique">Épingler</button><button id="themePrev" hidden aria-label="Thèmes précédents">‹</button><button id="themeNext" hidden aria-label="Thèmes suivants">›</button><button id="uncertainEvents" hidden></button><div id="termTools"><button id="termConfigButton" aria-label="Configurer les règnes et mandats par pays">Règnes et mandats · Pays</button></div><button id="listEvents" aria-label="Ouvrir la liste des fiches de cette époque">Liste des fiches</button></div></div><section id="pinnedShelf" aria-label="Thématiques épinglées" hidden></section><div id="termFrame"><div id="termLanes" aria-label="Règnes et mandats sur la ligne de temps"></div><div class="plot horizontal thematic" id="eventPlot" tabindex="0" aria-label="Frise des événements, utiliser les flèches et plus ou moins"><div class="plot-inner" id="eventInner"></div></div></div></section>
 <section class="plot-card period-card" id="periodSection"><div class="plot-header"><strong id="periodCount">Vies et périodes</strong><span id="periodGrip" role="separator" tabindex="0" aria-label="Hauteur du volet Vies et périodes" aria-controls="periodContent" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" title="Glisser vers le haut ou le bas"></span><small id="periodHint">Intervalles réels</small><div class="plot-controls"><button type="button" aria-controls="periodContent" id="periodToggle" aria-expanded="false">Déplier</button></div></div><div id="periodContent" hidden><div class="period-nav">
 <label for="periodYear" id="periodYearLabel">Parcourir la frise</label>
 <button type="button" id="periodFirst" aria-label="Aller au début de la frise">Début</button>
@@ -985,14 +997,6 @@ function impreciseInWindow(f,b){
  const year=axisYear(y);
  return fromCalendar(utcDay(year,m))<=b.hi&&fromCalendar(utcDay(year,m+1))>b.lo;
 }
-function noteReadingLane(){
- if(state.orientation!=="h"||state.layout!=="family")return;
- const plot=E("eventPlot"),edge=plot.getBoundingClientRect().top;
- const first=[...plot.querySelectorAll(".atlas-lane")].find(el=>el.getBoundingClientRect().bottom>edge+8);
- const lane=first?.querySelector(".atlas-lane-title span");
- E("plotMode").textContent=lane&&first.getBoundingClientRect().top<edge-8?"Thème · "+lane.textContent:"Frise horizontale · par thèmes";
-}
-
 const ordinaryIntervals=[], mandateIntervals=[];
 function eventOnTimeline(f){
  return f.term?state.family==="reg":f.kind==="point"||f.kind==="creation"||(f.kind==="life"&&end(f)==null);
@@ -1221,7 +1225,7 @@ function render(){if(renderLinkView())return;const {ev,per,uncertain}=collect();
  rangeButton.textContent=rangeText;rangeButton.setAttribute("aria-label","Choisir une époque. Fenêtre affichée : "+rangeText);
  for(const b of document.querySelectorAll("[data-orientation]"))b.setAttribute("aria-pressed",String(b.dataset.orientation===state.orientation));for(const b of document.querySelectorAll("[data-layout]"))b.setAttribute("aria-pressed",String(b.dataset.layout===state.layout));for(const b of document.querySelectorAll("[data-scale]"))b.setAttribute("aria-pressed",String(b.dataset.scale===state.scale));for(const b of document.querySelectorAll("[data-legend]"))b.setAttribute("aria-pressed",String(b.dataset.legend===state.family));
  E("filterToggle").textContent="Filtres"+(Number(!!state.family)+Number(!!state.country)+Number(state.existence)+Number(!state.periodVisible)>0?" •":" ▾");
- E("eventPlot").closest(".event-card").classList.toggle("fit-events",horiz);renderTerms();renderEvents(ev);renderPeriods(per);noteReadingLane();
+ E("eventPlot").closest(".event-card").classList.toggle("fit-events",horiz);renderTerms();renderEvents(ev);renderPeriods(per);
  if(revealPlotId!=null){
    const plot=E("eventPlot"),tag=plot.querySelector('[data-id="'+revealPlotId+'"]');
    if(horiz&&tag){const at=tag.getBoundingClientRect(),box=plot.getBoundingClientRect();if(at.top<box.top||at.bottom>box.bottom)plot.scrollTop+=at.top-box.top-Math.max(25,box.height*.32)}
@@ -1673,7 +1677,7 @@ function dismissDrawer(){
 
 let revealPlotId=null;
 function focusCard(id){const f=LOOK.get(id);if(!f)return;state.focusId=null;revealPlotId=id;state.selected=id;if(!matches(f)){prefs.hiddenFamilies="";prefs.region="";prefs.sub="";prefs.people=false;state.family="";state.country="";E("family").value="";E("country").value="";}if(f.kind==="life"||f.kind==="period"){state.periodVisible=true;state.periodOpen=true;E("periodVisible").checked=true;}let width=axisYear(bounds().hi)-axisYear(bounds().lo);const duration=f.kind==="life"||f.kind==="period"?Math.max(0,axisYear(end(f)??f.a)-axisYear(f.a)):0;if(duration>0&&duration>width*1.3)setWindow(historicYear(axisYear(f.a)+duration/2),Math.max(20,duration*1.15));else setWindow(f.a,Math.min(Math.max(width,1),f.a<1000?500:100));}
-function setFilter(id,value){state[id]=value;E(id).value=value;schedule();}
+function setFilter(id,value){if(id==="family")prefs.sub="";state[id]=value;E(id).value=value;schedule();}
 function updateSuggestions(){
  const query=E("search").value.trim(),results=E("searchResults"),box=E("suggest");
  results.hidden=!query;
@@ -1803,7 +1807,7 @@ E("country").innerHTML='<option value="">Tous</option>'+countryCodes.map(c=>'<op
 E("legend").innerHTML='<span><b>Couleurs :</b></span>'+Object.entries(FAMILY).map(([k,v])=>'<button data-legend="'+k+'" aria-pressed="false" style="--color:'+v[1]+'"><span class="swatch"></span> '+esc(v[0])+'</button>').join("")+'<span><i class="swatch line"></i> Durée réelle</span><span><b class="count">+N</b> Fiches regroupées</span>';
 gestures(E("eventPlot"));gestures(E("periodPlot"));if(typeof ResizeObserver!=="undefined"){const obs=new ResizeObserver(schedule);obs.observe(document.querySelector("main"));obs.observe(E("eventPlot"));obs.observe(E("periodPlot"));}else window.addEventListener("resize",schedule);
 const STORAGE="atlas-du-temps-v18-fiches-enrichies";
-const defaultPrefs={design:"edition",simple:true,theme:"auto",spacing:"normal",large:false,contrast:false,left:false,motion:false,grid:true,icons:false,flags:false,dates:true,images:true,known:false,people:false,region:"",sub:"",birth:"",axis:"top",hold:false,inertia:false,zoomButtons:true,stripes:false,eraBand:true,labelStyle:"line",dockText:true,filterReminder:true,pinned:"",hiddenFamilies:"",cardMap:true,autoOrient:false,palette:"standard",remember:true};
+const defaultPrefs={design:"edition",simple:true,theme:"auto",spacing:"normal",large:false,contrast:false,left:false,motion:false,grid:true,icons:false,flags:false,dates:true,images:true,known:false,people:false,region:"",sub:"",birth:"",axis:"top",hold:false,inertia:false,zoomButtons:true,stripes:false,eraBand:true,labelStyle:"line",dockText:true,filterReminder:true,pinned:"",pinnedSubs:[],pinVersion:1,hiddenFamilies:"",cardMap:true,autoOrient:false,palette:"standard",remember:true};
 let prefs={...defaultPrefs},progress={drafts:{},notes:{},stars:{},schedule:{},records:{},edges:[]};
 const visits=[];
 const familiesOriginal=Object.fromEntries(Object.entries(FAMILY).map(([k,v])=>[k,v[1]]));
@@ -1837,7 +1841,7 @@ function bundle(){return {format:"atlas-v8",prefs,view:prefs.remember?snapshot()
 let saveTimer;
 function updateShelf(){
  E("eraBand").hidden=!prefs.eraBand;const y=fromU(state.center),era=ERA.find(x=>x[0]<=y&&y<x[1]);const windowBounds=bounds();E("eraBand").textContent=era&&windowBounds.lo>=era[0]&&windowBounds.hi<era[1]?era[2]+" ›":"Résumé d’époque ›";
- const pins=familyKeys(prefs.pinned);E("pinnedShelf").hidden=!pins.length;E("pinnedShelf").innerHTML=pins.map(k=>link("jumpFamily",FAMILY[k][0],k)).join(" · ");
+ renderPinnedShelf();
  const birth=Number(prefs.birth),b=bounds(),life=E("lifeStrip");life.hidden=!birth||birth>b.hi||b.lo>new Date().getFullYear();if(!life.hidden){life.textContent="Ma vie · "+(y<birth?"naissance en "+birth:"environ "+(Math.floor(Math.min(y,new Date().getFullYear()))-birth)+" ans");}
  
  renderFold();clearTimeout(saveTimer);saveTimer=setTimeout(persist,350);
@@ -1909,6 +1913,8 @@ function readBundle(obj){
  for(const [k,v] of Object.entries(obj.learning||{}))if(valid.has(+k)&&["known","review"].includes(v))marks[k]=v;
  for(const edge of p.edges||[]){if(!Array.isArray(edge)||!valid.has(edge[0])||!valid.has(edge[1])||edge[0]===edge[1]||!Object.hasOwn(REL,edge[2]))throw Error("Lien personnel invalide.");out.edges.push(edge.slice(0,3))}
  const pr={};for(const [k,v] of Object.entries(defaultPrefs))if(typeof obj.prefs?.[k]===typeof v)pr[k]=typeof v==="string"?obj.prefs[k].slice(0,150):obj.prefs[k];
+ pr.pinnedSubs=Array.isArray(obj.prefs?.pinnedSubs)?obj.prefs.pinnedSubs.filter(p=>Array.isArray(p)&&p.length===2&&Object.hasOwn(FAMILY,p[0])&&typeof p[1]==="string"&&p[1].length>0&&p[1].length<=150):[];
+ if(!obj.prefs?.pinVersion)pr.pinned=familyKeys(pr.pinned).filter(k=>k!=="pol").join(",");
  if(Object.hasOwn(pr,"design")&&!["edition","classic"].includes(pr.design))delete pr.design;
  return {out,pr,marks,view:obj.view}
 }
@@ -2120,10 +2126,10 @@ function editView(v){const f=LOOK.get(v.id)||{n:"",f:"rep",r:"Personnel",kind:"p
 }
 function extraDrawer(){
  const v=state.view;if(!v)return false;
- const titles={inquiryOrigins:"Découverte",termConfig:"Comparer les pays",termList:"Règnes et mandats",inquiry:"Découverte",notebook:"Carnet personnel",settings:"Options de la frise",geo:"Carte du monde",study:"Apprendre",game:"Jeu chronologique",result:"Résultat",trail:"Parcours",edit:"Mon carnet",edge:"Relier deux fiches",epoch:"Mon époque",restore:"Importer mes données"};
+ const titles={pins:"Épingler sur la frise",inquiryOrigins:"Découverte",termConfig:"Comparer les pays",termList:"Règnes et mandats",inquiry:"Découverte",notebook:"Carnet personnel",settings:"Options de la frise",geo:"Carte du monde",study:"Apprendre",game:"Jeu chronologique",result:"Résultat",trail:"Parcours",edit:"Mon carnet",edge:"Relier deux fiches",epoch:"Mon époque",restore:"Importer mes données"};
  if(!titles[v.type])return false;let html="";
  switch(v.type){
- case "inquiryOrigins":html=inquiryOrigins();break;case "termConfig":html=termConfig();break;case "termList":html=termList(v);break;case "notebook":html=notebookHTML(v);break;case "settings":html=settings();break;case "geo":html=mapView(v);break;case "study":html=study();break;case "inquiry":html=inquiryHTML(v);break;case "game":html=gamePage(v);break;
+ case "pins":html=pinForm(v);break;case "inquiryOrigins":html=inquiryOrigins();break;case "termConfig":html=termConfig();break;case "termList":html=termList(v);break;case "notebook":html=notebookHTML(v);break;case "settings":html=settings();break;case "geo":html=mapView(v);break;case "study":html=study();break;case "inquiry":html=inquiryHTML(v);break;case "game":html=gamePage(v);break;
  case "result":html=pageTitle(v.score+" / 5")+'<p>Partie terminée.</p><div class="v-actions">'+action(v.mode,"Rejouer")+action("study","Autres activités")+'</div>';break;
  case "trail":{const fam=v.family||"sci";const choices=ALL.filter(f=>f.f===fam&&(ADJ.get(f.k)||[]).length).sort((a,b)=>a.a-b.a);const path=choices.length?Array.from({length:Math.min(5,choices.length)},(_,i)=>choices[Math.round(i*(choices.length-1)/Math.max(1,Math.min(4,choices.length-1)))]):[];html=pageTitle("Cinq repères à travers le temps")+'<label class="pref-row">Choisir un thème<select id="trailFamily">'+Object.entries(FAMILY).map(([k,x])=>opt(k,x[0],fam)).join("")+'</select></label><div class="rel-list">'+path.map((f,i)=>relRow(f,"Étape "+(i+1))).join("")+'</div>';break;}
  case "epoch":{const {ev,per}=collect(),b=bounds();html=pageTitle(formatWindow(b.lo,b.hi))+themeBars(ev)+'<h3 class="v-group">Repères de cette fenêtre</h3><div class="rel-list">'+ev.slice(0,6).map(f=>relRow(f)).join("")+'</div><div class="v-actions">'+action("epochEvents","Tous les événements · "+ev.length)+action("epochLives","Vies et périodes · "+per.length)+'</div>';break;}
@@ -2142,6 +2148,47 @@ function yearFromText(str,year,old){
  if(Number(m[3])!==year)throw Error("La date affichée doit correspondre à l’année.");
  const date=new Date(0);date.setUTCFullYear(year,month,Number(m[1]||1));if(date.getUTCMonth()!==month)throw Error("Jour invalide pour ce mois.");
  const start=new Date(0),stop=new Date(0);start.setUTCFullYear(year,0,1);stop.setUTCFullYear(year+1,0,1);return year+(date-start)/(stop-start)
+}
+function changePin(family,sub,enabled){
+ if(!Object.hasOwn(FAMILY,family))return;
+ if(sub){
+  prefs.pinnedSubs=prefs.pinnedSubs.filter(([f,r])=>f!==family||r!==sub);
+  if(enabled)prefs.pinnedSubs.push([family,sub]);
+ }else{
+  const keys=new Set(familyKeys(prefs.pinned));
+  if(enabled)keys.add(family);else keys.delete(family);
+  prefs.pinned=[...keys].join(",");
+ }
+ schedule();persist();
+}
+function pinForm(v){
+ const options=Object.entries(FAMILY).map(([k,x])=>opt(k,x[0],v.family)).join("");
+ const subs=[...new Set(ALL.filter(f=>f.f===v.family&&f.r).map(f=>f.r))].sort((a,b)=>a.localeCompare(b,"fr"));
+ if(!subs.includes(v.sub))v.sub="";
+ const already=v.sub?prefs.pinnedSubs.some(([f,r])=>f===v.family&&r===v.sub):familyKeys(prefs.pinned).includes(v.family);
+ return '<div class="v-form"><label>Thématique<select id="pinFamily">'+opt("","Choisir une thématique",v.family)+options+'</select></label><label>Sous-thématique<select id="pinSub" '+(!v.family?'disabled':'')+'>'+opt("","Toute la thématique",v.sub)+subs.map(s=>opt(s,s,v.sub)).join("")+'</select></label><button class="primary" id="savePin" '+(!v.family||already?'disabled':'')+'>'+(already?'Déjà épinglé':'Épingler sur la frise')+'</button></div>';
+}
+document.addEventListener("change",e=>{
+ const v=state.view;
+ if(v?.type!=="pins")return;
+ if(e.target.id==="pinFamily"){v.family=e.target.value;v.sub=""}
+ else if(e.target.id==="pinSub")v.sub=e.target.value;
+ else return;
+ const id=e.target.id;drawDrawer();E(id).focus();
+});
+function pinRecords(family,sub){
+ const {lo,hi}=bounds();
+ return ALL.filter(f=>f.f===family&&(!sub||f.r===sub)&&f.a<=hi&&(end(f)??f.a)>=lo&&(!state.country||f.countries.includes(state.country))&&(!prefs.region||regions(f).includes(prefs.region))&&(!prefs.people||f.kind!=="life"));
+}
+function renderPinnedShelf(){
+ const shelf=E("pinnedShelf"),pins=[...familyKeys(prefs.pinned).map(k=>[k,""]),...prefs.pinnedSubs];
+ shelf.hidden=!pins.length;
+ const html=pins.map(([family,sub])=>{
+  const label=sub||FAMILY[family][0],records=pinRecords(family,sub);
+  const caption=records.length?formatNum(records.length)+(records.length===1?" fiche":" fiches")+" · "+records[0].n:"Aucune fiche à cette époque";
+  return '<div class="pin-row" data-family="'+esc(family)+'" data-sub="'+esc(sub)+'" style="--pin-color:'+FAMILY[family][1]+'"><button class="pin-name" data-pin-action="filter" title="'+esc("Filtrer la frise · "+label)+'" aria-pressed="'+(state.family===family&&prefs.sub===sub)+'">'+esc(label)+'</button><button class="pin-records" data-pin-action="records" '+(!records.length?'disabled':'')+'>'+esc(caption)+'</button><button class="pin-remove" data-pin-action="remove" aria-label="'+esc("Désépingler "+label)+'">×</button></div>';
+ }).join("");
+ if(shelf._markup!==html){shelf.innerHTML=html;shelf._markup=html}
 }
 function familyKeys(text){return String(text||"").split(",").filter(k=>Object.hasOwn(FAMILY,k))}
 function familySettings(){return Object.entries(FAMILY).map(([k,x])=>'<div class="pref-row"><label><input type="checkbox" data-showfamily="'+k+'" '+(!familyKeys(prefs.hiddenFamilies).includes(k)?'checked':'')+'> '+esc(x[0])+'</label><label><input type="checkbox" data-pin="'+k+'" '+(familyKeys(prefs.pinned).includes(k)?'checked':'')+'> Épingler</label></div>').join("")}
@@ -2252,7 +2299,7 @@ function handleForm(e){
 }
 function selectFilter(k,val){
  remember();state.focusId=null;
- if(k==="family")state.family=val;if(k==="sub")prefs.sub=val;if(k==="country")state.country=val;
+ if(k==="family"){state.family=val;prefs.sub=""}if(k==="sub")prefs.sub=val;if(k==="country")state.country=val;
  if(k==="map"){state.country=val.country||"";prefs.region=val.region||""}
  syncFields();const {ev,per}=collect();
  if(k==="map"&&val.scope==="all"&&!ev.length&&!per.length){const target=ALL.find(matches);if(target)setWindow(target.a,target.a<1000?400:45)}
@@ -2260,6 +2307,22 @@ function selectFilter(k,val){
 }
 function v7Click(b,e){
  const v=state.view,key=b.dataset.action,raw=b.dataset.value;
+ if(b.id==="choosePin"){showDrawer({type:"pins",family:state.family,sub:prefs.sub});return true}
+ if(b.id==="savePin"&&v?.type==="pins"){
+  changePin(v.family,v.sub,true);closeDrawer();E("choosePin").focus();return true
+ }
+ if(b.dataset.pinAction){
+  const row=b.closest(".pin-row"),family=row.dataset.family,sub=row.dataset.sub;
+  if(b.dataset.pinAction==="remove"){changePin(family,sub,false);E("choosePin").focus()}
+  if(b.dataset.pinAction==="records")openList(pinRecords(family,sub),(sub||FAMILY[family][0])+" · "+formatWindow(bounds().lo,bounds().hi));
+  if(b.dataset.pinAction==="filter"){
+   const active=state.family===family&&prefs.sub===sub;
+   remember();prefs.sub=active?"":sub;state.family=active?"":family;
+   prefs.hiddenFamilies=familyKeys(prefs.hiddenFamilies).filter(k=>k!==family).join(",");
+   syncFields();schedule();persist();
+  }
+  return true
+ }
  if(b.dataset.foldFollow&&state.fold){const pair=foldPair();if(pair&&pair.other.k===Number(b.dataset.foldFollow))startFold(pair.other.k,pair.root.k);return true}
  if(b.dataset.foldCard){openCard(Number(b.dataset.foldCard));return true}
  if(b.dataset.foldMove&&state.fold){
@@ -2403,7 +2466,7 @@ function initializeV7(){
  E("goYear").parentElement.insertAdjacentHTML("afterend",'<output id="yearFeedback" role="status"></output>');
  E("yearInput").addEventListener("input",()=>{E("yearFeedback").textContent="";E("yearInput").removeAttribute("aria-invalid")});
  for(const id of ["depthSelect","depthSelectDate"]){E(id).addEventListener("change",e=>{const unit=e.target.value;if(unit)chooseDepth(unit);else{state.depth="";schedule()}})}
- E("eventPlot").addEventListener("scroll",noteReadingLane,{passive:true});
+
  E("yearRange").addEventListener("submit",validRange);
  E("yearRange").addEventListener("input",()=>E("toYear").setCustomValidity(""));
  document.querySelector(".mast").insertAdjacentHTML("afterend",'<div id="saveWarning" role="status" hidden>Stockage local indisponible. Garde tes changements avec Options → Carnet et sauvegardes → Exporter.</div>');
