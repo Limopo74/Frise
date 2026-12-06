@@ -57,7 +57,7 @@ function alphaTheme(f) {
   return !t || dansTheme(t, f) ? 1 : 0.12;
 }
 const CLE = 'frise-du-temps-v1';
-const VERSION_APPLI = '3.73 du 6 décembre 2026';
+const VERSION_APPLI = '3.74 du 6 décembre 2026';
 const MIN_AN = -100000;
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const MOIS_COURT = ['janv.', 'févr.', 'mars', 'avril', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
@@ -3287,7 +3287,7 @@ function zoomAuBout(plus) {
   bt.classList.remove('secoue'); void bt.offsetWidth; bt.classList.add('secoue');
   message(plus ? 'Zoom au plus près : le mois' : 'Toute la frise est affichée');
 }
-// Le calendrier reste, même sans les boutons + et −
+// Aujourd’hui et Ce jour restent, même sans les boutons + et −
 function appliquerBoutonsZoom() { document.body.classList.toggle('sans-zoom', !!reglages.sansBoutonsZoom); }
 appliquerBoutonsZoom();
 // Noms sous les icônes du haut : pendant les 5 premières ouvertures, puis les icônes seules (réglable)
@@ -3307,6 +3307,56 @@ document.getElementById('bt-epoque').onclick = () => {
   const g = graduations().find((o) => o.t <= an && an < o.t + o.p);
   ouvrirPeriode(g ? g.x : centreAxe());
 };
+/* ---------- Ce jour : les fiches dont la date de début ou de fin tombe le même jour et le même mois ---------- */
+
+const MOIS_NOMS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+// « 6 décembre 1877 », « 1er janvier 1921 » → [jour, mois 0-11] ; rien pour une date sans jour
+function jourMois(texte) {
+  const m = /^(\d{1,2})(?:er)?\s+([a-zéû]+)/i.exec(String(texte || '').trim());
+  if (!m) return null;
+  const mo = MOIS_NOMS.indexOf(m[2].toLowerCase());
+  return mo < 0 ? null : [+m[1], mo];
+}
+function majNumeroJour() {
+  const n = document.getElementById('cejour-num');
+  if (n) n.textContent = new Date().getDate();
+}
+majNumeroJour();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) majNumeroJour(); });
+function ouvrirCeJour(date) {
+  const j = date.getDate(), mo = date.getMonth();
+  const meme = (t) => { const d = jourMois(t); return d && d[0] === j && d[1] === mo; };
+  const lignes = [];
+  for (const f of donnees.fiches) {
+    if (!FAM[f.f]) continue;
+    if (meme(f.at)) lignes.push({ f, an: f.a, quoi: f.p ? 'naissance' : (f.b != null && f.b > f.a && !f.ec ? 'début' : '') });
+    if (!f.ec && f.b != null && meme(f.bt) && !(meme(f.at) && Math.floor(f.b) === Math.floor(f.a))) lignes.push({ f, an: f.b, quoi: f.p ? 'mort' : 'fin' });
+  }
+  lignes.sort((x, y) => x.an - y.an);
+  const veille = new Date(date); veille.setDate(j - 1);
+  const lendemain = new Date(date); lendemain.setDate(j + 1);
+  const ABR = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
+  const court = (d) => d.getDate() + (d.getDate() === 1 ? 'er' : '') + ' ' + ABR[d.getMonth()];
+  const auj = new Date(), estAuj = j === auj.getDate() && mo === auj.getMonth();
+  ouvrirFeuille('cejour', '<div class="periode">' +
+    '<h2>' + j + (j === 1 ? 'er' : '') + ' ' + MOIS_NOMS[mo] + '</h2>' +
+    '<p class="per-sous">' + (estAuj ? 'Ce jour-là dans l’histoire · ' : '') + (lignes.length ? lignes.length + (lignes.length > 1 ? ' fiches' : ' fiche') : 'Aucune fiche') + '</p>' +
+    (lignes.length ? '<div class="per-liste">' + lignes.map((l) => '<button class="per-ligne" data-va="' + l.f.id + '">' +
+      '<span class="per-an">' + formatAn(l.an) + '</span><span class="pastille" style="background:' + FAM[l.f.f].couleur + '"></span>' +
+      '<span class="per-nom">' + echapper(l.f.n) + '</span>' + (l.quoi ? '<span class="per-info">' + l.quoi + '</span>' : '') + '</button>').join('') + '</div>' : '') +
+    '<div class="cj-nav"><button id="cj-avant">‹ ' + court(veille) + '</button><button id="cj-apres">' + court(lendemain) + ' ›</button></div>' +
+    (lignes.length > 1 ? '<div class="actions"><button class="bouton plein" id="cj-tout">Les voir une à une</button></div>' : '') + '</div>');
+  contenu.querySelectorAll('[data-va]').forEach((b) => { b.onclick = () => allerAFiche(b.dataset.va); });
+  document.getElementById('cj-avant').onclick = () => ouvrirCeJour(veille);
+  document.getElementById('cj-apres').onclick = () => ouvrirCeJour(lendemain);
+  const tout = document.getElementById('cj-tout');
+  if (tout) tout.onclick = () => {
+    const ids = [...new Set(lignes.map((l) => l.f.id))];
+    serie = { ids, i: 0 };
+    allerAFiche(ids[0]);
+  };
+}
+document.getElementById('bt-cejour').onclick = () => ouvrirCeJour(new Date());
 btAujourdhui.onclick = () => zoomerAnime(centreAxe(), 1, vue.s, ANNEE_EN_COURS - vue.s * 0.3);
 
 /* ---------- Revenir : après un grand saut, une flèche ramène à la vue d'avant pendant quelques secondes ---------- */
@@ -3339,7 +3389,7 @@ const ETAPES_GUIDE = [
   ['deplacer', 'Se déplacer', 'Glissez la frise le long des années pour changer d’époque, et en travers pour passer d’une famille à l’autre.', 'Pincez ou touchez deux fois pour zoomer. Les boutons + et − font la même chose.'],
   ['cible', 'Les noms', 'Un appui sur un nom ouvre sa fiche. Un appui long zoome sur sa période.', 'Touchez une date sur la bande des années pour zoomer sur ce moment.'],
   ['couches', 'Les familles', 'Chaque couleur est une famille : Arts, Sciences, Conflits… À gauche, touchez une couleur pour ne voir qu’elle ; touchez-la encore pour tout revoir.', 'Au-dessus des années, « Vies et périodes » range les personnes. Tirez sa poignée vers le haut pour lire leurs noms.'],
-  ['retour', 'Revenir', 'La flèche en haut d’une fiche ramène à la fiche d’avant. Le bouton Retour du téléphone fait la même chose.', 'Après un grand saut, une flèche à droite ramène à la vue d’avant. Quand vous êtes loin, le calendrier ramène à aujourd’hui. Ce guide reste dans les réglages.'],
+  ['retour', 'Revenir', 'La flèche en haut d’une fiche ramène à la fiche d’avant. Le bouton Retour du téléphone fait la même chose.', 'Après un grand saut, une flèche à droite ramène à la vue d’avant. Quand vous êtes loin, la flèche vers un trait ramène à aujourd’hui. Ce guide reste dans les réglages.'],
 ];
 function ouvrirGuide(etape) {
   reglages.guideVu = true; sauvegarder();
@@ -3361,7 +3411,7 @@ const RUBRIQUES_AIDE = [
   ['deplacer', 'Se déplacer', 'Glisser, zoomer, revenir à aujourd’hui', [
     'Glissez le long des années pour changer d’époque, et en travers pour passer d’une famille à l’autre. La frise continue un peu sur son élan.',
     'Pincez ou touchez deux fois pour zoomer, du mois jusqu’à 100 000 ans. Les boutons + et − font la même chose ; au bout du zoom, ils pâlissent.',
-    'Touchez une date sur la bande des années pour zoomer sur ce moment. Le calendrier, à côté de + et −, ramène à aujourd’hui.',
+    'Touchez une date sur la bande des années pour zoomer sur ce moment. La flèche vers un trait, à côté de + et −, ramène à aujourd’hui. Le petit calendrier qui porte le numéro du jour montre ce qui s’est passé un jour comme aujourd’hui.',
     'Un bord qui s’éclaire veut dire qu’on ne peut pas aller plus loin.']],
   ['cible', 'Les noms et les fiches', 'Un appui, appui long', [
     'Un appui sur un nom ouvre sa fiche. Quand on la ferme, le nom reste souligné : ses fiches liées restent nettes, le reste pâlit, et un fil les relie. Un appui long zoome sur sa période.',

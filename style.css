@@ -379,6 +379,9 @@ body.vertical #quiz { left: calc(50% + 30px * var(--ech, 1)); width: min(440px, 
 #zoom button[hidden] { display: none; }
 #zoom svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 #bt-aujourdhui { margin-bottom: 6px; }
+#bt-cejour text { font: 700 7.5px system-ui, sans-serif; fill: currentColor; stroke: none; }
+.cj-nav { display: flex; gap: 8px; margin: 10px 0 2px; }
+.cj-nav button { flex: 1; min-height: 40px; border: 1px solid var(--trait); border-radius: 20px; background: none; color: var(--encre); font-size: 13.5px; }
 body.vertical #zoom { bottom: calc(14px + env(safe-area-inset-bottom)); }
 body:not(.bas):not(.vertical) #zoom { bottom: calc((40px + 18px + 12px) * var(--ech, 1)); }
 
